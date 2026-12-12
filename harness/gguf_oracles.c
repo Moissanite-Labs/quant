@@ -224,7 +224,8 @@ static int unpack_e8(const uint8_t *src, float *x) {
         for (int i = 0; i < 8; ++i) {
             int n = (src[16+4*g+i/2] >> (4*(i & 1))) & 15;
             sum += n;
-            v[i] = (2*n + c - 16) * step;
+            // The release rounds each coordinate to FP32 before the H8 sums.
+            v[i] = (float)((2*n + c - 16) * (double)step);
         }
         if (sum & 1) return 1;
         h8(v);
