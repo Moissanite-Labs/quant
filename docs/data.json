@@ -608,6 +608,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hamming-construction-a-lattices"
     },
     {
+      "name": "heteroscedastic-ga-cw3840-ablation",
+      "title": "Heteroscedastic [H_8, D] != 0 Commutator Fix, Top-2% G&A KV Allocator, and CW(3840, 100) Regime Study",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/heteroscedastic-ga-cw3840-ablation"
+    },
+    {
       "name": "kv-cache-kbias-had16-v720-showdown",
       "title": "KV-Cache Linear-RoPE k_bias Separation, Full-128D Hadamard and Paley vs. V720-64B Pareto Showdown, and Zero-Label QA Self-Distillation Falsification",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"

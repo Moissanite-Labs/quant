@@ -1,0 +1,30 @@
+==================== gemma-3-27b-it-q8ref (ngl=20, stream_arms=True)
+rows=26  rows carrying other_tensors_that_differ: 12 (stock/@16 arms; ball arms copy non-block tensors unchanged)  violations: 0
+--- wikitext
+  file:Q4_0            bpw=4.5000 KL=0.086433±0.002512 ppl=7.5149 top1=89.471 fb=0
+  file:Q4_K_M          bpw=4.8060 KL=0.058552±0.001851 ppl=7.3689 top1=91.118 fb=0
+  file:Q4_K_M-imat     bpw=4.8060 KL=0.034581±0.001272 ppl=7.3766 top1=93.382 fb=0
+  ZBG128:b560s16       bpw=4.4998 KL=0.039241±0.001156 ppl=7.3588 top1=93.088 fb=0
+  EBG128:b560s16       bpw=4.4999 KL=0.035710±0.001430 ppl=7.6541 top1=93.098 fb=0
+  hZBG128:b496s16      bpw=4.0019 KL=0.042411±0.001309 ppl=7.5367 top1=92.392 fb=0
+  hZBG128:b560s16      bpw=4.5018 KL=0.021905±0.000939 ppl=7.3823 top1=94.598 fb=0
+  hEBG128:b496s16      bpw=4.0013 KL=0.039910±0.002316 ppl=7.4886 top1=92.990 fb=0
+  hEBG128:b560s16      bpw=4.5019 KL=0.019999±0.000748 ppl=7.3677 top1=94.922 fb=0
+--- python
+  file:Q4_0            bpw=4.5000 KL=0.042251±0.004366 ppl=3.8485 top1=95.294 fb=0
+  file:Q4_K_M          bpw=4.8060 KL=0.027235±0.002590 ppl=3.7996 top1=95.910 fb=0
+  file:Q4_K_M-imat     bpw=4.8060 KL=0.015967±0.001205 ppl=3.8885 top1=96.527 fb=0
+  ZBG128:b560s16       bpw=4.4998 KL=0.016613±0.001303 ppl=3.8285 top1=96.359 fb=0
+  EBG128:b560s16       bpw=4.4999 KL=0.014733±0.001236 ppl=3.8869 top1=97.143 fb=0
+  hZBG128:b496s16      bpw=4.0019 KL=0.023979±0.002201 ppl=3.8668 top1=95.798 fb=0
+  hZBG128:b560s16      bpw=4.5018 KL=0.012212±0.001193 ppl=3.8681 top1=96.975 fb=0
+  hEBG128:b496s16      bpw=4.0013 KL=0.022392±0.002121 ppl=3.8841 top1=95.742 fb=0
+  hEBG128:b560s16      bpw=4.5019 KL=0.011089±0.001023 ppl=3.8262 top1=97.591 fb=0
+--- bracket vs file:Q4_K_M-imat (wikitext), b_stock=4.8060 KL_stock=0.034581
+  hZBG128: monotone=True regime=bracketed savings=13.52% (KL b496=0.042411, b560=0.021905)
+  hEBG128: monotone=True regime=bracketed savings=14.58% (KL b496=0.039910, b560=0.019999)
+--- bracket vs file:Q4_K_M-imat (python), b_stock=4.8060 KL_stock=0.015967
+  hZBG128: monotone=True regime=bracketed savings=10.46% (KL b496=0.023979, b560=0.012212)
+  hEBG128: monotone=True regime=bracketed savings=11.73% (KL b496=0.022392, b560=0.011089)
+--- transfer gate (wikitext): hEBG128:b560s16 vs hZBG128:b560s16 KL 0.019999 vs 0.021905 -> -1.59 combined SE (gate: <= -2.0 for transfer)
+--- trend reference: 4B hZBG iso-KL savings 10.05% (log-linear), 12B 10.64% provisional / recomputed vs matched stock on ccf045d; 27B from the bracket above
