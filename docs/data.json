@@ -508,6 +508,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/audit116r-e8-leaf-stage1-attack"
     },
     {
+      "name": "beehive-e8-bw16-posttrain-kn",
+      "title": "Beehive E8 + H64, Exact RM(1,4) -> E8 -> BW16 Parity, PostTrain-KN, and bent_4 NVFP4/INT4 Study",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/beehive-e8-bw16-posttrain-kn"
+    },
+    {
       "name": "bf16-tbe-bf16x-codec-study",
       "title": "Bit-Exact BF16 Compression Study: GeoRefine TBE vs 12-Bit bf16x",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/bf16-tbe-bf16x-codec-study"
