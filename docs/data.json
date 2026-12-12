@@ -598,6 +598,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-wsp-self-rewriting-audit097r"
     },
     {
+      "name": "feistel-had163-rho-star",
+      "title": "Zero-Extra-Bit Feistel-Had.16.3-BF16 Trellis and MoE Prune-vs-Feistel Crossover (rho*)",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/feistel-had163-rho-star"
+    },
+    {
       "name": "hadwiger-john-siliquant",
       "title": "Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hadwiger-john-siliquant"
