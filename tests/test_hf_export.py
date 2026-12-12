@@ -1,8 +1,9 @@
-"""Tiny sharded HF directories exercise only the standard library conversion path."""
+"""Exercise direct GGUF conversion on tiny sharded HF directories."""
 
 import json
 import math
 from pathlib import Path
+import random
 import struct
 import sys
 import tempfile
@@ -12,8 +13,12 @@ from unittest.mock import patch
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 
 from siliquant.gguf.bpe import _QWEN
-from siliquant.gguf.convert import convert, main
+from siliquant.gguf.calibrate import Calibration, gram_blocks
+from siliquant.gguf.convert import _sources, convert, main
+from siliquant.gguf.hf_export import prepare
+from siliquant.gguf.q4k import Q40, Q4K
 from siliquant.gguf.reader import read_gguf
+from siliquant.gguf.writer import pack
 from test_gguf_convert import shard
 
 
@@ -57,7 +62,8 @@ class HFExportTests(unittest.TestCase):
             "model.layers.0.mlp.down_proj.weight": (8, 12),
         }
 
-    def write_model(self):
+    def write_model(self, *, random_weights=False):
+        rng = random.Random(97)
         for name, data in [("config", self.config), ("tokenizer", self.tokenizer),
                            ("tokenizer_config", self.options)]:
             (self.root / (name + ".json")).write_text(json.dumps(data), encoding="utf-8")
@@ -66,13 +72,98 @@ class HFExportTests(unittest.TestCase):
             for key in sorted(self.shapes)[i::2]:
                 shape = self.shapes[key]
                 size = math.prod(shape)
-                contents[key] = ("F32", shape, struct.pack(f"<{size}f", *range(size)))
+                values = (rng.uniform(-0.25, 0.25) for _ in range(size)) if random_weights else range(size)
+                contents[key] = ("F32", shape, struct.pack(f"<{size}f", *values))
             shard(self.root / f"model-{i}.safetensors", contents)
 
     def export(self):
         self.write_model()
         convert(self.root, self.output, kind="F16", chunk_rows=3, hf=True)
         return read_gguf(self.output)
+
+    def mixed_model(self):
+        self.config.update(hidden_size=64, intermediate_size=256)
+        dims = {8: 64, 4: 32, 12: 256, 9: 9}
+        self.shapes = {key: tuple(dims[n] for n in shape) for key, shape in self.shapes.items()}
+        self.write_model(random_weights=True)
+        return _sources(self.root, self.output)
+
+    def test_all_seven_projections_use_their_captured_inputs(self):
+        tensors = self.mixed_model()
+        ids = [1, 3, 2, 1, 4]
+        convert(self.root, self.output, hf=True, calibration_ids=ids, chunk_rows=3)
+        info = read_gguf(self.output)
+        self.assertEqual(info.tensors["token_embd.weight"].kind, "Q8_0")
+        embedding = tensors["model.embed_tokens.weight"].read(0, 9*64)
+        self.assertEqual(info.read("token_embd.weight"), pack(embedding, "Q8_0"))
+        _, names, ordered = prepare(self.root, tensors)
+        capture = Calibration(self.config, tensors, ids)
+        projections = [key for key in ordered if key.endswith("_proj.weight")]
+        self.assertEqual(len(projections), 7)
+        for key in projections:
+            with self.subTest(key=key):
+                values = ordered[key].read(0, math.prod(ordered[key].shape))
+                width = ordered[key].shape[-1]
+                kind, cls = ("Q4_K", Q4K) if width == 256 else ("Q4_0", Q40)
+                self.assertEqual(info.tensors[names[key]].kind, kind)
+                blocks = capture.blocks(key)
+                if width == 64:
+                    self.assertEqual(blocks, gram_blocks(capture.inputs(key), width, native=False, block_size=32))
+                self.assertEqual(info.read(names[key]), cls(width, hessian=blocks).pack(values))
+                self.assertNotEqual(info.read(names[key]), cls(width).pack(values))
+
+    def test_explicit_type_and_ablation_flags(self):
+        tensors = self.mixed_model()
+        command = ["convert", "--hf-dir", str(self.root), str(self.output)]
+        with patch.object(sys, "argv", command + ["--q4k-only"]):
+            main()
+        info = read_gguf(self.output)
+        self.assertEqual(info.tensors["blk.0.attn_q.weight"].kind, "F16")
+        self.assertEqual(info.tensors["token_embd.weight"].kind, "F16")
+        self.assertEqual(info.tensors["blk.0.ffn_down.weight"].kind, "Q4_K")
+        ids = [1, 3, 2, 1, 4]
+        path = self.root / "ids.json"
+        path.write_text(json.dumps(ids), encoding="utf-8")
+        with patch.object(sys, "argv", command + ["--kind", "Q4_0", "--embedding-type", "F16",
+                                                 "--mode", "diagonal", "--passes", "0",
+                                                 "--calibration-ids", str(path)]):
+            main()
+        info = read_gguf(self.output)
+        self.assertEqual(info.tensors["token_embd.weight"].kind, "F16")
+        self.assertEqual(info.tensors["blk.0.ffn_down.weight"].kind, "Q4_0")
+        key = "model.layers.0.mlp.down_proj.weight"
+        h = Calibration(self.config, tensors, ids).blocks(key, block_size=32)
+        expected = Q40(256, hessian=h, mode="diagonal", passes=0).pack(tensors[key].read(0, 64*256))
+        self.assertEqual(info.read("blk.0.ffn_down.weight"), expected)
+
+    def test_q40_precomputed_calibration(self):
+        values = [math.sin(i / 13) for i in range(64)]
+        h = [[(i == j) + (i % 5)*(j % 5) for j in range(64)] for i in range(64)]
+        path = self.root / "gram.safetensors"
+        for shape, rows in [([64, 64], h), ([2, 32, 32], [r[i:i+32] for i in (0, 32) for r in h[i:i+32]])]:
+            data = b"".join(struct.pack(f"<{len(r)}f", *r) for r in rows)
+            shard(path, {"p": ("F32", shape, data)})
+            convert({"p": [values]}, self.output, kind="Q4_0", hessian=path, native=False)
+            self.assertEqual(read_gguf(self.output).read("p"), Q40(64, hessian=h).pack(values))
+        diagonal = [row[i] for i, row in enumerate(h)]
+        convert({"p": [values]}, self.output, kind="Q4_0", imatrix={"p": diagonal})
+        self.assertEqual(read_gguf(self.output).read("p"), Q40(64, imatrix=diagonal).pack(values))
+
+    def test_explicit_layout_compatibility(self):
+        tensors = self.mixed_model()
+        values = tensors["model.layers.0.self_attn.v_proj.weight"].read(0, 32*64)
+        with patch("siliquant.gguf.convert._library", side_effect=FileNotFoundError):
+            for kind in ("Q4_0", "Q8_0"):
+                convert(self.root, self.output, hf=True, kind=kind)
+                self.assertEqual(read_gguf(self.output).read("blk.0.attn_v.weight"), pack(values, kind))
+        convert({"p": [values[:64]]}, self.output)
+        self.assertEqual(read_gguf(self.output).tensors["p"].kind, "F16")
+        previous = self.output.read_bytes()
+        for options in ({"kind": "Q4_0", "q4k_only": True}, {"embedding_type": "Q4_K"},
+                        {"passes": True}, {"mode": "unknown"}, {"mode": "legacy"}):
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, "GGUF_OPTIONS"):
+                convert(self.root, self.output, hf=True, **options)
+            self.assertEqual(self.output.read_bytes(), previous)
 
     def test_cli_tied_smollm_and_split_pairs(self):
         self.shapes["lm_head.weight"] = (9, 8)

@@ -30,11 +30,11 @@ void sq_project(size_t n, size_t k, size_t m, size_t start, size_t rows,
     }
 }
 
-/* Compact output, including partial tiles for non-aligned projections.
- * The caller supplies in-range row/column offsets and a buffer of 256^2 doubles. */
-void sq_gram_tile(size_t n, size_t k, size_t a, size_t b, const float *x, double *gram) {
-    size_t rows = k-a < 256 ? k-a : 256;
-    size_t cols = k-b < 256 ? k-b : 256;
+/* Compact output, including partial tiles for non-aligned projections. */
+void sq_gram_tile_sized(size_t n, size_t k, size_t a, size_t b, size_t edge,
+                        const float *x, double *gram) {
+    size_t rows = k-a < edge ? k-a : edge;
+    size_t cols = k-b < edge ? k-b : edge;
     memset(gram, 0, rows*cols*sizeof(double));
     for (size_t row = 0; row < n; ++row) {
         const float *u = x + row*k + a;
@@ -44,6 +44,10 @@ void sq_gram_tile(size_t n, size_t k, size_t a, size_t b, const float *x, double
                 gram[i*cols+j] += (double) u[i]*v[j];
     }
     for (size_t j = 0; j < rows*cols; ++j) gram[j] /= n;
+}
+
+void sq_gram_tile(size_t n, size_t k, size_t a, size_t b, const float *x, double *gram) {
+    sq_gram_tile_sized(n, k, a, b, 256, x, gram);
 }
 
 /* Causal grouped-query attention, one softmax row at a time. */

@@ -37,7 +37,7 @@ class TestQ4K(unittest.TestCase):
 
     def test_inverse_and_feedback(self):
         h = spiked()
-        pc = Q4K(256, hessian=h)
+        pc = Q4K(256, hessian=h, mode="legacy")
         shift = 0.15 * h[0][0]
         self.assertEqual(pc._weights[0], h[0][0] + shift)
         # Compare U^T U against the closed-form Sherman-Morrison inverse.
@@ -49,7 +49,7 @@ class TestQ4K(unittest.TestCase):
                 self.assertAlmostEqual(dot, expected, places=12)
         rng = random.Random(1776)
         x = array("f", (rng.gauss(0, 1) for _ in range(256*12)))
-        diagonal = Q4K(256, imatrix=[h[0][0]]*256)
+        diagonal = Q4K(256, imatrix=[h[0][0]]*256, mode="legacy")
         plain, full = diagonal.pack(x), pc.pack(x)
         self.assertNotEqual(plain, full)
         # The two paths fit the same headers. Only the residual updates differ.

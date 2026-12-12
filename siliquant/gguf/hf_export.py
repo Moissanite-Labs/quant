@@ -16,6 +16,18 @@ from .writer import Value
 _NORMAL, _UNKNOWN, _CONTROL, _USER_DEFINED, _UNUSED, _BYTE = range(1, 7)
 
 
+def matrix_type(key, width, kind, *, q4k_only, embedding_type):
+    """Choose an HF matrix format before checking its row alignment."""
+    embedding = key == "model.embed_tokens.weight"
+    if embedding and embedding_type is not None:
+        return embedding_type
+    if kind == "Q4_K" and not q4k_only and width % 256 and width % 32 == 0:
+        # A tied embedding also supplies the output logits. Preserve more
+        # precision for this lookup, which has no input Gram for calibration.
+        return "Q8_0" if embedding else "Q4_0"
+    return kind
+
+
 @dataclass(frozen=True)
 class RopeSlice:
     """View HF split-half Q/K rows as adjacent rotary pairs, including biases."""

@@ -2,7 +2,7 @@
 PYTHON ?= python3
 
 .PHONY: help test test-3mode clean gguf gguf-oracles sanitize-gguf
-GGUF_FLAGS = -std=c11 -O3 -ffp-contract=off -Wall -Wextra -Werror
+GGUF_FLAGS = -std=c11 -O3 -ffp-contract=off -Wall -Wextra -Werror -pedantic
 GGUF_SRC = siliquant/gguf/q4k.c siliquant/gguf/calibrate.c
 GGUF_HEADERS = siliquant/gguf/half.h siliquant/gguf/q4k.h siliquant/gguf/calibrate.h
 GGUF_ORACLES = harness/gguf_oracles.c
@@ -11,7 +11,7 @@ help:
 	@echo "SiliQuant V2 targets:"
 	@echo "  make test       Run pure-CPU V2 codec, gauge, Hadamard, Pareto BPW, and wire tests"
 	@echo "  make test-3mode Run 3x -I isolated parity across -B, -O -B, and -B -W error"
-	@echo "  make gguf       Build the CPU Q4_K library"
+	@echo "  make gguf       Build the CPU GGUF library"
 	@echo "  make gguf-oracles Build the CPU library and benchmark references"
 	@echo "  make sanitize-gguf Check the C11 kernels under ASan and UBSan"
 	@echo "  make clean      Remove build and Python cache artifacts"

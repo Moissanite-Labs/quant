@@ -90,7 +90,7 @@ def benchmark(rows, width, spiked, seed, repeats):
     src = array("f")
     src.frombytes(memoryview(w).cast("B"))
     start = perf_counter()
-    calibrated = Q4K(width, hessian=h, ridge=RIDGE)
+    calibrated = Q4K(width, hessian=h, ridge=RIDGE, mode="legacy")
     setup = perf_counter() - start
     codecs = {"RTN Q4_K": Q4K(width), "PC-WSC Q4_K": calibrated}
     codecs.update((k, Oracle(k)) for k in ("SQ4_E8Y", "PRQ", "E2M1"))

@@ -8,6 +8,20 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+class ComparisonTests(unittest.TestCase):
+    def test_requires_two_strict_improvements_at_matched_layout_and_size(self):
+        from harness.bench_pcwsc import comparison
+
+        stock = dict(bytes=1000, layout="mixed", ppl=13.0, kl_nats=0.12)
+        arm = dict(stock, ppl=12.9, kl_nats=0.11)
+        self.assertTrue(comparison(arm, stock)["win"])
+        self.assertTrue(comparison(dict(arm, bytes=999), stock)["win"])
+        for change in (dict(bytes=1001), dict(layout="preset"), dict(ppl=13.0),
+                       dict(kl_nats=0.12), dict(kl_nats=0.13), dict(ppl=13.1)):
+            with self.subTest(change=change):
+                self.assertFalse(comparison(dict(arm, **change), stock)["win"])
+
+
 @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional NumPy benchmark")
 class TestBenchmark(unittest.TestCase):
     def test_dense_trace(self):

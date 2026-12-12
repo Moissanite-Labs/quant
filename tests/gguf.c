@@ -29,6 +29,10 @@ static void test_calibration(void) {
     sq_gram_tile(2, 512, 0, 510, x, gram);
     for (int i = 0; i < 256; ++i)
         if (gram[i*2+1] != (x[i]*x[511]+x[512+i]*x[1023])/2) abort();
+    sq_gram_tile_sized(2, 512, 480, 480, 32, x, gram);
+    for (int i = 0; i < 32; ++i)
+        for (int j = 0; j < 32; ++j)
+            if (gram[i*32+j] != (x[480+i]*x[480+j]+x[992+i]*x[992+j])/2) abort();
 
     float q[24] = {0}, k[12] = {0}, v[12], out[24];
     double scores[3];
@@ -38,6 +42,42 @@ static void test_calibration(void) {
         int base = i/8 == 0 ? 0 : i/8*4-2;
         if (out[i] != base + (i%8)/4*2 + i%2) abort();
     }
+}
+
+static void test_weighted(int n) {
+    static double h[2*256*256], u[2*256*256];
+    double w[512], costs[4] = {0};
+    float x[1024], y[1024];
+    uint8_t buf[1089], *data = buf+1;
+    for (int i = 0; i < 4*n; ++i) x[i] = (float) sin(0.13*i);
+    for (int i = 0; i < 2*n; ++i) {
+        for (int j = 0; j < n; ++j)
+            h[i*n+j] = (i%n == j) + (i%n%7-3)*(j%7-3);
+        w[i] = h[i*n+i%n];
+    }
+    if (sq_factor_n(n, h, 0, u) || sq_factor_n(n, h+n*n, 0, u+n*n)) abort();
+    if (sq_pack_q8(4*n/32, x, data)) abort();
+    for (int pass = -1; pass <= 2; ++pass) {
+        if (sq_pack_q4(n, 2, 2*n, x, w, pass < 0 ? NULL : u, pass < 0 ? NULL : h,
+                       pass < 0 ? SQ_DIAGONAL : SQ_WEIGHTED, pass < 0 ? 0 : pass, data)) abort();
+        if (n == 32 ? sq_unpack_q40(4, data, y) : sq_unpack(4, data, y)) abort();
+        for (int k = 0; k < 4; ++k) {
+            double cost = 0, dot = 0;
+            for (int i = 0; i < n; ++i) {
+                double e = (double) x[k*n+i] - y[k*n+i];
+                cost += e*e;
+                dot += e*(i%7-3);
+            }
+            cost += dot*dot;
+            if (!isfinite(cost) || (pass >= 0 && cost > costs[k])) abort();
+            costs[k] = cost;
+        }
+    }
+    if (!sq_pack_q4(n, 1, n, x, w, u, NULL, SQ_WEIGHTED, 1, data) ||
+        !sq_pack_q4(n, 1, n, x, w, u, h, SQ_WEIGHTED, 3, data) ||
+        !sq_factor_n(33, h, 0, u) || !sq_unpack_q40(SIZE_MAX, data, y)) abort();
+    h[1] = NAN;
+    if (!sq_pack_q4(n, 1, n, x, w, u, h, SQ_WEIGHTED, 1, data)) abort();
 }
 
 int main(void) {
@@ -72,6 +112,8 @@ int main(void) {
     x[32] = NAN;
     if (!sq_pack(1, 256, x, NULL, NULL, data)) abort();
     test_calibration();
+    test_weighted(32);
+    test_weighted(256);
     test_oracles();
     puts("GGUF C11 checks passed");
     return 0;

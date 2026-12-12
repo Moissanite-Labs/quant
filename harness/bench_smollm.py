@@ -121,7 +121,7 @@ def evaluate(name, path, conversion):
     return row
 
 
-def benchmark():
+def reference():
     result = dict(model="HuggingFaceTB/SmolLM2-135M", revision="93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
                   llama_cpp="b13171", parameters=PARAMS, input_sha256=inputs(),
                   calibration_tokens=512, random_seed=42, eval_tokens=8192, scored_tokens=4080, context=512)
@@ -136,6 +136,12 @@ def benchmark():
                                          "-o", "imatrix.gguf", *CPU, "--chunks", "1", "--no-ppl"])
     rows = result["arms"] = {}
     rows["f16"] = evaluate("f16", F16, conversion)
+    return result
+
+
+def benchmark():
+    result = reference()
+    rows = result["arms"]
     rows["f16"]["tensors"] = dict(Counter(layout(F16).values()))
     for name, path, conversion in quantized(result):
         mix = layout(path)
@@ -163,7 +169,7 @@ def quantized(result):
             extra = ["--imatrix", "imatrix.gguf"] if importance else []
             command = ["llama.cpp/llama-quantize", *flags, *extra, F16, path, "Q4_K_S", "2"]
         else:
-            command = [*EXPORT, path, *flags]
+            command = [*EXPORT, path, "--q4k-only", "--mode", "legacy", *flags]
         conversion = run("convert_" + name, command)
         if importance:
             log = Path(f"convert_{name}.log").read_text()

@@ -1,8 +1,8 @@
 """Layerwise CPU activation capture for dense HF decoders, in original HF row order.
 
 Only the current layer's projection inputs live alongside the residual stream.
-Compute the principal blocks of X.T X / N on demand, then let Q4K apply its
-single trace-scaled shift across all blocks of the projection.
+Compute the principal blocks of X.T X / N on demand. The encoder applies a
+single trace-scaled shift across all blocks of each projection.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ def _kernels():
     lib = _library()
     for func, sizes, arrays in (
         (lib.sq_project, 5, [_F, _F, _F]),
-        (lib.sq_gram_tile, 4, [_F, _D]),
+        (lib.sq_gram_tile_sized, 5, [_F, _D]),
         (lib.sq_attention, 5, [_F, _F, _F, _F, _D]),
     ):
         func.argtypes = [ct.c_size_t] * sizes + arrays
@@ -31,36 +31,47 @@ def _kernels():
     return lib
 
 
-def gram_tiles(x: array, width: int, *, native=True, principal_only=False):
+def _moment(left, right):
+    # Match the sequential binary64 accumulation in the C11 kernel. Python
+    # 3.12 and newer use a compensated summation algorithm for sum(floats).
+    total = 0.0
+    for a, b in zip(left, right):
+        total += a*b
+    return total / len(left)
+
+
+def gram_tiles(x: array, width: int, *, native=True, principal_only=False, block_size=256):
     """Yield (row, column, tile) for the upper block triangle of X.T X / N.
 
-    Rows of X are contiguous. Tiles are at most 256 by 256, with partial
+    Rows of X are contiguous. Tiles have side length 32 or 256, with partial
     edges for arbitrary projection widths. Transpose to recover the lower half.
     """
     require(type(width) is int and width > 0 and isinstance(x, array) and
             x.typecode == "f" and len(x) and len(x) % width == 0,
             "CAL_SHAPE", "expected complete FP32 rows")
+    require(type(block_size) is int and block_size in (32, 256),
+            "CAL_SHAPE", "expected a block size of 32 or 256")
     n = len(x) // width
-    for a in range(0, width, 256):
-        rows = min(256, width - a)
-        for b in range(a, a + 1 if principal_only else width, 256):
-            cols = min(256, width - b)
+    for a in range(0, width, block_size):
+        rows = min(block_size, width - a)
+        for b in range(a, a + 1 if principal_only else width, block_size):
+            cols = min(block_size, width - b)
             if native:
                 h = array("d", [0]) * (rows * cols)
-                _kernels().sq_gram_tile(n, width, a, b, _pointer(x), _pointer(h))
+                _kernels().sq_gram_tile_sized(n, width, a, b, block_size, _pointer(x), _pointer(h))
                 tile = [h[i:i + cols] for i in range(0, len(h), cols)]
             else:
                 left = [x[j::width] for j in range(a, a + rows)]
                 right = [x[j::width] for j in range(b, b + cols)]
-                tile = [array("d", (sum(i*j for i, j in zip(u, v)) / n for v in right))
-                        for u in left]
+                tile = [array("d", (_moment(u, v) for v in right)) for u in left]
             yield a, b, tile
 
 
-def gram_blocks(x: array, width: int, *, native=True):
-    """Principal blocks only, sufficient for the Q4_K fit and global trace."""
-    require(type(width) is int and width % 256 == 0, "CAL_SHAPE", "expected 256-aligned width")
-    return [h for _, _, h in gram_tiles(x, width, native=native, principal_only=True)]
+def gram_blocks(x: array, width: int, *, native=True, block_size=256):
+    """Principal blocks only, sufficient for the Q4 fit and global trace."""
+    require(type(width) is int and type(block_size) is int and block_size in (32, 256)
+            and width % block_size == 0, "CAL_SHAPE", "expected whole 32 or 256 column blocks")
+    return [h for _, _, h in gram_tiles(x, width, native=native, principal_only=True, block_size=block_size)]
 
 
 def _attention(n, heads, kv, dim, window, q, k, v, native):
@@ -218,11 +229,13 @@ class Calibration:
         require(key in self.captured, "CAL_KEY", f"no projection input for {key}")
         return self.captured[key]
 
-    def blocks(self, key: str):
-        """Fetch one unshifted Gram stack. Ineligible matrices have no Q4_K fit."""
+    def blocks(self, key: str, *, block_size=None):
+        """Fetch an unshifted Gram stack using the selected Q4 block width."""
         if key == "model.embed_tokens.weight":
             return None
         width = self.tensors[key].shape[-1]
-        if width % 256:
+        if width % 32:
             return None
-        return gram_blocks(self.inputs(key), width, native=self.native)
+        if block_size is None:
+            block_size = 32 if width % 256 else 256
+        return gram_blocks(self.inputs(key), width, native=self.native, block_size=block_size)

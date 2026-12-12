@@ -18,14 +18,15 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from siliquant.codecs._validation import _reject_dup_keys, load_json_strict, require
-from siliquant.gguf.hf_export import RopeSlice, prepare
-from siliquant.gguf.q4k import Q4K
+from siliquant.gguf.hf_export import RopeSlice, matrix_type, prepare
+from siliquant.gguf.q4k import Q40, Q4K, _library, _MODES, pack_q8
 from siliquant.gguf.reader import read_metadata
 from siliquant.gguf.writer import Tensor, Value, _f32, pack, write_gguf
 
 _SIZE = {"F32": 4, "F16": 2, "BF16": 2, "U8": 1}
 _BLOCK = {"F32": 1, "F16": 1, "Q8_0": 32, "Q4_0": 32, "Q4_K": 256}
 _FILE_TYPE = {"F32": 0, "F16": 1, "Q4_0": 2, "Q8_0": 7, "Q4_K": 14}
+_Q4 = {Q4K.kind: Q4K, Q40.kind: Q40}
 
 
 def unpack_e8y(data: bytes, col_inv_scale: Sequence[float]) -> array:
@@ -191,40 +192,43 @@ def _vector(obj, width):
     return next(_chunks(obj, (width,), 1, False))
 
 
-def _blocks(obj, width):
-    require(_shape(obj) in ((width, width), (width // 256, 256, 256)),
-            "ST_HESSIAN", "expected a square Hessian or a stack of 256-column blocks")
+def _blocks(obj, width, block):
+    require(_shape(obj) in ((width, width), (width // block, block, block)),
+            "ST_HESSIAN", f"expected a square Hessian or a stack of {block}-column blocks")
     if not isinstance(obj, _Slice):
         return obj
     require(obj.dtype != "U8", "ST_HESSIAN", "expected floating point Hessian")
     # Fetch only diagonal blocks, even if the calibration shard stores a dense H.
     stride = obj.shape[-1]
-    return tuple(tuple(obj.read((i + j) * stride + (i if stride == width else 0), 256)
-                       for j in range(256)) for i in range(0, width, 256))
+    return tuple(tuple(obj.read((i + j) * stride + (i if stride == width else 0), block)
+                       for j in range(block)) for i in range(0, width, block))
 
 
-def _encode(obj, shape, kind, inv, importance, hessian, ridge, native, chunk_rows,
-            capture, key, end_layer):
+def _encode(obj, shape, kind, inv, importance, hessian, chunk_rows, capture, key, hf, options):
     packed = inv is not None
     width = shape[1] * 256 if packed else shape[-1]
     if packed:
         inv = _vector(inv, width)
-    if importance is not None:
-        importance = _vector(importance, width)
-    if hessian is not None:
-        hessian = _blocks(hessian, width)
-    if kind == "Q4_K":
+    encoder = None
+    calibrated = capture is not None or importance is not None or hessian is not None
+    if kind in _Q4 and (kind == "Q4_K" or calibrated or (hf and options["native"])):
         # GGUF writes the directory before consuming the first payload. Defer
         # both the forward pass and Gram allocation until that payload is due.
+        if importance is not None:
+            importance = _vector(importance, width)
+        if hessian is not None:
+            hessian = _blocks(hessian, width, _BLOCK[kind])
         if capture is not None:
-            hessian = capture.blocks(key)
-        codec = Q4K(width, imatrix=importance, hessian=hessian, ridge=ridge, native=native)
+            hessian = capture.blocks(key, block_size=_BLOCK[kind])
+        encoder = _Q4[kind](width, imatrix=importance, hessian=hessian, **options).pack
         del hessian
+    elif kind == "Q8_0" and hf and options["native"]:
+        encoder = pack_q8
     for tile in _chunks(obj, shape, chunk_rows, packed):
         if packed:
             tile = unpack_e8y(tile, inv)
-        yield codec.pack(tile) if kind == "Q4_K" else pack(tile, kind)
-    if end_layer:
+        yield encoder(tile) if encoder is not None else pack(tile, kind)
+    if hf and key.endswith(".mlp.down_proj.weight"):
         gc.collect()
 
 
@@ -266,23 +270,39 @@ def _capture(root, tensors, text, ids, random_vocab, limit, seed, native):
 def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=None,
             hessian=None, ridge=0.15, native=True, chunk_rows=32, hf=False,
             calibration_text=None, calibration_ids=None, random_vocab=False,
-            calibration_tokens=None, seed=42):
+            calibration_tokens=None, seed=42, q4k_only=False, embedding_type=None,
+            mode="weighted", passes=1):
     """Export CPU arrays, a safetensors file, or a directory of model*.safetensors.
 
     Names and calibration dictionaries use the original projection name with a
     .weight suffix after unpacking .weight_e8y and its matching .col_inv_scale.
     Set hf=True for a Hugging Face directory, or supply architecture-specific
     tensor order, names and tokenizer metadata explicitly.
+    HF Q4_K uses Q4_0 for projections aligned to 32 but not 256 columns.
+    Set q4k_only=True to keep those projections in F16.
     """
     require(kind in _BLOCK and type(chunk_rows) is int and chunk_rows > 0,
             "GGUF_OPTIONS", "invalid output type or chunk size")
+    require(type(q4k_only) is bool and (not q4k_only or (hf and kind == "Q4_K")),
+            "GGUF_OPTIONS", "q4k_only requires HF and Q4_K")
+    require(embedding_type is None or (hf and embedding_type in _BLOCK),
+            "GGUF_OPTIONS", "embedding_type requires HF and a supported tensor type")
+    require(mode in _MODES and type(passes) is int and 0 <= passes <= 2,
+            "GGUF_OPTIONS", "invalid quantization mode or pass count")
     require(type(random_vocab) is bool, "GGUF_CALIB", "random_vocab must be boolean")
     online = random_vocab + (calibration_text is not None) + (calibration_ids is not None)
     require(online + (imatrix is not None) + (hessian is not None) <= 1,
             "GGUF_CALIB", "choose one calibration source")
-    require(not online or (hf and kind == "Q4_K"), "GGUF_CALIB", "online calibration needs HF and Q4_K")
+    require(not online or (hf and kind in _Q4),
+            "GGUF_CALIB", "online calibration needs HF and Q4_K or Q4_0")
     output = Path(output)
     calibration = imatrix if imatrix is not None else hessian
+    # Standalone uncalibrated Q4_0/Q8_0 exports also work without a build.
+    if native and hf and kind in ("Q4_0", "Q8_0") and not online and calibration is None:
+        try:
+            _library()
+        except FileNotFoundError:
+            native = False
     for option in (metadata, names, calibration, calibration_text, calibration_ids):
         if isinstance(option, (str, Path)):
             require(Path(option).resolve() != output.resolve(), "GGUF_PATH", "would overwrite converter input")
@@ -298,9 +318,10 @@ def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=N
         metadata, names, ordered = prepare(root, tensors)
         metadata["general.file_type"] = _FILE_TYPE[kind]
         if online:
-            require(any(len(ordered[key].shape) == 2 and ordered[key].shape[-1] % 256 == 0
+            block = 256 if q4k_only else 32
+            require(any(len(ordered[key].shape) == 2 and ordered[key].shape[-1] % block == 0
                         for key in names if key != "model.embed_tokens.weight"),
-                    "GGUF_CALIB", "no Q4_K-compatible projections")
+                    "GGUF_CALIB", "no compatible Q4 projections")
             capture = _capture(root, tensors, calibration_text, calibration_ids, random_vocab,
                                calibration_tokens, seed, native)
         tensors = ordered
@@ -314,6 +335,7 @@ def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=N
             "GGUF_NAMES", "expected a map from source to output tensor names")
     specs = []
     used = set()
+    options = dict(ridge=ridge, native=native, mode=mode, passes=passes)
     for key, obj in tensors.items():
         if key.endswith(".col_inv_scale"):
             require(key.removesuffix(".col_inv_scale") + ".weight_e8y" in tensors,
@@ -329,13 +351,19 @@ def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=N
             out_shape = (shape[0], shape[1] * 256)
             key = prefix + ".weight"
         target = "F32" if len(out_shape) == 1 else kind
+        if hf and len(out_shape) == 2:
+            target = matrix_type(key, out_shape[-1], kind, q4k_only=q4k_only, embedding_type=embedding_type)
         if out_shape[-1] % _BLOCK[target]:
+            require(embedding_type is None or key != "model.embed_tokens.weight",
+                    "GGUF_OPTIONS", f"embedding width is incompatible with {embedding_type}")
             target = "F16"
-        require(key not in calib or (target == "Q4_K" and calib[key] is not None),
+        require(key not in calib or (target in _Q4 and calib[key] is not None),
                 "GGUF_CALIB", f"cannot calibrate {key}")
+        require(mode != "legacy" or target != "Q4_0", "GGUF_OPTIONS",
+                "legacy calibration requires Q4_K, use --q4k-only for HF conversion")
         data = _encode(obj, shape, target, inv, calib.get(key) if imatrix is not None else None,
-                       calib.get(key) if hessian is not None else None, ridge, native, chunk_rows,
-                       capture, key, hf and key.endswith(".mlp.down_proj.weight"))
+                       calib.get(key) if hessian is not None else None, chunk_rows,
+                       capture, key, hf, options)
         specs.append(Tensor(names.get(key, key), out_shape, target, data))
         used.add(key)
     require(specs and set(names) <= used and set(calib) <= used,
@@ -349,6 +377,9 @@ def main():
     parser.add_argument("--hf-dir", type=Path, help="derive names, RoPE layout and tokenizer from this HF directory")
     parser.add_argument("output", type=Path)
     parser.add_argument("--kind", choices=_BLOCK, default="Q4_K")
+    parser.add_argument("--q4k-only", action="store_true",
+                        help="keep HF matrices with widths indivisible by 256 in F16")
+    parser.add_argument("--embedding-type", choices=_BLOCK, help="override the HF token embedding type")
     parser.add_argument("--metadata", type=Path, help="GGUF template or JSON metadata")
     parser.add_argument("--names", type=Path, help="JSON map from source to GGUF tensor names")
     calibration = parser.add_mutually_exclusive_group()
@@ -360,6 +391,9 @@ def main():
     parser.add_argument("--calibration-tokens", type=int, help="maximum tokens in one sequence (default 512 or context)")
     parser.add_argument("--seed", type=int, default=42, help="seed for --random-vocab")
     parser.add_argument("--ridge", type=float, default=0.15)
+    parser.add_argument("--mode", choices=_MODES, default="weighted", help="calibrated Q4 fitting method")
+    parser.add_argument("--passes", type=int, choices=(0, 1, 2), default=1,
+                        help="number of monotone Q4 refinement passes")
     parser.add_argument("--chunk-rows", type=int, default=32)
     parser.add_argument("--python", dest="native", action="store_false", help="use the Python encoder")
     args = vars(parser.parse_intermixed_args())

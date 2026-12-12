@@ -1,0 +1,37 @@
+{
+  "shape": [
+    1024,
+    1024
+  ],
+  "seed": 20261212,
+  "ridge": 0.15,
+  "passes": 1,
+  "pack_repeats": 3,
+  "decode_repeats": 9,
+  "Q4_K": {
+    "sha256": "dcb0453403ac71b5ff94da48c21b598455d200ddd4b45ee7a3a8225e04e0e94e",
+    "setup_ns": 65743765,
+    "pack_ns": 1181819458,
+    "decode_ns": 503185,
+    "pack_mparams_s": 0.8872556572850064,
+    "decode_mparams_s": 2083.877699057007,
+    "python_pack_bytes": 2304,
+    "python_decode_values": 4096,
+    "python_mismatches": 0,
+    "ggml_decode_values": 1048576,
+    "ggml_mismatches": 0
+  },
+  "Q4_0": {
+    "sha256": "b0870da833a68ac70a706b80b0fb20cfbdd47329bd54388ec35dce77bb68c161",
+    "setup_ns": 6184432,
+    "pack_ns": 461763487,
+    "decode_ns": 613152,
+    "pack_mparams_s": 2.270807522726456,
+    "decode_mparams_s": 1710.1403893324982,
+    "python_pack_bytes": 2304,
+    "python_decode_values": 4096,
+    "python_mismatches": 0,
+    "ggml_decode_values": 1048576,
+    "ggml_mismatches": 0
+  }
+}
