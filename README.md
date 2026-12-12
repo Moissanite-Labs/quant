@@ -4,6 +4,12 @@ Research on rounding model weights to a few bits each (quantisation), and on the
 
 The repository follows one rule from weft-loom: a path is closed only on a proof. So it keeps a table of proved limits, and a proposal is read against that table before anything is run.
 
+## GGUF v3 export
+
+[`siliquant.gguf`](docs/gguf.md) streams CPU tensors, safetensors shards and SQ4_E8Y projections into standard GGUF files. Run `make gguf` to build the C11 encoder, or pass `--python` for the standard-library implementation. A calibration Hessian enables PC-WSC error compensation without changing the 144-byte Q4_K block that llama.cpp reads.
+
+The [conversion guide and measurements](docs/gguf.md) cover model metadata, calibration, CPU throughput and the accuracy tradeoffs across five 4.5-bit representations.
+
 ## SiliQuant V2 Package (`siliquant.codecs`)
 
 The `siliquant` Python package (`dependencies = []`, zero PyTorch required for pure-CPU verification) packages the V2 quantization codecs, algebraic gauges, minimax rotations, Pareto BPW optimizer, and binary wire contracts:
