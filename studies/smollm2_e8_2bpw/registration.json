@@ -1,0 +1,305 @@
+{
+  "a8": [
+    "e15zero_r128G",
+    "p-half",
+    "p64",
+    "p-tuned-64",
+    "p32",
+    "p-small-32"
+  ],
+  "arms": {
+    "e15zero_r128G": {
+      "bytes": {
+        "bpw": 1.921875,
+        "code_with_signs": 24883200,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 25505280,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 138892032
+      },
+      "sha256": "f7557fcbf9fff7e9afc835bfc525321004a3b261c2c3debda4eddcc95535851e",
+      "validation_a8": 174.25543916581924,
+      "validation_ppl": 170.9720484099846
+    },
+    "int2ws": {
+      "bytes": {
+        "bpw": 2.046875,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 27164160,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 140550912
+      },
+      "sha256": "88b32531c0e70bc49525656e651c4b48b44a45d6e1614211d3a710cd14112b02",
+      "validation_ppl": 204611928.83940992
+    },
+    "mix15_r128G": {
+      "bytes": {
+        "bpw": 1.921875,
+        "code_with_signs": 24883200,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 25505280,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 138892032
+      },
+      "sha256": "845ab55aaba0be76e7efec00b1489e0dc610e93158d7bf3d9271381a4e7bd58d",
+      "validation_ppl": 322.74952083617353
+    },
+    "mix15_r128P": {
+      "bytes": {
+        "bpw": 1.921875,
+        "code_with_signs": 24883200,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 25505280,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 138892032
+      },
+      "sha256": "6e610ee9eefd95332275c45a4c7625d2b86bbe151cda3847cff4e4bb21f70fd1",
+      "validation_ppl": 1167276.6369399359
+    },
+    "p-half": {
+      "bytes": {
+        "bpw": 2.046875,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 27164160,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 140550912
+      },
+      "sha256": "03b084ed354e322f30862e7cd90c5c807880a8db5f7515b4b7206687caf69095",
+      "validation_a8": 101.06818119318774,
+      "validation_ppl": 99.72676194438841
+    },
+    "p-small-32": {
+      "bytes": {
+        "bpw": 2.5,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 33177600,
+        "scale": 6635520,
+        "shared": 113386752,
+        "total": 146564352
+      },
+      "sha256": "aa833780a87478cc30763d02b7bc9d0e1002ce2e802272d7f6b1162cdaa4a6c0",
+      "validation_a8": 77.30082236840057,
+      "validation_ppl": 76.05778372047777
+    },
+    "p-tuned-64": {
+      "bytes": {
+        "bpw": 2.25,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 29859840,
+        "scale": 3317760,
+        "shared": 113386752,
+        "total": 143246592
+      },
+      "sha256": "44a3a2e40ea52354bae1cf241fcb87a5e7dbef17dd64a4349f35fa49640389be",
+      "validation_a8": 82.03347635331411,
+      "validation_ppl": 82.01928894132676
+    },
+    "p32": {
+      "bytes": {
+        "bpw": 2.5,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 33177600,
+        "scale": 6635520,
+        "shared": 113386752,
+        "total": 146564352
+      },
+      "sha256": "4015611dad52d7ef5fe0eb54fe4c070bf16ca8077fb9514f8d2305983a4d7b0f",
+      "validation_a8": 95.55709644581522,
+      "validation_ppl": 90.84770664795413
+    },
+    "p64": {
+      "bytes": {
+        "bpw": 2.25,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 29859840,
+        "scale": 3317760,
+        "shared": 113386752,
+        "total": 143246592
+      },
+      "sha256": "28fd180df73fd6a7cb7e1d65ce32f1166671670ac87593976b401934565c22a5",
+      "validation_a8": 99.46925953363841,
+      "validation_ppl": 99.180191502755
+    },
+    "q2k": {
+      "bytes": {
+        "bpw": 3.28125,
+        "code_with_signs": 33177600,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 43545600,
+        "scale": 10368000,
+        "shared": 113386752,
+        "total": 156932352
+      },
+      "sha256": "ae6771d67d5337c7f6b29149522fdfbf7a391e57dd8756bc8d841deac25d2ad1",
+      "validation_ppl": 9225.932387214652
+    },
+    "s-half": {
+      "bytes": {
+        "bpw": 2.046875,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 27164160,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 140550912
+      },
+      "sha256": "ca9577fd8f35ce9ff4593d830b9b606d016ab9b2a988278b6412d2198c990509",
+      "validation_ppl": 140.31918903966462
+    },
+    "s-rtn-32": {
+      "bytes": {
+        "bpw": 2.5,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 33177600,
+        "scale": 6635520,
+        "shared": 113386752,
+        "total": 146564352
+      },
+      "sha256": "c232d5ea3f8b016141ace0ed2cd04f7dbc6b004afbd060b0a41e27273eb3629e",
+      "validation_ppl": 697184.4728964247
+    },
+    "s-rtn-64": {
+      "bytes": {
+        "bpw": 2.25,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 29859840,
+        "scale": 3317760,
+        "shared": 113386752,
+        "total": 143246592
+      },
+      "sha256": "270c578c9112bf8ef147baaae116a25e0e6e34852c874aca1898814b27c5f4b1",
+      "validation_ppl": 136225.3367746809
+    },
+    "s-rtn-half": {
+      "bytes": {
+        "bpw": 2.046875,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 27164160,
+        "scale": 622080,
+        "shared": 113386752,
+        "total": 140550912
+      },
+      "sha256": "fef8245183479193ff19033b133d4c0e53f1b7e5d792d036e0ceeb68c55f1b43",
+      "validation_ppl": 433532.2991575207
+    },
+    "s32": {
+      "bytes": {
+        "bpw": 2.5,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 33177600,
+        "scale": 6635520,
+        "shared": 113386752,
+        "total": 146564352
+      },
+      "sha256": "ac1edcae3b95ecb6cbb595b1843d950f7fcb447a441341133dda4c4f682f21af",
+      "validation_ppl": 122.19228948755283
+    },
+    "s64": {
+      "bytes": {
+        "bpw": 2.25,
+        "code_with_signs": 26542080,
+        "column_ids": 0,
+        "column_values": 0,
+        "header": 0,
+        "linear": 29859840,
+        "scale": 3317760,
+        "shared": 113386752,
+        "total": 143246592
+      },
+      "sha256": "d0a44d4d211efb25bb1bcaa93250d3bfd274db6e4958c899be29034001ea48e1",
+      "validation_ppl": 121.8021776233684
+    }
+  },
+  "comparators": [
+    "e15zero_r128G",
+    "q2k",
+    "fp32"
+  ],
+  "fp32": [
+    "fp32",
+    "e15zero_r128G",
+    "p-half",
+    "p64",
+    "p-tuned-64",
+    "p32",
+    "p-small-32",
+    "mix15_r128P",
+    "mix15_r128G",
+    "s-rtn-half",
+    "s-half",
+    "s-rtn-64",
+    "s64",
+    "s-rtn-32",
+    "s32",
+    "int2ws",
+    "q2k"
+  ],
+  "inputs": "37ce34d314c2ca0ed8a0b9d2275c25a26eb59a7c97505fff4a03004875a9da49",
+  "primary": "p-tuned-64",
+  "score_code": {
+    "a8.py": "5da0671c035dfecbb826141a0e9ae966357e522a07ffdd7afe3865559d9b045c",
+    "codec.py": "94ab28810e29efc533783011c38d59bbcf293c9266d6af6a0eab583552ad8d16",
+    "common.py": "c5a31dcb552a1358f78ea26204c6ab9268e53f71be6f54e8f5b364d2df1712d8",
+    "e8.h": "77e79efbff3b36533412c60809c0305a4dd28d06b65e41b2d961725a003d2a80",
+    "encode.c": "3328083fd7412adc4bd8071be7f753619c9f02bada54f8056892dee35133492f",
+    "lattice.c": "676e0fdfcdd69b16f0480ec9053f0e951c7563cc546ba71a01e23a834ea52ef9",
+    "measure.py": "8ca1f65420e83d466d881f9d2ef5352c39eba16cc20a624d191fb9a34310a8b3",
+    "model.py": "1cd41ee5908f2e3cd55239c513f8522edcb243e3d8ce54a5848969ec3639d956",
+    "native/controls.h": "f6a557e0cd23d011e825cb762ca27e98f8c9f60ec8d45cbed7425b8e29d6b135",
+    "native/decode.c": "60a01bb177e49e1c14797267ea562071dd15cf2b669ffea801c0ffc0c2eb1d89",
+    "native/planes.h": "aa96ce99cd3b63329ab6b8bddef87c678e6cff65c1bc305cdc1f03b02aead63a",
+    "polar.py": "5dee24a5c92a63308e9c6b03962dda0e2fca3387389889811fc1d682fe35f1be",
+    "protocol.py": "2d75a0661cf3fbf973ce6daf363fc687bd76fafb848948a78dc472103344a3d7",
+    "q2.py": "3d590c063c6e30c4d552ab399619ea00991e7b8760b62fa2835b94b9c3dcf368",
+    "rotate.c": "e2ffceca24ee217b3863092fae6b766eb7204b06c0b17d6bd7c37b4cba8b1104",
+    "rotation.py": "c0f6614f33acba74214d66b91f3c721fcff44cec51b88db301ac423141c5ada8",
+    "teacher.c": "02141b4fd3ad70f401e300eb46468e52551d2119bd098003cd721e72ecf25656"
+  },
+  "selection": "Minimum validation FP32-activation PPL in the ladder at or below 2.30 bpw.",
+  "statistic": "Strictly lower mean NLL per 127-label window. Ties separate. Bootstrap paired windows 10000 draws, seed 812."
+}

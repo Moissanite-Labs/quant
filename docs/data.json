@@ -663,6 +663,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws"
     },
     {
+      "name": "smollm2_e8_2bpw",
+      "title": "Two-bit shifted E8 on a 30-layer transformer",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/smollm2_e8_2bpw"
+    },
+    {
       "name": "ternary-a16-carving-lockout",
       "title": "Ternary A_16 Extended-Hamming Sign-Flip Switch vs. Clip-at-Zero Lockout (Lean 4.36.0 & Exact Pure-Z/Q Verification)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/ternary-a16-carving-lockout"

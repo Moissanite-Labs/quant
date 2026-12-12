@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "causal_octets": 512,
+    "conditional_changes": 41,
+    "conditional_octets": 256,
+    "factors": [
+      {
+        "block": 64,
+        "conditional": false,
+        "max_abs": 1.1484174389231327e-08
+      },
+      {
+        "block": 64,
+        "conditional": true,
+        "max_abs": 1.4362544931145749e-08
+      },
+      {
+        "block": 8,
+        "conditional": false,
+        "max_abs": 1.3594795011950822e-08
+      },
+      {
+        "block": 8,
+        "conditional": true,
+        "max_abs": 9.545230772456392e-09
+      }
+    ],
+    "scale_max_abs": 7.450580596923828e-08
+  },
+  "nearest": {
+    "real": 128,
+    "steps": [
+      3.814697265625e-06,
+      0.003000000026077032,
+      0.25,
+      1.0,
+      4.0,
+      13.0
+    ],
+    "synthetic": 128
+  },
+  "ranks": {
+    "fixed_points": 65536,
+    "packet_sha256": "72868536665001485998adcb67ce24857635afc7ece8da0ae9fc9c1098fb0138",
+    "unique": 65536
+  }
+}

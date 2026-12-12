@@ -1,0 +1,124 @@
+{
+  "killed": {
+    "a8_round": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "a8_step": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "activation_bias": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "activation_permutation": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "adjacent_rows": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "broadcast": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "butterfly": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "coset_shift": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "flipped_sign_bit": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "gate_sign_group": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "grouped_attention": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "h128_difference": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "h128_norm": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "h64_norm": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "half_scale": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "half_tail": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "head_row": {
+      "1": "logits",
+      "8": "logits"
+    },
+    "last_output_scale": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "lost_publication": {
+      "1": "rejected unowned tile",
+      "8": "rejected unowned tile"
+    },
+    "magnitude_six": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "magnitude_ten": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "rank_half": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "rank_offset": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "rotary": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "sign_parity": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "signed_input": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "signed_plane": {
+      "1": "raw",
+      "8": "raw"
+    },
+    "ternary_sign": {
+      "1": "raw",
+      "8": "raw"
+    }
+  },
+  "method": "p64",
+  "sha256": "28fd180df73fd6a7cb7e1d65ce32f1166671670ac87593976b401934565c22a5",
+  "steps": 2,
+  "threads": [
+    1,
+    8
+  ],
+  "total": 28
+}
