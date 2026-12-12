@@ -6,9 +6,11 @@ import argparse
 from array import array
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+import gc
 import json
 import math
 from pathlib import Path
+import random
 import struct
 import sys
 
@@ -16,12 +18,14 @@ if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from siliquant.codecs._validation import _reject_dup_keys, load_json_strict, require
+from siliquant.gguf.hf_export import RopeSlice, prepare
 from siliquant.gguf.q4k import Q4K
 from siliquant.gguf.reader import read_metadata
 from siliquant.gguf.writer import Tensor, Value, _f32, pack, write_gguf
 
 _SIZE = {"F32": 4, "F16": 2, "BF16": 2, "U8": 1}
 _BLOCK = {"F32": 1, "F16": 1, "Q8_0": 32, "Q4_0": 32, "Q4_K": 256}
+_FILE_TYPE = {"F32": 0, "F16": 1, "Q4_0": 2, "Q8_0": 7, "Q4_K": 14}
 
 
 def unpack_e8y(data: bytes, col_inv_scale: Sequence[float]) -> array:
@@ -134,7 +138,7 @@ def _sources(source, output: Path) -> Mapping:
         count = sum(key.endswith(".weight_e8y") for key in result)
         require(count and count == release.get("quantized_layers"), "E8Y_COUNT", "incorrect E8Y layer count")
     if index.is_file():
-        require(load_json_strict(index).get("weight_map") == {k: t.path.name for k, t in result.items()},
+        require(load_json_strict(index, allow_symlink=True).get("weight_map") == {k: t.path.name for k, t in result.items()},
                 "ST_INDEX", "safetensors shards do not match the index")
     return result
 
@@ -166,7 +170,7 @@ def _chunks(obj, shape, chunk_rows, packed):
     stride = math.prod(shape[-2:]) if packed else shape[-1]
     width = shape[1] * 256 if packed else shape[-1]
     limit = min(chunk_rows, max(1, (1 << 20) // width)) * stride
-    if isinstance(obj, _Slice):
+    if isinstance(obj, (_Slice, RopeSlice)):
         require((obj.dtype == "U8") == packed, "ST_TYPE", "only packed SQ4_E8Y uses U8")
         total = math.prod(shape)
         for start in range(0, total, limit):
@@ -199,7 +203,8 @@ def _blocks(obj, width):
                        for j in range(256)) for i in range(0, width, 256))
 
 
-def _encode(obj, shape, kind, inv, importance, hessian, ridge, native, chunk_rows):
+def _encode(obj, shape, kind, inv, importance, hessian, ridge, native, chunk_rows,
+            capture, key, end_layer):
     packed = inv is not None
     width = shape[1] * 256 if packed else shape[-1]
     if packed:
@@ -209,12 +214,18 @@ def _encode(obj, shape, kind, inv, importance, hessian, ridge, native, chunk_row
     if hessian is not None:
         hessian = _blocks(hessian, width)
     if kind == "Q4_K":
+        # GGUF writes the directory before consuming the first payload. Defer
+        # both the forward pass and Gram allocation until that payload is due.
+        if capture is not None:
+            hessian = capture.blocks(key)
         codec = Q4K(width, imatrix=importance, hessian=hessian, ridge=ridge, native=native)
         del hessian
     for tile in _chunks(obj, shape, chunk_rows, packed):
         if packed:
             tile = unpack_e8y(tile, inv)
         yield codec.pack(tile) if kind == "Q4_K" else pack(tile, kind)
+    if end_layer:
+        gc.collect()
 
 
 def _metadata(source):
@@ -229,23 +240,70 @@ def _metadata(source):
             for k, v in load_json_strict(path).items()}
 
 
+def _capture(root, tensors, text, ids, random_vocab, limit, seed, native):
+    from siliquant.gguf.calibrate import Calibration
+
+    config = load_json_strict(root / "config.json", allow_symlink=True)
+    if limit is None:
+        limit = min(512, config["max_position_embeddings"])
+    require(type(limit) is int and 0 < limit <= config["max_position_embeddings"],
+            "HF_LIMIT", "calibration token limit must fit the context")
+    if random_vocab:
+        rng = random.Random(seed)
+        tokens = [rng.randrange(config["vocab_size"]) for _ in range(limit)]
+    elif text is not None:
+        from siliquant.gguf.bpe import encode_text
+
+        with Path(text).open(encoding="utf-8") as stream:
+            tokens = encode_text(root, stream.read(limit * 256), limit)
+    else:
+        tokens = load_json_strict(Path(ids)) if isinstance(ids, (str, Path)) else ids
+        require(isinstance(tokens, list), "HF_IDS", "expected a JSON list of token IDs")
+        tokens = tokens[:limit]
+    return Calibration(config, tensors, tokens, native=native)
+
+
 def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=None,
-            hessian=None, ridge=0.15, native=True, chunk_rows=32):
+            hessian=None, ridge=0.15, native=True, chunk_rows=32, hf=False,
+            calibration_text=None, calibration_ids=None, random_vocab=False,
+            calibration_tokens=None, seed=42):
     """Export CPU arrays, a safetensors file, or a directory of model*.safetensors.
 
     Names and calibration dictionaries use the original projection name with a
     .weight suffix after unpacking .weight_e8y and its matching .col_inv_scale.
-    Supply architecture-specific tensor order, names and tokenizer metadata.
+    Set hf=True for a Hugging Face directory, or supply architecture-specific
+    tensor order, names and tokenizer metadata explicitly.
     """
     require(kind in _BLOCK and type(chunk_rows) is int and chunk_rows > 0,
             "GGUF_OPTIONS", "invalid output type or chunk size")
-    require(imatrix is None or hessian is None, "GGUF_CALIB", "choose imatrix or hessian")
+    require(type(random_vocab) is bool, "GGUF_CALIB", "random_vocab must be boolean")
+    online = random_vocab + (calibration_text is not None) + (calibration_ids is not None)
+    require(online + (imatrix is not None) + (hessian is not None) <= 1,
+            "GGUF_CALIB", "choose one calibration source")
+    require(not online or (hf and kind == "Q4_K"), "GGUF_CALIB", "online calibration needs HF and Q4_K")
     output = Path(output)
     calibration = imatrix if imatrix is not None else hessian
-    for option in (metadata, names, calibration):
+    for option in (metadata, names, calibration, calibration_text, calibration_ids):
         if isinstance(option, (str, Path)):
             require(Path(option).resolve() != output.resolve(), "GGUF_PATH", "would overwrite converter input")
     tensors = _sources(source, output)
+    capture = None
+    if hf:
+        root = Path(source)
+        require(root.is_dir() and metadata is None and names is None,
+                "HF_SOURCE", "supply a model directory without metadata or names overrides")
+        for name in ("config.json", "tokenizer.json", "tokenizer_config.json", "chat_template.jinja",
+                     "chat_template.json", "model.safetensors.index.json", "siliquant_e8y_manifest.json"):
+            require(output.resolve() != (root / name).resolve(), "GGUF_PATH", "would overwrite HF input")
+        metadata, names, ordered = prepare(root, tensors)
+        metadata["general.file_type"] = _FILE_TYPE[kind]
+        if online:
+            require(any(len(ordered[key].shape) == 2 and ordered[key].shape[-1] % 256 == 0
+                        for key in names if key != "model.embed_tokens.weight"),
+                    "GGUF_CALIB", "no Q4_K-compatible projections")
+            capture = _capture(root, tensors, calibration_text, calibration_ids, random_vocab,
+                               calibration_tokens, seed, native)
+        tensors = ordered
     if isinstance(names, (str, Path)):
         names = load_json_strict(Path(names))
     names = {} if names is None else names
@@ -276,7 +334,8 @@ def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=N
         require(key not in calib or (target == "Q4_K" and calib[key] is not None),
                 "GGUF_CALIB", f"cannot calibrate {key}")
         data = _encode(obj, shape, target, inv, calib.get(key) if imatrix is not None else None,
-                       calib.get(key) if hessian is not None else None, ridge, native, chunk_rows)
+                       calib.get(key) if hessian is not None else None, ridge, native, chunk_rows,
+                       capture, key, hf and key.endswith(".mlp.down_proj.weight"))
         specs.append(Tensor(names.get(key, key), out_shape, target, data))
         used.add(key)
     require(specs and set(names) <= used and set(calib) <= used,
@@ -286,7 +345,8 @@ def convert(source, output, *, kind="Q4_K", metadata=None, names=None, imatrix=N
 
 def main():
     parser = argparse.ArgumentParser(description=convert.__doc__)
-    parser.add_argument("source", type=Path)
+    parser.add_argument("source", nargs="?", type=Path)
+    parser.add_argument("--hf-dir", type=Path, help="derive names, RoPE layout and tokenizer from this HF directory")
     parser.add_argument("output", type=Path)
     parser.add_argument("--kind", choices=_BLOCK, default="Q4_K")
     parser.add_argument("--metadata", type=Path, help="GGUF template or JSON metadata")
@@ -294,10 +354,21 @@ def main():
     calibration = parser.add_mutually_exclusive_group()
     calibration.add_argument("--imatrix", type=Path, help="safetensors or JSON diagonal importance")
     calibration.add_argument("--hessian", type=Path, help="safetensors or JSON Hessians")
+    calibration.add_argument("--calibration-text", type=Path, help="calibrate on a UTF-8 text file")
+    calibration.add_argument("--calibration-ids", type=Path, help="calibrate on a JSON array of token IDs")
+    calibration.add_argument("--random-vocab", action="store_true", help="calibrate on uniformly sampled token IDs")
+    parser.add_argument("--calibration-tokens", type=int, help="maximum tokens in one sequence (default 512 or context)")
+    parser.add_argument("--seed", type=int, default=42, help="seed for --random-vocab")
     parser.add_argument("--ridge", type=float, default=0.15)
     parser.add_argument("--chunk-rows", type=int, default=32)
     parser.add_argument("--python", dest="native", action="store_false", help="use the Python encoder")
-    convert(**vars(parser.parse_args()))
+    args = vars(parser.parse_intermixed_args())
+    root = args.pop("hf_dir")
+    if (root is None) == (args["source"] is None):
+        parser.error("provide either a positional source or --hf-dir DIR")
+    if root is not None:
+        args.update(source=root, hf=True)
+    convert(**args)
 
 
 if __name__ == "__main__":

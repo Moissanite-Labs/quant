@@ -2,6 +2,7 @@
 
 from array import array
 import ctypes as ct
+import json
 import os
 from pathlib import Path
 import random
@@ -16,6 +17,27 @@ from siliquant.gguf.convert import convert
 
 
 class UpstreamTests(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("SMOLLM_WORK"), "set SMOLLM_WORK after running bench_smollm.py")
+    def test_transformed_checkpoint(self):
+        work = Path(os.environ["SMOLLM_WORK"]).resolve()
+        with tempfile.TemporaryDirectory(dir=work) as scratch:
+            output = Path(scratch) / "model.gguf"
+            probe = Path(scratch) / "llama.out"
+            convert(work / "smollm2-135m", output, hf=True, kind="F16", chunk_rows=17)
+            run = subprocess.run([work / "llama.cpp/logits", output, work / "eval.txt", probe],
+                                 capture_output=True, check=True)
+            self.assertEqual(run.stderr, b"")
+            ids, actual, expected = array("i"), array("f"), array("f")
+            with probe.open("rb") as f:
+                ids.fromfile(f, 512)
+                actual.fromfile(f, 49152)
+                self.assertEqual(f.read(1), b"")
+            with (work / "reference.f32").open("rb") as f:
+                expected.fromfile(f, 49152)
+            self.assertEqual(ids.tolist(), json.loads((work / "eval.ids").read_text())[:512])
+            self.assertTrue(all(abs(a-b) < 1e-3 for a, b in zip(actual, expected, strict=True)))
+            self.assertEqual(actual.index(max(actual)), expected.index(max(expected)))
+
     @unittest.skipUnless(os.environ.get("GGML_BASE"), "set GGML_BASE to libggml-base.so")
     def test_ggml(self):
         lib = ct.CDLL(os.environ["GGML_BASE"])

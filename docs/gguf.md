@@ -2,19 +2,39 @@
 
 SiliQuant writes little-endian [GGUF v3](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md). Calibration changes the choice of quantized weights. Inference uses the ordinary [GGML decoder](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-quants.c) with no calibration data or custom operator.
 
-## Convert weights
+## Convert a Hugging Face directory
 
-Run from the checkout with Python 3.11 or newer. The optional shared library needs a C11 compiler and libm. For a standard-library-only conversion, skip the build and add `--python`.
+Run from the checkout with Python 3.11 or newer. Put `config.json`, `tokenizer.json`, `tokenizer_config.json` and the original `model*.safetensors` shards together in `model/`. The optional shared library needs a C11 compiler and libm. For a standard-library-only conversion, skip the build and add `--python`. The pure Python forward pass and encoder are slow on large models.
 
 ```sh
+export CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
 make gguf
+python3 -I -B siliquant/gguf/convert.py --hf-dir model/ reference.gguf --kind F16
+python3 -I -B siliquant/gguf/convert.py --hf-dir model/ rtn.gguf
+python3 -I -B siliquant/gguf/convert.py --hf-dir model/ text.gguf \
+  --calibration-text prose.txt --calibration-tokens 512 --ridge 0.15
+python3 -I -B siliquant/gguf/convert.py --hf-dir model/ random.gguf \
+  --random-vocab --calibration-tokens 512 --seed 42
+```
+
+The HF path handles dense Llama, SmolLM2, Mistral, Qwen2, Qwen2.5 and Qwen3 checkpoints with SiLU, RMSNorm and full-head rotary attention. It validates matrix shapes, maps names in layer order and omits a tied output. For Llama and Mistral it interleaves the two halves of each query and key head, including biases, as rows are read. Qwen keeps split halves. Qwen3 also needs its per-head Q/K norms. Default and linear RoPE and Llama 3 frequency scaling are supported. For sliding-window models stay within the model's window, since a runtime can ignore the window metadata.
+
+The exporter reads BPE merges in either HF representation, preserves token IDs and special-token settings, and includes available chat templates. Use plain UTF-8 with `--calibration-text` for GPT-2, SmolLM, Llama 3 and Qwen byte-level BPE. This mode adds no special tokens. For SentencePiece BPE, literal added tokens or preformatted chat, use `--calibration-ids ids.json` with a flat JSON array of IDs from the model's tokenizer. For Qwen models specifying NFC, normalize inference prompts to NFC too. A single calibration sequence uses at most 512 tokens by default, capped by the model context. Random calibration draws uniformly from the configured vocabulary with replacement.
+
+The CPU forward pass reads unpermuted weights in tiles of at most 64 rows. It retains the residual stream and one layer's projection inputs, sharing the same activations for Q/K/V and for gate/up. Attention uses one causal score row at a time. For each eligible matrix, the encoder consumes the principal blocks of $H=X^T X/N$ as it writes that matrix, then drops its factors. `calibrate.gram_tiles` also streams the full upper block triangle, including cross-block terms and partial edges, for diagnostics. Only the principal 256-column blocks affect Q4_K. The shift uses the mean diagonal over the whole projection. An embedding lookup uses RTN when aligned.
+
+## Convert with explicit metadata
+
+The original interface also accepts precomputed calibration and packed projections.
+
+```sh
 python3 -I -B siliquant/gguf/convert.py model.safetensors model.gguf \
   --metadata template.gguf --names names.json --hessian calibration.safetensors
 python3 -I -B siliquant/gguf/convert.py packed-model/ exported.gguf \
   --metadata template.gguf --names names.json --kind Q8_0 --chunk-rows 16
 ```
 
-A runnable model needs a complete set of tensors in the target architecture's order, plus its architecture and tokenizer metadata. Use a matching GGUF as the metadata template or provide JSON. For example, `{"tokenizer.ggml.token_type":{"type":"INT32","value":[1,2,3]}}` assigns a specific element type. The template contributes only metadata. Split-file keys and stale file and quantization types are discarded. The optional names file maps keys such as `{"model.layers.0.self_attn.v_proj.weight":"blk.0.attn_v.weight"}`. The exporter preserves tensor contents and row order. Perform model-specific operations such as Q/K permutations before conversion. A partial layer export is useful for inspection but cannot run as a complete model.
+Use a matching GGUF as the metadata template or provide JSON. For example, `{"tokenizer.ggml.token_type":{"type":"INT32","value":[1,2,3]}}` assigns a specific element type. The template contributes only metadata. Split-file keys and stale file and quantization types are discarded. The optional names file maps keys such as `{"model.layers.0.self_attn.v_proj.weight":"blk.0.attn_v.weight"}`. In this explicit mode supply the model's final row order, including any Q/K permutation, before conversion. A partial layer export is useful for inspection but cannot run as a complete model.
 
 The input can be a single safetensors file or a directory of `model*.safetensors` shards. FP32, FP16 and BF16 are read in row tiles. A packed pair `p.weight_e8y` (U8, shape M × K/256 × 144) and `p.col_inv_scale` (K values) becomes `p.weight` before renaming. The decoder checks even nibble sums, reconstructs each coset, applies the normalized eight-point Sylvester transform and multiplies by the inverse column scales. Requantizing a decoded projection adds rounding error. Check release hashes separately since parity alone cannot detect all corruption.
 
@@ -25,6 +45,8 @@ Choose `Q4_K` (default), `Q4_0`, `Q8_0`, `F16` or `F32`. Vectors stay F32. Matri
 ```python
 from siliquant.gguf import Q4K, read_gguf
 from siliquant.gguf.convert import convert
+
+convert("model/", "model.gguf", hf=True, calibration_text="prose.txt", ridge=0.15)
 
 rows = [[(i % 17 - 8) / 8 for i in range(256)]]
 h = [[float(i == j) + 0.5 for j in range(256)] for i in range(256)]
@@ -45,7 +67,66 @@ Pass one calibration map keyed by source tensor name, as a dictionary, JSON or s
 
 The encoder emits two little-endian FP16 factors, twelve bytes containing eight scale/minimum pairs and 128 code bytes. Each 64-weight chunk stores the first 32 codes in the low nibbles and the next 32 in the high nibbles. At 144 bytes for 256 weights, every block costs 4.50 bits per weight. Q4_0 and Q8_0 use 18 and 34 bytes per 32 weights. Tensor payloads start on 32-byte boundaries by default.
 
-## Checks and benchmark
+## SmolLM2-135M in llama.cpp
+
+On [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2), text-calibrated PC-WSC reduced PPL by **5.03%** and mean KL by **71.04%** versus RTN at identical bytes. Random tokens recovered much of the improvement. **Stock imatrix won with the same tensor types.** These are point estimates for one checkpoint, one calibration sequence and one held-out excerpt.
+
+SmolLM2's hidden width is 576. Only the 30 down projections, each 576 × 1536, have whole 256-column blocks. The matched files put 19.73% of the parameters in Q4_K, keep 181 matrices in F16 and keep 61 vectors in F32. The imatrix metadata adds 192 bytes. The default stock Q4_K_S preset is much smaller. It uses 27 Q4_K, three Q5_K, 176 Q5_0, four Q5_1 and one Q8_0 matrix. Its 180 width fallbacks make this a different size and quality tradeoff.
+
+| Export | Bytes | File bpw | PPL | KL (nats) | Top-1 % | Eval tok/s | Convert s | Peak KiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| F16 | 270,885,216 | 16.110334 | 12.1101 | 0.000000 | 100.000 | 381.266 | 5.174407 | 48,492 |
+| RTN | 232,731,008 | 13.841192 | 13.096271 | 0.068208 | 84.902 | 438.997 | 4.365626 | 48,388 |
+| PC-WSC text, 0.15 | 232,731,008 | 13.841192 | 12.43699 | 0.019751 | 91.005 | 429.785 | 28.716109 | 63,432 |
+| PC-WSC random, 0.15 | 232,731,008 | 13.841192 | 12.476811 | 0.027188 | 89.730 | 429.130 | 26.522437 | 60,532 |
+| Stock matched | 232,731,008 | 13.841192 | 12.844632 | 0.055401 | 85.049 | 377.665 | 1.213043 | 78,392 |
+| Stock matched + imatrix | 232,731,200 | 13.841204 | 12.34536 | 0.018522 | 91.912 | 427.010 | 3.692789 | 526,572 |
+| Stock Q4_K_S | 102,038,912 | 6.068552 | 13.399497 | 0.087728 | 82.132 | 428.915 | 1.567281 | 218,468 |
+| Stock Q4_K_S + imatrix | 102,039,104 | 6.068563 | 12.725016 | 0.043779 | 86.985 | 427.056 | 5.053840 | 526,572 |
+| PC-WSC text, 0 | 232,731,008 | 13.841192 | 12.472377 | 0.028711 | 89.657 | 421.991 | 27.263795 | 63,132 |
+| PC-WSC text, 0.05 | 232,731,008 | 13.841192 | 12.417335 | 0.021311 | 90.539 | 430.846 | 31.121791 | 62,360 |
+
+**Protocol.** We calibrated on the first 512 tokens of the opening letter in [Frankenstein](https://www.gutenberg.org/ebooks/84), or 512 uniform IDs with seed 42. Evaluation used 8,192 tokens from chapter one onward in [Alice’s Adventures in Wonderland](https://www.gutenberg.org/ebooks/11). Stock [llama-perplexity b13171](https://github.com/ggml-org/llama.cpp/blob/b13171/tools/perplexity/perplexity.cpp) scored the last 255 next-token predictions in each of 16 independent 512-token contexts, for 4,080 scored positions. KL and top-1 agreement use its saved F16 reference. This tool encodes reference log probabilities in 16 bits and omits low-probability terms in KL. We report its printed precision. F16 self-agreement and KL are by definition.
+
+**Parity.** The stock CPU library loaded the F16 export with zero warnings and errors. All 8,192 token IDs matched Transformers. After the first 512 tokens, the maximum absolute difference over 49,152 next-token logits was 0.000022172927856445312. Both models chose token 253. We used the original BF16 checkpoint widened to FP32 for Transformers, with eager attention. The GGUF used FP16 matrices, FP32 vectors and FP32 KV caches with flash attention disabled. The Transformers pass loaded and released one layer at a time and peaked at 981,220 KiB.
+
+**Timing.** The host was a shared Core i9-11900H. Throughput divides 8,192 by elapsed seconds for the entire two-thread perplexity process, including model loading, scoring and reference I/O. It measures batched evaluation. Effective bpw counts the entire file over 134,515,008 distinct parameters. Conversion time and peak RSS are for a second packing pass in a fresh process. All ten GGUF SHA-256 hashes matched. Stock conversions start from the exported F16 file. Imatrix rows include collection time and the larger of the two process peaks. See [machine-readable measurements](../benchmarks/smollm2-135m.json) for hashes, evaluation RSS, conditioning and individual heads.
+
+**Why the gap to imatrix?** Across all 210 linear projections, the largest relative L2 error between our input column energies and stock imatrix was 0.0000044341. One plausible explanation is range selection. [Stock imatrix](https://github.com/ggml-org/llama.cpp/blob/b13171/ggml/src/ggml-quants.c) fits weighted group ranges and refits the superblock scales. PC-WSC keeps the two RTN superblock factors fixed and searches a small neighborhood of each group's fields. Feedback can redistribute error inside a block but cannot change those factors. This experiment does not isolate the effect of each fitting decision.
+
+**Ridge.** At 512 tokens, all six first-layer down-projection Gram blocks had rank 256. The worst spectral condition numbers were 73,089, 1,617 and 550 at ridge 0, 0.05 and 0.15 respectively. Repeating with 128 tokens gave rank 128 in every block. Zero ridge failed the positive-definiteness check, while both positive shifts factored successfully. In full-model evaluation, 0.05 gave the best PC-WSC PPL and 0.15 the best KL.
+
+**Keys before RoPE.** During the same 512-token Transformers pass we captured each key projection before rotation. For each of 90 heads we averaged the cosine of 511 adjacent pairs of 64-dimensional keys. The minimum, median, 90th percentile and maximum were 0.444478, 0.867231, 0.905697 and 0.954987. **81/90 heads (90%)** reached 0.72. This measures correlation only. A KV-cache codec still needs its own rate and distortion test.
+
+### Reproduce the CPU comparison
+
+Use a Linux x86-64 environment with a C11 compiler and Python 3.12. The benchmark uses Torch, Transformers, safetensors, NumPy and the dependencies of the upstream gguf reader. The versions used for the model pass are in the JSON. The following commands use a fresh directory outside the checkout. Run both passes from the repository root.
+
+```sh
+export CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+make gguf
+work=$(mktemp -d)
+mkdir "$work/smollm2-135m" "$work/llama.cpp" "$work/upstream"
+rev=93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json model.safetensors
+do
+  curl -fLsS "https://huggingface.co/HuggingFaceTB/SmolLM2-135M/resolve/$rev/$f" -o "$work/smollm2-135m/$f"
+done
+curl -fLsS https://www.gutenberg.org/cache/epub/84/pg84.txt -o "$work/calib.raw"
+curl -fLsS https://www.gutenberg.org/cache/epub/11/pg11.txt -o "$work/eval.raw"
+curl -fLsS https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b13171 \
+  | tar xz -C "$work/upstream" --strip-components=1
+curl -fLsS https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-ubuntu-x64.tar.gz \
+  -o "$work/cpu.tar.gz"
+echo "9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b  $work/cpu.tar.gz" | sha256sum -c -
+tar xzf "$work/cpu.tar.gz" -C "$work/llama.cpp" --strip-components=1
+python3 -I -B harness/bench_smollm.py "$work"
+python3 -I -B harness/bench_smollm.py "$work" --verify-conversions
+```
+
+Compare the input hashes in `$work/verified.json` with the published JSON before comparing scores. The driver builds a small [logit probe](../harness/smollm_logits.c) linked against stock libllama, runs the [Transformers reference](../harness/smollm_reference.py), checks every exported tensor type and runs [conditioning and imatrix checks](../harness/smollm_ridge.py). Set `SMOLLM_WORK` to the work directory and add its `llama.cpp` subdirectory to `LD_LIBRARY_PATH` to repeat the full-model parity test in the unit suite. Delete the temporary directory once finished.
+
+## Synthetic checks and benchmark
 
 ```sh
 make test-3mode sanitize-gguf

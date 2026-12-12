@@ -3,8 +3,8 @@ PYTHON ?= python3
 
 .PHONY: help test test-3mode clean gguf gguf-oracles sanitize-gguf
 GGUF_FLAGS = -std=c11 -O3 -ffp-contract=off -Wall -Wextra -Werror
-GGUF_SRC = siliquant/gguf/q4k.c
-GGUF_HEADERS = siliquant/gguf/half.h siliquant/gguf/q4k.h
+GGUF_SRC = siliquant/gguf/q4k.c siliquant/gguf/calibrate.c
+GGUF_HEADERS = siliquant/gguf/half.h siliquant/gguf/q4k.h siliquant/gguf/calibrate.h
 GGUF_ORACLES = harness/gguf_oracles.c
 
 help:
@@ -25,7 +25,7 @@ gguf-oracles: gguf build/libgguf_oracles.so
 
 build/libsqgguf.so: $(GGUF_SRC) $(GGUF_HEADERS)
 	@mkdir -p build
-	$(CC) $(GGUF_FLAGS) -fPIC -shared $< -lm -o $@
+	$(CC) $(GGUF_FLAGS) -fPIC -shared $(GGUF_SRC) -lm -o $@
 
 build/libgguf_oracles.so: $(GGUF_ORACLES) siliquant/gguf/half.h
 	@mkdir -p build

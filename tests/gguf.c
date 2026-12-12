@@ -1,10 +1,44 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "../siliquant/gguf/q4k.h"
 #include "../siliquant/gguf/half.h"
+#include "../siliquant/gguf/calibrate.h"
 #include <stdlib.h>
 #include <stdio.h>
 
 void test_oracles(void);
+
+static void test_calibration(void) {
+    float x[2*512], w[19*512], y[2*23] = {0};
+    static double gram[256*256];
+    for (int i = 0; i < 2*512; ++i) x[i] = (float) (i % 7);
+    for (int i = 0; i < 19*512; ++i) w[i] = (float) (i % 5 - 2);
+    sq_project(2, 501, 23, 3, 19, x, w, y);
+    for (int i = 0; i < 2; ++i) {
+        if (y[i*23+2] || y[i*23+22]) abort();
+        for (int j = 0; j < 19; ++j) {
+            float ref = 0;
+            for (int a = 0; a < 501; ++a) ref += x[i*501+a]*w[j*501+a];
+            if (y[i*23+3+j] != ref) abort();
+        }
+    }
+    sq_gram_tile(2, 512, 256, 256, x, gram);
+    for (int i = 0; i < 256; ++i)
+        for (int j = 0; j < 256; ++j)
+            if (gram[i*256+j] != (x[256+i]*x[256+j]+x[768+i]*x[768+j])/2) abort();
+
+    sq_gram_tile(2, 512, 0, 510, x, gram);
+    for (int i = 0; i < 256; ++i)
+        if (gram[i*2+1] != (x[i]*x[511]+x[512+i]*x[1023])/2) abort();
+
+    float q[24] = {0}, k[12] = {0}, v[12], out[24];
+    double scores[3];
+    for (int i = 0; i < 12; ++i) v[i] = (float) i;
+    sq_attention(3, 4, 2, 2, 2, q, k, v, out, scores);
+    for (int i = 0; i < 24; ++i) {
+        int base = i/8 == 0 ? 0 : i/8*4-2;
+        if (out[i] != base + (i%8)/4*2 + i%2) abort();
+    }
+}
 
 int main(void) {
     static double h[256*256], u[512*256];
@@ -37,6 +71,7 @@ int main(void) {
     if (!sq_factor(h, 0, u)) abort();
     x[32] = NAN;
     if (!sq_pack(1, 256, x, NULL, NULL, data)) abort();
+    test_calibration();
     test_oracles();
     puts("GGUF C11 checks passed");
     return 0;
