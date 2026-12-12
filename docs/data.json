@@ -518,6 +518,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/bf16-tbe-bf16x-codec-study"
     },
     {
+      "name": "equal-byte-sq-e8k-runtime",
+      "title": "Equal-Byte Gosset E_8 Runtime Specification & Bit-Exact C11 Oracle (144 B & 84 B Super-Blocks)",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/equal-byte-sq-e8k-runtime"
+    },
+    {
       "name": "es-siliquant-holosphere",
       "title": "Backprop-Free Evolution Strategies on SiliQuant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/es-siliquant-holosphere"
