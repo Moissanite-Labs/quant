@@ -307,6 +307,11 @@ def stats_of(infos):
         energy_err += info["energy"] * info["rel_err"]
         over += (info["overload"] or 0.0) * info["size"]
     every = [v for vs in per_kind.values() for v in vs]
+    # Zero reconstruction error has no finite dB value in JSON.
+    if all(v == 0 for v in every):
+        return {"matrices": len(every), "weights": weights, "bits_per_weight": bits / weights,
+                "weight_err_exact_zero": True, "weight_err_db_mean": None, "weight_err_db_pooled": None,
+                "weight_err_db_by_kind": dict.fromkeys(sorted(per_kind)), "share_out_of_range": over / weights}
     return {"matrices": len(every), "weights": weights, "bits_per_weight": bits / weights,
             "weight_err_db_mean": sum(db(v) for v in every) / len(every), "weight_err_db_pooled": db(energy_err / energy),
             "weight_err_db_by_kind": {k: sum(db(v) for v in vs) / len(vs) for k, vs in sorted(per_kind.items())},

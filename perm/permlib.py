@@ -19,7 +19,8 @@ def derangements_inclusion_exclusion(n):
     """D_n = n! * sum_{k=0..n} (-1)^k / k!, summed exactly."""
     total = sum(Fraction((-1) ** k, math.factorial(k)) for k in range(n + 1))
     value = math.factorial(n) * total
-    assert value.denominator == 1
+    if value.denominator != 1:
+        raise AssertionError("derangement count must be integral")
     return int(value)
 
 
@@ -431,7 +432,8 @@ def menage(n):
         return 0
     total = sum((-1) ** k * menage_rook_number(n, k) * math.factorial(n - k)
                 for k in range(n + 1))
-    assert total.denominator == 1
+    if total.denominator != 1:
+        raise AssertionError("permutation count must be integral")
     return int(total)
 
 

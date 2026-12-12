@@ -287,7 +287,8 @@ class Codebook:
         self.lattice, self.shape, self.cap = lattice, shape, cap
         self.R = counter.largest_size(lattice, lo)
         self.N = counter.count(lattice, self.R)
-        assert self.N == counter.count(lattice, lo) and self.N <= cap
+        if self.N != counter.count(lattice, lo) or self.N > cap:
+            raise AssertionError("inconsistent bounded lattice count")
         self.table = shape.table(self.R)
         self.bits = math.log2(self.N) / N_DIM
         self.G = G_CELL[lattice]

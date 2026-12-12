@@ -38,7 +38,8 @@ def ext_hamming(m):
     G = np.array(gens)
     k = len(gens)
     words = np.array([(np.array(bits, dtype=np.uint8) @ G) % 2 for bits in itertools.product([0, 1], repeat=k)], dtype=np.float64)
-    assert np.all((Hm @ words.T) % 2 == 0)
+    if not np.all((Hm @ words.T) % 2 == 0):
+        raise AssertionError("a codeword failed its parity checks")
     return words
 
 def nearest(X, words):

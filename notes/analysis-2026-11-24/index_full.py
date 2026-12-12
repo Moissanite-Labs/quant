@@ -38,7 +38,8 @@ def main():
         t0 = time.time()
         idx = HammingBallIndex(m, 128, bound)
         tb = time.time() - t0
-        assert idx.count == points
+        if idx.count != points:
+            raise AssertionError("index count mismatch")
         ks = [int.from_bytes(rng.bytes(80), "little") % idx.count for _ in range(30)]
         idx.lookups = 0
         t0 = time.time()
@@ -48,7 +49,8 @@ def main():
         t0 = time.time()
         rs = [idx.rank(y) for y in ys]
         tr = (time.time() - t0) / len(ks)
-        assert rs == ks and all(idx.contains(y) for y in ys)
+        if rs != ks or not all(idx.contains(y) for y in ys):
+            raise AssertionError("invalid index round trip")
         print(f"| A{1 << m} | {bits} | {bound} | {math.log2(idx.count):.3f} | {idx.bits()} + 16 = {(idx.bits() + 16) / 128:.5f} | {idx.table_entries()} | "
               f"{tb:.0f} | {tu * 1e3:.1f} | {tr * 1e3:.1f} | {lu:.0f} |", flush=True)
     print(f"\nLargest resident memory: {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB")

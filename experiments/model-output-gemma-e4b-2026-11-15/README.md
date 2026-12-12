@@ -252,7 +252,7 @@ The spectral and activation-weighted errors were computed on the matrices of six
 Needs NumPy, torch, a llama.cpp build with `llama-perplexity`, its `gguf` Python package, and the model file.
 
 ```bash
-python3 harness/build_eval_text.py ~/src/llama.cpp eval.txt
+python3 harness/build_eval_text.py "$LLAMA_CPP" eval.txt
 ```
 
 ```bash

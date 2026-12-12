@@ -83,7 +83,8 @@ def main():
         ys = [idx.unrank(k) for k in ks]
         lu = idx.lookups / len(ks)
         idx.lookups = 0
-        assert [idx.rank(y) for y in ys] == ks
+        if [idx.rank(y) for y in ys] != ks:
+            raise AssertionError("rank round trip failed")
         lr = idx.lookups / len(ks)
         print(f"| {name} | {idx.bound} | {math.log2(idx.count):.3f} | {idx.table_entries()} | {lu:.0f} | {lr:.0f} |", flush=True)
 

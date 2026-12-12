@@ -82,7 +82,8 @@ def round_p(W, p, B):
         hi = np.where(ok, mid, hi)
         lo = np.where(ok, lo, mid)
     Y = np.rint(X / hi[:, None])
-    assert np.all(cost(Y) <= B)
+    if not np.all(cost(Y) <= B):
+        raise AssertionError("rounded point exceeds the budget")
     return (Y * hi[:, None]).reshape(W.shape)
 
 
