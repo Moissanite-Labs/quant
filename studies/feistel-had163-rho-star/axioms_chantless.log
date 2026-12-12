@@ -1,0 +1,142 @@
+'ChantlessFeistelCert.sumCoords_congr' does not depend on any axioms
+'ChantlessFeistelCert.sumCoords_zero' does not depend on any axioms
+'ChantlessFeistelCert.sumCoords_add' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.sumCoords_neg' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.sumCoords_sub' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.sumCoords_scale' depends on axioms: [propext]
+'ChantlessFeistelCert.int_mul_self_nonneg' depends on axioms: [propext]
+'ChantlessFeistelCert.sumCoords_nonneg' depends on axioms: [propext]
+'ChantlessFeistelCert.dot_congr' does not depend on any axioms
+'ChantlessFeistelCert.normSq_congr_pointwise' does not depend on any axioms
+'ChantlessFeistelCert.dot_add_left' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_add_right' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_sub_left' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_sub_right' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_scale_left' depends on axioms: [propext]
+'ChantlessFeistelCert.dot_scale_right' depends on axioms: [propext]
+'ChantlessFeistelCert.dot_comm' depends on axioms: [propext]
+'ChantlessFeistelCert.dot_zero_left' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_zero_right' depends on axioms: [Quot.sound]
+'ChantlessFeistelCert.normSq_nonneg' depends on axioms: [propext]
+'ChantlessFeistelCert.normSq_add_cross' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.normSq_sub_cross' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.orthogonal_decomposition' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.normSq_scale' depends on axioms: [propext]
+'ChantlessFeistelCert.two_mul_cross_le_normSq_add' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_succ' does not depend on any axioms
+'ChantlessFeistelCert.normSq_succ' does not depend on any axioms
+'ChantlessFeistelCert.dot_scale_scale' depends on axioms: [propext]
+'ChantlessFeistelCert.normSq_sub_scale_expand' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.int_mul4_reorder' depends on axioms: [propext]
+'ChantlessFeistelCert.gram_increment_algebra' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.gramDet_succ' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.gramDet_nonneg' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.cauchy_schwarz' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.moeOut_append' depends on axioms: [propext]
+'ChantlessFeistelCert.moeOut_cons' does not depend on any axioms
+'ChantlessFeistelCert.kept_full_sub_approx_pointwise' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.routed_true_sub_approx_pointwise' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.bitBudget_half_experts_double_bits' depends on axioms: [propext]
+'ChantlessFeistelCert.bitBudget_chantless_256_128' depends on axioms: [propext]
+'ChantlessFeistelCert.bitBudget_stage1_32_16' does not depend on any axioms
+'ChantlessFeistelCert.totalStorage_pruned_exact' does not depend on any axioms
+'ChantlessFeistelCert.totalStorage_full_exact' does not depend on any axioms
+'ChantlessFeistelCert.totalStorage_totmatched_exact' does not depend on any axioms
+'ChantlessFeistelCert.totalStorage_totmatched_le_pruned' does not depend on any axioms
+'ChantlessFeistelCert.full_lt_prune_iff' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.full_eq_prune_iff' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.prune_gap_eq' does not depend on any axioms
+'ChantlessFeistelCert.prune_gap_pos_iff' depends on axioms: [propext]
+'ChantlessFeistelCert.full_dominates_when_low_not_above_high' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dead_tail_prune_wins' depends on axioms: [propext]
+'ChantlessFeistelCert.dead_tail_prune_wins_80_5_8_24' depends on axioms: [propext]
+'ChantlessFeistelCert.lt_of_mul_self_lt_mul_self_nonneg' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.robust_prune_gap_noise_bound' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.int_four_mul_square' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.vector_cross_four_bound' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.two_sided_dataset_cross_bound' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.crossover_rates_exact' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.rates_1_16_1_10_common_products' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_common_products' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_tie_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_below_dead_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_below_half_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_above_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_tie_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_below_dead_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_below_half_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_above_crossmultiplication' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_below_dead_prune_wins' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_below_half_prune_wins' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_tie' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_10_above_full_wins' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_below_dead_prune_wins' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_below_half_prune_wins' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_tie' does not depend on any axioms
+'ChantlessFeistelCert.rates_1_16_1_4_above_full_wins' does not depend on any axioms
+'ChantlessFeistelCert.threshold_above_rho_star_full_wins' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.threshold_at_rho_star_tie' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.threshold_below_rho_star_prune_wins' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dataset_error_energy_decomposition' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_right_zero_pointwise' does not depend on any axioms
+'ChantlessFeistelCert.normSq_zero_pointwise' does not depend on any axioms
+'ChantlessFeistelCert.normSq_add_zero_pointwise' does not depend on any axioms
+'ChantlessFeistelCert.dataset_dead_tail_energy' depends on axioms: [propext]
+'ChantlessFeistelCert.dataset_switch_erasure' depends on axioms: [propext]
+'ChantlessFeistelCert.moeOut_keptFull_zero_gates' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.moeOut_keptApprox_zero_gates' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.zero_kept_gates_erasure' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.zero_kept_gates_erasure_concrete' depends on axioms: [Quot.sound]
+'ChantlessFeistelCert.sumCoords_swap' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.sumCoords_mul_sum' depends on axioms: [propext]
+'ChantlessFeistelCert.sumCoords_const' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.castSucc_ne_last' does not depend on any axioms
+'ChantlessFeistelCert.sumCoords_indicator' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.int_pair_reorder' depends on axioms: [propext]
+'ChantlessFeistelCert.hadamard_row_gram' depends on axioms: [propext]
+'ChantlessFeistelCert.hadamard_column_gram' depends on axioms: [propext]
+'ChantlessFeistelCert.HEntry_mul_self' depends on axioms: [propext]
+'ChantlessFeistelCert.HEntry_not_symmetric' depends on axioms: [propext]
+'ChantlessFeistelCert.negative_control_offdiagonal_nonzero' depends on axioms: [propext]
+'ChantlessFeistelCert.diagonal_weighted_sum' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.orthogonal16_parseval' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.hadamard_parseval' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.dot_spike' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.had16_spike_output' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.HEntry_eq_one_or_neg_one' depends on axioms: [propext]
+'ChantlessFeistelCert.had16_spike_output_pm' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.had16_spike_output_sq' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.spike_normSq' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.had16_spike_total_energy' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.had16_spike_peak_eq_input_energy' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.modular_inverse_mul' depends on axioms: [propext]
+'ChantlessFeistelCert.invCFCCB83F_mul_mod' does not depend on any axioms
+'ChantlessFeistelCert.inv85EBCA6B_mul_mod' does not depend on any axioms
+'ChantlessFeistelCert.mulCFCCB83F_inverse' depends on axioms: [propext]
+'ChantlessFeistelCert.mul85EBCA6B_inverse' depends on axioms: [propext]
+'ChantlessFeistelCert.mulCFCCB83F_inverse_right' depends on axioms: [propext]
+'ChantlessFeistelCert.mul85EBCA6B_inverse_right' depends on axioms: [propext]
+'ChantlessFeistelCert.multipliers_not_mutual_inverses' does not depend on any axioms
+'ChantlessFeistelCert.extractLsb_append_high16' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.extractLsb_append_low16' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.append_extractLsb_16' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.bitvec_xor_cancel_pair' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.bitvec_M2_invM2' does not depend on any axioms
+'ChantlessFeistelCert.bitvec_M1_invM1' does not depend on any axioms
+'ChantlessFeistelCert.bitvec_invM2_M2' does not depend on any axioms
+'ChantlessFeistelCert.bitvec_invM1_M1' does not depend on any axioms
+'ChantlessFeistelCert.bitvec_mulM2_invM2' depends on axioms: [propext]
+'ChantlessFeistelCert.bitvec_mulM1_invM1' depends on axioms: [propext]
+'ChantlessFeistelCert.bitvec_mulInvM2_M2' depends on axioms: [propext]
+'ChantlessFeistelCert.bitvec_mulInvM1_M1' depends on axioms: [propext]
+'ChantlessFeistelCert.unperm32_perm32' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.perm32_unperm32' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.perm32_vectors' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.xor_cancel_pair' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.feistel_inverse_round' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.feistel_round_inverse' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.feistel85_inverse_round' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.feistel85_round_inverse' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.cross_lower_envelope' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.cross_envelope' depends on axioms: [propext, Quot.sound]
+'ChantlessFeistelCert.kept_pruned_positions_disjoint' depends on axioms: [propext, Quot.sound]

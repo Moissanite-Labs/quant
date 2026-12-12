@@ -1,0 +1,15 @@
+name = "feistel-had163-rho-star"
+version = "0.1.0"
+defaultTargets = ["BF16BitPack", "ChantlessFeistelCert", "VerifyAxiomsBF16", "VerifyAxiomsChantless"]
+
+[[lean_lib]]
+name = "BF16BitPack"
+
+[[lean_lib]]
+name = "ChantlessFeistelCert"
+
+[[lean_lib]]
+name = "VerifyAxiomsBF16"
+
+[[lean_lib]]
+name = "VerifyAxiomsChantless"
