@@ -1,0 +1,65 @@
+name: Verify H8-D Commutator Fix, Top-2% G&A Allocator & CW(3840,100) Study
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-3mode-cpu:
+    name: 3x Isolated Python Parity (-I -B / -I -O -B / -I -B -W error)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy for CPU ablation and commutator tests
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir numpy
+
+      - name: Run commutator unit tests, exact-Q oracle, ablation parity, and dry-run harness across 3 isolated modes
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          STUDY="studies/heteroscedastic-ga-cw3840-ablation"
+          EXP="experiments/model-output-gemma-ball-2026-11-23"
+
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            echo "=== Commutator unit tests (python3 ${flags}) ==="
+            python3 ${flags} "${EXP}/test_commutator_fix.py" -v
+          done
+
+          python3 -I -B "${STUDY}/verify_exact_q_oracle.py" > /tmp/oracle_1.json
+          python3 -I -O -B "${STUDY}/verify_exact_q_oracle.py" > /tmp/oracle_2.json
+          python3 -I -B -W error "${STUDY}/verify_exact_q_oracle.py" > /tmp/oracle_3.json
+          cmp -s /tmp/oracle_1.json /tmp/oracle_2.json
+          cmp -s /tmp/oracle_1.json /tmp/oracle_3.json
+          cat /tmp/oracle_1.json
+
+          python3 -I -B "${STUDY}/bench_gemma3_12b_cloud.py" --dry-run > /tmp/plan_1.json
+          python3 -I -O -B "${STUDY}/bench_gemma3_12b_cloud.py" --dry-run > /tmp/plan_2.json
+          python3 -I -B -W error "${STUDY}/bench_gemma3_12b_cloud.py" --dry-run > /tmp/plan_3.json
+          cmp -s /tmp/plan_1.json /tmp/plan_2.json
+          cmp -s /tmp/plan_1.json /tmp/plan_3.json
+
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            echo "=== Checking deterministic CPU ablation reproducibility (python3 ${flags}) ==="
+            python3 ${flags} "${STUDY}/run_cpu_ablations.py" --check
+          done
+
+          if find "${STUDY}" "${EXP}" -name "__pycache__" -o -name "*.pyc" | grep -q .; then
+            echo "ERROR: __pycache__ or .pyc files found"
+            exit 1
+          fi

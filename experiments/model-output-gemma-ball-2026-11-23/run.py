@@ -363,24 +363,41 @@ def group_hamming_ball_round(W, lattice, n, block_bits, scale_bits, colscale=Non
 def group_ball_round(W, lattice, n, block_bits, scale_bits, colscale=None, hadamard=False):
     """Round W with one ball per group of n weights, optionally under order-8 Hadamard turn.
 
-    When hadamard=True, both the forward turn (X @ H8) and inverse turn (Y @ H8) stay in float64
-    so zero blocks remain exact 0.0 before the single final float16 cast (preventing SQ41-01).
+    When hadamard=True and colscale is given, diagonal column preconditioning D = diag(colscale)
+    is applied before the forward Hadamard turn ((W D) H8) and inverted after the inverse turn
+    ((Y_rot H8) D^-1). Because [H8, D] != 0 for heteroscedastic D, applying D after H8 weights
+    rotated Walsh modes by raw input-column importances instead of preserving the isometric
+    objective ||(W - Wh) D H8||_F^2 = ||(W - Wh) D||_F^2. Both turns stay in float64 so zero
+    blocks remain exact 0.0 before the single final float16 cast.
     """
     W64 = np.asarray(W, dtype=np.float64)
     rows, cols = W64.shape
     if hadamard:
         if cols % 8 != 0:
             raise ValueError(f"Hadamard-8 turn requires row length divisible by 8, got {cols}")
-        W_in = (W64.reshape(-1, 8) @ H8).reshape(rows, cols)
-        Y_rot, bits, shrunk = _group_ball_core(W_in, lattice, n, block_bits, scale_bits, colscale=colscale)
+        extra = 0.0
+        work = W64
+        cs = None
+        if colscale is not None:
+            cs = np.asarray(colscale, dtype=np.float64)
+            if cs.ndim != 1 or cs.shape[0] != cols:
+                raise ValueError(f"colscale must be 1-D of length {cols}, got shape {cs.shape}")
+            if not bool(np.all(np.isfinite(cs))) or bool(np.any(cs <= 0.0)):
+                raise ValueError("colscale entries must be finite and strictly positive")
+            work = work * cs[None, :]
+            extra += 16.0 / rows
+        W_in = (work.reshape(-1, 8) @ H8).reshape(rows, cols)
+        Y_rot, bits, shrunk = _group_ball_core(W_in, lattice, n, block_bits, scale_bits, colscale=None)
         Y64 = (Y_rot.reshape(-1, 8) @ H8).reshape(rows, cols)
+        if cs is not None:
+            Y64 = Y64 / cs[None, :]
         # Preserve exact zero 8-blocks cleanly against sub-ulp floating-point noise
         zero_blocks = np.all(W64.reshape(-1, 8) == 0.0, axis=1)
         if np.any(zero_blocks):
             Y64_blk = Y64.reshape(-1, 8)
             Y64_blk[zero_blocks] = 0.0
             Y64 = Y64_blk.reshape(rows, cols)
-        return finish(W, Y64, bits, shrunk)
+        return finish(W, Y64, bits + extra, shrunk)
     Y64, bits, shrunk = _group_ball_core(W64, lattice, n, block_bits, scale_bits, colscale=colscale)
     return finish(W, Y64, bits, shrunk)
 
