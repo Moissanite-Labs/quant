@@ -119,7 +119,7 @@ static void mixers(int out[5]) {
    |q| <= 48, U = 2^40, d <= 128, all products fit in signed 64 bits. */
 static int lock_step(int d, int bits) {
     const int64_t u = INT64_C(1) << 40;
-    int64_t a = d - 1, n = d*d, b = a*a, step = 256 >> bits;
+    int64_t a = (int64_t)d - 1, n = (int64_t)d * (int64_t)d, b = a * a, step = INT64_C(256) >> bits;
     int64_t delta = u*step/2, drive = (n-b)*47*(u/n);
     int64_t q = 0, lo = 0, hi = 0;
     REQUIRE(drive < delta); /* naive first store is zero forever */
