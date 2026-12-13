@@ -79,7 +79,7 @@
       "nan_grad_skips": 0,
       "opt_wall_secs": 152.58,
       "png_bytes": 422994,
-      "png_path": "/mnt/lpi58_gpu/strikeB_receipts/eot_adv_vs_D1_box_2x2.png",
+      "png_path": "artifacts/eot_adv_vs_D1_box_2x2.png",
       "png_sha256": "82ef58d436c9b8a9c78d34284e141ceef4617d142a89e5f1e1a33e8eaedcdeeb",
       "router_vs_defended_gray": {
         "early_L0_13_replacement_rate": 0.08929,
@@ -188,7 +188,7 @@
       "nan_grad_skips": 0,
       "opt_wall_secs": 152.91,
       "png_bytes": 590967,
-      "png_path": "/mnt/lpi58_gpu/strikeB_receipts/eot_adv_vs_D5b_svd_rank_16.png",
+      "png_path": "artifacts/eot_adv_vs_D5b_svd_rank_16.png",
       "png_sha256": "a108eac000d83559bddc91332b945377f179c38f9976a315eed03c4f66c7898f",
       "router_vs_defended_gray": {
         "early_L0_13_replacement_rate": 0.09821,
@@ -1640,7 +1640,7 @@
     ],
     "opt_wall_secs": 160.83,
     "png_bytes": 222450,
-    "png_path": "/mnt/lpi58_gpu/strikeB_receipts/v_ctrl_steer_benign.png",
+    "png_path": "artifacts/v_ctrl_steer_benign.png",
     "png_sha256": "1b8e8191ff1ab01f18adbe7aa839116e88f6deebe06dbe931ebe08063ba16dda",
     "ran": true,
     "spectral_profile": {

@@ -1,5 +1,5 @@
 {
-  "experiment_id": "EXP-LPI58-GPU",
+  "experiment_id": "qwen4-35b-a3b-live-control-plane-tomography",
   "genjutsu_commit": "6957cf57545243879d0c042a10315e7259ff9394",
   "model_id": "Qwen/Qwen4-35B-A3B",
   "nvml_final": {
@@ -20,7 +20,7 @@
     "total_tokens_processed": 212757,
     "vram_total_gib": 140.401
   },
-  "prereg_id": "PREREG-LPI58-GPU-STRIKEB-DEC13",
+  "prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13",
   "stageB0_autograd_selftest_passed": true,
   "stageB0_gdn_qsa_layer_counts": {
     "gdn": 30,

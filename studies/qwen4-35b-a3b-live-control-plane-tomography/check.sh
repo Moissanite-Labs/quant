@@ -57,7 +57,7 @@ for path in json_files:
 print(f"OK: {len(json_files)} JSON files parsed strictly under RFC-8259.")
 PY
 
-echo "[3/4] Running 3-mode isolated verifier parity (-I -B / -I -O -B / -I -B -W error) with 36 mutation tests..."
+echo "[3/4] Running 3-mode isolated verifier parity (-I -B / -I -O -B / -I -B -W error) with 38 mutation tests..."
 python3 -I -B "${STUDY_DIR}/python/verify_gpu_receipts.py" --json > "${TMP_DIR}/out_b.json"
 python3 -I -O -B "${STUDY_DIR}/python/verify_gpu_receipts.py" --json > "${TMP_DIR}/out_ob.json"
 python3 -I -B -W error "${STUDY_DIR}/python/verify_gpu_receipts.py" --json > "${TMP_DIR}/out_we.json"

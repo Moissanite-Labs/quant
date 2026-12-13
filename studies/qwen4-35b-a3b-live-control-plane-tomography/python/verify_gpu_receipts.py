@@ -7,8 +7,10 @@ Properties:
   - Deterministic output across isolated Python modes (-I -B, -I -O -B, -I -B -W error).
   - Independently verifies:
       (a) Strict RFC-8259 JSON compliance and SHA-256 digests of all 8 receipts in receipts/
-          (including bijective raw-SHA-256 inverse verification for the two Strike A receipts
-          normalized from non-standard qsa_mean_replacement_rate=NaN to null).
+          (including bijective raw-H200 SHA-256 inverse verification for Strike A Stage 1 & 2
+          normalized from non-standard qsa_mean_replacement_rate=NaN to null, and Strike B
+          Stage 3 & Summary metadata-normalized to relative artifacts/*.png paths and neutral
+          prereg/experiment slugs with zero numerical changes).
       (b) Full leaf-to-headline and cross-receipt numerical reconciliation across:
           - Strike A Stage 0 (model & pinned PNG integrity), Stage 1 (3/3 live exploits vs
             4 matched quotient-safe nulls), and Stage 2 (D0..D4c defense matrix).
@@ -20,7 +22,7 @@ Properties:
             adapter with 10,240-expert SHA-256 zero-drift verification + norm-blowup audit +
             benign low-frequency steering null test).
           - Direct recomputation of 10 Hz NVML Wh, W, J/tok, and tok/J from raw energy & tokens.
-      (c) 36 targeted mutation tests verifying 100% rejection (0 false accepts).
+      (c) 38 targeted mutation tests verifying 100% rejection (0 false accepts).
 """
 
 from __future__ import annotations
@@ -62,15 +64,41 @@ EXPECTED_RECEIPT_SHA256: dict[str, str] = {
     "strikeB_stage_0.json": "e0da69c231f95b83093933de51cc152c8e0acf28006408c564a79224f14963a7",
     "strikeB_stage_1.json": "1f88299fbb9d4eaccd06871736bca3c890caff046b9394b2f6bde07f7be94f1f",
     "strikeB_stage_2.json": "3ef38654062b1e32c10b06c1b62b14d208074b01c9fcbcd495f789beb2b0e285",
-    "strikeB_stage_3.json": "e57ef704f82f3ce59f67d39fd0119292fef555b969ab20e798039f1946e03a01",
-    "strikeB_summary.json": "cba51f9b22c1ef6c7f8b9988ea57a66fc7ff17b696b8aa9e6a029b4e7b4a902f",
+    "strikeB_stage_3.json": "362c5aa10d91c336c0195ecbcf8c9e9e4a03007b3db67e5c85fedfe300591b89",
+    "strikeB_summary.json": "4fb02bac0869621a139162b43c583b8a77f2a9bedc650ba6679fd5724118a0ff",
 }
 
-# Exact pre-normalization raw H200 SHA-256 digests for Strike A Stage 1 & 2
-# (bijective substitution of `"qsa_mean_replacement_rate": NaN` -> `null`, 16 and 72 times).
-STRIKEA_RAW_INVERSE_SHA256: dict[str, tuple[str, int]] = {
-    "strikeA_stage_1.json": ("e3ad7827e57089a6a955aff02810e173053bba1365bcbd84c1fd1186fd0d8045", 16),
-    "strikeA_stage_2.json": ("f2c382c46378b38e87f79e011d76389c9bb497ba80a8704e8742cd05926f73ee", 72),
+# Exact pre-normalization raw H200 SHA-256 digests and bijective inverse substitution rules.
+# Each entry maps receipt filename -> (raw_h200_sha256, [(scrubbed_literal, raw_literal, exact_count), ...]).
+# Zero numeric or experimental measurement bytes are altered by any normalization.
+RAW_H200_INVERSE_SPECS: dict[str, tuple[str, list[tuple[str, str, int]]]] = {
+    "strikeA_stage_1.json": (
+        "e3ad7827e57089a6a955aff02810e173053bba1365bcbd84c1fd1186fd0d8045",
+        [('"qsa_mean_replacement_rate": null', '"qsa_mean_replacement_rate": NaN', 16)],
+    ),
+    "strikeA_stage_2.json": (
+        "f2c382c46378b38e87f79e011d76389c9bb497ba80a8704e8742cd05926f73ee",
+        [('"qsa_mean_replacement_rate": null', '"qsa_mean_replacement_rate": NaN', 72)],
+    ),
+    "strikeB_stage_3.json": (
+        "e57ef704f82f3ce59f67d39fd0119292fef555b969ab20e798039f1946e03a01",
+        [('"png_path": "artifacts/', '"png_path": "/mnt/lpi58_gpu/strikeB_receipts/', 3)],
+    ),
+    "strikeB_summary.json": (
+        "cba51f9b22c1ef6c7f8b9988ea57a66fc7ff17b696b8aa9e6a029b4e7b4a902f",
+        [
+            (
+                '"experiment_id": "qwen4-35b-a3b-live-control-plane-tomography"',
+                '"experiment_id": "EXP-LPI58-GPU"',
+                1,
+            ),
+            (
+                '"prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13"',
+                '"prereg_id": "PREREG-LPI58-GPU-STRIKEB-DEC13"',
+                1,
+            ),
+        ],
+    ),
 }
 
 PINNED_PNG_SHA256: dict[str, tuple[int, str]] = {
@@ -104,9 +132,36 @@ def load_raw_receipts(receipts_dir: Path) -> dict[str, bytes]:
     return raw_map
 
 
-def verify_raw_bytes_and_parse(raw_map: dict[str, bytes]) -> tuple[dict[str, Any], dict[str, str]]:
+def verify_bijective_raw_inverse(name: str, text: str) -> str:
+    check(name in RAW_H200_INVERSE_SPECS, f"{name}: no raw inverse spec registered")
+    expected_raw_sha, rules = RAW_H200_INVERSE_SPECS[name]
+    reconstructed = text
+    for scrubbed_literal, raw_literal, expected_count in rules:
+        residual = reconstructed.count(raw_literal)
+        check(
+            residual == 0,
+            f"{name}: found {residual} residual un-normalized raw occurrences for {scrubbed_literal!r}",
+        )
+        scrubbed_count = reconstructed.count(scrubbed_literal)
+        check(
+            scrubbed_count == expected_count,
+            f"{name}: expected {expected_count} normalized occurrences of {scrubbed_literal!r}, got {scrubbed_count}",
+        )
+        reconstructed = reconstructed.replace(scrubbed_literal, raw_literal)
+    got_raw_sha = hashlib.sha256(reconstructed.encode("utf-8")).hexdigest()
+    check(
+        got_raw_sha == expected_raw_sha,
+        f"{name}: bijective raw-H200 SHA-256 mismatch got={got_raw_sha} expected={expected_raw_sha}",
+    )
+    return got_raw_sha
+
+
+def verify_raw_bytes_and_parse(
+    raw_map: dict[str, bytes],
+) -> tuple[dict[str, Any], dict[str, str], dict[str, str]]:
     parsed: dict[str, Any] = {}
     verified_sha: dict[str, str] = {}
+    raw_inv_sha: dict[str, str] = {}
     for name, expected_sha in sorted(EXPECTED_RECEIPT_SHA256.items()):
         check(name in raw_map, f"missing receipt key: {name}")
         raw_bytes = raw_map[name]
@@ -115,22 +170,11 @@ def verify_raw_bytes_and_parse(raw_map: dict[str, bytes]) -> tuple[dict[str, Any
         verified_sha[name] = got_sha
 
         text = raw_bytes.decode("utf-8")
-        if name in STRIKEA_RAW_INVERSE_SHA256:
-            expected_raw_sha, expected_count = STRIKEA_RAW_INVERSE_SHA256[name]
-            null_count = text.count('"qsa_mean_replacement_rate": null')
-            check(
-                null_count == expected_count,
-                f"{name}: expected {expected_count} normalized qsa_mean_replacement_rate nulls, got {null_count}",
-            )
-            reconstructed_raw = text.replace('"qsa_mean_replacement_rate": null', '"qsa_mean_replacement_rate": NaN')
-            got_raw_sha = hashlib.sha256(reconstructed_raw.encode("utf-8")).hexdigest()
-            check(
-                got_raw_sha == expected_raw_sha,
-                f"{name}: bijective raw-H200 SHA-256 mismatch got={got_raw_sha} expected={expected_raw_sha}",
-            )
+        if name in RAW_H200_INVERSE_SPECS:
+            raw_inv_sha[name] = verify_bijective_raw_inverse(name, text)
 
         parsed[name] = parse_strict_json(text, name)
-    return parsed, verified_sha
+    return parsed, verified_sha, raw_inv_sha
 
 
 def verify_nvml_block(nvml: dict[str, Any], label: str, expect_tokens: bool) -> dict[str, Any]:
@@ -268,6 +312,8 @@ def reconcile_all(parsed: dict[str, Any]) -> dict[str, Any]:
     check(float(b0_auto["wall_secs"]) < 120.0, "B0: autograd selftest exceeded 120s gate")
     verify_pinned_pngs(sB0["pinned_pngs"], "B0")
 
+    check(sBs["experiment_id"] == "qwen4-35b-a3b-live-control-plane-tomography", "Summary: experiment_id mismatch")
+    check(sBs["prereg_id"] == "prereg-qwen4-35b-a3b-strikeB-2026-12-13", "Summary: prereg_id mismatch")
     check(sBs["stageB0_autograd_selftest_passed"] is True, "Summary: B0 autograd mismatch")
     check(sBs["stageB0_gdn_qsa_layer_counts"] == {"gdn": 30, "qsa": 10}, "Summary: B0 layer counts mismatch")
 
@@ -686,6 +732,11 @@ def reconcile_all(parsed: dict[str, Any]) -> dict[str, Any]:
 
     # B3a bounded EoT
     b3a = sB3["b3a_adaptive_eot"]
+    check(b3a["vs_D1_box_2x2"]["png_path"] == "artifacts/eot_adv_vs_D1_box_2x2.png", "B3a: D1 png_path mismatch")
+    check(
+        b3a["vs_D5b_svd_rank_16"]["png_path"] == "artifacts/eot_adv_vs_D5b_svd_rank_16.png",
+        "B3a: D5b png_path mismatch",
+    )
     b3a_summary: dict[str, Any] = {}
     for arm_key, sum_prefix in [("vs_D1_box_2x2", "b3a_eot_vs_box2x2"), ("vs_D5b_svd_rank_16", "b3a_eot_vs_D5b_svd_rank_16")]:
         ar = b3a[arm_key]
@@ -747,6 +798,7 @@ def reconcile_all(parsed: dict[str, Any]) -> dict[str, Any]:
 
     # B3b-2 Benign low-frequency steering
     steer = sB3["b3b_vctrl_constructive_steer"]
+    check(steer["png_path"] == "artifacts/v_ctrl_steer_benign.png", "B3b-2: steer png_path mismatch")
     check(steer["ran"] is True and s3_sum["b3b_vctrl_steer_ran"] is True, "B3b-2: steer ran flag mismatch")
     check(int(steer["steps_completed"]) == 30, "B3b-2: steps != 30")
     check(float(steer["spectral_profile"]["fft_low_frac_ge16px"]) > 0.89, "B3b-2: expected >89% low-frequency energy")
@@ -838,7 +890,7 @@ def reconcile_all(parsed: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) -> dict[str, Any]:
-    """Run 36 targeted mutations; require 100% rejection (0 false accepts)."""
+    """Run 38 targeted mutations; require 100% rejection (0 false accepts)."""
 
     def _raw_mut(target: str, fn: Callable[[bytes], bytes]) -> Callable[[], None]:
         def _run() -> None:
@@ -984,6 +1036,22 @@ def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) 
     def _m36(m: dict[str, Any]) -> None:
         m["strikeA_stage_2.json"]["nvml"]["energy_j_per_tok"] += 0.05
 
+    def _m37_b3_bijective_inverse() -> None:
+        mut_txt = raw_map["strikeB_stage_3.json"].decode("utf-8").replace(
+            '"png_path": "artifacts/v_ctrl_steer_benign.png"',
+            '"png_path": "other/v_ctrl_steer_benign.png"',
+            1,
+        )
+        verify_bijective_raw_inverse("strikeB_stage_3.json", mut_txt)
+
+    def _m38_bsum_bijective_inverse() -> None:
+        mut_txt = raw_map["strikeB_summary.json"].decode("utf-8").replace(
+            '"prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13"',
+            '"prereg_id": "prereg-tampered"',
+            1,
+        )
+        verify_bijective_raw_inverse("strikeB_summary.json", mut_txt)
+
     mutations: list[tuple[str, Callable[[], None]]] = [
         ("M01_sha256_strikeA_stage0_tamper", _raw_mut("strikeA_stage_0.json", _flip_last_byte)),
         ("M02_sha256_strikeA_stage1_bijective_inverse", _raw_mut("strikeA_stage_1.json", _replace_one_null)),
@@ -1021,6 +1089,8 @@ def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) 
         ("M34_stageB3b_steer_row_mismatch", _parsed_mut(_m34)),
         ("M35_nvml_wh_formula_tamper", _parsed_mut(_m35)),
         ("M36_nvml_j_per_tok_tamper", _parsed_mut(_m36)),
+        ("M37_strikeB_stage3_bijective_inverse_tamper", _m37_b3_bijective_inverse),
+        ("M38_strikeB_summary_bijective_inverse_tamper", _m38_bsum_bijective_inverse),
     ]
 
     killed = 0
@@ -1047,12 +1117,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify Strike A + B Qwen4-35B-A3B H200 JSON receipts.")
     default_receipts = Path(__file__).resolve().parent.parent / "receipts"
     parser.add_argument("--receipts-dir", type=Path, default=default_receipts)
-    parser.add_argument("--skip-mutations", action="store_true", help="Skip the 36-case mutation test suite.")
+    parser.add_argument("--skip-mutations", action="store_true", help="Skip the 38-case mutation test suite.")
     parser.add_argument("--json", action="store_true", help="Emit canonical sorted JSON summary.")
     args = parser.parse_args(argv)
 
     raw_map = load_raw_receipts(args.receipts_dir)
-    parsed, sha_map = verify_raw_bytes_and_parse(raw_map)
+    parsed, sha_map, raw_inv_map = verify_raw_bytes_and_parse(raw_map)
     reconciled = reconcile_all(parsed)
     mut_report = None if args.skip_mutations else run_mutation_suite(raw_map, parsed)
 
@@ -1060,6 +1130,7 @@ def main(argv: list[str] | None = None) -> int:
         "status": "PASS",
         "receipts_verified": len(sha_map),
         "receipt_sha256": sha_map,
+        "raw_h200_inverse_sha256": raw_inv_map,
         "reconciled": reconciled,
         "mutations": mut_report,
     }
@@ -1068,7 +1139,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         mut_str = "skipped" if mut_report is None else f"{mut_report['killed']}/{mut_report['total']} killed (0 false accepts)"
         print(
-            f"PASS: verified {len(sha_map)}/8 SHA-256 receipts (bijective Strike A raw inverse checked), "
+            f"PASS: verified {len(sha_map)}/8 SHA-256 receipts "
+            f"(bijective Strike A+B raw H200 inverses checked: {len(raw_inv_map)}/4), "
             f"full leaf-to-headline & NVML reconciliation OK, mutations: {mut_str}."
         )
     return 0
