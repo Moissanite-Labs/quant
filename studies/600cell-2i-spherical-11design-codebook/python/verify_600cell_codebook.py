@@ -286,7 +286,7 @@ def covering_certificate(vertices):
             if outside in cell:
                 continue
             val = dot16(centre, vertices[outside])
-            check(qsign(qsub(val, boundary)) <= 0,
+            check(qsign(qsub(val, boundary)) < 0,
                   ("nonempty covering cap", cell, outside, val, boundary))
 
     # The often-quoted (5+sqrt(5))/8 is the squared cosine at the midpoint
@@ -310,10 +310,15 @@ def covering_certificate(vertices):
 
 def geometry_certificate():
     vertices = generate_2i()
+    vset = set(vertices)
     for v in vertices:
         check(unit_norm_ok(v), ("unit norm", v))
-    neg = tuple((-a, -b) for a, b in vertices[0])
-    check(neg in vertices, "antipode")
+        neg = tuple((-a, -b) for a, b in v)
+        check(neg in vset, ("antipode", v))
+        for axis in range(4):
+            flipped = tuple((-a, -b) if idx == axis else (a, b)
+                            for idx, (a, b) in enumerate(v))
+            check(flipped in vset, ("coordinate reflection", axis, v))
     spec = spectrum(vertices)
     zonal, degree12 = design_certificate(vertices)
     covering = covering_certificate(vertices)

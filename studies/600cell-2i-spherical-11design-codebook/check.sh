@@ -25,7 +25,9 @@ cmp "$tmp/python-a.json" "$tmp/python-b.json"
 cmp "$tmp/python-a.json" "$tmp/python-c.json"
 cmp "$tmp/python-a.json" "$tmp/c.json"
 cmp "$tmp/python-a.json" "$tmp/c-asan.json"
-sha256sum "$tmp/python-a.json" "$tmp/c.json"
+cmp certificate.json "$tmp/certificate.json"
+sha256sum "$tmp/python-a.json" "$tmp/c.json" certificate.json
+cat "$tmp/bench.json"
 
 cd lean
 lake build
