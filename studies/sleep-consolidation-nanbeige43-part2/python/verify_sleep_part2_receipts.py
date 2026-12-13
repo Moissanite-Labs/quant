@@ -536,11 +536,11 @@ def grade_stage_p1a_and_p1b(p1_rec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def verify_billing_and_unrun_stages(
+def verify_compute_spend_and_unrun_stages(
     meta: dict[str, Any],
     p1_rec: dict[str, Any],
 ) -> dict[str, Any]:
-    """Verify exact HF Jobs billing arithmetic and fail-closed UNRUN grading for timeout stages."""
+    """Verify exact HF Jobs compute-spend arithmetic and fail-closed UNRUN grading for timeout stages."""
     dur = meta["durations"]
     sched_s = int(dur["scheduling_secs"])
     run_s = int(dur["running_secs"])
@@ -550,9 +550,9 @@ def verify_billing_and_unrun_stages(
     require(sched_s >= 0 and run_s > 0 and tot_s == sched_s + run_s, "Job duration arithmetic mismatch")
     exp_run_usd = round(run_s * rate / 3600.0, 6)
     exp_tot_usd = round(tot_s * rate / 3600.0, 6)
-    bill = meta["billing_usd"]
-    require(abs(float(bill["running_secs_cost_usd"]) - exp_run_usd) <= 1e-6, "Running cost USD mismatch")
-    require(abs(float(bill["total_secs_cost_usd"]) - exp_tot_usd) <= 1e-6, "Total cost USD mismatch")
+    spend = meta["compute_spend_usd"]
+    require(abs(float(spend["running_secs_cost_usd"]) - exp_run_usd) <= 1e-6, "Running cost USD mismatch")
+    require(abs(float(spend["total_secs_cost_usd"]) - exp_tot_usd) <= 1e-6, "Total cost USD mismatch")
 
     status = meta["status"]
     timed_out = status.get("stage") == "ERROR" and status.get("message") == "Job timeout"
@@ -579,7 +579,7 @@ def verify_billing_and_unrun_stages(
         "P2b_overdose_cliff": "UNRUN",
         "P3_braid_synergy_vs_interference": "UNRUN",
         "P3_zero_weight_drift": "UNRUN",
-        "billing_verified": True,
+        "compute_spend_verified": True,
         "running_secs": run_s,
         "total_secs": tot_s,
         "running_secs_cost_usd": exp_run_usd,
@@ -644,7 +644,7 @@ def verify_and_grade(
     verify_log_crosscheck(stdout_bytes, p0, p1_rec, meta)
     p0_res = verify_stage_p0_integrity_and_gate(prereg, p0)
     p1_res = grade_stage_p1a_and_p1b(p1_rec)
-    unrun_res = verify_billing_and_unrun_stages(meta, p1_rec)
+    unrun_res = verify_compute_spend_and_unrun_stages(meta, p1_rec)
 
     scorecard = {
         "P0_parity_gate": p0_res["verdict"],
@@ -667,7 +667,7 @@ def verify_and_grade(
         "gate_scorecard": scorecard,
         "p0_audit": p0_res,
         "p1_audit": p1_res,
-        "billing_and_timeout": unrun_res,
+        "compute_spend_and_timeout": unrun_res,
     }
 
 
@@ -720,7 +720,7 @@ def _build_negative_fixtures(
         )
         fixtures.append((name, a, b, c, d, e, "FLIP"))
 
-    # Raise fixtures (integrity, hashes, NVML, billing, timeout, log cross-check)
+    # Raise fixtures (integrity, hashes, NVML, compute spend, timeout, log cross-check)
     add_raise("F01_p0_bad_seal", lambda pr, s0, p1, me, lg: (pr, {**s0, "receipt_sha256": "0" * 64}, p1, me, lg))
     def f02(pr: dict[str, Any], s0: dict[str, Any], p1: dict[str, Any], me: dict[str, Any], lg: bytes) -> tuple[Any, ...]:
         s0["receipt_sha256"] = 12345
@@ -788,19 +788,19 @@ def _build_negative_fixtures(
         me["durations"]["total_secs"] = 1700
         return pr, s0, p1, me, lg
 
-    add_raise("F12_billing_dur_sum", f12)
+    add_raise("F12_spend_dur_sum", f12)
 
     def f13(pr: dict[str, Any], s0: dict[str, Any], p1: dict[str, Any], me: dict[str, Any], lg: bytes) -> tuple[Any, ...]:
-        me["billing_usd"]["running_secs_cost_usd"] = 0.99
+        me["compute_spend_usd"]["running_secs_cost_usd"] = 0.99
         return pr, s0, p1, me, lg
 
-    add_raise("F13_billing_run_usd", f13)
+    add_raise("F13_spend_run_usd", f13)
 
     def f14(pr: dict[str, Any], s0: dict[str, Any], p1: dict[str, Any], me: dict[str, Any], lg: bytes) -> tuple[Any, ...]:
-        me["billing_usd"]["total_secs_cost_usd"] = 0.99
+        me["compute_spend_usd"]["total_secs_cost_usd"] = 0.99
         return pr, s0, p1, me, lg
 
-    add_raise("F14_billing_tot_usd", f14)
+    add_raise("F14_spend_tot_usd", f14)
 
     def f15(pr: dict[str, Any], s0: dict[str, Any], p1: dict[str, Any], me: dict[str, Any], lg: bytes) -> tuple[Any, ...]:
         me["status"]["stage"] = "COMPLETED"
@@ -884,10 +884,10 @@ def _build_negative_fixtures(
 
     def f27(pr: dict[str, Any], s0: dict[str, Any], p1: dict[str, Any], me: dict[str, Any], lg: bytes) -> tuple[Any, ...]:
         me["durations"]["total_secs"] = 1700
-        me["billing_usd"]["total_secs_cost_usd"] = round(1700 * 0.80 / 3600.0, 6)
+        me["compute_spend_usd"]["total_secs_cost_usd"] = round(1700 * 0.80 / 3600.0, 6)
         return pr, s0, p1, me, lg
 
-    add_raise("F27_billing_bad_dur_synced_cost", f27)
+    add_raise("F27_spend_bad_dur_synced_cost", f27)
 
     # Verdict-flip fixtures (tampering both log + parsed JSON coherently so gate grading flips cleanly!)
     def replace_log_and_sync(
@@ -1146,7 +1146,7 @@ AST_MUTATION_TARGET_FUNCS: frozenset[str] = frozenset(
     {
         "verify_stage_p0_integrity_and_gate",
         "grade_stage_p1a_and_p1b",
-        "verify_billing_and_unrun_stages",
+        "verify_compute_spend_and_unrun_stages",
         "verify_log_crosscheck",
         "verify_and_grade",
     }

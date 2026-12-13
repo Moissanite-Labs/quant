@@ -1,5 +1,5 @@
 {
-  "billing_usd": {
+  "compute_spend_usd": {
     "hard_budget_cap_usd": 0.3733,
     "running_secs_cost_usd": 0.372444,
     "total_secs_cost_usd": 0.373333
