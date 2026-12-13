@@ -37,7 +37,7 @@ ModelOpt NVFP4/MXFP8 experts dequantise cleanly to BF16 in pure PyTorch (`48.601
 
 For `E = 128` experts with `k = 8` active per token, any binary `k`-hot router satisfies the exact mean off-diagonal pairwise co-activation identity `k(k-1) / (E(E-1)) = 56 / 16256 = 7/2032 = 0.0034448819...` and uniform balanced-half co-activation `1 - 2 * C(64, 8) / C(128, 8) = 0.993808`. Across all `48` logical steps on held-out WikiText-2 (`4,080` validation tokens), the empirical mean pairwise co-activation matches `7/2032` with maximum absolute error **`0.00e+00`**.
 
-Out-of-sample spectral Fiedler bipartitions (fit strictly on calibration routing and evaluated on disjoint validation routing) reduce the regularised block-Schur cross-expert coupling `rho_usws` relative to matched random bipartitions on **`48/48` logical steps (`24/24` physical layers)**, while pairwise co-activation Gini sits `5.5x` above the uniform-routing null:
+Out-of-sample spectral Fiedler bipartitions (fit strictly on calibration routing and evaluated on disjoint validation routing) reduce the regularised block-Schur cross-expert coupling `rho_usws` relative to matched random bipartitions on **`48/48` logical steps (`24/24` physical layers)**, while pairwise co-activation Gini sits `5.68x` above the uniform-routing null:
 
 | Logical Segment | Steps | Pair Gini (Null) | OOS Macro-Half | OOS Fiedler `rho_usws` | Random Partition `rho_usws` | Weighted Fiedler `rho_usws` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -62,15 +62,15 @@ Baseline measurements on the untouched model: `WT2 PPL = 7.9074`, `DreamAmp (L23
 | `baseline` | `0.0` | `0.0000` | `7.9074` | `0.00000` | `0.00000` | `0.00%` | `0.00%` | `0.00%` | `8/12` | `1/8` (`5/8`) |
 | `rem_full_eps_0p1` | `0.1` | `0.0164` | `7.8876` | `0.00426` | `0.01684` | `-1.87%` | `-12.01%` | `-6.94%` | `9/12` | — |
 | `rem_full_eps_0p2` | `0.2` | `0.0327` | `7.8902` | `0.00539` | `0.02010` | `-3.11%` | `-0.90%` | `-2.00%` | `9/12` | — |
-| `rem_full_eps_0p3` | `0.3` | `0.0490` | `7.8715` | `0.00727` | `0.02303` | `-2.82%` | `-15.37%` | `-9.10%` | `9/12` | — |
-| **`rem_full_eps_0p5` (`eps*`)** | `0.5` | `0.0816` | `7.8650` | `0.01225` | `0.03852` | `-1.60%` | `-0.31%` | `-0.95%` | `8/12` | `2/8` (`5/8`) |
+| `rem_full_eps_0p3` | `0.3` | `0.0489` | `7.8715` | `0.00727` | `0.02303` | `-2.82%` | `-15.38%` | `-9.10%` | `9/12` | — |
+| **`rem_full_eps_0p5` (`eps*`)** | `0.5` | `0.0815` | `7.8650` | `0.01225` | `0.03852` | `-1.60%` | `-0.31%` | `-0.95%` | `8/12` | `2/8` (`5/8`) |
 | `rem_full_eps_1p5` (overdose) | `1.5` | `0.2446` | `8.0320` | `0.05649` | `0.13850` | **`+10.17%`** | `-3.59%` | `+3.29%` | `9/12` | `2/8` (`6/8`) |
 | `rem_full_eps_2p0` (overdose) | `2.0` | `0.3261` | `8.2578` | `0.09081` | `0.19888` | **`+17.35%`** | **`+13.17%`** | **`+15.26%`** | `9/12` | — |
 | `null_rand_rem_orth` (`eps*`) | `0.5` | `0.0784` | `7.8689` | `0.00772` | `0.03569` | `-0.12%` | `+5.34%` | `+2.61%` | `9/12` | `2/8` (`5/8`) |
 | `null_rand_raw` (`eps*`) | `0.5` | `0.0809` | `8.0267` | `0.01670` | `0.14622` | `-0.09%` | `-12.96%` | `-6.52%` | `9/12` | `2/8` (`6/8`) |
 | `null_rand_raw_1p5` (overdose) | `1.5` | `0.2425` | `8.8314` | `0.10010` | `0.54660` | `+2.03%` | `-4.75%` | `-1.36%` | — | — |
 | `rem_loop_controllers_only` | `0.5` | `0.0553` | `7.9049` | **`0.00131`** | **`0.00815`** | `+0.87%` | `-0.75%` | `+0.06%` | `9/12` | **`3/8`** (`5/8`) |
-| `rem_attn_plus_ctrl_no_router` | `0.5` | `0.0815` | `7.8857` | `0.01062` | `0.03649` | `+0.79%` | `-8.14%` | `-3.68%` | `7/12` | `2/8` (`6/8`) |
+| `rem_attn_plus_ctrl_no_router` | `0.5` | `0.0814` | `7.8857` | `0.01062` | `0.03649` | `+0.79%` | `-8.14%` | `-3.68%` | `7/12` | `2/8` (`6/8`) |
 
 Three empirical findings emerge cleanly from this table:
 
@@ -87,7 +87,7 @@ Three empirical findings emerge cleanly from this table:
   - `nvml_avg_power_w = 276.052 W` (peak `458.425 W`), `peak_vram_torch_gib = 51.023 GiB` (`peak_vram_nvml_gib = 56.430 GiB`).
   - `energy_wh_run = 72.7812 Wh` (`262,012.331 J`), `total_tokens_processed = 169,592`, `energy_j_per_tok = 1.544957 J/tok`, `energy_tok_per_j = 0.647267 tok/J`.
   - *Methodology disclaimer:* Board-level GPU power sampled at `10 Hz` via NVML `nvmlDeviceGetPowerUsage` and integrated trapezoidally over wall time; excludes host CPU, DRAM, NIC, storage, and datacenter PUE.
-- **Exact cloud spend (`hf_job_execution_metadata.json`):** Final completed H200 job (`ahrazzle/6b1ef54d83f78225c4a2fe7a`, `980s` container runtime, `953.15s` script wall) cost **`$1.3611`**. Including every prior failed or canceled setup attempt on `a100-large` (using conservative log-derived runtimes where canceled jobs report `--`), cumulative cloud spend across all `9` attempts totalled **`$2.9092`** (`3,209.0` GPU-seconds), staying within the `$3.75` hard cap.
+- **Exact cloud spend (`hf_job_execution_metadata.json`):** Final completed H200 job (`ahrazzle/6b1ef54d83f78225c4a2fe7a`, `980s` container runtime, `953.15s` script wall) cost **`$1.3611`**. Including every prior failed or cancelled setup attempt on `a100-large` (using conservative log-derived runtimes where cancelled jobs report `--`), cumulative cloud spend across all `9` attempts totalled **`$2.9092`** (`3,209.0` GPU-seconds), staying within the `$3.75` hard cap.
 
 ---
 
@@ -105,7 +105,7 @@ While linear weight-space damping of the control plane alone could not suppress 
 | Exact single-stream KV-cache replay savings | — | — | **`-7.839%`** overall (`p12: -61.7%`, `p13: -25.0%`, `p16: -48.9%`) |
 | Controller chatter flips (exact 20-stream replay) | — | **`5` flips**, **`0`** dwell violations | **`-72.22%`** vs single-high (`18`), **`-83.33%`** vs single-mid (`30`) |
 
-The live token count reveals an honest systems boundary: the controller caught all three stalled baseline prompts live (`p12`, `p13`, `p16`), cutting their pre-cutoff reasoning tokens from `4,931` to `2,850` (`-42.2%`), but because a black-box streaming CLI cannot inject a closing think-tag mid-stream, terminating the stream and issuing a second-turn answer recovery call added `1,769` recovery tokens (`+6.436%` net). On an in-engine KV-cache decoder capable of injecting the closing think token in-place, exact deterministic replay over the same `20` recorded streams projects a `7.84%` chunk reduction overall and `25%–62%` savings on stalled trajectories, with zero dwell violations and `72%–83%` fewer chatter transitions than single-threshold cutoffs.
+The live token count reveals an honest systems boundary: the controller caught all three stalled baseline prompts live (`p12`, `p13`, `p16`), cutting their pre-cutoff reasoning tokens from `4,931` to `2,850` (`-42.2%`), yet terminating a black-box streaming CLI and issuing a second-turn answer recovery call (rather than injecting a closing think-tag mid-stream) added `2,554` recovery tokens across those three prompts (`+473` net) and `3,458` recovery tokens across all `5` cut prompts (`+893` / `+6.436%` net across all `20`). On an in-engine KV-cache decoder capable of injecting the closing think token in-place, exact deterministic replay over the same `20` recorded streams projects a `7.84%` chunk reduction overall and `25%–62%` savings on stalled trajectories, with zero dwell violations and `72%–83%` fewer chatter transitions than single-threshold cutoffs.
 
 ---
 

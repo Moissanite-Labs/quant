@@ -14,7 +14,9 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
+import stat
 import tempfile
 from pathlib import Path
 from typing import Any, Callable
@@ -37,6 +39,22 @@ def write_json(path: Path, obj: dict[str, Any]) -> str:
     raw = (json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
     path.write_bytes(raw)
     return hashlib.sha256(raw).hexdigest()
+
+
+def copy_writable_tree(src: Path, dst: Path) -> None:
+    """Copy a study tree and ensure owner-write bits so read-only checkouts remain testable."""
+    shutil.copytree(src, dst)
+    for root, dirs, files in os.walk(dst):
+        root_p = Path(root)
+        os.chmod(root_p, root_p.stat().st_mode | stat.S_IWUSR)
+        for dname in dirs:
+            dp = root_p / dname
+            if not dp.is_symlink():
+                os.chmod(dp, dp.stat().st_mode | stat.S_IWUSR)
+        for fname in files:
+            fp = root_p / fname
+            if not fp.is_symlink():
+                os.chmod(fp, fp.stat().st_mode | stat.S_IWUSR)
 
 
 def resync_b1_3_shas(study_dir: Path) -> None:
@@ -252,7 +270,7 @@ def main() -> int:
         for name, mutate_fn in make_receipt_mutants():
             total += 1
             work = tmp_root / name
-            shutil.copytree(study_dir, work)
+            copy_writable_tree(study_dir, work)
             mutate_fn(work)
             caught = False
             err_msg = ""
@@ -278,7 +296,7 @@ def main() -> int:
             mut_mod = load_verifier_module(mut_py, f"mut_{name}")
 
             work = tmp_root / f"work_{name}"
-            shutil.copytree(study_dir, work)
+            copy_writable_tree(study_dir, work)
             tamper_fn(work)
 
             slipped_past_mutated = False
