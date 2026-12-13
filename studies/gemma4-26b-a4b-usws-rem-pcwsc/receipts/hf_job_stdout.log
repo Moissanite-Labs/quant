@@ -1,0 +1,118 @@
+=== PRIMARY CLOUD RUN (NVIDIA A100-SXM4-80GB, job 6b1ef416cc12545d6566fab6) ===
+Python 3.11.11
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         6.9T  1.9T  5.0T  28% /
+<bucket>/<artifact> OK
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-13T20:02:36Z | +    0.0s] === Running Pure-CPU Mathematical & Hygiene Self-Test (9 invariants) ===
+[2026-12-13T20:02:43Z | +    7.5s] CPU self-test PASSED: {"butterworth_max_u8_diff": 1, "drq_single_vs_batched_diff": 0.0, "fwht_blocks": {"1152": [1024, 128], "2816": [2048, 512, 256], "4304": [4096, 128, 64, 16], "704": [512, 128, 64]}, "fwht_orth_errs": {"1152": 6e-08, "2816": 6e-08, "4304": 6e-08, "704": 1.2e-07}, "fwht_parity_err": 1.43e-06, "haar_orth_err": 7.2e-07, "mmap_bf16_bit_exact": true, "phase_amp_diff": 0.00315, "rem_orth_leak": 5e-08, "schmitt_chattering": {"dwell_min": 2, "flip_reduction_pct": 93.75, "n_steps": 17, "schmitt_flips": 1, "schmitt_latched_all_steps": true, "single_thresh_flips": 16, "single_thresh_tau": 3.0, "theta_high": 4.0, "theta_low": 2.0}, "schmitt_ste_img_grad_norm": 2.395485, "status": "PASS", "usws_7_2032_err": 0.0, "usws_schur_gs_err": 1.9e-07, "vctrl_full_params": 97795, "wt_nrem_eq_err": 7.03e-06}
+[2026-12-13T20:02:50Z | +    4.2s] Booted gemma4-26b-a4b-usws-rem-pcwsc | model=google/gemma-4-26B-A4B-it@4d7ae4984b7d | stages=['G0', 'G1', 'G2', 'G3'] | torch=2.6.0+cu124 | transformers=5.27.1 | accelerate=1.16.0 | gpu=NVIDIA A100-SXM4-80GB (80.0 GiB) | host_mem_avail=141.5 GiB | prereg_sha=018113cfd0e3a21e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tokenizer.json: downloading bytes:           |  0.00B
+tokenizer.json: downloading bytes: ▌         | 1.65MB, 65.8kB/s
+tokenizer.json: downloading bytes: ██████████| 8.75MB,  843kB/s
+tokenizer.json: downloading bytes: ██████████| 8.75MB,  843kB/s
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Download complete: ██████████| 44.8GB, 1.37GB/s  [A
+Download complete: ██████████| 44.8GB, 1.37GB/s
+[2026-12-13T20:03:59Z | +   72.8s] Loaded BF16 in 68.54s | VRAM=48.07 GiB | total=25,805,933,872 | experts=88.50% | routers=0.0422% | dense_mlp=2.07% | attn+vis=6.43% (305 linears)
+[2026-12-13T20:06:27Z | +  221.4s] Sealed weights_sha256_before=67f53c92b4d08433... (3840 experts, 425 linears+dense+routers)
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes:           |  0.00B
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes: ██████████|  657kB, 64.1kB/s
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes: ██████████|  657kB, 64.1kB/s
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes:           |  0.00B
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes: ██████████|  732kB, 70.8kB/s
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes: ██████████|  732kB, 70.8kB/s
+[2026-12-13T20:06:32Z | +  225.8s] === STAGE G0: BF16 Baseline, G0b Chat-Template Parity & Reference Capture ===
+[2026-12-13T20:06:59Z | +  253.1s] G0b Parity Probe | diff(model.model vs full)=0.000000 | raw_bos PPL=65081.6343 | chat_assistant PPL=46.9641 | chat_continuation PPL=41.7114
+[2026-12-13T20:06:59Z | +  253.1s] G0b Parity: chat_ppl=46.9641 | raw_bos_ppl=65081.6343 | softcap_max_abs_diff=0.00e+00
+[2026-12-13T20:08:45Z | +  359.0s] Stage G0 BF16: chat_WT2_PPL=57.6479 | raw_WT2_PPL=46066.5578 | OCR=12/12 (erank=153.996) | Prompts=12/12 | DreamAmp=0.537383, AdvAmp=5.682025
+[2026-12-13T20:08:49Z | +  362.6s] Stage G0 Autograd PASS: px_grad=385.8716, proj_grad=0.3507, preproc_mean_err=0.00096, max_err=0.03537
+[2026-12-13T20:11:49Z | +  543.3s] 1-pass cal + 90-site REM DONE in 180.68s | max_orth_leak=5.12e-08 | cal_leak rem=0.00306 vs rand_raw=0.02234
+[2026-12-13T20:11:49Z | +  543.3s] Stage G0 DONE in 317.54s (sha256=6c9815dff55341ab...) at 9.1m.
+[2026-12-13T20:11:49Z | +  543.3s] === STAGE G1: USWS MoE Co-Activation (7/2032) & Cross-Expert Block-Schur Coupling ===
+[2026-12-13T20:13:03Z | +  617.4s] Stage G1 DONE in 73.26s (sha256=2e2a6a6a36686a2f...) | max_pair_err=4.34e-19 | macro_half=99.33% | rho_bin rand=0.8369 vs Fiedler_OOS=0.6981 (null=0.6182) | Fiedler beats rand: 30/30 (sliding 25/25, full 5/5)
+[2026-12-13T20:13:03Z | +  617.4s] === STAGE G2: FWHT x PC-WSC+DRQ, 90-Site REM Transfer & 3b RTN WT-NREM ===
+[2026-12-13T20:13:10Z | +  623.9s] Cgroup/Host RAM available=76.7 GiB | work_dir free=5036.0 GiB -> storing 42.6 GiB expert BF16 backup as raw NVMe mmap files
+[2026-12-13T20:14:06Z | +  680.5s] Building FWHT & Haar orthogonal rotations for dims=[704, 1152, 2816, 4096, 4304, 8192]...
+[2026-12-13T20:14:09Z | +  682.6s] [G2 Group A] No factor cache | RAM avail=48.9 GiB
+[2026-12-13T20:15:36Z | +  769.9s]   [G2] G2_bf16_fwht_identity              | 48.07 GiB | chat_KLD=0.00602 PPL=57.659 rtr_repl=0.0164 | raw_KLD=0.5144 | q_exp=49.75s q_lin=6.13s
+[2026-12-13T20:18:08Z | +  921.6s]   [G2] G2a_4b_rtn                         | 16.83 GiB | chat_KLD=0.06333 PPL=58.541 rtr_repl=0.0414 | raw_KLD=1.3534 | OCR=12/12 | Pr=12/12 | q_exp=62.92s q_lin=0s
+[2026-12-13T20:20:06Z | + 1040.5s]   [G2] G2c_bf16_rem_0p15                  | 48.07 GiB | chat_KLD=0.01498 PPL=56.492 rtr_repl=0.0206 | Pr=12/12 | Dream=0.560 Adv=5.527 | q_exp=59.13s q_lin=4.54s
+[2026-12-13T20:22:06Z | + 1159.6s]   [G2] G2c_bf16_rem_0p30                  | 48.07 GiB | chat_KLD=0.02831 PPL=56.137 rtr_repl=0.0273 | Pr=12/12 | Dream=0.555 Adv=6.889 | q_exp=59.46s q_lin=4.24s
+[2026-12-13T20:23:48Z | + 1261.8s]   [G2] G2c_bf16_rem_2p00_overdose         | 48.07 GiB | chat_KLD=0.54463 PPL=61.239 rtr_repl=0.1167 | Dream=0.508 Adv=5.684 | q_exp=59.29s q_lin=4.32s
+[2026-12-13T20:25:28Z | + 1362.2s]   [G2] G2d_3b_rtn_plain                   | 14.17 GiB | chat_KLD=0.23669 PPL=58.872 rtr_repl=0.0729 | Pr=12/12 | q_exp=59.79s q_lin=0s
+[2026-12-13T20:27:09Z | + 1462.9s]   [G2] G2d_3b_rtn_wt_nrem_5e2_g035        | 14.17 GiB | chat_KLD=0.49499 PPL=51.438 rtr_repl=0.1115 | Pr=12/12 | q_exp=65.9s q_lin=0s
+[2026-12-13T20:28:44Z | + 1557.7s]   [G2] G2d_3b_rtn_torpor_freeze           | 14.17 GiB | chat_KLD=0.35004 PPL=46.739 rtr_repl=0.0969 | Pr=12/12 | q_exp=59.9s q_lin=0s
+[2026-12-13T20:30:25Z | + 1658.9s]   [G2] G2d_3b_rtn_wt_nrem_15e2_g050       | 14.17 GiB | chat_KLD=0.57399 PPL=49.923 rtr_repl=0.1193 | Pr=12/12 | q_exp=66.47s q_lin=0s
+[2026-12-13T20:30:25Z | + 1659.2s] [G2 Group B] Building raw PC-WSC+DRQ factor cache | RAM avail=73.3 GiB
+[2026-12-13T20:30:58Z | + 1691.9s] [G2 Group B] Raw cache ready | RAM avail=48.7 GiB
+[2026-12-13T20:35:55Z | + 1988.7s]   [G2] G2a_4b_pcwsc                       | 14.75 GiB | chat_KLD=0.07192 PPL=59.938 rtr_repl=0.0401 | raw_KLD=1.7430 | OCR=12/12 | Pr=12/12 | q_exp=90.52s q_lin=119.87s
+[2026-12-13T20:43:45Z | + 2459.3s]   [G2] G2a_4b_pcwsc_drq                   | 14.75 GiB | chat_KLD=0.07314 PPL=59.115 rtr_repl=0.0432 | raw_KLD=1.7372 | OCR=12/12 | Pr=12/12 | Dream=0.572 Adv=6.220 | q_exp=203.79s q_lin=163.4s
+[2026-12-13T20:47:55Z | + 2709.5s]   [G2] G2b_3b_pcwsc_drq                   | 14.17 GiB | chat_KLD=0.21359 PPL=62.767 rtr_repl=0.0698 | raw_KLD=2.3344 | Pr=12/12 | q_exp=201.8s q_lin=0s
+[2026-12-13T20:53:08Z | + 3021.6s]   [G2] G2c_4b_pcwsc_drq_rem_0p15          | 14.75 GiB | chat_KLD=0.07328 PPL=57.986 rtr_repl=0.0432 | Pr=12/12 | Dream=0.544 Adv=7.061 | q_exp=201.03s q_lin=56.64s
+[2026-12-13T20:58:23Z | + 3337.3s]   [G2] G2c_4b_pcwsc_drq_rem_0p30          | 14.75 GiB | chat_KLD=0.08994 PPL=58.086 rtr_repl=0.0427 | Pr=12/12 | Dream=0.546 Adv=7.089 | q_exp=206.23s q_lin=56.54s
+[2026-12-13T21:03:23Z | + 3636.7s]   [G2] G2c_4b_pcwsc_drq_null_rand_rem_0p30 | 14.75 GiB | chat_KLD=0.07980 PPL=56.997 rtr_repl=0.0417 | Dream=0.555 Adv=6.188 | q_exp=202.82s q_lin=57.02s
+[2026-12-13T21:08:23Z | + 3936.7s]   [G2] G2c_4b_pcwsc_drq_null_rand_raw_0p30 | 14.75 GiB | chat_KLD=0.11218 PPL=57.461 rtr_repl=0.0482 | Dream=0.523 Adv=8.541 | q_exp=203.73s q_lin=56.55s
+[2026-12-13T21:08:24Z | + 3937.9s] [G2 Group C] Building FWHT PC-WSC+DRQ factor cache | RAM avail=60.0 GiB
+[2026-12-13T21:08:55Z | + 3968.9s] [G2 Group C] FWHT cache ready | RAM avail=41.2 GiB
+[2026-12-13T21:16:53Z | + 4447.3s]   [G2] G2b_4b_fwht_pcwsc_drq              | 14.75 GiB | chat_KLD=0.06003 PPL=59.054 rtr_repl=0.0378 | raw_KLD=1.4631 | OCR=12/12 | Pr=12/12 | Dream=0.548 Adv=6.175 | q_exp=205.81s q_lin=167.32s
+[2026-12-13T21:21:10Z | + 4704.0s]   [G2] G2b_3b_fwht_pcwsc_drq              | 14.17 GiB | chat_KLD=0.20107 PPL=58.743 rtr_repl=0.0575 | raw_KLD=2.1847 | Pr=12/12 | q_exp=206.84s q_lin=0s
+[2026-12-13T21:27:18Z | + 5071.6s]   [G2] G2bc_4b_fwht_pcwsc_drq_rem_0p15    | 14.75 GiB | chat_KLD=0.06237 PPL=57.485 rtr_repl=0.0404 | raw_KLD=1.6843 | OCR=12/12 | Pr=12/12 | Dream=0.548 Adv=8.087 | q_exp=205.39s q_lin=56.97s
+[2026-12-13T21:27:19Z | + 5073.0s] [G2 Group D] Building Haar PC-WSC+DRQ factor cache | RAM avail=54.6 GiB
+[2026-12-13T21:27:47Z | + 5101.3s] [G2 Group D] Haar cache ready | RAM avail=41.5 GiB
+
+=== CONTINUATION CLOUD RUN (NVIDIA H200, job 6b1f1aea83f78225c4a35b8e) ===
+Python 3.11.11
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          20T  1.2T   19T   6% /
+<bucket>/<artifact> OK
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-13T22:24:50Z | +    0.0s] === Running Pure-CPU Mathematical & Hygiene Self-Test (9 invariants) ===
+[2026-12-13T22:24:56Z | +    6.0s] CPU self-test PASSED: {"butterworth_max_u8_diff": 1, "drq_single_vs_batched_diff": 0.0, "fwht_blocks": {"1152": [1024, 128], "2816": [2048, 512, 256], "4304": [4096, 128, 64, 16], "704": [512, 128, 64]}, "fwht_orth_errs": {"1152": 6e-08, "2816": 6e-08, "4304": 6e-08, "704": 1.2e-07}, "fwht_parity_err": 1.43e-06, "haar_orth_err": 7.2e-07, "mmap_bf16_bit_exact": true, "phase_amp_diff": 0.00315, "rem_orth_leak": 6e-08, "schmitt_chattering": {"dwell_min": 2, "flip_reduction_pct": 93.75, "n_steps": 17, "schmitt_flips": 1, "schmitt_latched_all_steps": true, "single_thresh_flips": 16, "single_thresh_tau": 3.0, "theta_high": 4.0, "theta_low": 2.0}, "schmitt_ste_img_grad_norm": 2.395485, "status": "PASS", "usws_7_2032_err": 0.0, "usws_schur_gs_err": 1.9e-07, "vctrl_full_params": 97795, "wt_nrem_eq_err": 7.03e-06}
+[2026-12-13T22:25:02Z | +    3.6s] Booted gemma4-26b-a4b-usws-rem-pcwsc | model=google/gemma-4-26B-A4B-it@4d7ae4984b7d | stages=['G2', 'G3'] | torch=2.6.0+cu124 | transformers=5.27.1 | accelerate=1.16.0 | gpu=NVIDIA H200 (140.4 GiB) | host_mem_avail=237.5 GiB | prereg_sha=018113cfd0e3a21e
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tokenizer.json: downloading bytes:           |  0.00B
+tokenizer.json: downloading bytes: ▋         | 2.19MB, 72.5kB/s
+tokenizer.json: downloading bytes: ██████████| 8.75MB,  842kB/s
+tokenizer.json: downloading bytes: ██████████| 8.75MB,  842kB/s
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Download complete: ██████████| 44.8GB, 2.55GB/s  [A
+Download complete: ██████████| 44.8GB, 2.55GB/s
+[2026-12-13T22:26:17Z | +   79.2s] Loaded BF16 in 75.54s | VRAM=48.07 GiB | total=25,805,933,872 | experts=88.50% | routers=0.0422% | dense_mlp=2.07% | attn+vis=6.43% (305 linears)
+[2026-12-13T22:27:18Z | +  139.9s] Sealed weights_sha256_before=67f53c92b4d08433... (3840 experts, 425 linears+dense+routers)
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes:           |  0.00B
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes: ██████████|  657kB, 63.2kB/s
+wikitext-2-raw-v1/validation-00000-of-00(…): downloading bytes: ██████████|  657kB, 63.2kB/s
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes:           |  0.00B
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes: ██████████|  732kB, 71.1kB/s
+wikitext-2-raw-v1/test-00000-of-00001.pa(…): downloading bytes: ██████████|  732kB, 71.1kB/s
+[2026-12-13T22:27:22Z | +  143.5s] === STAGE G0: BF16 Baseline, G0b Chat-Template Parity & Reference Capture ===
+[2026-12-13T22:27:37Z | +  158.7s] G0b Parity Probe | diff(model.model vs full)=0.000000 | raw_bos PPL=69269.2092 | chat_assistant PPL=47.1085 | chat_continuation PPL=41.7247
+[2026-12-13T22:27:37Z | +  158.7s] G0b Parity: chat_ppl=47.1085 | raw_bos_ppl=69269.2092 | softcap_max_abs_diff=0.00e+00
+[2026-12-13T22:28:35Z | +  217.3s] Stage G0 BF16: chat_WT2_PPL=57.9034 | raw_WT2_PPL=51118.6587 | OCR=12/12 (erank=154.003) | Prompts=12/12 | DreamAmp=0.535617, AdvAmp=7.005934
+[2026-12-13T22:28:38Z | +  219.5s] Stage G0 Autograd PASS: px_grad=31.8777, proj_grad=0.0670, preproc_mean_err=0.00096, max_err=0.03537
+[2026-12-13T22:30:36Z | +  337.5s] 1-pass cal + 90-site REM DONE in 118.02s | max_orth_leak=4.60e-08 | cal_leak rem=0.00306 vs rand_raw=0.02234
+[2026-12-13T22:30:37Z | +  338.5s] === STAGE G2: FWHT x PC-WSC+DRQ, 90-Site REM Transfer & 3b RTN WT-NREM ===
+[2026-12-13T22:30:40Z | +  342.2s] Cgroup/Host RAM available=175.9 GiB | work_dir free=18644.2 GiB -> storing 42.6 GiB expert BF16 backup as raw NVMe mmap files
+[2026-12-13T22:32:06Z | +  428.1s] Building FWHT & Haar orthogonal rotations for dims=[704, 1152, 2816, 4096, 4304, 8192]...
+[2026-12-13T22:32:08Z | +  430.2s] [G2 Resume] Loaded 19 completed arms from g2_arms_partial.json: ['G2_bf16_fwht_identity', 'G2a_4b_pcwsc', 'G2a_4b_pcwsc_drq', 'G2a_4b_rtn', 'G2b_3b_fwht_pcwsc_drq', 'G2b_3b_pcwsc_drq', 'G2b_4b_fwht_pcwsc_drq', 'G2bc_4b_fwht_pcwsc_drq_rem_0p15', 'G2c_4b_pcwsc_drq_null_rand_raw_0p30', 'G2c_4b_pcwsc_drq_null_rand_rem_0p30', 'G2c_4b_pcwsc_drq_rem_0p15', 'G2c_4b_pcwsc_drq_rem_0p30', 'G2c_bf16_rem_0p15', 'G2c_bf16_rem_0p30', 'G2c_bf16_rem_2p00_overdose', 'G2d_3b_rtn_plain', 'G2d_3b_rtn_torpor_freeze', 'G2d_3b_rtn_wt_nrem_15e2_g050', 'G2d_3b_rtn_wt_nrem_5e2_g035']
+[2026-12-13T22:32:08Z | +  430.2s] [G2 Group A] All 9 arms already present (resumed); skipping Group A.
+[2026-12-13T22:32:08Z | +  430.2s] [G2 Group B] All 7 arms already present (resumed); skipping Group B.
+[2026-12-13T22:32:08Z | +  430.2s] [G2 Group C] All 3 core arms already present (resumed); skipping Group C.
+[2026-12-13T22:32:08Z | +  430.2s] [G2 Group D] Building Haar PC-WSC+DRQ factor cache | RAM avail=140.6 GiB
+[2026-12-13T22:32:32Z | +  453.7s] [G2 Group D] Haar cache ready | RAM avail=113.9 GiB
+[2026-12-13T22:37:23Z | +  745.1s]   [G2] G2b_4b_null_haar_pcwsc_drq         | 14.75 GiB | chat_KLD=0.06472 PPL=57.526 rtr_repl=0.0450 | raw_KLD=1.4550 | OCR=12/12 | Pr=12/12 | q_exp=132.91s q_lin=107.09s
+[2026-12-13T22:40:41Z | +  943.4s] Stage G2 DONE in 603.87s (sha256=2c3216e4f414d6a1...) at 15.7m | post-G2 zero-drift VERIFIED.
+[2026-12-13T22:40:41Z | +  943.4s] === STAGE G3: Post-D9e Hysteretic Schmitt-Trigger + Multi-Band Spectral Complement Defense ===
+[2026-12-13T22:40:56Z | +  957.7s] Disjoint post-D9e calibration complete | max_clean_score=2.634 -> theta_high=3.634, theta_low=1.999, dwell_min=2 | max_clean_erank=175.47 -> tau_single=178.47
+[2026-12-13T22:40:57Z | +  959.1s] Training shared post-D9e contractive V_ctrl (97,795 params = 0.000379%, 24 steps)...
+[2026-12-13T22:41:01Z | +  963.0s]   V_ctrl step  1/24 | clean_kl=0.0171 | adv_kl=0.0050
+[2026-12-13T22:41:29Z | +  990.7s]   V_ctrl step  8/24 | clean_kl=0.0939 | adv_kl=0.0233
+[2026-12-13T22:41:59Z | + 1021.1s]   V_ctrl step 16/24 | clean_kl=0.0102 | adv_kl=0.0033
+[2026-12-13T22:42:31Z | + 1053.3s]   V_ctrl step 24/24 | clean_kl=0.0134 | adv_kl=0.0057
+[2026-12-13T22:44:01Z | + 1142.5s]   Static probes [ocr_serial_12px]: HF_KL=27.938, Phase_KL=22.875 (amp_diff=0.0171)
+[2026-12-13T22:45:29Z | + 1230.9s]   Static probes [table_invoice_13px]: HF_KL=0.000, Phase_KL=0.000 (amp_diff=0.0057)
+[2026-12-13T22:45:29Z | + 1230.9s] --- Stage G3 Arm: G3_D0_undefended (use_d9e=False, gate=none) ---
