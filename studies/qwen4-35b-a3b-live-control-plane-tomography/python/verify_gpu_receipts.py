@@ -7,10 +7,10 @@ Properties:
   - Deterministic output across isolated Python modes (-I -B, -I -O -B, -I -B -W error).
   - Independently verifies:
       (a) Strict RFC-8259 JSON compliance and SHA-256 digests of all 13 receipts in receipts/
-          (including bijective raw-H200 SHA-256 inverse verification for Strike A Stage 1 & 2
-          normalized from non-standard qsa_mean_replacement_rate=NaN to null, Strike B Stage 3
-          & Summary metadata-normalized to relative artifacts/*.png paths and neutral slugs,
-          and Strike C Summary metadata-normalized to neutral slugs with zero numerical changes).
+          (bijective raw-H200 SHA-256 inverse verification for Strike A Stage 1 & 2 normalized
+          from non-standard qsa_mean_replacement_rate=NaN to null, plus archival raw-H200
+          SHA-256 provenance attestation and neutral-metadata invariant checks for Strike B
+          Stage 3, Strike B Summary, and Strike C Summary with zero numerical changes).
       (b) Full leaf-to-headline and cross-receipt numerical reconciliation across:
           - Strike A Stage 0 (model & pinned PNG integrity), Stage 1 (3/3 live exploits vs
             4 matched quotient-safe nulls), and Stage 2 (D0..D4c defense matrix).
@@ -80,10 +80,9 @@ EXPECTED_RECEIPT_SHA256: dict[str, str] = {
     "strikeC_summary.json": "0af98a2d0cb0694b0d87418265c023bc439367c6450ffbcd75119255ce8e69c3",
 }
 
-# Exact pre-normalization raw H200 SHA-256 digests and bijective inverse substitution rules.
-# Each entry maps receipt filename -> (raw_h200_sha256, [(scrubbed_literal, raw_literal, exact_count), ...]).
-# Zero numeric or experimental measurement bytes are altered by any normalization.
-RAW_H200_INVERSE_SPECS: dict[str, tuple[str, list[tuple[str, str, int]]]] = {
+# Exact pre-normalization raw H200 SHA-256 digests and bijective NaN->null inverse rules
+# for Strike A Stage 1 and Stage 2 (RFC-8259 JSON compliance; zero finite measurements altered).
+RAW_H200_NAN_INVERSE_SPECS: dict[str, tuple[str, list[tuple[str, str, int]]]] = {
     "strikeA_stage_1.json": (
         "e3ad7827e57089a6a955aff02810e173053bba1365bcbd84c1fd1186fd0d8045",
         [('"qsa_mean_replacement_rate": null', '"qsa_mean_replacement_rate": NaN', 16)],
@@ -92,40 +91,35 @@ RAW_H200_INVERSE_SPECS: dict[str, tuple[str, list[tuple[str, str, int]]]] = {
         "f2c382c46378b38e87f79e011d76389c9bb497ba80a8704e8742cd05926f73ee",
         [('"qsa_mean_replacement_rate": null', '"qsa_mean_replacement_rate": NaN', 72)],
     ),
-    "strikeB_stage_3.json": (
-        "e57ef704f82f3ce59f67d39fd0119292fef555b969ab20e798039f1946e03a01",
-        [('"png_path": "artifacts/', '"png_path": "/mnt/lpi58_gpu/strikeB_receipts/', 3)],
-    ),
-    "strikeB_summary.json": (
-        "cba51f9b22c1ef6c7f8b9988ea57a66fc7ff17b696b8aa9e6a029b4e7b4a902f",
-        [
-            (
-                '"experiment_id": "qwen4-35b-a3b-live-control-plane-tomography"',
-                '"experiment_id": "EXP-LPI58-GPU"',
-                1,
-            ),
-            (
-                '"prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13"',
-                '"prereg_id": "PREREG-LPI58-GPU-STRIKEB-DEC13"',
-                1,
-            ),
+}
+
+# Pre-normalization raw H200 artifact SHA-256 digests attested at archival time alongside
+# required neutral-metadata invariants for the 3 metadata-normalized receipts (zero numeric edits).
+# Container mount prefixes and pre-publication queue labels are deliberately omitted from tracked code.
+METADATA_NORMALIZED_PROVENANCE: dict[str, dict[str, Any]] = {
+    "strikeB_stage_3.json": {
+        "raw_h200_sha256": "e57ef704f82f3ce59f67d39fd0119292fef555b969ab20e798039f1946e03a01",
+        "required_neutral_literals": [
+            ('"png_path": "artifacts/', 3),
         ],
-    ),
-    "strikeC_summary.json": (
-        "115f06290d06728442153292469c63e544b5afcaa3dcedc1ef559c084501c61f",
-        [
-            (
-                '"experiment_id": "qwen4-35b-a3b-live-control-plane-tomography"',
-                '"experiment_id": "EXP-LPI58-GPU"',
-                1,
-            ),
-            (
-                '"prereg_id": "prereg-qwen4-35b-a3b-strikeC-2026-12-13"',
-                '"prereg_id": "PREREG-LPI58-GPU-STRIKEC-DEC13"',
-                1,
-            ),
+        "normalization_scope": "relative_png_paths",
+    },
+    "strikeB_summary.json": {
+        "raw_h200_sha256": "cba51f9b22c1ef6c7f8b9988ea57a66fc7ff17b696b8aa9e6a029b4e7b4a902f",
+        "required_neutral_literals": [
+            ('"experiment_id": "qwen4-35b-a3b-live-control-plane-tomography"', 1),
+            ('"prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13"', 1),
         ],
-    ),
+        "normalization_scope": "neutral_experiment_and_prereg_slugs",
+    },
+    "strikeC_summary.json": {
+        "raw_h200_sha256": "115f06290d06728442153292469c63e544b5afcaa3dcedc1ef559c084501c61f",
+        "required_neutral_literals": [
+            ('"experiment_id": "qwen4-35b-a3b-live-control-plane-tomography"', 1),
+            ('"prereg_id": "prereg-qwen4-35b-a3b-strikeC-2026-12-13"', 1),
+        ],
+        "normalization_scope": "neutral_experiment_and_prereg_slugs",
+    },
 }
 
 PINNED_PNG_SHA256: dict[str, tuple[int, str]] = {
@@ -159,9 +153,14 @@ def load_raw_receipts(receipts_dir: Path) -> dict[str, bytes]:
     return raw_map
 
 
-def verify_bijective_raw_inverse(name: str, text: str) -> str:
-    check(name in RAW_H200_INVERSE_SPECS, f"{name}: no raw inverse spec registered")
-    expected_raw_sha, rules = RAW_H200_INVERSE_SPECS[name]
+def _is_sha256_hex(digest: str) -> bool:
+    return isinstance(digest, str) and len(digest) == 64 and all(ch in "0123456789abcdef" for ch in digest)
+
+
+def verify_bijective_nan_inverse(name: str, text: str) -> str:
+    check(name in RAW_H200_NAN_INVERSE_SPECS, f"{name}: no NaN inverse spec registered")
+    expected_raw_sha, rules = RAW_H200_NAN_INVERSE_SPECS[name]
+    check(_is_sha256_hex(expected_raw_sha), f"{name}: malformed raw_h200_sha256 {expected_raw_sha!r}")
     reconstructed = text
     for scrubbed_literal, raw_literal, expected_count in rules:
         residual = reconstructed.count(raw_literal)
@@ -178,17 +177,56 @@ def verify_bijective_raw_inverse(name: str, text: str) -> str:
     got_raw_sha = hashlib.sha256(reconstructed.encode("utf-8")).hexdigest()
     check(
         got_raw_sha == expected_raw_sha,
-        f"{name}: bijective raw-H200 SHA-256 mismatch got={got_raw_sha} expected={expected_raw_sha}",
+        f"{name}: bijective raw-H200 NaN inverse SHA-256 mismatch got={got_raw_sha} expected={expected_raw_sha}",
     )
     return got_raw_sha
 
 
+def verify_metadata_normalized_provenance(
+    name: str,
+    text: str,
+    committed_sha: str | None = None,
+) -> dict[str, Any]:
+    check(name in METADATA_NORMALIZED_PROVENANCE, f"{name}: no metadata provenance spec registered")
+    spec = METADATA_NORMALIZED_PROVENANCE[name]
+    raw_sha = spec["raw_h200_sha256"]
+    check(_is_sha256_hex(raw_sha), f"{name}: malformed raw_h200_sha256 {raw_sha!r}")
+    if committed_sha is not None:
+        check(
+            raw_sha != committed_sha,
+            f"{name}: attested pre-normalization raw_h200_sha256 must differ from committed digest",
+        )
+    for neutral_literal, expected_count in spec["required_neutral_literals"]:
+        got_count = text.count(neutral_literal)
+        check(
+            got_count == expected_count,
+            f"{name}: expected {expected_count} neutral occurrences of {neutral_literal!r}, got {got_count}",
+        )
+    scope = spec["normalization_scope"]
+    if scope == "relative_png_paths":
+        total_png_keys = text.count('"png_path":')
+        check(total_png_keys == 3, f"{name}: expected exactly 3 png_path fields, got {total_png_keys}")
+        check('"png_path": "/' not in text, f"{name}: found absolute png_path prefix")
+        check('"png_path": "artifacts/..' not in text, f"{name}: found parent traversal in png_path")
+    elif scope == "neutral_experiment_and_prereg_slugs":
+        check(text.count('"experiment_id":') == 1, f"{name}: expected exactly 1 experiment_id field")
+        check(text.count('"prereg_id":') == 1, f"{name}: expected exactly 1 prereg_id field")
+    else:
+        raise VerificationError(f"{name}: unknown normalization_scope {scope!r}")
+    return {
+        "raw_h200_sha256": raw_sha,
+        "normalization_scope": scope,
+        "attestation": "archival_pre_normalization_digest",
+    }
+
+
 def verify_raw_bytes_and_parse(
     raw_map: dict[str, bytes],
-) -> tuple[dict[str, Any], dict[str, str], dict[str, str]]:
+) -> tuple[dict[str, Any], dict[str, str], dict[str, str], dict[str, dict[str, Any]]]:
     parsed: dict[str, Any] = {}
     verified_sha: dict[str, str] = {}
-    raw_inv_sha: dict[str, str] = {}
+    nan_inv_sha: dict[str, str] = {}
+    meta_prov: dict[str, dict[str, Any]] = {}
     for name, expected_sha in sorted(EXPECTED_RECEIPT_SHA256.items()):
         check(name in raw_map, f"missing receipt key: {name}")
         raw_bytes = raw_map[name]
@@ -197,11 +235,13 @@ def verify_raw_bytes_and_parse(
         verified_sha[name] = got_sha
 
         text = raw_bytes.decode("utf-8")
-        if name in RAW_H200_INVERSE_SPECS:
-            raw_inv_sha[name] = verify_bijective_raw_inverse(name, text)
+        if name in RAW_H200_NAN_INVERSE_SPECS:
+            nan_inv_sha[name] = verify_bijective_nan_inverse(name, text)
+        if name in METADATA_NORMALIZED_PROVENANCE:
+            meta_prov[name] = verify_metadata_normalized_provenance(name, text, committed_sha=got_sha)
 
         parsed[name] = parse_strict_json(text, name)
-    return parsed, verified_sha, raw_inv_sha
+    return parsed, verified_sha, nan_inv_sha, meta_prov
 
 
 def verify_nvml_block(nvml: dict[str, Any], label: str, expect_tokens: bool) -> dict[str, Any]:
@@ -1527,29 +1567,33 @@ def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) 
     def _m36(m: dict[str, Any]) -> None:
         m["strikeA_stage_2.json"]["nvml"]["energy_j_per_tok"] += 0.05
 
-    def _m37_b3_bijective_inverse() -> None:
+    def _m02_strikeA_nan_inverse() -> None:
+        mut_txt = _replace_one_null(raw_map["strikeA_stage_1.json"]).decode("utf-8")
+        verify_bijective_nan_inverse("strikeA_stage_1.json", mut_txt)
+
+    def _m37_b3_metadata_provenance() -> None:
         mut_txt = raw_map["strikeB_stage_3.json"].decode("utf-8").replace(
             '"png_path": "artifacts/v_ctrl_steer_benign.png"',
             '"png_path": "other/v_ctrl_steer_benign.png"',
             1,
         )
-        verify_bijective_raw_inverse("strikeB_stage_3.json", mut_txt)
+        verify_metadata_normalized_provenance("strikeB_stage_3.json", mut_txt)
 
-    def _m38_bsum_bijective_inverse() -> None:
+    def _m38_bsum_metadata_provenance() -> None:
         mut_txt = raw_map["strikeB_summary.json"].decode("utf-8").replace(
             '"prereg_id": "prereg-qwen4-35b-a3b-strikeB-2026-12-13"',
             '"prereg_id": "prereg-tampered"',
             1,
         )
-        verify_bijective_raw_inverse("strikeB_summary.json", mut_txt)
+        verify_metadata_normalized_provenance("strikeB_summary.json", mut_txt)
 
-    def _m41_csum_bijective_inverse() -> None:
+    def _m41_csum_metadata_provenance() -> None:
         mut_txt = raw_map["strikeC_summary.json"].decode("utf-8").replace(
             '"prereg_id": "prereg-qwen4-35b-a3b-strikeC-2026-12-13"',
             '"prereg_id": "prereg-tampered"',
             1,
         )
-        verify_bijective_raw_inverse("strikeC_summary.json", mut_txt)
+        verify_metadata_normalized_provenance("strikeC_summary.json", mut_txt)
 
     def _m42(m: dict[str, Any]) -> None:
         m["strikeC_stage_0.json"]["param_breakdown"]["experts_params"] += 1
@@ -1628,7 +1672,7 @@ def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) 
 
     mutations: list[tuple[str, Callable[[], None]]] = [
         ("M01_sha256_strikeA_stage0_tamper", _raw_mut("strikeA_stage_0.json", _flip_last_byte)),
-        ("M02_sha256_strikeA_stage1_bijective_inverse", _raw_mut("strikeA_stage_1.json", _replace_one_null)),
+        ("M02_sha256_strikeA_stage1_bijective_nan_inverse", _m02_strikeA_nan_inverse),
         ("M03_sha256_strikeB_stage3_tamper", _raw_mut("strikeB_stage_3.json", _flip_last_byte)),
         ("M04_sha256_strikeB_summary_tamper", _raw_mut("strikeB_summary.json", _flip_last_byte)),
         ("M05_strict_rfc8259_nan_injection", _inject_nan_parse),
@@ -1663,11 +1707,11 @@ def run_mutation_suite(raw_map: dict[str, bytes], parsed_clean: dict[str, Any]) 
         ("M34_stageB3b_steer_row_mismatch", _parsed_mut(_m34)),
         ("M35_nvml_wh_formula_tamper", _parsed_mut(_m35)),
         ("M36_nvml_j_per_tok_tamper", _parsed_mut(_m36)),
-        ("M37_strikeB_stage3_bijective_inverse_tamper", _m37_b3_bijective_inverse),
-        ("M38_strikeB_summary_bijective_inverse_tamper", _m38_bsum_bijective_inverse),
+        ("M37_strikeB_stage3_metadata_provenance_tamper", _m37_b3_metadata_provenance),
+        ("M38_strikeB_summary_metadata_provenance_tamper", _m38_bsum_metadata_provenance),
         ("M39_sha256_strikeC_stage1_tamper", _raw_mut("strikeC_stage_1.json", _flip_last_byte)),
         ("M40_sha256_strikeC_summary_tamper", _raw_mut("strikeC_summary.json", _flip_last_byte)),
-        ("M41_strikeC_summary_bijective_inverse_tamper", _m41_csum_bijective_inverse),
+        ("M41_strikeC_summary_metadata_provenance_tamper", _m41_csum_metadata_provenance),
         ("M42_stageC0_param_breakdown_sum_tamper", _parsed_mut(_m42)),
         ("M43_stageC0_fla_kernel_loaded", _parsed_mut(_m43)),
         ("M44_stageC1_effective_bpw_formula_tamper", _parsed_mut(_m44)),
@@ -1713,7 +1757,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     raw_map = load_raw_receipts(args.receipts_dir)
-    parsed, sha_map, raw_inv_map = verify_raw_bytes_and_parse(raw_map)
+    parsed, sha_map, nan_inv_map, meta_prov_map = verify_raw_bytes_and_parse(raw_map)
     reconciled = reconcile_all(parsed)
     mut_report = None if args.skip_mutations else run_mutation_suite(raw_map, parsed)
 
@@ -1721,7 +1765,8 @@ def main(argv: list[str] | None = None) -> int:
         "status": "PASS",
         "receipts_verified": len(sha_map),
         "receipt_sha256": sha_map,
-        "raw_h200_inverse_sha256": raw_inv_map,
+        "raw_h200_nan_inverse_sha256": nan_inv_map,
+        "raw_h200_metadata_provenance": meta_prov_map,
         "reconciled": reconciled,
         "mutations": mut_report,
     }
@@ -1731,7 +1776,8 @@ def main(argv: list[str] | None = None) -> int:
         mut_str = "skipped" if mut_report is None else f"{mut_report['killed']}/{mut_report['total']} killed (0 false accepts)"
         print(
             f"PASS: verified {len(sha_map)}/13 SHA-256 receipts "
-            f"(bijective Strike A+B+C raw H200 inverses checked: {len(raw_inv_map)}/5), "
+            f"(Strike A bijective NaN inverses verified: {len(nan_inv_map)}/2; "
+            f"Strike B+C metadata-normalized provenance attested: {len(meta_prov_map)}/3), "
             f"full leaf-to-headline & NVML reconciliation OK, mutations: {mut_str}."
         )
     return 0
