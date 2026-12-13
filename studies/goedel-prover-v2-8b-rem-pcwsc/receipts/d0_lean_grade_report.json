@@ -1,0 +1,167 @@
+{
+  "axiom_mode": "pure_init",
+  "candidates_file": "d0_candidates.jsonl",
+  "candidates_sha256": "e6f549d421447805a7c996ebfe90a56794e9c15ebfcdafc70b6dc882b3328f3a",
+  "exported_failures_count": 117,
+  "exported_failures_sha256": "7a68708b617f154cf47ac0feb4123e76f3ab2441e49fffecd4bd8a033afb2cc1",
+  "graded_utc": "2026-12-13T18:41:20Z",
+  "grading_wall_secs": 75.15,
+  "group_key": "mode",
+  "lean_version": "4.36.0",
+  "prefix_cache_stats": {
+    "axiom_mode": "pure_init",
+    "build_wall_s": 9.226,
+    "compiled_chained": 30,
+    "compiled_ok": 32,
+    "compiled_standalone": 2,
+    "deadline_stopped": false,
+    "eligible_prefixes": 32,
+    "failed_compile": 0,
+    "sealed_readonly": true,
+    "skipped_ineligible": 0,
+    "unique_prefixes_total": 32
+  },
+  "receipt_sha256": "aaeb27cb7dbfe9c89bd6663013df6b3c5eb88c447a9b3b156bc7b846d597bb1c",
+  "schema": "goedel_v2_8b_lean_grade_report.v1",
+  "split_name": "val",
+  "summary_by_group": {
+    "mode_direct": {
+      "attempt_pass_rate": 0.28125,
+      "by_module": {
+        "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+          "pass1": 8,
+          "passk": 11,
+          "total": 16
+        },
+        "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+          "pass1": 2,
+          "passk": 2,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 92,
+      "compiler_rejected_rate": 0.71875,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 6,
+        "ERR_EMPTY_PROOF": 1,
+        "ERR_LEAN_RESOURCE_LIMIT": 2,
+        "ERR_LEAN_TYPECHECK": 46,
+        "ERR_STATEMENT_TAMPERED": 37,
+        "OK": 36
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 47,
+      "mathlib_hallucination_rejected_rate": 0.367188,
+      "mean_gen_tokens": 286.09,
+      "n_attempts": 128,
+      "n_theorems": 32,
+      "pass1_record_ids": [
+        "23f2eda9798bd4c2",
+        "66cd5adde99c5407",
+        "91aeda3a6bc62081",
+        "9e7571ff134f5581",
+        "9f92186c1b10d3ac",
+        "9fe802eb24758e7d",
+        "bba13b2e6667c461",
+        "c1067f5202108366",
+        "c6facc7dab359d8b",
+        "e1f33784a0ba5620"
+      ],
+      "pass_at_1_count": 10,
+      "pass_at_1_rate": 0.3125,
+      "pass_at_k_count": 13,
+      "pass_at_k_rate": 0.40625,
+      "solved_record_ids": [
+        "0216054699265842",
+        "23f2eda9798bd4c2",
+        "66cd5adde99c5407",
+        "8295299da43b4b27",
+        "91aeda3a6bc62081",
+        "9e7571ff134f5581",
+        "9f92186c1b10d3ac",
+        "9fe802eb24758e7d",
+        "bba13b2e6667c461",
+        "c1067f5202108366",
+        "c6facc7dab359d8b",
+        "d146b331cfa4983f",
+        "e1f33784a0ba5620"
+      ],
+      "sorry_or_axiom_rejected_count": 0,
+      "tactic_loop_all_count": 3,
+      "tactic_loop_rejected_count": 3,
+      "tactic_loop_rejected_rate": 0.023438,
+      "truncated_rejected_count": 46,
+      "truncated_rejected_rate": 0.359375,
+      "verified_attempts": 36
+    },
+    "mode_think": {
+      "attempt_pass_rate": 0.21875,
+      "by_module": {
+        "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+          "pass1": 5,
+          "passk": 5,
+          "total": 16
+        },
+        "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+          "pass1": 2,
+          "passk": 2,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 25,
+      "compiler_rejected_rate": 0.78125,
+      "error_code_counts": {
+        "ERR_BANNED_SORRY": 3,
+        "ERR_LEAN_SYNTAX": 3,
+        "ERR_LEAN_TYPECHECK": 5,
+        "ERR_STATEMENT_TAMPERED": 14,
+        "OK": 7
+      },
+      "k_per_theorem": 1.0,
+      "mathlib_hallucination_rejected_count": 4,
+      "mathlib_hallucination_rejected_rate": 0.125,
+      "mean_gen_tokens": 1123.09,
+      "n_attempts": 32,
+      "n_theorems": 32,
+      "pass1_record_ids": [
+        "11b49c90d036f206",
+        "66cd5adde99c5407",
+        "9f92186c1b10d3ac",
+        "b507beac6e1ba9fe",
+        "c1067f5202108366",
+        "c6facc7dab359d8b",
+        "e1f33784a0ba5620"
+      ],
+      "pass_at_1_count": 7,
+      "pass_at_1_rate": 0.21875,
+      "pass_at_k_count": 7,
+      "pass_at_k_rate": 0.21875,
+      "solved_record_ids": [
+        "11b49c90d036f206",
+        "66cd5adde99c5407",
+        "9f92186c1b10d3ac",
+        "b507beac6e1ba9fe",
+        "c1067f5202108366",
+        "c6facc7dab359d8b",
+        "e1f33784a0ba5620"
+      ],
+      "sorry_or_axiom_rejected_count": 5,
+      "tactic_loop_all_count": 11,
+      "tactic_loop_rejected_count": 11,
+      "tactic_loop_rejected_rate": 0.34375,
+      "truncated_rejected_count": 22,
+      "truncated_rejected_rate": 0.6875,
+      "verified_attempts": 7
+    }
+  },
+  "total_axiom_violations": 0,
+  "total_candidates_graded": 160,
+  "total_verified_attempts": 43,
+  "union_pass_rate": 0.46875,
+  "union_theorems_solved": 15,
+  "union_theorems_total": 32,
+  "unique_candidates_verified": 155,
+  "use_leanchecker_fresh": true,
+  "verified_proofs_count": 43,
+  "verified_proofs_sha256": "c2cf9ba9bc35e95d82db6c0b119ce9247e982001d143e23655316102cb4a9d3b"
+}
