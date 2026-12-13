@@ -1,0 +1,28 @@
+{
+  "collection_added": true,
+  "collection_slug": "ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768",
+  "commit_sha": "6b07447a844f7125a6f3acfce74d6caea8e29dcb",
+  "config_present": true,
+  "private": false,
+  "readme_sha256": "961298f775b8ada4c1c78a169b35ab06b810560e6329f7ceaa1a64d2555b6d1d",
+  "repo_id": "ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit",
+  "sha256sums_entries_verified": 30,
+  "sha256sums_live_hub_verified": true,
+  "sha256sums_sha256": "6132e666a429b52a6ebb11c0d0cec00312a26edac98fc45dd7be2f05c56f5a7e",
+  "timestamp_utc": "2026-12-13T23:01:50Z",
+  "total_repo_bytes_with_readme": 46393524914,
+  "url": "https://huggingface.co/ahrazzle/SiliQwen-4-35B-A3B-v3-OnlineFWHT-4bit",
+  "verified_shard_sha256": {
+    "model-00001-of-00011.safetensors": "52d099868f3d0040f841d24c910810cc7de64ada6f1dfb4ea31d41b56e0a1b50",
+    "model-00002-of-00011.safetensors": "92c3236f856fb2e2f9239e99ee4a28e1cba42e2afada54b028fbe447d6e59abd",
+    "model-00003-of-00011.safetensors": "7bcdaeb31e5120ecab3835b70ced1b52b4a0e1e0b85cd1d15b05cdf06866579d",
+    "model-00004-of-00011.safetensors": "2da87ffeccad85866a3fc63a7d2ddd2807e88f952e2904d16c74d1bc6a834cdf",
+    "model-00005-of-00011.safetensors": "c8991c2c0bc6668d62b8e3f5dcd1fc918af8cab15429e36f4924edfa063ee424",
+    "model-00006-of-00011.safetensors": "5fe830f67e84000fed765e6376937895dea0deb319abc937ed0a0a81ddd8b542",
+    "model-00007-of-00011.safetensors": "39d1cb5fa783935aa1fc274213120ab6cda20e45a71e51cdcea208317c1da940",
+    "model-00008-of-00011.safetensors": "428b793de94198a2848d8ac4d18402023f6eaf7d0afe6ddd2752f284c3ad3cbe",
+    "model-00009-of-00011.safetensors": "840a3ebbe764c5fe1ddffa62e312986ea3525984ce6ee287a47201f8c84dcab3",
+    "model-00010-of-00011.safetensors": "6e3bb334a5413f0e0e637ce29042f036acbd3513d819079dc88519d50e9dcc19",
+    "model-00011-of-00011.safetensors": "c3e173682c47a040bd01f92dd93965a728d1d1c701fc615fd16d9d35e6ff7cff"
+  }
+}

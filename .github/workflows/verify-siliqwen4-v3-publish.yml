@@ -1,0 +1,34 @@
+name: Verify SiliQwen-4 v3 Online-FWHT Publish Receipts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/siliqwen4-v3-online-fwht-publish/**"
+      - ".github/workflows/verify-siliqwen4-v3-publish.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "studies/siliqwen4-v3-online-fwht-publish/**"
+      - ".github/workflows/verify-siliqwen4-v3-publish.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-siliqwen4-v3-receipts:
+    name: 3-Mode Isolated Receipt Verification & Mutant Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 3-mode isolated verifier, mutants, and SHA256SUMS
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          bash studies/siliqwen4-v3-online-fwht-publish/check.sh
