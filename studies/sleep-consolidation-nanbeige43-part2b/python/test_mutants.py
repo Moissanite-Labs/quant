@@ -12,8 +12,10 @@ from __future__ import annotations
 import ast
 import copy
 import json
+import os
 import pathlib
 import shutil
+import stat
 import sys
 import tempfile
 from typing import Any, Callable
@@ -64,6 +66,16 @@ def copy_study_tree(src: pathlib.Path, dst: pathlib.Path) -> None:
         return {n for n in names if n == "__pycache__" or n.endswith(".pyc")}
 
     shutil.copytree(src, dst, ignore=_ignore)
+    for root, dirs, files in os.walk(dst):
+        root_path = pathlib.Path(root)
+        root_path.chmod(root_path.stat().st_mode | stat.S_IWUSR)
+        for name in dirs:
+            p = root_path / name
+            p.chmod(p.stat().st_mode | stat.S_IWUSR)
+        for name in files:
+            p = root_path / name
+            if not p.is_symlink():
+                p.chmod(p.stat().st_mode | stat.S_IWUSR)
 
 
 def build_tamper_fixtures(study_dir: pathlib.Path, tmp_root: pathlib.Path) -> list[tuple[str, pathlib.Path]]:

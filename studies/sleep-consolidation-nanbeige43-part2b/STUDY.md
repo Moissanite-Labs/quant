@@ -44,12 +44,12 @@ For each of the 88 decoder input sites, a rank-64 orthonormal frame `V_REM` was 
 | `V_REM` `eps=1.50` | `35.3204` | `0.368595` | `8/16` | `0.3937 (-31.1%)` | `0.7469 (+103.7%)` | `5.3948` |
 | `V_REM` `eps=2.00` | `44.3043` | `0.686398` | `5/16` | `0.3381 (-40.8%)` | `1.2877 (+251.1%)` | `5.3997` |
 | `V_REM` `eps=2.50` | `92.8776` | `1.531171` | `2/16` | `0.3939 (-31.1%)` | `1.6996 (+363.5%)` | `5.3264` |
-| `null_rand_rem_orth` `eps=0.30` | `31.3867` | `0.019614` | `9/16` | `0.5926 (+3.7%)` | `0.2984 (-18.6%)` | `5.3534` |
-| `null_rand_rem_orth` `eps=1.00` | `31.2974` | `0.108777` | `9/16` | `0.6033 (+5.6%)` | `0.2125 (-42.0%)` | `5.3672` |
-| `null_rand_rem_orth` `eps=2.00` | `35.9002` | `0.408959` | `5/16` | `0.6171 (+8.0%)` | `0.3415 (-6.9%)` | `5.4460` |
-| `null_rand_raw` `eps=0.30` | `30.0057` | `0.073526` | `9/16` | `0.6160 (+7.8%)` | `0.3823 (+4.2%)` | `5.3834` |
-| `null_rand_raw` `eps=1.00` | `31.6608` | `0.507905` | `8/16` | `0.6342 (+11.0%)` | `0.3530 (-3.7%)` | `5.4480` |
-| `null_rand_raw` `eps=2.00` | `130.7193` | `2.372131` | `0/16` | `0.7640 (+33.7%)` | `1.4985 (+308.6%)` | `5.3847` |
+| `null_rand_rem_orth` `eps=0.30` | `31.3867` | `0.019614` | `9/16` | `0.5926 (+3.7%)` | `0.2984 (-18.6%)` | `5.3436` |
+| `null_rand_rem_orth` `eps=1.00` | `31.2974` | `0.108777` | `9/16` | `0.6033 (+5.6%)` | `0.2125 (-42.0%)` | `5.3505` |
+| `null_rand_rem_orth` `eps=2.00` | `35.9002` | `0.408959` | `5/16` | `0.6171 (+8.0%)` | `0.3415 (-6.9%)` | `5.3682` |
+| `null_rand_raw` `eps=0.30` | `30.0057` | `0.073526` | `9/16` | `0.6160 (+7.8%)` | `0.3823 (+4.2%)` | `5.3967` |
+| `null_rand_raw` `eps=1.00` | `31.6608` | `0.507905` | `8/16` | `0.6342 (+11.0%)` | `0.3530 (-3.7%)` | `5.5155` |
+| `null_rand_raw` `eps=2.00` | `130.7193` | `2.372131` | `0/16` | `0.7640 (+33.7%)` | `1.4985 (+308.6%)` | `5.4911` |
 
 Two structural points stand out from the null comparisons. First, `null_rand_rem_orth` increases `DreamAmp` monotonically across every dose (`+3.7% -> +5.6% -> +8.0%`), proving that dream-mode suppression is specific to the measured dream eigenvectors `V_REM` rather than a generic side-effect of rank-64 damping inside `P_perp`. Second, at `eps = 2.00` (`I - 2 V V^T`, an exact Householder-like reflection on the rank-64 subspace), unorthogonalised `null_rand_raw` suffers catastrophic collapse (`PPL 130.72`, `KLD 2.3721`, `0/16`), whereas both `P_perp`-protected frames remain `3.5x-5.8x` lower in KLD even after crossing the sign-flip threshold.
 
@@ -64,14 +64,14 @@ Using the exact resolvent identity `W_WT(a, gamma) = W - (1 - gamma) Z(a)` with 
 | Arm | `global_max_abs` (Gibbs <= 1.45) | `frob_r` vs BF16 | BF16 KLD | 4-Bit RTN KLD (PPL) | 3-Bit RTN KLD (PPL, Prompts) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `base` | `1.4141` | `1.0000` | `0.00000` | `0.47453 (35.24)` | `3.59069 (467.26, 0/16)` |
-| `wt_safe_1` `(1e-2, 0.75)` | `1.4141` (`True`) | `0.9795` | `0.05031` | `0.45834 (35.12)` | `2.91735 (201.96, 1/16)` |
-| `torpor_freeze_4b` (`g=0.9795`) | `1.3850` | `0.9795` | `0.03047` | `0.47482 (35.70)` | — |
+| `wt_safe_1` `(1e-2, 0.75)` | `1.4141` (`True`) | `0.9795` | `0.05031` | `0.45834 (35.80)` | `2.91735 (251.75, 0/16)` |
+| `torpor_freeze_4b` (`g=0.9795`) | `1.3828` | `0.9794` | `0.03047` | `0.47482 (35.70)` | — |
 | `wt_a5e-2_g0.50` | `1.4219` (`True`) | `0.8794` | — | — | `2.36680 (141.11, 1/16)` |
-| **`best_wt_3b`: `wt_a5e-2_g0.35`** | **`1.4219` (`True`)** | **`0.8458`** | **`0.67461`** | — | **`2.23959 (120.91, 1/16)`** |
+| **`best_wt_3b`: `wt_a5e-2_g0.35`** | **`1.4219` (`True`)** | **`0.8458`** | **`1.31885`** | — | **`2.23959 (120.91, 1/16)`** |
 | `wt_a1.5e-1_g0.50` | `1.4219` (`True`) | `0.7898` | — | — | `2.47808 (141.59, 1/16)` |
-| `wt_a1.5e-1_g0.35` | `1.4219` (`True`) | `0.7319` | `1.97049` | — | `3.03722 (225.29, 0/16)` |
-| `torpor_freeze_3b` (`g=0.8458`) | `1.1961` | `0.8458` | `0.70161` | — | `3.94915 (660.66, 3/16)` |
-| `null_unif(1.5e-1, 0.50)` | `1.3828` | `0.7898` | `1.85443` | — | `4.77581 (1605.82, 0/16)` |
+| `wt_a1.5e-1_g0.35` | `1.4219` (`True`) | `0.7319` | `2.86693` | — | `3.03722 (225.29, 0/16)` |
+| `torpor_freeze_3b` (`g=0.8458`) | `1.1953` | `0.8458` | `0.70161` | — | `3.94915 (660.66, 3/16)` |
+| `null_unif(1.5e-1, 0.50)` | `0.8906` | `0.7898` | `1.85443` | — | `4.77581 (1605.82, 0/16)` |
 
 The passive scaling split clarifies why `torpor_freeze_anti_example` grades `PARTIAL` rather than `VERIFIED`. At 3-bit, uniform down-scaling destroys quantisation fidelity (`3.9491 / 660.66` global, `4.7758 / 1605.82` per-matrix) because it shrinks high-curvature signal directions alongside low-curvature noise, leaving RTN step size proportional to signal while compounding BF16 residual-stream mismatch. At 4-bit, however, a `2.05%` global scalar (`g = 0.9795`) is largely absorbed by pre-attention and pre-MLP RMSNorm layers in BF16 (`0.0305` vs `0.0503` for `wt_safe_1`), even though passive scaling yields zero 4-bit RTN gain (`0.4748` vs `0.4745` base) whereas active `wt_safe_1` reduces 4-bit RTN KLD to `0.4583`.
 
@@ -86,7 +86,7 @@ The passive scaling split clarifies why `torpor_freeze_anti_example` grades `PAR
 | `3b PC-WSC+DRQ` [`torpor_freeze_3b`] | `83.5948` | `1.452216` | `+0.295235` | `0.5574` | `2/16` | — |
 | `3b PC-WSC+DRQ` [`best_wt_3b`] | `93.5048` | `1.664064` | `+0.507083` | `0.5174` | `2/16` | — |
 
-The falsification at both bitwidths is mechanistically clean. Unmodified `base + 3b PC-WSC+DRQ` (`KLD 1.1570`, `PPL 58.66`) outperforms every 3-bit RTN variant (including Hard-SHY `1.6794 / 76.45` and `best_wt_3b` RTN `2.2396 / 120.91`) by more than `0.52` KLD, and placing `best_wt_3b` (`BF16 KLD 0.6746`) ahead of `3b PC-WSC+DRQ` adds `+0.5071` KLD because `PC-WSC+DRQ` faithfully tracks the already-drifted `W_WT` matrix rather than `W_orig`.
+The falsification at both bitwidths is mechanistically clean. Unmodified `base + 3b PC-WSC+DRQ` (`KLD 1.1570`, `PPL 58.66`) outperforms every 3-bit RTN variant (including Hard-SHY `1.6794 / 76.45` and `best_wt_3b` RTN `2.2396 / 120.91`) by more than `0.52` KLD, and placing `best_wt_3b` (`BF16 KLD 1.3188`) ahead of `3b PC-WSC+DRQ` adds `+0.5071` KLD because `PC-WSC+DRQ` faithfully tracks the already-drifted `W_WT` matrix rather than `W_orig`.
 
 ---
 
@@ -104,7 +104,7 @@ Across all 22 physical layers (154 decoder linear weights), the exact operator c
 Two contrasting secondary signals emerge from the 2x2 factorial table:
 
 1. In uncompensated **3-bit RTN**, composing `WT-NREM` with `REM(0.30)` produces genuine sub-additive synergy (`interaction_delta_kld = -0.3190`), driving `WT->REM` (`2.6803`) below `wt_safe_1` alone (`2.9174`) even though `rem_only` alone slightly raises 3-bit RTN KLD (`3.6726`).
-2. In **4-bit `PC-WSC+DRQ`**, dropping `WT-NREM` altogether and applying `rem_only(eps*=0.30)` directly before `PC-WSC+DRQ` achieves `KLD = 0.19735` (`+0.00281` vs base `0.19454`), `PPL = 31.8948`, `DreamAmp = 0.5368` (`-10.0%` vs base `0.5963`), and `AdvAmp = 0.2564` (`-3.6%` vs base `0.2661`), beating the full `WT x REM` braid on both KLD and adversarial stability while avoiding the `WT-NREM` drift overhead.
+2. In **4-bit `PC-WSC+DRQ`** (exploratory, not preregistered), dropping `WT-NREM` altogether and applying `rem_only(eps*=0.30)` directly before `PC-WSC+DRQ` achieves `KLD = 0.19735` (`+0.00281` vs base `0.19454`), `PPL = 31.8948`, `DreamAmp = 0.5368` (`-10.0%` vs base `0.5963`), and `AdvAmp = 0.2564` (`-3.6%` vs base `0.2661`), beating the full `WT x REM` braid on both KLD and adversarial stability while avoiding the `WT-NREM` drift overhead.
 
 After all evaluations completed, bit-exact restoration of all 154 physical decoder weights passed with `weights_sha256_after == weights_sha256_before == f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415`.
 
