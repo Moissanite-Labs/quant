@@ -1,0 +1,193 @@
+{
+  "created_utc": "2026-12-13T14:05:10Z",
+  "datasets_and_splits": {
+    "adversarial_perturbation_eval": "4 held-out WT2 validation chunks (4 x 256 tokens) with 5% RMS Gaussian embedding perturbation (seed 9043)",
+    "calibration_split": {
+      "dataset": "Salesforce/wikitext",
+      "expected_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+      "file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens)"
+    },
+    "d3_cross_loop_chunks": "First 8 held-out WT2 validation chunks (8 x 512 = 4,096 tokens, strictly bs=1), tracking per-layer Loop-1 vs Loop-2 hidden-state error and holonomy across all 22 physical layers",
+    "evaluation_split": {
+      "dataset": "Salesforce/wikitext",
+      "expected_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+      "file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens, strictly disjoint from calibration)"
+    },
+    "exact_check_prompts": "16 deterministic exact-answer prompts (4 arithmetic/algebra, 4 logic/number, 4 factual/science, 4 code/algorithm; greedy decode, max_new_tokens=32; batched left-padding enabled ONLY if exact 16/16 item-by-item parity vs bs=1 passes in Stage P0)",
+    "synthetic_dream_calibration": "16 disjoint sequences x 256 tokens (8 random high-entropy vocab tokens + 8 RMS-matched Gaussian embeddings; seeds 3043/3044)",
+    "synthetic_dream_evaluation": "8 held-out sequences x 256 tokens (4 random tokens + 4 RMS-matched Gaussian embeddings; seeds 7043/7044, strictly disjoint from dream calibration)"
+  },
+  "environment_and_compute_budget": {
+    "artifact_hygiene": {
+      "local_weights_downloaded": 0,
+      "neutral_json_guard": "Fail-closed byte guard rejecting host paths and non-public tracking labels before atomic fsync+rename",
+      "public_hf_model_uploads": 0
+    },
+    "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "estimated_cost_usd": "0.20-0.27",
+    "flavor": "l4x1",
+    "hard_budget_cap_usd": 0.3733,
+    "hourly_rate_usd": 0.8,
+    "max_possible_cost_usd": 0.3733,
+    "platform": "Hugging Face Jobs",
+    "script_sha256": "6b9b63002237c1e6908f1fe8ab20a03b8bd48a7a188df16b80c36ac383dd4301",
+    "script_verification": {
+      "bare_asserts": 0,
+      "python_3x_I_parity": "EXACT_MATCH (-I -B, -I -O -B, -I -B -W error)"
+    },
+    "seed": 42,
+    "telemetry": "10 Hz NVML nvmlDeviceGetPowerUsage (trapezoidal wall-time integration; board-level GPU power only, excludes host CPU/DRAM/NIC/storage/PUE)",
+    "timeout_mins": 28,
+    "transformers_version": "4.51.1"
+  },
+  "locked_preregistration_sha256": "b9526051e642da7a6b5d3e0baefd8cc5f6c68ea033b985aef1d14990e42107f2",
+  "matched_null_controls": {
+    "P1_null_rand_spd": "Exact isospectral random-SPD-resolvent null W * (I - (1-gamma)*a*(Q H Q^T + a*I)^{-1}) with seeded Haar-block orthogonal Q in O(d), matched to wt_safe_1 (and wt_aggr in BF16/RTN)",
+    "P1_null_unif_frob": "Exact per-matrix Frobenius-norm-matched uniform scaling W_unif = rho_key * W matched to wt_safe_1 (and wt_aggr in BF16/RTN)",
+    "P2_null_rand_REM": "Haar-random k=64 orthonormal frame strictly inside P_perp (orth_leak < 1e-4), evaluated at eps in {0.30, 1.00, 2.00} U {best_rem_eps}",
+    "P2_null_rand_raw": "Unconstrained Haar-random k=64 orthonormal frame in R^d, evaluated at eps in {0.30, 1.00, 2.00} U {best_rem_eps}",
+    "P3_null_braid": "W_WT(wt_safe_1) composed with matched V_rand_REM (k=64, eps=best_rem_eps) on BF16, 3-bit PC-WSC+DRQ, and 4-bit PC-WSC+DRQ"
+  },
+  "mathematical_operators": {
+    "dual_loop_joint_hessian": "H_l^joint = 0.5 * (H_l^(1) + H_l^(2)) in fp32 over 88 decoder input sites (22 layers x {qkv, o, gateup, down}), ZERO full d x d eigh calls",
+    "quantizers": {
+      "drq": {
+        "alpha": 0.3,
+        "beta": 0.1,
+        "max_cal_inc": 0.03,
+        "rounds": 3
+      },
+      "effective_bpw": {
+        "3bit": 3.125,
+        "4bit": 4.125
+      },
+      "group_size": 128,
+      "pcwsc_a_rel": 0.15,
+      "storage": "Lossless 4-bit 2-nibble packing spilled per-layer to local NVMe (verified 0.0 bit-exact error)"
+    },
+    "stage_p0_fast_rem_subspace": {
+      "protected_method": "Fast randomized subspace iteration (n_iter=2, oversample=0, zero eigh) capturing ~93-96% of tr(H_joint)",
+      "protected_subspace_ranks": {
+        "down": 4096,
+        "gateup": 1792,
+        "o": 2048,
+        "qkv": 1024
+      },
+      "rem_method": "Fast randomized subspace iteration (n_iter=6, oversample=48) strictly inside P_perp = I - U_T U_T^T with two-pass re-orthogonalization and QR, isolating top-64 V_REM (plus matched V_rand_REM strictly in P_perp and unconstrained V_rand_raw)"
+    },
+    "stage_p1_wt_nrem_smooth_operator": {
+      "am_gm_exact_cap": "Normalized H-distortion tr(dW H dW^T) / ||W||_F^2 <= (1 - gamma)^2 * a / 4 verified per-matrix across all 154 decoder linears",
+      "deterministic_selection_rules": {
+        "wt_aggr": "Distinct aggressive config: primary target a_rel=1.5e-1, gamma=0.50 if KLD <= 1.0 and not already chosen, else lowest Frobenius ratio among remaining configs with KLD <= 1.0 (fallback all remaining)",
+        "wt_safe_1": "Among BF16-safe configs (WT2_KLD <= 0.05) preserving prompts >= 9/16 (else any WT2_KLD <= 0.05, else min KLD overall), select lowest Frobenius ratio (tie-break: lowest WT2_KLD)",
+        "wt_safe_2": "Distinct second BF16-safe config (preferring distinct a_rel) with lowest Frobenius ratio (tie-break: highest prompts, lowest KLD; fallback next-lowest KLD overall)"
+      },
+      "formula": "W_WT(a, gamma) = W * (I - (1 - gamma) * a * (H + a*I)^{-1}) via exact fp32 Cholesky solve (fp64 fallback if needed; zero eigh), with a = a_rel * tr(H)/d",
+      "p1a_grid": {
+        "a_rel": [
+          0.0001,
+          0.001,
+          0.01,
+          0.05,
+          0.15
+        ],
+        "gamma": [
+          0.5,
+          0.75
+        ]
+      }
+    },
+    "stage_p2_rem_overdose_operator": {
+      "deterministic_best_therapeutic_selection": "Over eps in (0, 1.0] at k=64, among configs with WT2_KLD <= 0.05 and prompts >= 9/16 (fallback KLD <= 0.05, else min KLD), maximize max(dream_amp_rel_drop, adv_amp_rel_drop) (tie-break: dream_amp_rel_drop, lowest WT2_KLD)",
+      "formula": "W_REM(eps, k) = W * (I - eps * V_REM,k V_REM,k^T)",
+      "k16_sanity_ladder": [
+        0.3,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "k64_dose_ladder": [
+        0.05,
+        0.15,
+        0.3,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0,
+        2.5
+      ]
+    },
+    "stage_p3_braid_operator": {
+      "commutator_diagnostic": "Measure max|W_WT_then_REM - W_REM_then_WT| on L0 and L11",
+      "formula": "W_braid = W_WT(wt_safe_1) * (I - eps* * V_REM,64 V_REM,64^T) evaluated on BF16, 3-bit PC-WSC+DRQ, and 4-bit PC-WSC+DRQ alongside standalone base, wt_only, rem_only, and matched braid_wt_nullrand"
+    }
+  },
+  "model": {
+    "architecture": "22 physical decoder layers x 2 recurrent loops (44 effective layers, 154 decoder linear projections across 88 input-covariance sites)",
+    "attn_implementation": "sdpa",
+    "dtype": "bfloat16",
+    "license": "apache-2.0",
+    "model_id": "Nanbeige/Nanbeige4.3-3B",
+    "trust_remote_code": true,
+    "verified_initial_weights_sha256": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415"
+  },
+  "per_stage_receipt_files": [
+    "stage_p0_baseline.json",
+    "stage_p1_wt_nrem.json",
+    "stage_p2_rem_overdose.json",
+    "stage_p3_braid_and_nvml.json"
+  ],
+  "prereg_id": "sleep-consolidation-nanbeige43-part2-2026-12-13",
+  "preregistered_kill_gates_and_verdict_rules": {
+    "P0_parity_gate": {
+      "criteria": [
+        "weights_sha256_before == f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+        "calib_tokens_sha256 == c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+        "eval_tokens_sha256 == d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+        "|BF16_WT2_PPL - 31.7334| < 0.02",
+        "BF16_prompts == 9/16",
+        "|BF16_holonomy - 5.341537| < 0.005",
+        "|BF16_DreamAmp - 0.571383| < 0.005",
+        "|BF16_AdvAmp - 0.366706| < 0.005",
+        "L0 qkv cosine_sim within 1e-3 of 0.014497 and gen_cond within 1e-3 rel of 3987.686279",
+        "max|U_T^T V_REM| < 1e-4, max|U_T^T V_rand_REM| < 1e-4, max|V_REM^T V_REM - I| < 1e-4, and min_k_eff >= 16 across all 88 sites"
+      ],
+      "on_failure": "ABORT_RUN_FAIL_CLOSED"
+    },
+    "P1a_gibbs_and_am_gm_gate": {
+      "am_gm_cap_verified": "max_emp_over_theo_ratio <= 1.001 across all 154 matrices and all 10 grid configs",
+      "bf16_null_dominance": "wt_safe_1 achieves strictly lower BF16 WT2_KLD than both P1_null_unif_frob and P1_null_rand_spd",
+      "gibbs_ringing_eliminated": "global_max_abs <= 1.45 across all 10 WT-NREM grid configs (vs Part-1 hard-SHY ringing spike 1.4141 -> 2.2969)"
+    },
+    "P1b_rtn_quant_gate": {
+      "FALSIFIED_otherwise": "Report exact RTN KLD/PPL/prompt deltas honestly",
+      "VERIFIED_if": "Best selected WT-NREM config strictly reduces WT2_KLD vs base RTN at 3-bit and/or 4-bit while beating matched nulls"
+    },
+    "P1c_pcwsc_drq_showdown_gate": {
+      "FALSIFIED_otherwise": "Report exact dual-loop PC-WSC+DRQ KLD/PPL/prompt/D3 deltas honestly",
+      "VERIFIED_if": "Best selected WT-NREM config strictly reduces WT2_KLD vs base dual-loop PC-WSC+DRQ at 3-bit and/or 4-bit and strictly beats both P1_null_unif_frob and P1_null_rand_spd"
+    },
+    "P2a_therapeutic_window": {
+      "FALSIFIED_otherwise": "Report exact dose-response curve and null comparisons honestly",
+      "VERIFIED_if": "Exists eps in (0, 1.0] at k=64 with max(DreamAmp_rel_drop, AdvAmp_rel_drop) >= 10%, WT2_KLD <= 0.05, 16-prompt acc >= 9/16, AND strictly better off-manifold-drop/KLD tradeoff than both matched rand_REM and rand_raw nulls at the same dose"
+    },
+    "P2b_overdose_cliff": {
+      "DETECTED_if": "At high dose eps in {1.50, 2.00, 2.50}, WT2_KLD spikes sharply (>= max(3x therapeutic_KLD, 0.05)) OR 16-prompt acc drops >= 2 prompts (<= 7/16) while DreamAmp remains suppressed (<= therapeutic_DreamAmp + 0.02 or <= 0.90 * BF16_DreamAmp)",
+      "NOT_DETECTED_otherwise": "Report exact high-dose KLD/prompt/DreamAmp trajectory honestly"
+    },
+    "P3_braid_synergy_vs_interference": {
+      "CONSTRUCTIVE_SYNERGY": "No destructive regression, KLD controlled (<= base+0.02 in BF16 or <= base in quant), off-manifold improved vs base, strictly beats min(wt_only, rem_only) on KLD/DreamAmp/AdvAmp, and beats matched braid_wt_nullrand",
+      "DESTRUCTIVE_INTERFERENCE": "braid KLD > max(wt_only, rem_only)+0.05 OR braid DreamAmp > max(wt_only, rem_only)+0.03 OR braid prompts < min(wt_only, rem_only)-1",
+      "INTERMEDIATE_OR_ADDITIVE_TRADEOFF": "Otherwise, with exact 2x2 factorial interaction deltas reported",
+      "zero_weight_drift": "weights_sha256_after == weights_sha256_before (fail-closed)"
+    }
+  },
+  "provenance_note": "Public mirror of the pre-execution locked preregistration. All numerical thresholds, operators, dataset hashes, and verdict rules are preserved verbatim; internal tracking labels and remote bucket/path strings were removed for public archival.",
+  "schema": "sleep_consolidation_preregistration_v1",
+  "status": "LOCKED_BEFORE_EXECUTION",
+  "title": "Live-GPU Benchmark Part 2: Smooth Woodbury-Tikhonov WT-NREM (vs Gibbs Ringing & Quantization), REM Anti-Hebbian Overdose Cliff, and WT-NREM x REM x PC-WSC+DRQ Braid on Nanbeige/Nanbeige4.3-3B"
+}

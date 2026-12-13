@@ -1,0 +1,95 @@
+Python 3.11.11
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[2026-12-13T14:06:38Z | +    0.8s] === STAGE P0: Loading Nanbeige/Nanbeige4.3-3B (transformers=4.51.1, torch=2.6.0+cu124) ===
+
+tokenizer_config.json:   0%|          | 0.00/11.0k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 11.0k/11.0k [00:00<00:00, 65.8MB/s]
+
+tokenizer.model:   0%|          | 0.00/2.78M [00:00<?, ?B/s][Atokenizer.model: 100%|██████████| 2.78M/2.78M [00:00<00:00, 9.47MB/s]
+
+added_tokens.json:   0%|          | 0.00/174 [00:00<?, ?B/s][Aadded_tokens.json: 100%|██████████| 174/174 [00:00<00:00, 1.74MB/s]
+
+special_tokens_map.json:   0%|          | 0.00/623 [00:00<?, ?B/s][Aspecial_tokens_map.json: 100%|██████████| 623/623 [00:00<00:00, 5.68MB/s]
+
+tokenizer.json:   0%|          | 0.00/18.5M [00:00<?, ?B/s][Atokenizer.json: 100%|██████████| 18.5M/18.5M [00:00<00:00, 102MB/s]
+
+config.json:   0%|          | 0.00/1.06k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 1.06k/1.06k [00:00<00:00, 7.12MB/s]
+
+configuration_nanbeige.py:   0%|          | 0.00/10.3k [00:00<?, ?B/s][Aconfiguration_nanbeige.py: 100%|██████████| 10.3k/10.3k [00:00<00:00, 66.9MB/s]
+A new version of the following files was downloaded from https://huggingface.co/Nanbeige/Nanbeige4.3-3B:
+- configuration_nanbeige.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+modeling_nanbeige.py:   0%|          | 0.00/90.1k [00:00<?, ?B/s][Amodeling_nanbeige.py: 100%|██████████| 90.1k/90.1k [00:00<00:00, 82.7MB/s]
+A new version of the following files was downloaded from https://huggingface.co/Nanbeige/Nanbeige4.3-3B:
+- modeling_nanbeige.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+model.safetensors.index.json:   0%|          | 0.00/16.5k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 16.5k/16.5k [00:00<00:00, 87.5MB/s]
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][A
+model-00001-of-00002.safetensors:   0%|          | 0.00/5.00G [00:00<?, ?B/s][A
+model-00002-of-00002.safetensors:   0%|          | 0.00/3.34G [00:00<?, ?B/s][A
+model-00002-of-00002.safetensors:   7%|▋         | 231M/3.34G [00:01<00:17, 183MB/s][A
+model-00002-of-00002.safetensors:  33%|███▎      | 1.10G/3.34G [00:02<00:04, 547MB/s][A
+model-00002-of-00002.safetensors:  70%|██████▉   | 2.33G/3.34G [00:03<00:01, 761MB/s][A
+model-00001-of-00002.safetensors:  15%|█▍        | 743M/5.00G [00:03<00:20, 211MB/s][A
+model-00001-of-00002.safetensors:  28%|██▊       | 1.39G/5.00G [00:05<00:12, 296MB/s][A
+model-00002-of-00002.safetensors:  93%|█████████▎| 3.12G/3.34G [00:07<00:00, 406MB/s][Amodel-00002-of-00002.safetensors: 100%|██████████| 3.34G/3.34G [00:10<00:00, 327MB/s]
+
+model-00001-of-00002.safetensors:  45%|████▌     | 2.25G/5.00G [00:15<00:21, 129MB/s][A
+model-00001-of-00002.safetensors:  59%|█████▊    | 2.93G/5.00G [00:21<00:16, 125MB/s][A
+model-00001-of-00002.safetensors:  67%|██████▋   | 3.35G/5.00G [00:23<00:12, 133MB/s][A
+model-00001-of-00002.safetensors:  81%|████████  | 4.05G/5.00G [00:28<00:06, 138MB/s][A
+model-00001-of-00002.safetensors:  94%|█████████▍| 4.70G/5.00G [00:33<00:02, 137MB/s][A
+model-00001-of-00002.safetensors: 100%|██████████| 5.00G/5.00G [00:34<00:00, 145MB/s][Amodel-00001-of-00002.safetensors: 100%|██████████| 5.00G/5.00G [00:34<00:00, 145MB/s]
+
+Fetching 2 files:  50%|█████     | 1/2 [00:34<00:34, 34.59s/it][AFetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.30s/it]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 40.77it/s]
+
+generation_config.json:   0%|          | 0.00/187 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 187/187 [00:00<00:00, 2.30MB/s]
+[2026-12-13T14:07:18Z | +   41.0s] Loaded Nanbeige/Nanbeige4.3-3B in 40.19s | VRAM=7.77 GiB | HostMemAvail=26.21 GiB | DiskFree=299.85 GiB
+
+wikitext-2-raw-v1/train-00000-of-00001.p(…):   0%|          | 0.00/6.36M [00:00<?, ?B/s][Awikitext-2-raw-v1/train-00000-of-00001.p(…): 100%|██████████| 6.36M/6.36M [00:00<00:00, 21.7MB/s]
+
+wikitext-2-raw-v1/validation-00000-of-00(…):   0%|          | 0.00/657k [00:00<?, ?B/s][Awikitext-2-raw-v1/validation-00000-of-00(…): 100%|██████████| 657k/657k [00:00<00:00, 5.52MB/s]
+[2026-12-13T14:07:41Z | +   63.8s] Batched WT2 parity probe (bs=4 vs bs=1): KLD=0.002958, Top1=0.981409 -> using eval_bs=1
+[2026-12-13T14:07:59Z | +   81.6s] Batched prompt parity probe -> using prompt_bs=4 ([{'bs': 16, 'n_correct': 9, 'exact_16_of_16_match': False}, {'bs': 4, 'n_correct': 9, 'exact_16_of_16_match': True}])
+[2026-12-13T14:08:01Z | +   83.2s] BF16 PARITY PASS: WT2 PPL=31.7334 | Prompts=9/16 | Hol=5.341537 | DreamAmp=0.571383 | AdvAmp=0.366706 | global_max_abs=1.414062
+[2026-12-13T14:08:01Z | +   83.2s] === STAGE P0b: Fast Dual-Loop Hessians (Zero eigh) + Orthogonal V_REM Extraction ===
+[2026-12-13T14:08:10Z | +   92.6s] L0 qkv parity VERIFIED (calib_bs=1): cos=0.014497 (ref 0.014497), gen_cond=3987.656
+[2026-12-13T14:08:23Z | +  105.3s] Stage P0b progress: completed physical layers 0..3
+[2026-12-13T14:08:48Z | +  131.1s] Stage P0b progress: completed physical layers 4..7
+[2026-12-13T14:09:16Z | +  158.8s] Stage P0b progress: completed physical layers 8..11
+[2026-12-13T14:09:41Z | +  183.3s] Stage P0b progress: completed physical layers 12..15
+[2026-12-13T14:10:11Z | +  213.5s] Stage P0b progress: completed physical layers 16..19
+[2026-12-13T14:10:25Z | +  228.0s] Stage P0b progress: completed physical layers 20..21
+[2026-12-13T14:10:25Z | +  228.1s] STAGE P0b COMPLETE in 144.8s | orth_leak=4.10e-08 | min_k_eff=64 | cal_leak(REM/randREM/randRaw)=0.00170/0.00150/0.01476
+[2026-12-13T14:10:26Z | +  228.3s] FLUSHED stage_p0_baseline.json (sha=3b1fe160f0d6) at +228.3s
+[2026-12-13T14:10:26Z | +  228.3s] === STAGE P1a: Smooth WT-NREM BF16 Grid (5 a_rel x 2 gamma) & Gibbs Ringing Check ===
+[2026-12-13T14:12:57Z | +  379.2s] P1a wt_a1e-4_g0.50: PPL=31.9004 KLD=0.00503 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07911 frob_r=0.9996 amgm_max_r=0.2255
+[2026-12-13T14:13:11Z | +  393.9s] P1a wt_a1e-4_g0.75: PPL=31.8227 KLD=0.00401 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07913 frob_r=0.9998 amgm_max_r=0.2255
+[2026-12-13T14:15:24Z | +  526.3s] P1a wt_a1e-3_g0.50: PPL=32.5138 KLD=0.01727 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07865 frob_r=0.9941 amgm_max_r=0.6482
+[2026-12-13T14:15:38Z | +  541.0s] P1a wt_a1e-3_g0.75: PPL=32.0607 KLD=0.00779 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07894 frob_r=0.9974 amgm_max_r=0.6482
+[2026-12-13T14:17:49Z | +  671.9s] P1a wt_a1e-2_g0.50: PPL=35.3027 KLD=0.15633 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07582 frob_r=0.9598 amgm_max_r=0.6511
+[2026-12-13T14:18:03Z | +  686.0s] P1a wt_a1e-2_g0.75: PPL=32.7736 KLD=0.04752 Prompts=9/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07745 frob_r=0.9795 amgm_max_r=0.6511
+[2026-12-13T14:20:01Z | +  803.3s] P1a wt_a5e-2_g0.50: PPL=60.7971 KLD=0.94594 Prompts=4/16 max_abs=1.4219 (gibbs_ok=True) g128=0.06942 frob_r=0.8794 amgm_max_r=0.7742
+[2026-12-13T14:20:16Z | +  818.7s] P1a wt_a5e-2_g0.75: PPL=36.0642 KLD=0.25684 Prompts=8/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07415 frob_r=0.9381 amgm_max_r=0.7742
+[2026-12-13T14:22:20Z | +  942.1s] P1a wt_a1.5e-1_g0.50: PPL=128.1801 KLD=2.07215 Prompts=1/16 max_abs=1.4219 (gibbs_ok=True) g128=0.06243 frob_r=0.7898 amgm_max_r=0.8173
+[2026-12-13T14:22:35Z | +  957.5s] P1a wt_a1.5e-1_g0.75: PPL=59.7461 KLD=0.95413 Prompts=4/16 max_abs=1.4141 (gibbs_ok=True) g128=0.07053 frob_r=0.8921 amgm_max_r=0.8173
+[2026-12-13T14:22:35Z | +  957.6s] Selected WT-NREM configs: safe_1=wt_a1e-2_g0.75, safe_2=wt_a1e-3_g0.50, aggr=wt_a5e-2_g0.50 (n_safe_kld_le_0.05=5/10)
+[2026-12-13T14:22:35Z | +  957.6s] === STAGE P1a-nulls & P1b: BF16 Nulls + 3-bit/4-bit RTN Showdown ===
+[2026-12-13T14:23:05Z | +  987.6s] P1b RTN [base]: 4b PPL=35.2420 KLD=0.47453 P=6/16 | 3b PPL=467.2556 KLD=3.59069 P=0/16
+[2026-12-13T14:25:35Z | + 1137.6s] P1b RTN [wt_safe_1]: 4b PPL=35.7735 KLD=0.45929 P=5/16 | 3b PPL=256.2011 KLD=2.93313 P=0/16
+[2026-12-13T14:27:25Z | + 1247.6s] P1b RTN [wt_safe_2]: 4b PPL=34.3582 KLD=0.46102 P=5/16 | 3b PPL=341.8744 KLD=3.29912 P=0/16
+[2026-12-13T14:28:43Z | + 1325.6s] P1b RTN [wt_aggr]: 4b PPL=65.7275 KLD=1.06903 P=4/16 | 3b PPL=137.7744 KLD=2.33749 P=1/16
+[2026-12-13T14:29:03Z | + 1345.9s] P1a null_unif_frob: PPL=35.5442 KLD=0.08252 Prompts=9/16 frob_r=0.9795
+[2026-12-13T14:29:33Z | + 1375.8s] P1b RTN [null_unif_frob]: 4b PPL=37.8767 KLD=0.49421 P=5/16 | 3b PPL=321.9013 KLD=3.22529 P=1/16
+[2026-12-13T14:31:13Z | + 1475.8s] P1a null_rand_spd: PPL=37.3233 KLD=0.15294 Prompts=10/16 max_abs=1.3047 frob_r=0.9794
+[2026-12-13T14:31:45Z | + 1507.4s] P1b RTN [null_rand_spd]: 4b PPL=37.2756 KLD=0.53306 P=8/16 | 3b PPL=332.7093 KLD=3.21750 P=1/16
+[2026-12-13T14:32:08Z | + 1530.7s] P1a null_unif_aggr: PPL=52.0604 KLD=0.69412 Prompts=6/16 frob_r=0.8794
+[2026-12-13T14:32:40Z | + 1562.7s] P1b RTN [null_unif_aggr]: 4b PPL=57.4685 KLD=0.96070 P=4/16 | 3b PPL=396.3314 KLD=3.34040 P=3/16
+[2026-12-13T14:34:25Z | + 1667.2s] P1a null_rand_spd_aggr: PPL=100.9107 KLD=1.54130 Prompts=2/16 max_abs=0.9844 frob_r=0.8784
+[2026-12-13T14:34:58Z | + 1700.8s] P1b RTN [null_rand_spd_aggr]: 4b PPL=103.1385 KLD=1.82102 P=2/16 | 3b PPL=871.0300 KLD=4.18717 P=0/16
+[2026-12-13T14:34:59Z | + 1701.3s] === STAGE P1c: Dual-Loop 3-bit & 4-bit PC-WSC+DRQ Showdown (6 Arms, Single Pass) ===
