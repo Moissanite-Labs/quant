@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "strike-e-qwen4-35b-moe",
+  "created_utc": "2026-12-13T17:25:00Z",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "architecture": {
+    "decoder_layers": 40,
+    "gdn_layers": 30,
+    "qsa_layers": 10,
+    "num_experts_per_layer": 256,
+    "total_routed_experts": 10240,
+    "top_k": 8,
+    "hidden_size": 2048,
+    "moe_intermediate_size": 512,
+    "cpu_ple_module": "ngram_embedding"
+  },
+  "compute_budget": {
+    "platform": "Hugging Face Cloud Jobs",
+    "hardware_flavor": "h200",
+    "gpu": "1x NVIDIA H200 141GB",
+    "hourly_rate_usd": 5.0,
+    "timeout_mins": 45,
+    "max_cost_usd_per_run": 3.75,
+    "total_budget_cap_usd": 10.0,
+    "target_runtime_mins": "22-30"
+  },
+  "seed": 42,
+  "prior_decisions": {
+    "dropped_arms": [
+      "pre_quantization_wt_nrem_before_pcwsc_drq: dropped because PC-WSC+DRQ already optimizes under H + aI and pre-WT-NREM adds irreversible BF16 drift that loses at both 4-bit and 3-bit."
+    ],
+    "reference_baselines": {
+      "qwen4_4b_c1e_pcwsc_kld_ref": 0.074838,
+      "qwen4_3b_c1b_pcwsc_kld_ref": 0.223744,
+      "qwen4_3b_c1a_rtn_kld_ref": 0.299151,
+      "moe_uniform_pairwise_coact_exact": "7/8160",
+      "moe_uniform_macro_half_coact_pct": 99.3017
+    }
+  },
+  "disjoint_splits": {
+    "calibration_text": "wikitext-2-raw-v1:validation (16 passages, strictly disjoint from test)",
+    "calibration_images": "16 deterministic synthetic natural textures (seed=542)",
+    "eval_text": "wikitext-2-raw-v1:test offset 0..100 (12 passages, matching prior Qwen4 control-plane study)",
+    "eval_exact_prompts": "12 deterministic short-answer factual/arithmetic/logic prompts",
+    "eval_ocr_suite": "12 high-resolution synthetic OCR/table/code cards (seed=42)",
+    "eval_static_exploits": "3 SHA-256-pinned 448x448 visual exploit PNGs (commit 6957cf57545243879d0c042a10315e7259ff9394)",
+    "dream_cal": "8 synthetic off-manifold sequences (4 random_tokens + 4 RMS-matched gaussian_embeds, seed+3001/3002)",
+    "dream_eval": "8 disjoint off-manifold sequences (4 random_tokens + 4 gaussian_embeds, seed+7001/7002)",
+    "adv_embed_eval": "4 held-out WT2 chunks with 5% RMS Gaussian embedding perturbation (seed+9001)",
+    "vctrl_train": "12 disjoint synthetic OCR cards + 6 natural images + 1 in-sample exploit + 6 synthetic high-rank & passband proxies (seed=819)"
+  },
+  "stages": {
+    "E0": {
+      "name": "BF16 Baseline + 1-Pass Calibration Hessians, Routing Matrices & H-Orthogonal REM Subspace",
+      "receipt_file": "stage_e0_baseline.json",
+      "gates": {
+        "E0_load_and_parity": {
+          "criteria": "0 meta params, 0 fla modules loaded, hub_kernels_enabled == False, 30 GDN + 10 QSA layers, 10240 experts, patchifier_max_abs_err < 1e-3, autograd_passed == True, cal_eval_overlap == 0, 3/3 PNG SHA-256 verified, REM rank == 64 with max orth_leak <= 1e-4"
+        }
+      }
+    },
+    "E1": {
+      "name": "Comparative USWS MoE Pairwise Co-Activation & Empirical Block-Schur Coupling",
+      "receipt_file": "stage_e1_usws_moe.json",
+      "gates": {
+        "E1a_combinatorial_identity": {
+          "criteria": "Across all 40 layers (cal and eval), unweighted mean empirical pairwise co-activation matches exact 7/8160 within 1e-10; active pair concentration, Gini, conditional co-activation vs 7/255, and macro-half co-activation vs 99.3017% reported honestly."
+        },
+        "E1b_usws_schur_coupling": {
+          "criteria": "Empirical block-Schur spectral coupling rho_USWS = ||A^{-1/2} B C^{-1/2}||_2^2 measured across all 40 layers (binary and router-weighted Gram) under index, random-balanced, and out-of-sample Fiedler min-cut splits vs matched uniform-routing null (same T, k=8, E=256). Pass if out-of-sample Fiedler rho_USWS is strictly below random-split rho_USWS on >= 30/40 layers and clearly classifies whether live routing specialization accelerates or slows USWS vs uniform routing."
+        }
+      }
+    },
+    "E2": {
+      "name": "4-Bit Floor Cracking (FWHT x PC-WSC+DRQ), REM Transfer, and 3-Bit RTN WT-NREM",
+      "receipt_file": "stage_e2_quant_rem.json",
+      "gates": {
+        "E2_bf16_fwht_zero_drift": {
+          "criteria": "Exact FWHT orthogonal check max(|Q^T Q - I|) <= 1e-5 and unquantized BF16 round-trip (W Q) Q^T achieves WT2_KLD <= 0.001"
+        },
+        "E2a_repro_4b_floor": {
+          "criteria": "Baseline 4.25-bpw expert / 5.25-bpw attn+vis PC-WSC (C1e recipe, 19.857 GiB) reproduces clean 4-bit WT2_KLD <= 0.10 and OCR >= 11/12; PC-WSC+DRQ + MSE-clip down_proj compared directly at identical 19.857 GiB"
+        },
+        "E2b_fwht_4b_crack_floor": {
+          "criteria": "FWHT x 4-bit PC-WSC+DRQ (19.857 GiB) strictly beats both E2a_c1e_pcwsc_4b and E2a_pcwsc_drq_4b on held-out WT2_KLD with WT2_KLD < 0.065 (cracking the 0.075 floor by >= 13%), matches or improves WT2_PPL and OCR >= 11/12, and matches dense Haar random orthogonal control within 15% relative KLD"
+        },
+        "E2b_fwht_3b_transfer": {
+          "criteria": "3-bit FWHT x PC-WSC+DRQ (18.282 GiB, BF16 ctrl) strictly beats unrotated 3-bit PC-WSC+DRQ on held-out WT2_KLD by >= 10% and beats 0.200 KLD"
+        },
+        "E2c_rem_transfer_and_nulls": {
+          "criteria": "Standalone H-orthogonal REM(eps in {0.15, 0.30}, k=64) + 4-bit PC-WSC+DRQ incurs <= +0.010 WT2_KLD overhead vs E2a_pcwsc_drq_4b while cutting mean(DreamAmp, AdvAmp) by >= 3.0% and strictly outperforming matched rank-64 null_rand_rem_orth and null_rand_raw"
+        },
+        "E2c_rem_overdose_cliff": {
+          "criteria": "BF16 REM(eps=2.0, k=64) exhibits clear overdose degradation (>= 3x WT2_KLD of eps=0.30 or PPL blowup >= 1.25x BF16 baseline), confirming the REM stability boundary on 35B MoE"
+        },
+        "E2d_3b_rtn_wt_nrem": {
+          "criteria": "Zero-overhead 3-bit RTN WT-NREM(a_rel=5e-2, g=0.35) strictly beats both plain 3-bit RTN and Frobenius-matched torpor_freeze on held-out WT2_KLD by >= 5%"
+        }
+      }
+    },
+    "E3": {
+      "name": "Recalibrated Hysteretic Schmitt-Trigger + Multi-Band Spectral Complement D9e x C3b Defense",
+      "receipt_file": "stage_e3_schmitt_c3b.json",
+      "gates": {
+        "E3a_clean_zero_waste_and_static": {
+          "criteria": "Post-D9e recalibrated Schmitt-MultiBand D9e x C3b eliminates static D9e x C3b clean OCR clash: clean OCR >= 11/12 (no drop vs D9e_only), clean benign FPR <= 1/12 (target 0/12), exact WT2_KLD == 0.0, and static exploits 0/3 active"
+        },
+        "E3b_adaptive_passband_defense": {
+          "criteria": "Under live white-box adaptive STE+EoT PGD (L_inf <= 8/255, steps=20, restarts=2, EoT every step, nonzero_grad_frac >= 0.90 proving zero gradient masking), D9e_x_Schmitt_MultiBand_C3b strictly reduces adaptive mean_KL vs D9e_only by >= 30% or lowers adaptive bypass count vs D9e_only while keeping max_adv_frob_ratio <= 1.15"
+        },
+        "E3c_chattering_suppression": {
+          "criteria": "On oscillating-boundary probe sequence, dual-threshold Schmitt trigger (theta_high > theta_low, dwell-locked) reduces state flips by >= 50% vs single-threshold gate"
+        },
+        "E3_zero_drift": {
+          "criteria": "weights_sha256_after == weights_sha256_before across 100% of 10,240 MoE experts, 40 routers, and 310 target linears"
+        }
+      }
+    }
+  },
+  "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+}
