@@ -1,4 +1,4 @@
-// Claim strings for the preview images. Each number matches the results strip on docs/index.html
+// Claim strings for the preview images. Each number matches the results strip on docs/paper/index.html
 // and carries the scope stated there; the page's Limits section (#limits) gives what each one does not cover.
 // Change a number only when the page and its public evidence change with it.
 //
