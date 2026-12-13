@@ -47,8 +47,8 @@ def _reject(token: str) -> None:
     raise ValueError(f"forbidden non-RFC8259 constant: {token!r}")
 
 json_files = sorted((study_dir / "prereg").glob("*.json")) + sorted((study_dir / "receipts").glob("*.json"))
-if len(json_files) != 4:
-    raise SystemExit(f"expected 4 JSON files (1 prereg + 3 receipts), found {len(json_files)}")
+if len(json_files) != 7:
+    raise SystemExit(f"expected 7 JSON files (1 prereg + 6 receipts), found {len(json_files)}")
 
 for path in json_files:
     json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject)
@@ -59,7 +59,7 @@ PY
 echo "[3/5] Verifying SHA256SUMS manifest..."
 (cd "${STUDY_DIR}" && sha256sum -c SHA256SUMS)
 
-echo "[4/5] Running 3-mode isolated verifier parity (-I -B / -I -O -B / -I -B -W error) with 40 mutation tests..."
+echo "[4/5] Running 3-mode isolated verifier parity (-I -B / -I -O -B / -I -B -W error) with 60 mutation tests..."
 python3 -I -B "${STUDY_DIR}/python/verify_dual_loop_receipts.py" --json > "${TMP_DIR}/out_b.json"
 python3 -I -O -B "${STUDY_DIR}/python/verify_dual_loop_receipts.py" --json > "${TMP_DIR}/out_ob.json"
 python3 -I -B -W error "${STUDY_DIR}/python/verify_dual_loop_receipts.py" --json > "${TMP_DIR}/out_we.json"
