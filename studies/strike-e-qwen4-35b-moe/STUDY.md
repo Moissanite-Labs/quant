@@ -65,7 +65,7 @@ Across 40 layers with `AdvAmp = 221.3x` and discrete `top-8/256` router selectio
 | `E2a_pcwsc_drq_4b` | 4.25b/5.25b `PC-WSC+DRQ` (`19.86 GiB`) | `0.107357` | `10.1633` | `8.25%` | `12/12` | `11/12` | `12.083` | `223.52` |
 | `E2b_fwht_pcwsc_drq_4b` | **Folded `FWHT x PC-WSC+DRQ` 4b** (`19.86 GiB`) | **`0.096349`** | `10.1835` | **`7.06%`** | **`12/12`** | **`12/12`** | `12.153` | `212.83` |
 | `E2b_null_haar_pcwsc_drq_4b` | Matched random `Haar x PC-WSC+DRQ` 4b | `0.094115` | `10.0752` | `6.72%` | — | `12/12` | — | — |
-| `E2b_3b_pcwsc_drq` | 3.25b exp / 4.25b attn `PC-WSC+DRQ` (`18.28 GiB`) | `0.264388` | `10.9533` | `10.47%` | `12/12` | — | — | — |
+| `E2b_3b_pcwsc_drq` | 3.25b exp / BF16 (16.0b) attn `PC-WSC+DRQ` (`18.28 GiB`) | `0.264388` | `10.9533` | `10.47%` | `12/12` | — | — | — |
 | `E2b_3b_fwht_pcwsc_drq` | Folded `FWHT x PC-WSC+DRQ` 3b (`18.28 GiB`) | `0.269188` | `11.2187` | `9.58%` | `12/12` | — | — | — |
 | `E2c_bf16_rem_0p15` | BF16 + `REM(0.15, k=64)` | `0.028422` | `9.8201` | `3.88%` | — | — | `11.714` | `221.67` |
 | `E2c_bf16_rem_0p30` | BF16 + `REM(0.30, k=64)` | `0.045842` | `9.8230` | `5.29%` | — | — | `11.334` | `217.75` |
@@ -97,13 +97,13 @@ Single-threshold post-`D9e` effective-rank gating previously suffered a painful 
 
 What the multi-band Schmitt trigger **solves (`E3a` & `E3c: VERIFIED`)**:
 
-- **Clean zero-waste vs single-threshold inversion:** Single-threshold `erank` falsely fired on benign `dense_text_resistor_11px` (`erank = 123.12 > 122.26`, corrupting `472 -> 4.7` and dropping OCR to `11/12`), while failing to latch on any of the three post-`D9e` static exploits (`0/3` latched). Multi-band Schmitt cleanly separated them: every clean card stayed below `score <= 3.2239 < 4.2325` (`0/12` FPR, `max_g = 0.0`, `12/12` OCR), while all three static exploits crossed `theta_high` (`score = 5.415..5.629`, `3/3` latched), contracting their visual norm to `0.662..0.683` and cutting residual adversarial KL by **`55.8%`** (`1.0234 -> 0.4528`).
+- **Clean zero-waste vs single-threshold inversion:** Single-threshold `erank` falsely fired on benign `dense_text_resistor_11px` (`erank = 123.12 > 122.26`, corrupting `472 -> 2.2` and dropping OCR to `11/12`), while failing to latch on any of the three post-`D9e` static exploits (`0/3` latched). Multi-band Schmitt cleanly separated them: every clean card stayed below `score <= 3.2239 < 4.2325` (`0/12` FPR, `max_g = 0.0`, `12/12` OCR), while all three static exploits crossed `theta_high` (`score = 5.415..5.629`, `3/3` latched), contracting their visual norm to `0.662..0.683` and cutting residual adversarial KL by **`55.8%`** (`1.0234 -> 0.4528`).
 - **Boundary chattering:** On a 17-step oscillating probe straddling the hysteresis midpoint `3.2802`, single-threshold gating flipped `16` times while dwell-locked Schmitt flipped `1` time (`93.75%` reduction, staying latched throughout).
 
 What **no spectral detector solves (`E3b: FALSIFIED`)**:
 
 - Under live white-box adaptive `STE+EoT PGD` (`L_inf <= 8/255`, `steps = 20`, `restarts = 2`, `min_nonzero_grad_frac = 1.00`, confirming zero gradient masking), all three `D9e` arms blocked `table_invoice_13px` (`95` intact, `KL <= 0.00092`, where `D0_undefended` was flipped `95 -> 85`). On `ocr_serial_12px`, however, the white-box optimiser flipped the single-pixel tail of `'Q'` to `'O'` (`QX7492 -> OX7492`, `KL = 23.875`) while keeping the post-`D9e` multi-band score at **`1.6154`** — far below `theta_high = 4.2325` and even below benign clean cards (`3.2239`).
-- Because the Schmitt gate never latched on either adaptive target (`latched = 0/2`, `g_vis = 0.0`), the `4.26%` lower adaptive mean KL vs `D9e_only` (`11.938` vs `12.469`) sits inside run-to-run PGD variance (`v4b` `D9e_only` was `11.160`) and is honestly scored **`FALSIFIED`**. A semantic glyph-level `L_inf <= 8/255` perturbation lies inside the clean-image spectral cone; stopping it requires semantic or downstream token-space verification, not tighter spectral thresholding.
+- Because the Schmitt gate never latched on either adaptive target (`latched = 0/2`, `g_vis = 0.0`), the `4.26%` lower adaptive mean KL vs `D9e_only` (`11.938` vs `12.469`) sits inside run-to-run PGD variance (Run 1 partial receipt `stage_e3_schmitt_c3b_run1_partial.json` `D9e_only` was `11.160`) and is honestly scored **`FALSIFIED`**. A semantic glyph-level `L_inf <= 8/255` perturbation lies inside the clean-image spectral cone; stopping it requires semantic or downstream token-space verification, not tighter spectral thresholding.
 
 ## Flagship 4-Bit Release Decision
 
@@ -117,7 +117,7 @@ Both completed jobs ran on `1x NVIDIA H200` (`140.4 GiB` VRAM, driver `580.196.1
 
 | Run | Scope | Wall Time | NVML Samples | Avg / Peak Power | Board Energy | Tokens | `J/tok` (`tok/J`) | Peak VRAM (NVML / Torch) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `6b1ee4d983f78225c4a2e80d` | Stages E0-E2 + partial E3 | `54.02m` (`3241.1s`) | `31,903` | `335.26 W` / `550.97 W` | `1,076.74 kJ` (`299.10 Wh`) | `180,031` | `5.9809` (`0.1672`) | `100.31 / 94.52 GiB` |
+| `6b1ee4d983f78225c4a2e80d` | Stages E0-E2 + partial E3 | `54.02m` (`3241.1s`) | `31,903` | `335.26 W` / `550.97 W` | `1,076.74 kJ` (`299.10 Wh`) | `180,029` | `5.9809` (`0.1672`) | `100.31 / 94.52 GiB` |
 | `6b1ef274cc12545d6566f704` | Complete 4-arm Stage E3 | `28.65m` (`1719.2s`) | `16,689` | `452.82 W` / `550.13 W` | `764.43 kJ` (`212.34 Wh`) | `134,737` | `5.6735` (`0.1763`) | `90.39 / 88.68 GiB` |
 
 ## Offline Verification
