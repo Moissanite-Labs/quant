@@ -30,9 +30,9 @@ The coarse regime is true INT4 rounding to the grid of sixteenths. In
 $2\times 2$, the doubly-stochastic matrix with rows $(17/32, 15/32)$ rounds
 to $(9/16, 1/2)$ in each row, because both entries sit exactly on ties, so
 the quantized spectral radius becomes $17/16$ and eight passes amplify the
-constant vector by $(17/16)^8 \approx 1.63$. The $3\times 3$ circulant case
-with first row $(11/32, 11/32, 10/32)$ rounds to twelfths-over-32 with row
-sum $17/16$, and the $4\times 4$ circulant case with first row
+constant vector by $(17/16)^8 \approx 1.62$. The $3\times 3$ circulant case
+with first row $(11/32, 11/32, 10/32)$ rounds to $(6/16, 6/16, 5/16)$ with
+row sum $17/16$, and the $4\times 4$ circulant case with first row
 $(11/32, 11/32, 5/32, 5/32)$ rounds to row sum $9/8$, amplifying by
 $(9/8)^8 \approx 2.57$ over eight passes. In each case the ones vector is an
 exact eigenvector, the Gershgorin bound equals the row sum because the
@@ -69,7 +69,7 @@ eight-pass ones-vector gain is at most $(1 - 2^{-23})^8 < 1$, hence below
 the $1.001$ kill threshold with room to spare. The gate therefore passes:
 repaired radius below $1 - 2^{-24}$ and eight-pass gain below $1.001$ on
 every case, with the unrepaired coarse cases amplifying by factors of
-$1.63$, $1.63$, and $2.57$ respectively.
+$1.62$, $1.62$, and $2.57$ respectively.
 
 The non-normal witness is the reason symmetrization (or a Lyapunov matrix
 with $P - H^\top P H \succ 0$) cannot be skipped. The triangular operator
@@ -104,16 +104,18 @@ the characteristic polynomials and the dilated Schur tests over the
 integers, rejects the same ninety tampered claims (sign-flipped margins,
 boundary radii dressed as strict stability, false symmetry claims,
 inflated denominators, off-by-one excesses), and prints byte-identical
-verdict lines. The Lean package proves the algebraic core in pure Init:
-the degree-two Jury factorisation $1 - c_0^2 = (1 - c_0)(1 + c_0)$ and its
-positivity form, the degree-three determinant factorisation, dilation
-shrinkage for the squared constant term, the symmetrized quadratic form
-identity, the Lyapunov completion identity and its disc condition, the
-squared Gershgorin alternative for $2\times 2$ operators, and concrete
-witness inequalities by kernel computation. Every theorem carries an
-axiom audit; the only axioms anywhere are propext and Quot.sound, the
-concrete witnesses depend on no axioms at all, and a fresh kernel recheck
-passes.
+verdict lines. The Lean package proves the algebraic core in pure Init using explicit
+integer denominators so every rational lemma holds universally without
+unit-denominator degeneracy: the degree-two Jury factorisation
+$D^2 - c_0^2 = (D - c_0)(D + c_0)$ and positivity package, the degree-three
+determinant factorisation, rational dilation shrinkage for the squared
+constant term, the symmetrized quadratic form identity, the Lyapunov
+completion and Euclidean non-expansiveness theorem for symmetric $2\times 2$
+operators, the squared Gershgorin alternative, concrete witness inequalities
+by kernel computation, and universal non-expansiveness of the repaired
+$2\times 2$ coarse witness. Every theorem carries an axiom audit; the only
+axioms anywhere are propext and Quot.sound, the concrete witnesses depend on
+no axioms at all, and a fresh kernel recheck passes.
 
 ## Checking
 

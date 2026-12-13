@@ -292,7 +292,7 @@ static void big_mul_u32(Big *out, const Big *a, uint32_t m)
         big_zero(out);
         return;
     }
-    if (a->len >= BIG_LIMBS) {
+    if (a->len + 2 > BIG_LIMBS) {
         die("big small multiplication overflow");
     }
     big_zero(&tmp);
@@ -381,6 +381,55 @@ static void mat_mul(BigMat out, const Big *a, const Big *b, int n)
             big_copy(&out[i][j], &acc);
         }
     }
+}
+
+static void mat_vec_big(Big *out, const Big *a, const Big *v, int n)
+{
+    Big res[4];
+    int i;
+    int j;
+    for (i = 0; i < n; i++) {
+        Big acc;
+        Big term;
+        big_zero(&acc);
+        for (j = 0; j < n; j++) {
+            Big nt;
+            big_mul(&term, &a[(i << 2) + j], &v[j]);
+            big_add(&nt, &acc, &term);
+            big_copy(&acc, &nt);
+        }
+        big_copy(&res[i], &acc);
+    }
+    for (i = 0; i < n; i++) {
+        big_copy(&out[i], &res[i]);
+    }
+}
+
+static void mat_pow_vec_big(Big *out, const Big *a, const Big *v0, int n, int passes)
+{
+    int i;
+    int p;
+    for (i = 0; i < n; i++) {
+        big_copy(&out[i], &v0[i]);
+    }
+    for (p = 0; p < passes; p++) {
+        mat_vec_big(out, a, out, n);
+    }
+}
+
+static void vec_norm_sq_big(Big *out, const Big *v, int n)
+{
+    Big acc;
+    Big sq;
+    Big nt;
+    int i;
+    big_zero(&acc);
+    for (i = 0; i < n; i++) {
+        big_mul(&sq, &v[i], &v[i]);
+        big_add(&nt, &acc, &sq);
+        big_copy(&acc, &nt);
+    }
+    big_copy(out, &acc);
 }
 
 /* Faddeev-LeVerrier: monic characteristic polynomial, ascending coeffs. */
@@ -641,41 +690,32 @@ static Truth evaluate_case(const Case *cs)
         c = big_cmp_abs(&den_pow, &poly_n[0]);
         margin = c > 0 ? 1 : (c < 0 ? -1 : 0);
     }
-    if (cs->kind == 1) {
-        uint64_t av = (uint64_t)cs->hq[0][0];
-        uint64_t bv = (uint64_t)cs->hq[0][1];
-        Big a7;
-        Big a8;
-        Big xnum;
-        Big ynum;
-        Big x2;
-        Big y2;
+    {
+        Big v0[4];
+        Big v8[4];
+        Big nsq;
         Big lhs;
         Big rhs;
         Big den16;
-        Big nt;
-        big_pow_u64(&a7, av, 7);
-        big_pow_u64(&a8, av, 8);
-        big_from_u64(&xnum, bv);
-        big_mul(&nt, &a7, &xnum);
-        big_mul_u32(&xnum, &nt, 8u);
-        big_copy(&ynum, &a8);
-        big_mul(&x2, &xnum, &xnum);
-        big_mul(&y2, &ynum, &ynum);
-        big_add(&lhs, &x2, &y2);
-        big_mul_u32(&lhs, &lhs, 2500u);
+        uint32_t v0_norm_sq;
+        for (i = 0; i < n; i++) {
+            big_zero(&v0[i]);
+        }
+        if (cs->kind == 1) {
+            big_from_u64(&v0[1], (uint64_t)1);
+            v0_norm_sq = 1u;
+        } else {
+            for (i = 0; i < n; i++) {
+                big_from_u64(&v0[i], (uint64_t)1);
+            }
+            v0_norm_sq = (uint32_t)n;
+        }
+        mat_pow_vec_big(v8, &amat[0][0], v0, n, 8);
+        vec_norm_sq_big(&nsq, v8, n);
+        big_mul_u32(&lhs, &nsq, 2500u);
         big_pow_u64(&den16, den, 16);
         big_mul_u32(&rhs, &den16, 2809u);
-        gain = big_cmp(&lhs, &rhs) > 0 ? 1 : 0;
-    } else {
-        Big rp;
-        Big dp;
-        Big lhs;
-        Big rhs;
-        big_pow_u64(&rp, (uint64_t)rowsum0, 8);
-        big_mul_u32(&lhs, &rp, 2500u);
-        big_pow_u64(&dp, den, 8);
-        big_mul_u32(&rhs, &dp, 2809u);
+        big_mul_u32(&rhs, &rhs, v0_norm_sq);
         gain = big_cmp(&lhs, &rhs) > 0 ? 1 : 0;
     }
     sym = 1;
@@ -704,7 +744,8 @@ static Truth evaluate_case(const Case *cs)
         for (i = 0; i < n; i++) {
             i128 rs = (i128)0;
             for (j = 0; j < n; j++) {
-                rs = rs + (i128)snum[i][j];
+                i128 v = (i128)snum[i][j];
+                rs = rs + (v >= (i128)0 ? v : -v);
             }
             if ((int64_t)rs > rnum) {
                 rnum = (int64_t)rs;
@@ -741,14 +782,21 @@ static Truth evaluate_case(const Case *cs)
         }
         repdil = schur_stable_big(dcoeff, n);
         {
-            Big p1;
-            Big p2;
+            Big v0[4];
+            Big v8[4];
+            Big nsq;
+            Big dm16;
             Big lhs;
             Big rhs;
-            big_pow_u64(&p1, (uint64_t)8388607, 8);
-            big_mul_u32(&lhs, &p1, 1000u);
-            big_pow_u64(&p2, (uint64_t)8388608, 8);
-            big_mul_u32(&rhs, &p2, 1001u);
+            for (i = 0; i < n; i++) {
+                big_from_u64(&v0[i], (uint64_t)1);
+            }
+            mat_pow_vec_big(v8, &tmat[0][0], v0, n, 8);
+            vec_norm_sq_big(&nsq, v8, n);
+            big_mul_u32(&lhs, &nsq, 1000000u);
+            big_pow_big(&dm16, &dm, 16);
+            big_mul_u32(&rhs, &dm16, 1002001u);
+            big_mul_u32(&rhs, &rhs, (uint32_t)n);
             repg = big_cmp(&lhs, &rhs) < 0 ? 1 : 0;
         }
     }
@@ -766,7 +814,6 @@ static Truth evaluate_case(const Case *cs)
 
 static int verify_claim_c(const Truth *claim, const Truth *truth)
 {
-    long long mag;
     if (claim->excess != truth->excess) {
         return 0;
     }
@@ -794,8 +841,7 @@ static int verify_claim_c(const Truth *claim, const Truth *truth)
     if (claim->den_exp > 36 || claim->den_exp < 0) {
         return 0;
     }
-    mag = claim->excess >= 0 ? claim->excess : -claim->excess;
-    if (mag >= (1LL << 62)) {
+    if (claim->excess >= (1LL << 62) || claim->excess <= -(1LL << 62)) {
         return 0;
     }
     return 1;
@@ -847,7 +893,9 @@ static int run_bench(void)
         19327352832LL, 17179869184LL, 8589934594LL, 34359738368LL,
         10737418240LL, 6442450944LL, 17179869186LL, 8388607LL
     };
-    const uint64_t total = 120000000ULL;
+    const uint64_t total = 80000000ULL;
+    const i128 den = (i128)1 << 35;
+    const i128 den2 = (i128)1 << 70;
     uint64_t acc;
     uint64_t i;
     clock_t start;
@@ -857,10 +905,18 @@ static int run_bench(void)
     acc = 0u;
     start = clock();
     for (i = 0u; i < total; i++) {
-        int64_t av = table[i & (uint64_t)7];
-        int64_t bv = table[(i >> (uint64_t)3) & (uint64_t)7];
-        i128 prod = (i128)av * (i128)bv;
-        acc = acc + (uint64_t)prod + (i << (uint64_t)1);
+        int64_t delta = (int64_t)(i & (uint64_t)4095);
+        int64_t a = table[i & (uint64_t)7] - delta;
+        int64_t b = table[(i >> (uint64_t)3) & (uint64_t)7];
+        int64_t c = table[(i >> (uint64_t)6) & (uint64_t)7];
+        int64_t d = table[(i >> (uint64_t)9) & (uint64_t)7];
+        i128 tr = (i128)a + (i128)d;
+        i128 det = (i128)a * (i128)d - (i128)b * (i128)c;
+        i128 tr_d = tr * den;
+        int stable = (det > -den2 && det < den2
+                      && (den2 - tr_d + det) > (i128)0
+                      && (den2 + tr_d + det) > (i128)0) ? 1 : 0;
+        acc = acc + (uint64_t)stable + ((uint64_t)det & (uint64_t)1);
     }
     end = clock();
     elapsed = (double)(end - start) / (double)CLOCKS_PER_SEC;
