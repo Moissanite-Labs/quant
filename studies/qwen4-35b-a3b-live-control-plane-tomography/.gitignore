@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+receipts_strikeA/
+receipts_strikeB/
