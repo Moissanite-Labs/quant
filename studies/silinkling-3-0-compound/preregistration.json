@@ -1,0 +1,78 @@
+{
+  "schema_version": "silinkling-3.0-compound-prereg-v1",
+  "title": "SilInkling-3.0 Ancestry-First Compounding on SilInkling-2-Mini-FormA",
+  "ancestry": {
+    "direct_quantized_parent": "ahrazzle/SilInkling-2-Mini-FormA",
+    "direct_quantized_parent_revision": "5c3f5a3cbcacfecc98e491e77d762a510f211bb8",
+    "sibling_reference": "ahrazzle/SilInkling-2.0",
+    "sibling_reference_revision": "72792978f55a44b7625a73a808d2f6435db8736a",
+    "upstream_base": "thinkingmachines/Inkling-2-Mini",
+    "zero_expert_requantization": true,
+    "zero_router_modification": true,
+    "mutable_tensors_count": 48,
+    "mutable_tensors_pattern": "model.language_model.layers.{6..17}.{q,k,v,mlp}_message_gate.down_proj.weight",
+    "mutable_params_total": 14155776,
+    "mutable_shards_range": "model-00007-of-00025.safetensors .. model-00018-of-00025.safetensors",
+    "untouched_shards_count": 13
+  },
+  "datasets": {
+    "wt2_dataset": "Salesforce/wikitext",
+    "wt2_train_file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "wt2_train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "wt2_val_file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "wt2_val_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "wt2_cal_chunks": 16,
+    "wt2_eval_chunks": 16,
+    "wt2_seq_len": 256,
+    "cal_concise_traces": 16,
+    "cal_loop_trap_traces": 8,
+    "dream_cal_items": 8,
+    "dream_eval_items": 8,
+    "adv_eval_items": 4,
+    "eval_concise_prompts": 12,
+    "eval_loop_trap_8_prompts": 8,
+    "eval_live_20_prompts": {
+      "clean_prompts": 4,
+      "loop_trap_prompts": 16,
+      "effort": "high",
+      "max_new_tokens": 2048,
+      "answer_max_tokens": 128,
+      "do_sample": false
+    }
+  },
+  "interventions": {
+    "loop_controller_rem": {
+      "protected_rank": 1024,
+      "rem_k": 64,
+      "eps_grid": [0.25, 0.5, 0.75],
+      "seed": 42,
+      "matched_nulls": ["null_rand_rem_orth", "null_rand_raw"],
+      "matched_nulls_scope": "exact_same_48_bf16_loop_controller_down_proj_tensors"
+    },
+    "schmitt_pac_runtime": {
+      "theta_low": 0.26,
+      "theta_high": 0.50,
+      "ema_alpha": 0.25,
+      "delta_max": 0.20,
+      "r": 4,
+      "dwell_required": 3,
+      "min_chunks": 192,
+      "hysteresis": true,
+      "min_dwell_theorem": 2,
+      "single_stream_kv_transition_tokens": [200010, 200001, 200004]
+    }
+  },
+  "release_gates": {
+    "max_wt2_kld_vs_parent": 0.010,
+    "preferred_wt2_kld_vs_parent": 0.005,
+    "max_clean_false_positive_cutoffs": 0,
+    "max_dwell_violations": 0,
+    "require_clean_accuracy_non_regression": true,
+    "require_total_20p_accuracy_non_regression": true,
+    "require_zero_router_diff": true,
+    "require_zero_expert_diff": true,
+    "require_cold_subprocess_reload_exact_parity": true,
+    "drop_loop_rem_if_not_beating_parent_and_null": true,
+    "hard_gpu_spend_cap_usd": 4.50
+  }
+}
