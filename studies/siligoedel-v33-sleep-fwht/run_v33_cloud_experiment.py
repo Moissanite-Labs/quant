@@ -1260,7 +1260,7 @@ def run_v33_cloud_experiment(args: argparse.Namespace) -> dict[str, Any]:
             dst = ckpt_dir / src_file.name
             shutil.copy2(src_file, dst)
 
-    # 1. Download live ahrazzle/SiliGoedel-V3.2@06726556 directly (PI Directive #70!)
+    # 1. Download live ahrazzle/SiliGoedel-V3.2@06726556 directly
     log(f"Downloading live flagship {V32_REPO}@{V32_REV} ...")
     v32_dir = Path(
         snapshot_download(
