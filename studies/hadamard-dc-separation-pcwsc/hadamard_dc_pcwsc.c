@@ -147,11 +147,13 @@ static int run_exact_parity(void) {
     bool orth_h64 = true;
     for (int i = 0; i < 64 && orth_h64; ++i) {
         int64_t rsum = 0;
-        for (int j = 0; j < 64; ++j) rsum += sylvester_entry(i, j);
+        for (int j = 0; j < 64; ++j) rsum += (int64_t)sylvester_entry(i, j);
         if (rsum != (i == 0 ? 64 : 0)) orth_h64 = false;
         for (int j = 0; j < 64; ++j) {
             int64_t s = 0;
-            for (int k = 0; k < 64; ++k) s += sylvester_entry(i, k) * sylvester_entry(j, k);
+            for (int k = 0; k < 64; ++k) {
+                s += (int64_t)sylvester_entry(i, k) * (int64_t)sylvester_entry(j, k);
+            }
             if (s != (i == j ? 64 : 0)) { orth_h64 = false; break; }
         }
     }
