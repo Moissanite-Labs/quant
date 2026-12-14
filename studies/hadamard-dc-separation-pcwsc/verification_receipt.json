@@ -1,0 +1,59 @@
+{
+  "c11_asan_sha256": "b2b52d08b2941ed9d0e2fe60056f84f52fb0c8c92dbcad3b6ee823b677b60fe4",
+  "c11_o3_sha256": "b2b52d08b2941ed9d0e2fe60056f84f52fb0c8c92dbcad3b6ee823b677b60fe4",
+  "dyadic_ad_mean_lift": {
+    "h16_odd_swap09": 0.020954,
+    "had163_row": 0.0,
+    "had163_transpose": 0.283351,
+    "sylvester_h16": 0.0
+  },
+  "exact_parity_sha256": "b2b52d08b2941ed9d0e2fe60056f84f52fb0c8c92dbcad3b6ee823b677b60fe4",
+  "fp16_scale_bits_saved_per_64": 16,
+  "fp16_scale_bpw_saved": "1/4",
+  "grouped_power_ratios": [
+    4,
+    12,
+    24,
+    48
+  ],
+  "lean_axiom_free_count": 14,
+  "lean_observed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_theorem_count": 95,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "leanchecker_fresh_rc": 0,
+  "mutations_killed": 26,
+  "mutations_total": 26,
+  "python_3x_isolated_parity": true,
+  "real_model_replay": {
+    "e5_small_gelu": {
+      "fwht_pad_cent_exact_p": 0.00024414,
+      "fwht_pad_cent_minus_uncent_db": 9.6918,
+      "fwht_pad_cent_wins": "12/12",
+      "grouped_h64_exact_p": 0.00048828,
+      "grouped_h64_minus_pad_uncent_db": 5.4518,
+      "layers": 12
+    },
+    "peak_any_process_rss_mib": 316.23,
+    "smollm2_360m_swiglu": {
+      "fwht_512_cent_minus_uncent_db": -0.0293,
+      "fwht_pad_cent_minus_uncent_db": -0.132,
+      "layers": 32
+    },
+    "status": "completed"
+  },
+  "real_model_replay_results_sha256": "11e0263387aabf6decb6d9f3b063387fbcb5053b83725e3b6aa52bd48a6ae7fa",
+  "status": "VERIFIED",
+  "study": "hadamard-dc-separation-pcwsc",
+  "swiglu_non_regression": {
+    "fwht_cent_minus_uncent_db": 2.1237,
+    "fwht_cent_p_two_sided": 3.052e-05,
+    "grouped_h64_minus_uncent_db": -0.0583,
+    "grouped_h64_p_two_sided": 0.42858887
+  },
+  "synthetic_all_primary_holm_p_lt_0_05": true,
+  "synthetic_n_seeds": 16,
+  "synthetic_results_sha256": "13ddefe0ac09f73ab16d438b6eac21a465e334eee7460e0d8579131bba7b3fc4"
+}

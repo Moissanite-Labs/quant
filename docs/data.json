@@ -608,6 +608,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/feistel-had163-rho-star"
     },
     {
+      "name": "hadamard-dc-separation-pcwsc",
+      "title": "Hadamard DC Separation, Chiral Had.16.3^T Lift, and Orthogonal PC-WSC+DRQ Coupling",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hadamard-dc-separation-pcwsc"
+    },
+    {
       "name": "hadwiger-john-siliquant",
       "title": "Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hadwiger-john-siliquant"
