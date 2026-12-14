@@ -1,0 +1,716 @@
+{
+  "calibrated_thresholds_out_of_sample": {
+    "dev_entropy_median": 0.000531,
+    "dev_margin_median": 10.625,
+    "tau_entropy_10": 0.262187,
+    "tau_margin_10": 3.125,
+    "tau_margin_5": 1.5
+  },
+  "candidates_scored": [
+    {
+      "abs_drop": 1,
+      "candidate": "siligoedel_v3_2_lora",
+      "clears_15pct_drop": true,
+      "dev_bf16_pass1_count": 6,
+      "dev_pass1_count": 5,
+      "non_degenerate": true,
+      "rel_drop": 0.166667
+    },
+    {
+      "abs_drop": 2,
+      "candidate": "siligoedel_v3_2_zs",
+      "clears_15pct_drop": true,
+      "dev_bf16_pass1_count": 6,
+      "dev_pass1_count": 4,
+      "non_degenerate": true,
+      "rel_drop": 0.333333
+    },
+    {
+      "abs_drop": 2,
+      "candidate": "int3_g64_sym",
+      "clears_15pct_drop": true,
+      "dev_bf16_pass1_count": 6,
+      "dev_pass1_count": 4,
+      "non_degenerate": true,
+      "rel_drop": 0.333333
+    },
+    {
+      "abs_drop": 6,
+      "candidate": "int2_5_g64_sym",
+      "clears_15pct_drop": false,
+      "dev_bf16_pass1_count": 6,
+      "dev_pass1_count": 0,
+      "non_degenerate": false,
+      "rel_drop": 1.0
+    },
+    {
+      "abs_drop": 1,
+      "candidate": "nvfp4_e2m1_blk16",
+      "clears_15pct_drop": true,
+      "dev_bf16_pass1_count": 6,
+      "dev_pass1_count": 5,
+      "non_degenerate": true,
+      "rel_drop": 0.166667
+    }
+  ],
+  "data_audit": {
+    "dev_cal_overlap": 0,
+    "dev_record_ids": [
+      "00730c2948ada1a3",
+      "00ed238186e824be",
+      "2329defa767822a9",
+      "27490db38ca7bebf",
+      "47a5d781828b0a90",
+      "48b49b4c92979d50",
+      "643ff7ccd90459a1",
+      "719d2fb3ea8918f0",
+      "80e5a9b6897f24b9",
+      "903c32bf6f13e072",
+      "a418915368fa651a",
+      "a859b96a60d2c312",
+      "bcba2f8960be7402",
+      "c2670fe5f873dede",
+      "df4cd2cfae980e77",
+      "e02b8df2634ecb90"
+    ],
+    "dev_test_overlap": 0,
+    "n_dev_val": 16,
+    "n_test_eval": 80,
+    "test_cal_overlap": 0,
+    "test_eval_80_sha256": "00617c16d2552bb3e6e789ec9ee172b6e637936a4a03581190dba80cb893be24"
+  },
+  "dev_bf16_pass1_count": 6,
+  "dev_calibration_tokens": 2656,
+  "dev_lean_grade": {
+    "grading_wall_secs": 83.52,
+    "summary_by_arm": {
+      "dev_bf16": {
+        "attempt_pass_rate": 0.375,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 4,
+            "passk": 4,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 10,
+        "error_code_counts": {
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_TYPECHECK": 2,
+          "ERR_STATEMENT_TAMPERED": 7,
+          "OK": 6
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 242.88,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "903c32bf6f13e072",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "pass_at_1_ci95": [
+          0.184812,
+          0.61359
+        ],
+        "pass_at_1_count": 6,
+        "pass_at_1_rate": 0.375,
+        "pass_at_k_ci95": [
+          0.184812,
+          0.61359
+        ],
+        "pass_at_k_count": 6,
+        "pass_at_k_rate": 0.375,
+        "solved_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "903c32bf6f13e072",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 8,
+        "verified_attempts": 6
+      },
+      "dev_int2_5_g64_sym": {
+        "attempt_pass_rate": 0.0,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 16,
+        "error_code_counts": {
+          "ERR_EMPTY_PROOF": 2,
+          "ERR_STATEMENT_TAMPERED": 14
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 360.06,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [],
+        "pass_at_1_ci95": [
+          0.0,
+          0.193608
+        ],
+        "pass_at_1_count": 0,
+        "pass_at_1_rate": 0.0,
+        "pass_at_k_ci95": [
+          0.0,
+          0.193608
+        ],
+        "pass_at_k_count": 0,
+        "pass_at_k_rate": 0.0,
+        "solved_record_ids": [],
+        "sorry_or_axiom_rejected_count": 0,
+        "tactic_loop_rejected_count": 15,
+        "truncated_rejected_count": 15,
+        "verified_attempts": 0
+      },
+      "dev_int3_g64_sym": {
+        "attempt_pass_rate": 0.25,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 12,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 1,
+          "ERR_BANNED_SORRY": 3,
+          "ERR_LEAN_SYNTAX": 2,
+          "ERR_LEAN_TYPECHECK": 3,
+          "ERR_STATEMENT_TAMPERED": 3,
+          "OK": 4
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 0,
+        "mean_gen_tokens": 307.12,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [
+          "719d2fb3ea8918f0",
+          "903c32bf6f13e072",
+          "a418915368fa651a",
+          "bcba2f8960be7402"
+        ],
+        "pass_at_1_ci95": [
+          0.101821,
+          0.494983
+        ],
+        "pass_at_1_count": 4,
+        "pass_at_1_rate": 0.25,
+        "pass_at_k_ci95": [
+          0.101821,
+          0.494983
+        ],
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 0.25,
+        "solved_record_ids": [
+          "719d2fb3ea8918f0",
+          "903c32bf6f13e072",
+          "a418915368fa651a",
+          "bcba2f8960be7402"
+        ],
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 11,
+        "verified_attempts": 4
+      },
+      "dev_nvfp4_e2m1_blk16": {
+        "attempt_pass_rate": 0.3125,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 4,
+            "passk": 4,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 11,
+        "error_code_counts": {
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_TYPECHECK": 10,
+          "OK": 5
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 0,
+        "mean_gen_tokens": 176.56,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "pass_at_1_ci95": [
+          0.141646,
+          0.555956
+        ],
+        "pass_at_1_count": 5,
+        "pass_at_1_rate": 0.3125,
+        "pass_at_k_ci95": [
+          0.141646,
+          0.555956
+        ],
+        "pass_at_k_count": 5,
+        "pass_at_k_rate": 0.3125,
+        "solved_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 2,
+        "verified_attempts": 5
+      },
+      "dev_siligoedel_v3_2_lora": {
+        "attempt_pass_rate": 0.3125,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 4,
+            "passk": 4,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 11,
+        "error_code_counts": {
+          "ERR_LEAN_SYNTAX": 1,
+          "ERR_LEAN_TYPECHECK": 4,
+          "ERR_STATEMENT_TAMPERED": 6,
+          "OK": 5
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 266.88,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "pass_at_1_ci95": [
+          0.141646,
+          0.555956
+        ],
+        "pass_at_1_count": 5,
+        "pass_at_1_rate": 0.3125,
+        "pass_at_k_ci95": [
+          0.141646,
+          0.555956
+        ],
+        "pass_at_k_count": 5,
+        "pass_at_k_rate": 0.3125,
+        "solved_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402",
+          "e02b8df2634ecb90"
+        ],
+        "sorry_or_axiom_rejected_count": 0,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 9,
+        "verified_attempts": 5
+      },
+      "dev_siligoedel_v3_2_zs": {
+        "attempt_pass_rate": 0.25,
+        "by_module": {
+          "ground0/packages/aero-maritime-operators-v1-lean/AeroMaritimeOperators.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 8
+          },
+          "ground0/packages/open-math-probformer-holonomy-lean/OpenMathLifts.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 8
+          }
+        },
+        "compiler_rejected_count": 12,
+        "error_code_counts": {
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 1,
+          "ERR_LEAN_TYPECHECK": 8,
+          "ERR_STATEMENT_TAMPERED": 1,
+          "OK": 4
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 0,
+        "mean_gen_tokens": 166.0,
+        "n_attempts": 16,
+        "n_theorems": 16,
+        "pass1_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402"
+        ],
+        "pass_at_1_ci95": [
+          0.101821,
+          0.494983
+        ],
+        "pass_at_1_count": 4,
+        "pass_at_1_rate": 0.25,
+        "pass_at_k_ci95": [
+          0.101821,
+          0.494983
+        ],
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 0.25,
+        "solved_record_ids": [
+          "719d2fb3ea8918f0",
+          "80e5a9b6897f24b9",
+          "a418915368fa651a",
+          "bcba2f8960be7402"
+        ],
+        "sorry_or_axiom_rejected_count": 2,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 2,
+        "verified_attempts": 4
+      }
+    },
+    "total_axiom_violations": 0,
+    "total_rows_graded": 96,
+    "unique_pairs_verified": 79
+  },
+  "dev_prefix_cache": {
+    "axiom_mode": "pure_init",
+    "build_wall_s": 10.857,
+    "compiled_chained": 14,
+    "compiled_ok": 16,
+    "compiled_standalone": 2,
+    "deadline_stopped": false,
+    "eligible_prefixes": 16,
+    "failed_compile": 0,
+    "sealed_readonly": true,
+    "skipped_ineligible": 0,
+    "unique_prefixes_total": 16
+  },
+  "dev_telemetry": {
+    "dev_bf16": {
+      "arm": "dev_bf16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 55.5133,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 4.3192,
+        "energy_j_total": 16784.324,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.231526,
+        "energy_wh_run": 4.662312,
+        "gpu_temp_c": 48.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 302.348,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 554,
+        "temp_mean_c": 44.11,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 554,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 3886,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.694,
+      "policy": "none",
+      "sample_index": 0,
+      "throughput_tok_s": 70.0,
+      "total_gen_tokens": 3886,
+      "total_steps": 3886,
+      "wall_seconds": 55.51
+    },
+    "dev_int2_5_g64_sym": {
+      "arm": "dev_int2_5_g64_sym",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 55.7807,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.9301,
+        "energy_j_total": 16880.1942,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.341288,
+        "energy_wh_run": 4.688943,
+        "gpu_temp_c": 54.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 302.6174,
+        "nvml_hz": 9.99,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 557,
+        "temp_mean_c": 48.18,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 557,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 5761,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.694,
+      "policy": "none",
+      "quant_build": {
+        "build_wall_s": 14.1,
+        "equivalent_packed_gib": 12.665,
+        "materialized_bf16": true,
+        "n_quantized_matrices": 401,
+        "resident_vram_gib": 47.742,
+        "scheme": "int2_5_g64_sym"
+      },
+      "sample_index": 0,
+      "throughput_tok_s": 103.28,
+      "total_gen_tokens": 5761,
+      "total_steps": 5761,
+      "wall_seconds": 55.78
+    },
+    "dev_int3_g64_sym": {
+      "arm": "dev_int3_g64_sym",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 55.4565,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 3.456,
+        "energy_j_total": 16982.9789,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.289349,
+        "energy_wh_run": 4.717494,
+        "gpu_temp_c": 54.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 306.2395,
+        "nvml_hz": 9.99,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 554,
+        "temp_mean_c": 49.11,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 554,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 4914,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.694,
+      "policy": "none",
+      "quant_build": {
+        "build_wall_s": 15.05,
+        "equivalent_packed_gib": 12.665,
+        "materialized_bf16": true,
+        "n_quantized_matrices": 401,
+        "resident_vram_gib": 47.742,
+        "scheme": "int3_g64_sym"
+      },
+      "sample_index": 0,
+      "throughput_tok_s": 88.61,
+      "total_gen_tokens": 4914,
+      "total_steps": 4914,
+      "wall_seconds": 55.46
+    },
+    "dev_nvfp4_e2m1_blk16": {
+      "arm": "dev_nvfp4_e2m1_blk16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 54.3496,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 5.8591,
+        "energy_j_total": 16551.9137,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.170675,
+        "energy_wh_run": 4.597754,
+        "gpu_temp_c": 53.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 304.5454,
+        "nvml_hz": 9.99,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 543,
+        "temp_mean_c": 48.07,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 543,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 2825,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.694,
+      "policy": "none",
+      "quant_build": {
+        "build_wall_s": 14.87,
+        "equivalent_packed_gib": 13.41,
+        "materialized_bf16": true,
+        "n_quantized_matrices": 401,
+        "resident_vram_gib": 47.742,
+        "scheme": "nvfp4_e2m1_blk16"
+      },
+      "sample_index": 0,
+      "throughput_tok_s": 51.98,
+      "total_gen_tokens": 2825,
+      "total_steps": 2825,
+      "wall_seconds": 54.35
+    },
+    "dev_siligoedel_v3_2_lora": {
+      "arm": "dev_siligoedel_v3_2_lora",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 59.3418,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 4.0055,
+        "energy_j_total": 17103.4224,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.249658,
+        "energy_wh_run": 4.750951,
+        "gpu_temp_c": 50.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 288.2187,
+        "nvml_hz": 9.99,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 593,
+        "temp_mean_c": 43.87,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 593,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 4270,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.789,
+      "policy": "none",
+      "quant_build": {
+        "bpw": 2.5299,
+        "codec": "D4_SHIFT256_H64+E8_H64+MXFP8_G32",
+        "materialized_bf16": true,
+        "scheme": "siligoedel_v3_2_lora",
+        "with_v32_lora": true
+      },
+      "sample_index": 0,
+      "throughput_tok_s": 71.96,
+      "total_gen_tokens": 4270,
+      "total_steps": 4270,
+      "wall_seconds": 59.34
+    },
+    "dev_siligoedel_v3_2_zs": {
+      "arm": "dev_siligoedel_v3_2_zs",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 16,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 16,
+      "nvml": {
+        "duration_s": 54.7257,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 6.3245,
+        "energy_j_total": 16797.7906,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.158116,
+        "energy_wh_run": 4.666053,
+        "gpu_temp_c": 54.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 306.9452,
+        "nvml_hz": 10.0,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 547,
+        "temp_mean_c": 48.79,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 547,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 2656,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 57.694,
+      "policy": "none",
+      "quant_build": {
+        "bpw": 2.5299,
+        "codec": "D4_SHIFT256_H64+E8_H64+MXFP8_G32",
+        "materialized_bf16": true,
+        "scheme": "siligoedel_v3_2_zs",
+        "with_v32_lora": false
+      },
+      "sample_index": 0,
+      "throughput_tok_s": 48.53,
+      "total_gen_tokens": 2656,
+      "total_steps": 2656,
+      "wall_seconds": 54.73
+    }
+  },
+  "receipt_sha256": "3378311255dfa168c81ec75017349c7e1c240129f7b5eaff9c445a4a817917ae",
+  "selected_quant_scheme": "siligoedel_v3_2_zs",
+  "selection_reason": "ideal_non_degenerate_drop_closest_to_40pct",
+  "stage": "stage0_dev_calibration",
+  "target_quantiles": {
+    "q_tg10": 0.092,
+    "q_tg5": 0.046
+  },
+  "utc": "2026-12-14T12:53:10Z"
+}
