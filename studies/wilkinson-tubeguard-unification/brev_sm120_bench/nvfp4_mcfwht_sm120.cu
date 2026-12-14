@@ -8,6 +8,12 @@
 //   nvcc -arch=sm_120a -O3 --ptxas-options=-v nvfp4_mcfwht_sm120.cu -lnvidia-ml -o nvfp4_mcfwht_sm120
 
 #include <cuda_fp16.h>
+#if defined(__has_include)
+#if __has_include(<cuda_fp4.h>)
+#include <cuda_fp4.h>
+#define HAS_CUDA_FP4_H 1
+#endif
+#endif
 #include <cuda_fp8.h>
 #include <cuda_runtime.h>
 #include <nvml.h>
@@ -30,11 +36,19 @@
   } while (0)
 
 __device__ __forceinline__ uint8_t pack_e2m1x2_hw(float a, float b) {
-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 1200)
+#if defined(HAS_CUDA_FP4_H) && defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 1200)
+  __nv_fp4x2_storage_t p =
+      __nv_cvt_float2_to_fp4x2(make_float2(a, b), __NV_E2M1, cudaRoundNearest);
+  return static_cast<uint8_t>(p);
+#elif defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 1200) && \
+      (defined(__CUDA_ARCH_SPECIFIC__) || defined(__CUDA_ARCH_FAMILY_SPECIFIC__))
   uint16_t packed16 = 0;
-  asm volatile("cvt.rn.satfinite.e2m1x2.f32 %0, %1, %2;"
-               : "=h"(packed16)
-               : "f"(b), "f"(a));
+  asm volatile(
+      "{ .reg .b8 tmp;\n"
+      "  cvt.rn.satfinite.e2m1x2.f32 tmp, %1, %2;\n"
+      "  mov.b16 %0, {tmp, 0}; }\n"
+      : "=h"(packed16)
+      : "f"(b), "f"(a));
   return static_cast<uint8_t>(packed16 & 0xFFu);
 #else
   auto enc1 = [](float v) -> uint8_t {
