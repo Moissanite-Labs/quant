@@ -1,0 +1,83 @@
+{
+  "benchmark_id": "gemma4-26b-a4b-usws-rem-pcwsc",
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "model_revision": "4d7ae4984b7d",
+  "prereg_sha256": "018113cfd0e3a21e11a75def2a7201e73b54099aa1fbcb8ad9ecac1c77549d96",
+  "script_sha256_primary_a100": "21b64eb7a5d555a979cdf249b98c81aceebd8b3458e11ae443b26e5bd9ef26c6",
+  "script_sha256_continuation_h200_committed": "8bd1799d0acd4e2a14f95a02b2aac76f661f6ac52fa8171e13619770397fb887",
+  "budget_cap_usd": 8.5,
+  "total_cloud_spend_usd": 8.216,
+  "within_budget_cap": true,
+  "primary_receipt_runs": [
+    {
+      "role": "Stage G0, Stage G1, and Stage G2 arms 1-19 (Groups A, B, C)",
+      "job_id": "6b1ef416cc12545d6566fab6",
+      "flavor": "a100-large",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "rate_usd_per_hour": 2.5,
+      "started_at_utc": "2026-12-13T20:02:10Z",
+      "stopped_at_utc": "2026-12-13T21:28:40Z",
+      "wall_secs_approx": 5190.0,
+      "estimated_cost_usd": 3.604,
+      "terminal_status": "CANCELED_AFTER_CHECKPOINT",
+      "sealed_outputs": [
+        "stage_g0_baseline.json",
+        "stage_g1_usws_moe.json",
+        "g2_arms_partial.json (19/20 arms)"
+      ]
+    },
+    {
+      "role": "Stage G2 Group D matched Haar null, post-G2 zero-drift restore, and partial Stage G3 calibration/V_ctrl/static probes",
+      "job_id": "6b1f1aea83f78225c4a35b8e",
+      "flavor": "h200",
+      "gpu_name": "NVIDIA H200",
+      "rate_usd_per_hour": 5.0,
+      "started_at_utc": "2026-12-13T22:24:27Z",
+      "finished_at_utc": "2026-12-13T22:53:40Z",
+      "wall_secs_exact": 1753.0,
+      "estimated_cost_usd": 2.435,
+      "terminal_status": "TIMEOUT_IN_STAGE_G3_PGD",
+      "sealed_outputs": [
+        "stage_g2_quant_rem.json (20/20 arms + post_g2_zero_drift_verified=True)"
+      ]
+    }
+  ],
+  "prior_bringup_runs_included_in_total_spend": [
+    {
+      "job_id": "6b1ee03d83f78225c4a2e3fc",
+      "flavor": "a100-large",
+      "wall_secs": 0.0,
+      "estimated_cost_usd": 0.0,
+      "note": "CLI flag parsing error before container start"
+    },
+    {
+      "job_id": "6b1ee04883f78225c4a2e404",
+      "flavor": "a100-large",
+      "wall_secs": 43.2,
+      "estimated_cost_usd": 0.03,
+      "note": "Runner argument typo caught during pre-load selftest"
+    },
+    {
+      "job_id": "6b1ee46683f78225c4a2e7ce",
+      "flavor": "a100-large",
+      "wall_secs": 792.4,
+      "estimated_cost_usd": 0.55,
+      "note": "Container cgroup OOM during in-RAM 42.6 GiB expert backup; fixed with raw NVMe mmap"
+    },
+    {
+      "job_id": "6b1ee97ccc12545d6566ec66",
+      "flavor": "a100-large",
+      "wall_secs_approx": 2300.0,
+      "estimated_cost_usd": 1.597,
+      "note": "Canceled to deploy vectorized GPU factor cache, NVMe raw mmap, and per-arm resume"
+    },
+    {
+      "job_id": "6b1f0e2bcc12545d6567315e",
+      "flavor": "a100-large",
+      "wall_secs": 0.0,
+      "estimated_cost_usd": 0.0,
+      "note": "Canceled in SCHEDULING queue after 54m; pivoted to h200"
+    }
+  ],
+  "stage_g3_disposition": "DEFERRED under $8.50 budget cap ($8.216 spent, $0.284 remaining). Continuation job 6b1f1aea83f78225c4a35b8e completed post-D9e disjoint calibration, 24-step V_ctrl training, and static probes before hitting its 30m container wall inside G3_D0_undefended (30x2x2=120 26B fwd+bwd passes per target)."
+}
