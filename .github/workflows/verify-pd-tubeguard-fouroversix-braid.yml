@@ -1,0 +1,74 @@
+name: Verify FourOverSix x TubeGuard PD Braid Study
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/pd_tubeguard_fouroversix_braid/**"
+      - ".github/workflows/verify-pd-tubeguard-fouroversix-braid.yml"
+  pull_request:
+    paths:
+      - "studies/pd_tubeguard_fouroversix_braid/**"
+      - ".github/workflows/verify-pd-tubeguard-fouroversix-braid.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-braid-study:
+    name: C11 -O2 + ASan/UBSan + 3-Mode Python Parity + Mutations + SHA256SUMS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA256SUMS manifest
+        working-directory: studies/pd_tubeguard_fouroversix_braid
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+
+      - name: Build C11 -O2 & ASan/UBSan and verify bit-exact parity
+        working-directory: studies/pd_tubeguard_fouroversix_braid
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          make -C csrc all
+          ./csrc/nvfp4_fouroversix_braid --parity-dump "${RUNNER_TEMP}/parity_opt.json"
+          ./csrc/nvfp4_fouroversix_braid_asan --parity-dump "${RUNNER_TEMP}/parity_asan.json"
+          cmp -s "${RUNNER_TEMP}/parity_opt.json" "${RUNNER_TEMP}/parity_asan.json"
+          python3 -I -B scripts/nvfp4_fouroversix_ref.py --verify-parity "${RUNNER_TEMP}/parity_opt.json" > "${RUNNER_TEMP}/py_parity_1.json"
+          python3 -I -O -B scripts/nvfp4_fouroversix_ref.py --verify-parity "${RUNNER_TEMP}/parity_opt.json" > "${RUNNER_TEMP}/py_parity_2.json"
+          python3 -I -B -W error scripts/nvfp4_fouroversix_ref.py --verify-parity "${RUNNER_TEMP}/parity_opt.json" > "${RUNNER_TEMP}/py_parity_3.json"
+          cmp -s "${RUNNER_TEMP}/py_parity_1.json" "${RUNNER_TEMP}/py_parity_2.json"
+          cmp -s "${RUNNER_TEMP}/py_parity_1.json" "${RUNNER_TEMP}/py_parity_3.json"
+          cat "${RUNNER_TEMP}/py_parity_1.json"
+          make -C csrc clean
+
+      - name: Run 3-mode Python parity on Leg 2 self-test & mutation suite
+        working-directory: studies/pd_tubeguard_fouroversix_braid
+        run: |
+          set -euo pipefail
+          export CUDA_VISIBLE_DEVICES=""
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -I -B scripts/pd_tubeguard_3pool_sim.py --self-test > "${RUNNER_TEMP}/sim_1.json"
+          python3 -I -O -B scripts/pd_tubeguard_3pool_sim.py --self-test > "${RUNNER_TEMP}/sim_2.json"
+          python3 -I -B -W error scripts/pd_tubeguard_3pool_sim.py --self-test > "${RUNNER_TEMP}/sim_3.json"
+          cmp -s "${RUNNER_TEMP}/sim_1.json" "${RUNNER_TEMP}/sim_2.json"
+          cmp -s "${RUNNER_TEMP}/sim_1.json" "${RUNNER_TEMP}/sim_3.json"
+          cat "${RUNNER_TEMP}/sim_1.json"
+
+          python3 -I -B tests/test_braid_mutations.py > "${RUNNER_TEMP}/mut_1.json"
+          python3 -I -O -B tests/test_braid_mutations.py > "${RUNNER_TEMP}/mut_2.json"
+          python3 -I -B -W error tests/test_braid_mutations.py > "${RUNNER_TEMP}/mut_3.json"
+          cmp -s "${RUNNER_TEMP}/mut_1.json" "${RUNNER_TEMP}/mut_2.json"
+          cmp -s "${RUNNER_TEMP}/mut_1.json" "${RUNNER_TEMP}/mut_3.json"
+          cat "${RUNNER_TEMP}/mut_1.json"
