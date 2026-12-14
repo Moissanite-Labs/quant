@@ -1,0 +1,63 @@
+name: Core Braid
+
+on:
+  pull_request:
+    paths:
+      - siliquant/braid/**
+      - siliquant/gguf/**
+      - harness/bench_braid_joint.py
+      - tests/test_braid_joint.py
+      - .github/workflows/core-braid.yml
+  push:
+    branches: [main]
+    paths:
+      - siliquant/braid/**
+      - siliquant/gguf/**
+      - harness/bench_braid_joint.py
+      - tests/test_braid_joint.py
+      - .github/workflows/core-braid.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+
+jobs:
+  offline-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Run three isolated modes with the runner's local Python
+        run: |
+          set -euo pipefail
+          python=/usr/bin/python3
+          for candidate in /usr/bin/python3 python3 "${CONDA:-/usr/share/miniconda}/bin/python"; do
+            if "$candidate" -I -B -c 'import numpy' 2>/dev/null; then
+              python="$candidate"
+              break
+            fi
+          done
+          "$python" -I -B -c 'import importlib.util; print("NumPy", importlib.util.find_spec("numpy"))'
+          make PYTHON="$python" test-3mode
+      - name: Run C11 kernels with ASan and UBSan
+        run: |
+          set -euo pipefail
+          flags=(-std=c11 -O3 -ffp-contract=off -Wall -Wextra -Werror -pedantic
+                 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer)
+          cc "${flags[@]}" -DBRAID_WHITE_TEST siliquant/braid/zolotarev_white.c -lm -o build/white
+          cc "${flags[@]}" -DBRAID_TEST siliquant/braid/gt_thorp192.c -lm -o build/mix
+          cc "${flags[@]}" -DBRAID_TEST siliquant/braid/q3.c -lm -o build/q3
+          build/q3
+          build/white
+          build/mix
+          make sanitize-gguf
+          test -z "$(find siliquant harness tests -name __pycache__ -print -quit)"
