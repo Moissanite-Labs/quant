@@ -1,0 +1,35 @@
+name: verify siligoedel v33 sleep fwht study
+
+on:
+  pull_request:
+    paths:
+      - studies/siligoedel-v33-sleep-fwht/**
+      - .github/workflows/verify-siligoedel-v33-sleep-fwht.yml
+  push:
+    branches:
+      - main
+    paths:
+      - studies/siligoedel-v33-sleep-fwht/**
+      - .github/workflows/verify-siligoedel-v33-sleep-fwht.yml
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 3-mode isolated offline CPU verification and mutants
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          bash studies/siligoedel-v33-sleep-fwht/check.sh
+          test -z "$(git status --porcelain)"
