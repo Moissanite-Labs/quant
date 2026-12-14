@@ -2,7 +2,7 @@
 
 This folder holds the source for the Siliquant link card and the X post images. Its parts (headline, metrics strip, Hamming square, syndrome, background) can also be built into the site later.
 
-These are source files for images. `docs/index.html` does not load them. GitHub Pages will serve this folder as static files, which does no harm.
+These are source files for images. `docs/paper/index.html` does not load them. GitHub Pages will serve this folder as static files, which does no harm.
 
 ## Outputs
 
@@ -53,7 +53,7 @@ The script exits non-zero if any of these fail:
 Reference build: Chrome 156 with playwright-core 1.65.1, pngquant 2.18. It reproduces the approved images byte for byte. Other Chrome versions can differ by a few anti-aliased pixels.
 
 ## Files
-- `src/tokens.css`: the site's design tokens, copied verbatim from `docs/index.html` `:root` and `[data-theme="dark"]`, as `.dark` and `.light` classes. It also has the Newsreader Display `@font-face`. Use no other colours.
+- `src/tokens.css`: the site's design tokens, copied verbatim from `docs/paper/index.html` `:root` and `[data-theme="dark"]`, as `.dark` and `.light` classes. It also has the Newsreader Display `@font-face`. Use no other colours. These are the paper's tokens from before the December 2026 restyle, which moved its dark theme onto the family ground (`docs/assets/tokens.css`) and its type to Source Serif 4 and IBM Plex. The images still use the older tokens.
 - `src/components.css`: the component classes, listed below.
 - `src/components.mjs`: HTML builders: `page()`, `h1()`, `rows()`, `square()`, `synBits()`, and `METRICS_CSS`.
 - `src/block.mjs`: the data for one real A16 block, taken from the page's `#chainFig`: Qwen2.5-1.5B release, layer 0 k_proj, row 0, block 0. It contains `Y`, `C`, `PARITY` (positions 0, 1, 2, 4, 8), `FLIP` (5), and `syndrome()`, which is the same code as the page's and as `check_a16_syndrome_errors`. It throws if the clean block doesn't check to 0 or if the flip doesn't locate to 5.
@@ -83,5 +83,5 @@ Components need an ancestor with the class `dark` or `light`. In the site, map t
 
 ## Claim rules
 - Every number must come from `src/claims.mjs`, and must match the page's results strip and its public evidence: the page's Limits section (`#limits`), `experiments/hamming-lattices-real-weights-2026-11-24/README.md`, and `studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md`.
-- The images do not show the model count. The page does: the results strip shows "10 models" with "4.5 bpw target" (`docs/index.html:1918`: `<span class="kpi-big">10 models</span><span class="sr-only">, </span><span class="kpi-rest">4.5 bpw target</span>`), the hero says "Ten models are released with their full records." (line 1893), and the `#bench` table has one row for each model. To add it to an image, add a row to `ROWS` with its scope ("4.5 bpw target", and the strip's scope line "360M to 3B base models, embeddings in BF16; five Apache-2.0, five Qwen Research; one Qwen2.5-3B at a 3.0 bpw target", `docs/index.html:1919`), and keep the ZeroCal "Transformers load test pending" note wherever the models are listed.
+- The images do not show the model count. The page does: the results strip shows "10 models" with "4.5 bpw target" (`docs/paper/index.html:1951`: `<span class="kpi-big">10 models</span><span class="sr-only">, </span><span class="kpi-rest">4.5 bpw target</span>`), the hero says "Ten models are released with their full records." (line 1926), and the `#bench` table has one row for each model. To add it to an image, add a row to `ROWS` with its scope ("4.5 bpw target", and the strip's scope line "360M to 3B base models, embeddings in BF16; five Apache-2.0, five Qwen Research; one Qwen2.5-3B at a 3.0 bpw target", `docs/paper/index.html:1952`), and keep the ZeroCal "Transformers load test pending" note wherever the models are listed.
 - Never write these: "free", "zero overhead", "error-correcting", or anything comparing against FP16, cuBLAS or llama.cpp.
