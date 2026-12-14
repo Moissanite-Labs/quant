@@ -1,0 +1,55 @@
+{
+  "budget_cap_usd": 3.5,
+  "causal_masking": {
+    "all_training_spans_non_empty": true,
+    "masked_token_fraction_cal": 0.495209,
+    "masked_token_fraction_val": 0.415609,
+    "prompt_token_leak_count": 0
+  },
+  "cloud_spend_usd": 3.116,
+  "decision": "GO_SHIP_V32_MASKED_LORA_SCHMITT",
+  "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+  "file_sha256": {
+    "STUDY.md": "21dcd4431c51a5d910901913250275f12600835d2b538b4d3c17f69d66b410cc",
+    "check.sh": "d67b3104c1c9ec5d05ad33c8ec48c70f00b2273afe2f74e68dbf9961454d75cf",
+    "grade_v32b_receipts.py": "42f541627b196309f2128381a1fd2bec250b1ff1618bd4c28cf9686eaef7b6fa",
+    "receipts/STAGE1_VERDICT.json": "875fc14f6c93625af7632387386ef0329072859b9b003fb613db6dad2cabd2f9",
+    "receipts/a100_head_to_head_telemetry.json": "235e3c24dc8a0f515d054de253d732cc13c5f46048c6de1748dc22da1d2f5777",
+    "receipts/lean_eval_80_report.json": "0cb18dd7fed23a63bc1a86547b2c29b1563b53eeb2532ce5eb2f8f012f49fd64",
+    "receipts/track2_cloud_telemetry.json": "8116b1fdbcffcd223bff25108d163fc27b64ad6c7e2cc2ef94c11bf11768aa8d",
+    "run_v32b_track2_build_eval.py": "5e186fdaa913d88b57aee1a13a8cc67863aed6620389b70dc2f8c632406059aa",
+    "siligoedel_v32b_core.py": "dbf4fe3385b9819877fcd7902622d6b6e19c51d9e8d91efb72c68c10af03f763",
+    "verify_study_cpu.py": "0c98c2f7240d3fbf6fbe32a65ab37c2097c6d1c5c79ec9ab2eb2f299bff961b0"
+  },
+  "go_publish_hf": true,
+  "hf_release": {
+    "archive_sha256": "9780980f6acde724c7980aca23c158948084169069fae23caab4abb5475b4a73",
+    "collection_slug": "ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768",
+    "lora_adapter_sha256": "25f45194381028172e533663125a0dfa239f607dde94beda1ec1dcd839703b93",
+    "private_staging_deleted": true,
+    "repo_id": "ahrazzle/SiliGoedel-V3.2",
+    "revision": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "url": "https://huggingface.co/ahrazzle/SiliGoedel-V3.2"
+  },
+  "oracle": {
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "lean_version": "4.36.0",
+    "leanchecker_fresh": true,
+    "mcnemar_pass1_p_vs_v31": 0.00738525,
+    "mcnemar_pass4_p_vs_v31": 7.629e-05,
+    "pass_at_1": "19/80",
+    "pass_at_4": "37/80",
+    "tactic_loop_rejected": 4,
+    "total_axiom_violations": 0,
+    "verified_attempts": "73/320"
+  },
+  "receipt_sha256_links": {
+    "receipts/STAGE1_VERDICT.json": "055f9772edb5bf5a8d476923ed103bf07d5c60c72c9ad6aa3ff243f299ba9866",
+    "receipts/a100_head_to_head_telemetry.json": "9800bba3441051b9c9a7521f03bfbc930b46a5707c4f2d74d1db29181131aac8",
+    "receipts/lean_eval_80_report.json": "c91bc42a641c76aa2541bab783772855ed1bffc2b39c5248596c37afb268d5a2",
+    "receipts/track2_cloud_telemetry.json": "3fc91b5b2d0ea889f7bbe6cc0a803bc24e7c095fbb52b9b6f40a14c1f226c338"
+  },
+  "schema_version": "siligoedel_v32b_study_verification_receipt_v1",
+  "study_dir": "studies/siligoedel-v32b-masked-lora",
+  "winning_arm": "Track2_PCWSC_MaskedLoRA_Schmitt"
+}

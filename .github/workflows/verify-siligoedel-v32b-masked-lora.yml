@@ -1,0 +1,35 @@
+name: verify SiliGoedel-V3.2 masked-loss study
+
+on:
+  pull_request:
+    paths:
+      - studies/siligoedel-v32b-masked-lora/**
+      - .github/workflows/verify-siligoedel-v32b-masked-lora.yml
+  push:
+    branches:
+      - main
+    paths:
+      - studies/siligoedel-v32b-masked-lora/**
+      - .github/workflows/verify-siligoedel-v32b-masked-lora.yml
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 3-mode isolated CPU verification, mutant suite, and SHA256SUMS check
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          bash studies/siligoedel-v32b-masked-lora/check.sh
+          test -z "$(git status --porcelain)"
