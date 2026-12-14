@@ -1,0 +1,7 @@
+name = "SixHundredCellCodebookCert"
+version = "0.1.0"
+defaultTargets = ["SixHundredCellCodebookCert"]
+
+[[lean_lib]]
+name = "SixHundredCellCodebookCert"
+roots = ["SixHundredCellCodebookCert"]
