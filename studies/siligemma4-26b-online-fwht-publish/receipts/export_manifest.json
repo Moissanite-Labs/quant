@@ -1,0 +1,93 @@
+{
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "d8d472d9311d96d685842e2a0c671698ccab2201bee7a1d5f76cb54b9acbb1b3",
+      "size_bytes": 10775
+    },
+    {
+      "path": "NOTICE_UPSTREAM_LICENSE.txt",
+      "sha256": "4abd08292b850d70a2d590424d4f4a01363e0fbff7e2fe5de3a4090f2e302fdb",
+      "size_bytes": 951
+    },
+    {
+      "path": "README.md",
+      "sha256": "2ef4e1bc8045c263cae01f6502c7a0fb2ea9430962e330a971d687c746a00426",
+      "size_bytes": 13732
+    },
+    {
+      "path": "chat_template.jinja",
+      "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "size_bytes": 18683
+    },
+    {
+      "path": "config.json",
+      "sha256": "a26ba6058abb29e7b67e6006cb6ebc2554c138ce350187f35f1a89c3bc5a5cb6",
+      "size_bytes": 24530
+    },
+    {
+      "path": "evaluation_receipt.json",
+      "sha256": "bb7faf575f7afe6a0c899cb9911172e888a0cf02c1782be6ee33ce1a32c4d8bc",
+      "size_bytes": 29909
+    },
+    {
+      "path": "generation_config.json",
+      "sha256": "5807e85c6a58bb1a982dbcecfd3e41ad4b31a6758025224b8a67f7d8f2cd650c",
+      "size_bytes": 204
+    },
+    {
+      "path": "load_and_infer.py",
+      "sha256": "855ba24d53ca184e05d83d9014a41e83554b35c8075f63042f912413827f318f",
+      "size_bytes": 4958
+    },
+    {
+      "path": "model-00001-of-00004.safetensors",
+      "sha256": "20c6c68a44f9c2be8401c9f4b46d2ed26c96f305e41f2e8ef7401c1cd2f50e5b",
+      "size_bytes": 4695238918
+    },
+    {
+      "path": "model-00002-of-00004.safetensors",
+      "sha256": "24cea0dec696a57333b65a0b76ec02488e22aa36e623b7c9a91f70a832806b89",
+      "size_bytes": 4588616916
+    },
+    {
+      "path": "model-00003-of-00004.safetensors",
+      "sha256": "af04f228be18cf645223aa66e44c7d1deb3ec03f5d7f881e5d22aaf8596b665e",
+      "size_bytes": 4597967956
+    },
+    {
+      "path": "model-00004-of-00004.safetensors",
+      "sha256": "e74a4e82525cdb9ccdc6a5da4f5ec4274bbfebe50f7e302ef5d862e5af97e4fa",
+      "size_bytes": 1784279382
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "sha256": "58362edd5bdc9865dbe9b2555c21eb8a30b7a49c99c5484e9b914e45e8bcf630",
+      "size_bytes": 217668
+    },
+    {
+      "path": "modeling_gemma4_fwht.py",
+      "sha256": "ab53cc4ebd12f5406735c719857927c6843c552d42144a27d099341527a0c090",
+      "size_bytes": 38125
+    },
+    {
+      "path": "processor_config.json",
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "size_bytes": 1689
+    },
+    {
+      "path": "tokenizer.json",
+      "sha256": "a2619fe11b50dbed06ac443c51d757b354d0b62d64baa514404d4e84e6713519",
+      "size_bytes": 32169780
+    },
+    {
+      "path": "tokenizer_config.json",
+      "sha256": "3ab5c7b94dc97d65ca7064496fa69b88ff875378e1cb7ee3e43070c3a8170999",
+      "size_bytes": 3729
+    }
+  ],
+  "num_files": 17,
+  "repo_id": "ahrazzle/SiliGemma-4-26B-A4B-FWHT-PCWSC-DRQ-4bit",
+  "timestamp_utc": "2026-12-14T00:46:50Z",
+  "total_bytes": 15698637905
+}
