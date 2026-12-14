@@ -64,9 +64,38 @@
 </nav>
 <header>
   <h1>siliquant: where the work stands</h1>
-  <p class="sub">Repository status as of Tuesday, November 24, 2026 (UTC). Source: <a href="https://github.com/Moissanite-Labs/siliquant">Moissanite-Labs/siliquant</a>. Main is at <code>0a40250</code>.</p>
+  <p class="sub">Repository status as of Tuesday, November 24, 2026 (UTC), with an update on Monday, December 14, 2026. Source: <a href="https://github.com/Moissanite-Labs/siliquant">Moissanite-Labs/siliquant</a>. The snapshot used main at <code>0a40250</code>; the update used <code>016bb3b</code>.</p>
 </header>
 <main>
+<section id="update-2026-12-14">
+  <h2>Update: 14 December 2026</h2>
+  <p class="note">This update is based on main at <code>016bb3b</code>. The 24 November snapshot below is kept as history; where it disagrees with this section, this section is newer.</p>
+  <div class="grid">
+    <div class="card"><div class="k">Merge commits since the snapshot</div><div class="v">70</div><div class="n">Between <code>0a40250</code> and <code>016bb3b</code> (197 commits in total).</div></div>
+    <div class="card"><div class="k">Studies after the working paper</div><div class="v">44</div><div class="n">Study folders whose last commit is after 24 November. The <a href="../hub.html">research hub</a> indexes the ones with a README, and the <a href="../">landing page</a> lists them all.</div></div>
+    <div class="card"><div class="k">Open pull requests</div><div class="v">12</div><div class="n">10 with changes requested, 2 approved but conflicting and waiting on a rebase. None is a draft.</div></div>
+  </div>
+  <p class="note">The open-PR table in the snapshot below is out of date: #54 has closed, and #57 and #67 have merged. The current open pull requests are:</p>
+  <table>
+    <thead><tr><th>PR</th><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/183">#183</a></td><td>Adaptive 4/6 NVFP4 x MC-FWHT16 and 3-pool TubeGuard serving study</td><td>ahrazzle</td><td><span class="tag open">Approved</span> <span class="tag warn">Needs rebase</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/180">#180</a></td><td>SiliGoedel-V3.2 masked-loss causal resolution (Pass@4 37/80)</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/178">#178</a></td><td>Hadamard DC separation, chiral Had.16.3^T lift, PC-WSC+DRQ coupling</td><td>ahrazzle</td><td><span class="tag open">Approved</span> <span class="tag warn">Needs rebase</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/176">#176</a></td><td>SiliGoedel-V3.1 Schmitt loop stabilisation and PC-WSC+DRQ verification</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/174">#174</a></td><td>SiliGemma-4-26B-A4B Online-FWHT cold verification and publish receipts</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/173">#173</a></td><td>SiliQwen-4-35B-A3B v3 online-FWHT publish receipts and 3-mode verifier</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/165">#165</a></td><td>Nanbeige4.3-3B smooth Woodbury-Tikhonov WT-NREM Part 2 receipts</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/153">#153</a></td><td>Stream GGUF v3 with PC-WSC Q4_K and SQ4_E8Y re-export</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span> <span class="tag warn">Conflicts</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/151">#151</a></td><td>Keep SQ4_E8Y projections packed through decode and prefill</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/150">#150</a></td><td>Braided OBS, 1:2 N:M, LoRA and RMSNorm cone theorem in Pure-Init Lean</td><td>orda-aska</td><td><span class="tag warn">Changes requested</span> <span class="tag warn">Conflicts</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/149">#149</a></td><td>SmolLM2-135M end-to-end Zero-LUT E8 C11 AVX-512 engine</td><td>orda-aska</td><td><span class="tag warn">Changes requested</span></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/142">#142</a></td><td>S220-S222 0-bpw Linear-RoPE k_bias 2-bit / 2.56-bit Had.16.3 KV-cache</td><td>ahrazzle</td><td><span class="tag warn">Changes requested</span> <span class="tag warn">Conflicts</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">All twelve have a review verdict. The two approved PRs, #178 and #183, only need a rebase and a regeneration of <code>docs/hub.html</code> and <code>docs/data.json</code> with <code>site/build_hub.py</code>.</p>
+</section>
+
 
 <section>
   <h2>Headline numbers</h2>
