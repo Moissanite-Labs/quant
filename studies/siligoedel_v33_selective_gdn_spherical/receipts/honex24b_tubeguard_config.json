@@ -10,7 +10,7 @@
   "err_clip_q16": 13107,
   "k_int_q16": 1311,
   "k_prop_q16": 2621,
-  "p_star_q16": 3277,
+  "p_star_q16": 3276,
   "quant_scope": "mlp_only",
   "schema_version": "honex_24b_tubeguard_v1",
   "schmitt_loop_stabilizer": {

@@ -762,7 +762,7 @@ def check_publish_receipts(study_dir: Path, exp_arm_b_wt2: float) -> Dict[str, A
         and int(jscope["preserved_bf16_linear_params"]) == 7_214_202_880,
         "joint1b46_config param split mismatch",
     )
-    require(int(hcfg["state_bytes"]) == 24 and int(hcfg["p_star_q16"]) == 3277, "honex config mismatch")
+    require(int(hcfg["state_bytes"]) == 24 and int(hcfg["p_star_q16"]) == 3276, "honex config mismatch")
     require(
         int(hcfg["calibrated_tau0_q32_5pct"]) == 536870912
         and hcfg["zero_bf16_peeking"] is True

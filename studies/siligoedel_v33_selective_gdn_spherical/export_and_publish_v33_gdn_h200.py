@@ -175,7 +175,7 @@ def build_honex24b_config_dict() -> Dict[str, Any]:
         "signal": "quantized_top2_logit_margin",
         "quant_scope": "mlp_only",
         "default_target_escalation_rate": 0.05,
-        "p_star_q16": 3277,
+        "p_star_q16": 3276,
         "k_int_q16": 1311,
         "k_prop_q16": 2621,
         "err_clip_q16": 13107,

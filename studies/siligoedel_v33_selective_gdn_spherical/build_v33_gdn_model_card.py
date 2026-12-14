@@ -172,7 +172,7 @@ controller = HoneX24TubeGuardController(
 
 ## Energy Efficiency & Power Profile
 
-Board-level GPU power was sampled at `10 Hz` via NVML (`nvmlDeviceGetPowerUsage`) on an uncontrolled cloud `NVIDIA H200` (`141 GB` HBM3e) during the export, cold-reload verification, and live 9-arm study phases.
+Board-level GPU power was sampled at `10 Hz` via NVML (`nvmlDeviceGetPowerUsage`) on uncontrolled cloud `NVIDIA H200` (`141 GB` HBM3e) nodes across two separate runs: the 9-arm Lean `4.36.0` study (host driver `595.112.13`) and the subsequent export + cold-reload verification job (host driver `580.196.11`).
 
 | Measured Phase (Uncontrolled Cloud H200) | Avg Power (`W`) | Peak Power (`W`) | Wall Time (`s`) | Energy (`Wh`) | Tokens | `J / tok` | `tok / J` | Peak Temp (`C`) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

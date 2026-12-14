@@ -9,7 +9,7 @@
     "wt2_ppl": 8.511642,
     "wt2_ref_ppl": 8.511642
   },
-  "commit_oid": "f1364f4c60d1fdb1760cf0b4ca470360cc8e5d5c",
+  "commit_oid": "edbd28674afc989c4fbfbe2ce431a409fb6cf1bc",
   "config_parsed": true,
   "estimated_h200_usd": 0.4801,
   "flagship_repo": "ahrazzle/SiliGoedel-V3.2",
@@ -82,11 +82,11 @@
     "zero_secrets": true
   },
   "key_file_sha256": {
-    "README.md": "ffe698ac595de5ca736eeba9cc43b21c15dae6ba680fb313ce73e4536f9e0a13",
-    "SHA256SUMS": "c2b7030152b29301ad22e70c2c11501fbc79abc61a5e4c3f0ea7c0bbf2b96e07",
+    "README.md": "97a92690cb4dce1a4ec2bb7b43c97db74aab5efac2418d180e5a469dc9b5a5e6",
+    "SHA256SUMS": "64761350cb28c251ec2a6a75e9e915a8ea595a218ab26aa0495e610d17a86851",
     "cold_reload_receipt.json": "d49675d5c02f3d44198323dcc66d813e26fb40cf3119f9db3f0b97bde0bf01b8",
-    "config.json": "043ca54657be49d9290ad1e5cead45990d0ffed678b29045e63223f1d5ebef5a",
-    "honex24b_tubeguard_config.json": "7bf2941d0768b93334f9f285a3335128816ddc6c5bfad19b18b4e407f39a8195",
+    "config.json": "76d65e3b266832cd16dd35b98baa4f8013db1c1dcda239634262b25d4e8d5e32",
+    "honex24b_tubeguard_config.json": "4f0063fefd668b240cac7e5167105246c342bbfa09974a37119eb2c6352327e1",
     "honex_24b_ctrl.py": "f81af379b0899f30b842c0ab222e19bd49a9ee4ff08e6c737c2e16bf3b9116fe",
     "joint1b46_config.json": "56f081d362a8c48faedc7c28e27c25cd47b25d69acc0aaa7a8718469844b3d72",
     "quant_joint1b46_core.py": "05dd13b993e284138e854db8b047ab8bd5f657c425c6bcd9080cf2a8d0691771",
