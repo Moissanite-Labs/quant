@@ -1,0 +1,5 @@
+name = "VandermondeCurvatureCompensation"
+defaultTargets = ["VandermondeCurvatureCompensation"]
+
+[[lean_lib]]
+name = "VandermondeCurvatureCompensation"
