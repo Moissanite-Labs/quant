@@ -678,6 +678,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/track-s20b-gate8-live-eval"
     },
     {
+      "name": "vandermonde-curvature-compensation",
+      "title": "Vandermonde curvature compensation",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/vandermonde-curvature-compensation"
+    },
+    {
       "name": "wave6_joint_braid",
       "title": "Joint weight and KV quantisation on SmolLM2-135M",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/wave6_joint_braid"
