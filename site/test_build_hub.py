@@ -164,6 +164,27 @@ class BuildHubTests(unittest.TestCase):
         with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("# " + title + "\n\nPlanted by test.\n")
 
+    def test_collection_index_is_distinct_from_a_standalone_study(self):
+        self.plant_study_title("Example")
+        folder = os.path.join(self.tmp, "studies", "zz-planted-title")
+        path = os.path.join(folder, "README.md")
+        original = read_text(path)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("<!-- study collection -->\n" + original)
+        result = self.build("--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("without child studies", result.stderr)
+
+        os.mkdir(os.path.join(folder, "child"))
+        shutil.copyfile(path, os.path.join(folder, "child", "README.md"))
+        result = self.build("--check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(original)
+        built = self.build()
+        self.assertEqual(built.returncode, 0, built.stderr)
+        self.assertIn("zz-planted-title", read_text(self.docs_path("data.json")))
+
     def assert_build_refuses(self, title, term):
         self.plant_study_title(title)
         for extra in ((), ("--check",)):

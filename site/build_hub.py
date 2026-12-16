@@ -413,7 +413,12 @@ def clean_study_title(heading):
 
 
 def studies_index():
-    """Every studies/*/ folder with a README.md, titled by its first '# ' heading."""
+    """Index individual studies by their first heading.
+
+    A collection can keep its own index by putting <!-- study collection -->
+    on the first line of its README. Require child studies so a misplaced
+    marker cannot silently remove a standalone study from the hub.
+    """
     base = os.path.join(ROOT, "studies")
     out = []
     for name in sorted(os.listdir(base)):
@@ -421,8 +426,14 @@ def studies_index():
         readme_path = os.path.join(folder, "README.md")
         if not (os.path.isdir(folder) and os.path.exists(readme_path)):
             continue
+        lines = read_text(readme_path).splitlines()
+        if lines and lines[0] == "<!-- study collection -->":
+            if not any(os.path.isfile(os.path.join(folder, child, "README.md"))
+                       for child in os.listdir(folder)):
+                fail("studies/%s declares a collection without child studies" % name)
+            continue
         title = None
-        for line in read_text(readme_path).splitlines():
+        for line in lines:
             if line.startswith("# "):
                 title = clean_study_title(line[2:].strip())
                 break
