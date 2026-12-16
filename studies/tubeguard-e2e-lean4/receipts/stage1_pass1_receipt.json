@@ -1,0 +1,929 @@
+{
+  "arm_telemetry": {
+    "Arm_A_BF16": {
+      "arm": "Arm_A_BF16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 27,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 209.1511,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 3.0035,
+        "energy_j_total": 68669.0689,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.332945,
+        "energy_wh_run": 19.074741,
+        "gpu_temp_c": 67.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 328.3228,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 2087,
+        "temp_mean_c": 59.38,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 2087,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 22863,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 60.59,
+      "policy": "none",
+      "sample_index": 0,
+      "throughput_tok_s": 109.31,
+      "total_gen_tokens": 22863,
+      "total_steps": 22863,
+      "wall_seconds": 209.15
+    },
+    "Arm_B_Quant": {
+      "arm": "Arm_B_Quant",
+      "empirical_escalation_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_change_rate": 0.0,
+      "escalated_token_changed": 0,
+      "eval_bs": 27,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 206.4261,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.5888,
+        "energy_j_total": 66927.9831,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.386281,
+        "energy_wh_run": 18.591106,
+        "gpu_temp_c": 66.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 324.2224,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 2061,
+        "temp_mean_c": 57.31,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 2061,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 25853,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 60.59,
+      "policy": "none",
+      "sample_index": 0,
+      "throughput_tok_s": 125.24,
+      "total_gen_tokens": 25853,
+      "total_steps": 25853,
+      "wall_seconds": 206.43
+    },
+    "Arm_C2_TubeGuard5": {
+      "arm": "Arm_C2_TubeGuard5",
+      "controller_summary": {
+        "empirical_rate": 0.048735,
+        "escalated": 984,
+        "hard_cap": 0.05,
+        "init_thresh": -1.5,
+        "kp": 1.5,
+        "mode": "causal_online_pi_quantile_budget_locked",
+        "steps": 20191,
+        "target_rate": 0.048,
+        "tau_final": -0.375,
+        "tau_max": -0.25,
+        "tau_median": -1.25,
+        "tau_min": -7.125,
+        "warmup_steps": 32,
+        "window_size": 2048
+      },
+      "empirical_escalation_rate": 0.048735,
+      "escalated_steps": 984,
+      "escalated_token_change_rate": 0.329268,
+      "escalated_token_changed": 324,
+      "eval_bs": 20,
+      "fp_catchup_calls": 984,
+      "fp_catchup_tokens": 89190,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 734.3836,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 11.0535,
+        "energy_j_total": 223180.6377,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.090469,
+        "energy_wh_run": 61.994622,
+        "gpu_temp_c": 66.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 303.902,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 7329,
+        "temp_mean_c": 59.3,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7329,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 20191,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 67.638,
+      "policy": "tubeguard",
+      "sample_index": 0,
+      "throughput_tok_s": 27.49,
+      "total_gen_tokens": 20191,
+      "total_steps": 20191,
+      "wall_seconds": 734.38
+    },
+    "Arm_C_TubeGuard10": {
+      "arm": "Arm_C_TubeGuard10",
+      "controller_summary": {
+        "empirical_rate": 0.097377,
+        "escalated": 2142,
+        "hard_cap": 0.1,
+        "init_thresh": -3.125,
+        "kp": 1.5,
+        "mode": "causal_online_pi_quantile_budget_locked",
+        "steps": 21997,
+        "target_rate": 0.095,
+        "tau_final": -0.625,
+        "tau_max": -0.375,
+        "tau_median": -1.5,
+        "tau_min": -6.061638,
+        "warmup_steps": 32,
+        "window_size": 2048
+      },
+      "empirical_escalation_rate": 0.097377,
+      "escalated_steps": 2142,
+      "escalated_token_change_rate": 0.35014,
+      "escalated_token_changed": 750,
+      "eval_bs": 20,
+      "fp_catchup_calls": 2142,
+      "fp_catchup_tokens": 96593,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 893.1293,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 11.3485,
+        "energy_j_total": 249633.7,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.088117,
+        "energy_wh_run": 69.342694,
+        "gpu_temp_c": 65.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 279.5045,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 8912,
+        "temp_mean_c": 55.82,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 8912,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 21997,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 67.623,
+      "policy": "tubeguard",
+      "sample_index": 0,
+      "throughput_tok_s": 24.63,
+      "total_gen_tokens": 21997,
+      "total_steps": 21997,
+      "wall_seconds": 893.13
+    },
+    "Arm_D_Random10": {
+      "arm": "Arm_D_Random10",
+      "empirical_escalation_rate": 0.094293,
+      "escalated_steps": 2252,
+      "escalated_token_change_rate": 0.017318,
+      "escalated_token_changed": 39,
+      "eval_bs": 20,
+      "fp_catchup_calls": 2252,
+      "fp_catchup_tokens": 118040,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 937.4985,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 10.5465,
+        "energy_j_total": 251883.1256,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.094818,
+        "energy_wh_run": 69.967535,
+        "gpu_temp_c": 67.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 268.6758,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 9355,
+        "temp_mean_c": 48.96,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 9355,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 23883,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 68.04,
+      "policy": "random",
+      "sample_index": 0,
+      "throughput_tok_s": 25.48,
+      "total_gen_tokens": 23883,
+      "total_steps": 23883,
+      "wall_seconds": 937.5
+    },
+    "Arm_E_Entropy10": {
+      "arm": "Arm_E_Entropy10",
+      "controller_summary": {
+        "empirical_rate": 0.098169,
+        "escalated": 2455,
+        "hard_cap": 0.1,
+        "init_thresh": 0.262187,
+        "kp": 1.5,
+        "mode": "causal_online_pi_quantile_budget_locked",
+        "steps": 25008,
+        "target_rate": 0.095,
+        "tau_final": 1.486266,
+        "tau_max": 1.642308,
+        "tau_median": 0.748987,
+        "tau_min": 0.00604,
+        "warmup_steps": 32,
+        "window_size": 2048
+      },
+      "empirical_escalation_rate": 0.098169,
+      "escalated_steps": 2455,
+      "escalated_token_change_rate": 0.327902,
+      "escalated_token_changed": 805,
+      "eval_bs": 20,
+      "fp_catchup_calls": 2455,
+      "fp_catchup_tokens": 91876,
+      "n_records": 80,
+      "nvml": {
+        "duration_s": 933.4764,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 10.0047,
+        "energy_j_total": 250197.1783,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.099953,
+        "energy_wh_run": 69.499216,
+        "gpu_temp_c": 59.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 268.0273,
+        "nvml_hz": 9.98,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "nvml_samples": 9312,
+        "temp_mean_c": 48.17,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 9312,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 25008,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 67.645,
+      "policy": "entropy",
+      "sample_index": 0,
+      "throughput_tok_s": 26.79,
+      "total_gen_tokens": 25008,
+      "total_steps": 25008,
+      "wall_seconds": 933.48
+    }
+  },
+  "candidates_sha256": "325c1ad62a5d51074204d6d71eaa83acd2f6ae2dcf058548a7bf4ef2f9509e95",
+  "comparisons": {
+    "bf16_minus_quant_gap": 23,
+    "counts": {
+      "bf16": 26,
+      "entropy_10": 14,
+      "quant": 3,
+      "random_10": 7,
+      "tubeguard_10": 17,
+      "tubeguard_5": 14
+    },
+    "gap_recovery_entropy_10": 0.478261,
+    "gap_recovery_random_10": 0.173913,
+    "gap_recovery_tubeguard_10": 0.608696,
+    "gap_recovery_tubeguard_5": 0.478261,
+    "mcnemar_exact": {
+      "bf16_vs_quant": {
+        "b_first_only": 25,
+        "c_second_only": 2,
+        "net_diff": 23,
+        "p_one_sided_first_gt_second": 2.82377e-06,
+        "p_two_sided": 5.64754e-06,
+        "p_two_sided_holm": 4.518032e-05
+      },
+      "entropy10_vs_random10": {
+        "b_first_only": 11,
+        "c_second_only": 4,
+        "net_diff": 7,
+        "p_one_sided_first_gt_second": 0.059234619141,
+        "p_two_sided": 0.118469238281,
+        "p_two_sided_holm": 0.27685546875
+      },
+      "tg10_vs_bf16": {
+        "b_first_only": 1,
+        "c_second_only": 10,
+        "net_diff": -9,
+        "p_one_sided_first_gt_second": 0.99951171875,
+        "p_two_sided": 0.01171875,
+        "p_two_sided_holm": 0.05859375
+      },
+      "tg10_vs_entropy10": {
+        "b_first_only": 5,
+        "c_second_only": 2,
+        "net_diff": 3,
+        "p_one_sided_first_gt_second": 0.2265625,
+        "p_two_sided": 0.453125,
+        "p_two_sided_holm": 0.453125
+      },
+      "tg10_vs_quant": {
+        "b_first_only": 16,
+        "c_second_only": 2,
+        "net_diff": 14,
+        "p_one_sided_first_gt_second": 0.00065612793,
+        "p_two_sided": 0.001312255859,
+        "p_two_sided_holm": 0.009185791013
+      },
+      "tg10_vs_random10": {
+        "b_first_only": 15,
+        "c_second_only": 5,
+        "net_diff": 10,
+        "p_one_sided_first_gt_second": 0.020694732666,
+        "p_two_sided": 0.041389465332,
+        "p_two_sided_holm": 0.165557861328
+      },
+      "tg5_vs_quant": {
+        "b_first_only": 12,
+        "c_second_only": 1,
+        "net_diff": 11,
+        "p_one_sided_first_gt_second": 0.001708984375,
+        "p_two_sided": 0.00341796875,
+        "p_two_sided_holm": 0.0205078125
+      },
+      "tg5_vs_random10": {
+        "b_first_only": 10,
+        "c_second_only": 3,
+        "net_diff": 7,
+        "p_one_sided_first_gt_second": 0.046142578125,
+        "p_two_sided": 0.09228515625,
+        "p_two_sided_holm": 0.27685546875
+      }
+    },
+    "metric": "pass_at_1"
+  },
+  "elapsed_s": 4483.14,
+  "lean_grade": {
+    "grading_wall_secs": 81.2,
+    "summary_by_arm": {
+      "Arm_A_BF16": {
+        "attempt_pass_rate": 0.325,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 4,
+            "passk": 4,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "passk": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 54,
+        "error_code_counts": {
+          "ERR_BANNED_COMMAND_OR_IMPORT": 1,
+          "ERR_BANNED_META_ELAB": 1,
+          "ERR_BANNED_SECONDARY_DECL": 2,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 5,
+          "ERR_LEAN_TYPECHECK": 14,
+          "ERR_STATEMENT_TAMPERED": 29,
+          "OK": 26
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 285.79,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1be7dd8d678d178b",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "713636ff07bc8b60",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.232442,
+          0.433595
+        ],
+        "pass_at_1_count": 26,
+        "pass_at_1_rate": 0.325,
+        "pass_at_k_ci95": [
+          0.232442,
+          0.433595
+        ],
+        "pass_at_k_count": 26,
+        "pass_at_k_rate": 0.325,
+        "solved_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1be7dd8d678d178b",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "713636ff07bc8b60",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "sorry_or_axiom_rejected_count": 4,
+        "tactic_loop_rejected_count": 3,
+        "truncated_rejected_count": 48,
+        "verified_attempts": 26
+      },
+      "Arm_B_Quant": {
+        "attempt_pass_rate": 0.0375,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 77,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 8,
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 16,
+          "ERR_STATEMENT_TAMPERED": 48,
+          "OK": 3
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 323.16,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "2acdcb30d0c2c3ba",
+          "588189f9c57372a8",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.012835,
+          0.104547
+        ],
+        "pass_at_1_count": 3,
+        "pass_at_1_rate": 0.0375,
+        "pass_at_k_ci95": [
+          0.012835,
+          0.104547
+        ],
+        "pass_at_k_count": 3,
+        "pass_at_k_rate": 0.0375,
+        "solved_record_ids": [
+          "2acdcb30d0c2c3ba",
+          "588189f9c57372a8",
+          "f8cc96943b2c0231"
+        ],
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 3,
+        "truncated_rejected_count": 58,
+        "verified_attempts": 3
+      },
+      "Arm_C2_TubeGuard5": {
+        "attempt_pass_rate": 0.175,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 9,
+            "passk": 9,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 66,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 10,
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_SYNTAX": 5,
+          "ERR_LEAN_TYPECHECK": 18,
+          "ERR_STATEMENT_TAMPERED": 32,
+          "OK": 14
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 4,
+        "mean_gen_tokens": 252.39,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "2890827e089bc6b7",
+          "3123e5c9da7ab18b",
+          "588189f9c57372a8",
+          "7398db8cc2204f6a",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.107206,
+          0.272575
+        ],
+        "pass_at_1_count": 14,
+        "pass_at_1_rate": 0.175,
+        "pass_at_k_ci95": [
+          0.107206,
+          0.272575
+        ],
+        "pass_at_k_count": 14,
+        "pass_at_k_rate": 0.175,
+        "solved_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "2890827e089bc6b7",
+          "3123e5c9da7ab18b",
+          "588189f9c57372a8",
+          "7398db8cc2204f6a",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "sorry_or_axiom_rejected_count": 2,
+        "tactic_loop_rejected_count": 5,
+        "truncated_rejected_count": 40,
+        "verified_attempts": 14
+      },
+      "Arm_C_TubeGuard10": {
+        "attempt_pass_rate": 0.2125,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 11,
+            "passk": 11,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 63,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 3,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 7,
+          "ERR_LEAN_TYPECHECK": 16,
+          "ERR_STATEMENT_TAMPERED": 35,
+          "OK": 17
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 274.96,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.137124,
+          0.314222
+        ],
+        "pass_at_1_count": 17,
+        "pass_at_1_rate": 0.2125,
+        "pass_at_k_ci95": [
+          0.137124,
+          0.314222
+        ],
+        "pass_at_k_count": 17,
+        "pass_at_k_rate": 0.2125,
+        "solved_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "sorry_or_axiom_rejected_count": 2,
+        "tactic_loop_rejected_count": 6,
+        "truncated_rejected_count": 46,
+        "verified_attempts": 17
+      },
+      "Arm_D_Random10": {
+        "attempt_pass_rate": 0.0875,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 3,
+            "passk": 3,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 73,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 8,
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 19,
+          "ERR_STATEMENT_TAMPERED": 41,
+          "OK": 7
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 298.54,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "2acdcb30d0c2c3ba",
+          "2d7ed7e72c2db36c",
+          "588189f9c57372a8",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.043032,
+          0.169768
+        ],
+        "pass_at_1_count": 7,
+        "pass_at_1_rate": 0.0875,
+        "pass_at_k_ci95": [
+          0.043032,
+          0.169768
+        ],
+        "pass_at_k_count": 7,
+        "pass_at_k_rate": 0.0875,
+        "solved_record_ids": [
+          "2acdcb30d0c2c3ba",
+          "2d7ed7e72c2db36c",
+          "588189f9c57372a8",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 3,
+        "truncated_rejected_count": 48,
+        "verified_attempts": 7
+      },
+      "Arm_E_Entropy10": {
+        "attempt_pass_rate": 0.175,
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 11,
+            "passk": 11,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "passk": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 0,
+            "passk": 0,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "passk": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 66,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 7,
+          "ERR_LEAN_SYNTAX": 5,
+          "ERR_LEAN_TYPECHECK": 8,
+          "ERR_STATEMENT_TAMPERED": 46,
+          "OK": 14
+        },
+        "k_per_theorem": 1.0,
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 312.6,
+        "n_attempts": 80,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2d7ed7e72c2db36c",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "eeb1be43ccf34da6"
+        ],
+        "pass_at_1_ci95": [
+          0.107206,
+          0.272575
+        ],
+        "pass_at_1_count": 14,
+        "pass_at_1_rate": 0.175,
+        "pass_at_k_ci95": [
+          0.107206,
+          0.272575
+        ],
+        "pass_at_k_count": 14,
+        "pass_at_k_rate": 0.175,
+        "solved_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2d7ed7e72c2db36c",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "eeb1be43ccf34da6"
+        ],
+        "sorry_or_axiom_rejected_count": 0,
+        "tactic_loop_rejected_count": 2,
+        "truncated_rejected_count": 54,
+        "verified_attempts": 14
+      }
+    },
+    "total_axiom_violations": 0,
+    "total_rows_graded": 480,
+    "unique_pairs_verified": 297
+  },
+  "receipt_sha256": "ec37cbfee5373fadf3379a3047bf1cc0a0766e46bef4fee859e154592a06cb8f",
+  "selected_quant_scheme": "siligoedel_v3_2_zs",
+  "stage": "stage1_pass1_test_eval_80",
+  "utc": "2026-12-14T15:05:14Z"
+}

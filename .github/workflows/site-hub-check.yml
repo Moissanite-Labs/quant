@@ -6,7 +6,7 @@ on:
       - experiments/**
       - studies/**
       - site/**
-      - docs/index.html
+      - docs/paper/index.html
       - docs/hub.html
       - docs/data.json
       - .github/workflows/site-hub-check.yml
@@ -17,7 +17,7 @@ on:
       - experiments/**
       - studies/**
       - site/**
-      - docs/index.html
+      - docs/paper/index.html
       - docs/hub.html
       - docs/data.json
       - .github/workflows/site-hub-check.yml

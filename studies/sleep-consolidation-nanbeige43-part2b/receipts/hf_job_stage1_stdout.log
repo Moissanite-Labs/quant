@@ -1,0 +1,117 @@
+Python 3.11.11
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+{
+  "cpu_selftest": "PASS",
+  "fp16_z_cache_bf16_err": 0.00048828,
+  "kl_div_parity_err": 0.0,
+  "neutral_receipt_guard": "PASS",
+  "pack3_lossless_err": 0.0,
+  "stacked_wt_trsm_err": 0.0,
+  "torpor_frob_rel_err": 0.0,
+  "transposed_pcwsc_err": 0.0,
+  "triu_pack_err": 0.0,
+  "wt_then_rem_err": 0.00024414,
+  "z_and_packed_stores": "PASS",
+  "zero_chol_rem_then_wt_err": 0.00048828,
+  "zero_gemm_amgm_rel_err": 6.7e-07
+}
+[2026-12-13T15:57:23Z | +    0.5s] === STAGE P0: Loading Nanbeige/Nanbeige4.3-3B (transformers=4.51.1, torch=2.6.0+cu124) ===
+
+tokenizer_config.json:   0%|          | 0.00/11.0k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 11.0k/11.0k [00:00<00:00, 68.0MB/s]
+
+tokenizer.model:   0%|          | 0.00/2.78M [00:00<?, ?B/s][Atokenizer.model: 100%|██████████| 2.78M/2.78M [00:00<00:00, 10.6MB/s]
+
+tokenizer.json:   0%|          | 0.00/18.5M [00:00<?, ?B/s][Atokenizer.json: 100%|██████████| 18.5M/18.5M [00:00<00:00, 113MB/s]
+
+added_tokens.json:   0%|          | 0.00/174 [00:00<?, ?B/s][Aadded_tokens.json: 100%|██████████| 174/174 [00:00<00:00, 1.04MB/s]
+
+special_tokens_map.json:   0%|          | 0.00/623 [00:00<?, ?B/s][Aspecial_tokens_map.json: 100%|██████████| 623/623 [00:00<00:00, 6.50MB/s]
+
+config.json:   0%|          | 0.00/1.06k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 1.06k/1.06k [00:00<00:00, 11.3MB/s]
+
+configuration_nanbeige.py:   0%|          | 0.00/10.3k [00:00<?, ?B/s][Aconfiguration_nanbeige.py: 100%|██████████| 10.3k/10.3k [00:00<00:00, 34.9MB/s]
+A new version of the following files was downloaded from https://huggingface.co/Nanbeige/Nanbeige4.3-3B:
+- configuration_nanbeige.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+modeling_nanbeige.py:   0%|          | 0.00/90.1k [00:00<?, ?B/s][Amodeling_nanbeige.py: 100%|██████████| 90.1k/90.1k [00:00<00:00, 108MB/s]
+A new version of the following files was downloaded from https://huggingface.co/Nanbeige/Nanbeige4.3-3B:
+- modeling_nanbeige.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+
+model.safetensors.index.json:   0%|          | 0.00/16.5k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 16.5k/16.5k [00:00<00:00, 106MB/s]
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s][A
+model-00001-of-00002.safetensors:   0%|          | 0.00/5.00G [00:00<?, ?B/s][A
+model-00002-of-00002.safetensors:   0%|          | 0.00/3.34G [00:00<?, ?B/s][A
+model-00002-of-00002.safetensors:   7%|▋         | 231M/3.34G [00:01<00:13, 228MB/s][A
+model-00001-of-00002.safetensors:  11%|█         | 540M/5.00G [00:01<00:14, 306MB/s][A
+model-00002-of-00002.safetensors:  33%|███▎      | 1.10G/3.34G [00:02<00:04, 519MB/s][A
+model-00002-of-00002.safetensors:  51%|█████     | 1.71G/3.34G [00:03<00:02, 554MB/s][A
+model-00001-of-00002.safetensors:  20%|██        | 1.01G/5.00G [00:03<00:13, 304MB/s][A
+model-00001-of-00002.safetensors:  33%|███▎      | 1.66G/5.00G [00:08<00:19, 175MB/s][A
+model-00002-of-00002.safetensors: 100%|██████████| 3.34G/3.34G [00:09<00:00, 342MB/s][Amodel-00002-of-00002.safetensors: 100%|██████████| 3.34G/3.34G [00:09<00:00, 367MB/s]
+
+model-00001-of-00002.safetensors:  46%|████▌     | 2.30G/5.00G [00:15<00:21, 125MB/s][A
+model-00001-of-00002.safetensors:  59%|█████▉    | 2.97G/5.00G [00:21<00:17, 118MB/s][A
+model-00001-of-00002.safetensors:  70%|██████▉   | 3.49G/5.00G [00:25<00:11, 128MB/s][A
+model-00001-of-00002.safetensors:  82%|████████▏ | 4.09G/5.00G [00:29<00:06, 135MB/s][A
+model-00001-of-00002.safetensors:  97%|█████████▋| 4.83G/5.00G [00:34<00:01, 139MB/s][Amodel-00001-of-00002.safetensors: 100%|██████████| 5.00G/5.00G [00:34<00:00, 144MB/s]
+
+Fetching 2 files:  50%|█████     | 1/2 [00:34<00:34, 34.75s/it][AFetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.38s/it]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:06<00:06,  6.36s/it][A
+Loading checkpoint shards: 100%|██████████| 2/2 [00:13<00:00,  6.78s/it][ALoading checkpoint shards: 100%|██████████| 2/2 [00:13<00:00,  6.71s/it]
+
+generation_config.json:   0%|          | 0.00/187 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 187/187 [00:00<00:00, 1.64MB/s]
+[2026-12-13T15:58:16Z | +   52.9s] Loaded Nanbeige/Nanbeige4.3-3B in 52.47s | VRAM=7.77 GiB | HostMemAvail=26.09 GiB | DiskFree=289.57 GiB
+
+wikitext-2-raw-v1/train-00000-of-00001.p(…):   0%|          | 0.00/6.36M [00:00<?, ?B/s][Awikitext-2-raw-v1/train-00000-of-00001.p(…): 100%|██████████| 6.36M/6.36M [00:00<00:00, 8.45MB/s]
+
+wikitext-2-raw-v1/validation-00000-of-00(…):   0%|          | 0.00/657k [00:00<?, ?B/s][Awikitext-2-raw-v1/validation-00000-of-00(…): 100%|██████████| 657k/657k [00:00<00:00, 5.05MB/s]
+[2026-12-13T15:58:52Z | +   89.2s] Prompt batch parity probe (bs=8 vs bs=1): exact_16_of_16=False
+[2026-12-13T15:58:58Z | +   95.7s] Prompt batch parity probe (bs=4 vs bs=1): exact_16_of_16=True
+[2026-12-13T15:58:58Z | +   95.7s] Selected verified prompt_bs=4
+[2026-12-13T15:59:00Z | +   97.2s] BF16 PARITY PASS: WT2 PPL=31.7334 | Prompts=9/16 | Hol=5.341537 | DreamAmp=0.571383 | AdvAmp=0.366706 | L0_eval_cos=0.014391
+[2026-12-13T15:59:00Z | +   97.2s] === STAGE P0b+Z-cache: Fast Dual-Loop Hessians (Zero eigh, triu, chunk=8) + Orthogonal V_REM + Fused 3-a_rel Cholesky ===
+[2026-12-13T15:59:13Z | +  110.6s] L0 qkv parity VERIFIED (calib_bs=1): cos=0.014497 (ref 0.014497), gen_cond=3987.656
+[2026-12-13T15:59:49Z | +  146.7s] Stage P0b+Z progress: completed physical layers 0..7 | HostMemAvail=13.57 GiB | DiskFree=284.9 GiB
+[2026-12-13T16:00:42Z | +  199.0s] Stage P0b+Z progress: completed physical layers 8..15 | HostMemAvail=9.04 GiB | DiskFree=280.2 GiB
+[2026-12-13T16:01:25Z | +  242.6s] Stage P0b+Z progress: completed physical layers 16..21 | HostMemAvail=5.82 GiB | DiskFree=276.6 GiB
+[2026-12-13T16:01:25Z | +  242.6s] STAGE P0b+Z COMPLETE in 145.4s (z_chol=39.0s) | orth_leak=4.10e-08 | min_k_eff=64 | fp64_fallbacks={'1e-2': 0, '5e-2': 0, '1.5e-1': 0} | max|Z|=0.6913 | cal_leak(REM/randREM/randRaw)=0.00170/0.00150/0.01476
+[2026-12-13T16:01:25Z | +  242.7s] FLUSHED stage_p0_parity.json (sha=f8c012333230) at +242.7s
+[2026-12-13T16:01:25Z | +  242.7s] === STAGE P2 (FIRST, 0 Cholesky): Rank-64 REM Anti-Hebbian Ladder + Overdose Cliff ===
+[2026-12-13T16:01:42Z | +  259.4s] P2 REM_k64 eps=0.05: PPL=31.6492 KLD=0.00537 P=9/16 Dream=0.5599 (-2.0%) Adv=0.3340 (-8.9%) Hol=5.3385 L0cos=0.01440
+[2026-12-13T16:01:59Z | +  276.0s] P2 REM_k64 eps=0.15: PPL=31.4818 KLD=0.00972 P=9/16 Dream=0.5415 (-5.2%) Adv=0.3636 (-0.9%) Hol=5.3467 L0cos=0.01441
+[2026-12-13T16:02:15Z | +  292.6s] P2 REM_k64 eps=0.30: PPL=31.2269 KLD=0.02225 P=9/16 Dream=0.5166 (-9.6%) Adv=0.3274 (-10.7%) Hol=5.3412 L0cos=0.01443
+[2026-12-13T16:02:33Z | +  310.6s] P2 REM_k64 eps=0.50: PPL=30.9986 KLD=0.04646 P=8/16 Dream=0.4989 (-12.7%) Adv=0.4082 (+11.3%) Hol=5.3492 L0cos=0.01445
+[2026-12-13T16:02:50Z | +  327.8s] P2 REM_k64 eps=0.75: PPL=30.8518 KLD=0.08483 P=7/16 Dream=0.4717 (-17.4%) Adv=0.1981 (-46.0%) Hol=5.3466 L0cos=0.01448
+[2026-12-13T16:03:08Z | +  345.1s] P2 REM_k64 eps=1.00: PPL=31.0304 KLD=0.13907 P=7/16 Dream=0.4488 (-21.5%) Adv=0.1976 (-46.1%) Hol=5.3513 L0cos=0.01451
+[2026-12-13T16:03:25Z | +  362.4s] P2 REM_k64 eps=1.50: PPL=35.3204 KLD=0.36860 P=8/16 Dream=0.3937 (-31.1%) Adv=0.7469 (+103.7%) Hol=5.3948 L0cos=0.01454
+[2026-12-13T16:03:44Z | +  381.7s] P2 REM_k64 eps=2.00: PPL=44.3043 KLD=0.68640 P=5/16 Dream=0.3381 (-40.8%) Adv=1.2877 (+251.1%) Hol=5.3997 L0cos=0.01464
+[2026-12-13T16:04:04Z | +  401.0s] P2 REM_k64 eps=2.50: PPL=92.8776 KLD=1.53117 P=2/16 Dream=0.3939 (-31.1%) Adv=1.6996 (+363.5%) Hol=5.3264 L0cos=0.01475
+[2026-12-13T16:04:21Z | +  418.1s] P2 null_rand_rem_orth eps=0.30: PPL=31.3867 KLD=0.01961 P=9/16 Dream=0.5926 (+3.7%) Adv=0.2984 (-18.6%) Hol=5.3436 L0cos=0.01443
+[2026-12-13T16:04:36Z | +  433.4s] P2 null_rand_raw eps=0.30: PPL=30.0057 KLD=0.07353 P=9/16 Dream=0.6160 (+7.8%) Adv=0.3823 (+4.2%) Hol=5.3967 L0cos=0.01452
+[2026-12-13T16:04:53Z | +  450.4s] P2 null_rand_rem_orth eps=1.00: PPL=31.2974 KLD=0.10878 P=9/16 Dream=0.6033 (+5.6%) Adv=0.2125 (-42.0%) Hol=5.3505 L0cos=0.01455
+[2026-12-13T16:05:12Z | +  469.8s] P2 null_rand_raw eps=1.00: PPL=31.6608 KLD=0.50791 P=8/16 Dream=0.6342 (+11.0%) Adv=0.3530 (-3.7%) Hol=5.5155 L0cos=0.01466
+[2026-12-13T16:05:32Z | +  489.2s] P2 null_rand_rem_orth eps=2.00: PPL=35.9002 KLD=0.40896 P=5/16 Dream=0.6171 (+8.0%) Adv=0.3415 (-6.9%) Hol=5.3682 L0cos=0.01478
+[2026-12-13T16:05:51Z | +  508.6s] P2 null_rand_raw eps=2.00: PPL=130.7193 KLD=2.37213 P=0/16 Dream=0.7640 (+33.7%) Adv=1.4985 (+308.6%) Hol=5.4911 L0cos=0.01465
+[2026-12-13T16:05:51Z | +  508.6s] STAGE P2 COMPLETE | eps*=0.30 | P2a=VERIFIED | P2b=VERIFIED (KLD 1.0->2.0->2.5 = 0.1391->0.6864->1.5312)
+[2026-12-13T16:05:51Z | +  508.6s] FLUSHED stage_p2_rem_ladder.json (sha=228ce87ac24e) at +508.6s
+[2026-12-13T16:05:52Z | +  509.1s] === STAGE P1c-rtn: Uncapped 3-bit WT-NREM Curve + Torpor-Freeze + Null-Unif (Z pre-cached in P0b) ===
+[2026-12-13T16:06:23Z | +  540.0s] P1c-rtn [base]: 4b KLD=0.47453 PPL=35.2420 P=6/16 | 3b KLD=3.59069 PPL=467.2556 P=0/16
+[2026-12-13T16:07:17Z | +  594.6s] P1c-rtn [wt_safe_1]: BF16 KLD=0.05031 P=10/16 | 4b KLD=0.45834 | 3b KLD=2.91735
+[2026-12-13T16:08:22Z | +  659.6s] P1c-uncapped [wt_a5e-2_g0.50]: max_abs=1.4219 (gibbs_ok=True) frob_r=0.8794 | 3b RTN PPL=141.1074 KLD=2.36680 P=1/16
+[2026-12-13T16:09:43Z | +  740.1s] P1c-uncapped [wt_a5e-2_g0.35]: max_abs=1.4219 (gibbs_ok=True) frob_r=0.8458 | 3b RTN PPL=120.9056 KLD=2.23958 P=1/16
+[2026-12-13T16:10:04Z | +  761.6s] P1c-uncapped [wt_a1.5e-1_g0.50]: max_abs=1.4219 (gibbs_ok=True) frob_r=0.7898 | 3b RTN PPL=141.5923 KLD=2.47808 P=1/16
+[2026-12-13T16:10:41Z | +  798.6s] P1c-uncapped [wt_a1.5e-1_g0.35]: max_abs=1.4219 (gibbs_ok=True) frob_r=0.7319 | 3b RTN PPL=225.2925 KLD=3.03722 P=0/16
+[2026-12-13T16:11:22Z | +  839.1s] Selected best_wt_3b=wt_a5e-2_g0.35 (3b RTN KLD=2.23958, PPL=120.9056)
+[2026-12-13T16:11:55Z | +  872.7s] P1c-torpor [torpor_freeze_3b, g=0.8458]: BF16 KLD=0.70161 | 3b RTN PPL=660.6582 KLD=3.94915 P=3/16
+[2026-12-13T16:12:25Z | +  902.1s] P1c-torpor [torpor_freeze_4b, g=0.9795]: BF16 KLD=0.03047 | 4b RTN PPL=35.6959 KLD=0.47482 P=6/16
+[2026-12-13T16:12:59Z | +  936.0s] P1c-null [null_unif_a1.5e-1_g0.50]: BF16 KLD=1.85443 | 3b RTN PPL=1605.8231 KLD=4.77581 P=0/16
+[2026-12-13T16:12:59Z | +  936.1s] FLUSHED stage_p1c_uncapped_rtn.json (sha=5d6e1259a804) | uncapped_3b=PARTIAL | torpor_anti_example=PARTIAL
+[2026-12-13T16:12:59Z | +  936.6s] === ONE-PASS PC-WSC+DRQ (10 (arm,bit) pairs: 7x4b + 3x3b, 0 WT Cholesky) ===
+[2026-12-13T16:15:55Z | + 1112.2s] ONE-PASS PC-WSC+DRQ progress: layer 6/22 | HostMemAvail=4.07 GiB | packed_ram/disk=36/24
+[2026-12-13T16:18:59Z | + 1296.6s] ONE-PASS PC-WSC+DRQ progress: layer 12/22 | HostMemAvail=3.53 GiB | packed_ram/disk=57/63

@@ -32,8 +32,8 @@ def copy_repo_parts(dst):
     for name in ("build_hub.py", "hub_template.html"):
         shutil.copy2(os.path.join(REPO_ROOT, "site", name),
                      os.path.join(dst, "site", name))
-    os.makedirs(os.path.join(dst, "docs"))
-    for name in ("index.html", "data.json", "hub.html"):
+    os.makedirs(os.path.join(dst, "docs", "paper"))
+    for name in ("paper/index.html", "data.json", "hub.html"):
         src = os.path.join(REPO_ROOT, "docs", name)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dst, "docs", name))
@@ -110,7 +110,7 @@ class BuildHubTests(unittest.TestCase):
         self.assertIn("data.json", result.stderr)
 
     def test_05_build_fails_when_an_index_gemma_number_is_changed(self):
-        path = self.docs_path("index.html")
+        path = self.docs_path("paper/index.html")
         text = read_text(path)
         self.assertEqual(text.count("4.4137"), 1)
         with open(path, "w", encoding="utf-8") as fh:

@@ -1,0 +1,36 @@
+{
+  "arm": "Arm0_BF16_base",
+  "contrast_margin_nll": -0.900862,
+  "fail_adv": {
+    "adv_amp_postnorm": 18.140657,
+    "adv_amp_prenorm": 301.359062,
+    "fail_amp_gain": 1498.514915,
+    "fail_eval_nll": 0.501668,
+    "fail_eval_pred_tokens": 16326,
+    "fail_eval_sequences": 54
+  },
+  "generation": {
+    "candidates_file": "candidates_Arm0_BF16_base.jsonl",
+    "candidates_sha256": "6c9e8d2fd99d626486787d3cbaec3ea276aa5f99fad495ac1acbf78b50ca86af",
+    "gen_wall_secs": 240.83,
+    "k_eval": 4,
+    "mean_gen_tokens": 275.24,
+    "n_theorems": 80,
+    "total_completions": 320,
+    "total_gen_tokens": 88076,
+    "total_prompt_tokens": 346580,
+    "truncated_count": 158,
+    "truncated_rate": 0.4938
+  },
+  "ppl_kld": {
+    "n_pred_tokens": 49056,
+    "n_sequences": 96,
+    "test_proof_kld_vs_bf16": 0.0,
+    "test_proof_nll": 1.40253,
+    "test_proof_ppl": 4.065472,
+    "top1_match_vs_bf16": 1.0
+  },
+  "quant_bits": 16,
+  "receipt_sha256": "a96a25ad497646d469c483fb053624147832cf6b34e8b5036733e42131725ff6",
+  "rem_eps": 0.0
+}
