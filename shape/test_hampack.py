@@ -122,7 +122,8 @@ class TestHamPack(unittest.TestCase):
                 self.assertEqual((g.L, g.n, g.bits, g.bound), (f.L, f.n, f.bits, f.bound))
                 self.assertTrue(np.array_equal(g.decode(back[0][1]), Wh))
                 self.assertEqual(size, 28 + len(f.tensor_bytes("w", stored)))
-                blob = open(p, "rb").read()
+                with open(p, "rb") as h:
+                    blob = h.read()
                 for cut in (20, size - 1):
                     with open(p, "wb") as h:
                         h.write(blob[:cut])

@@ -141,7 +141,8 @@ def radius_for(lattice, shape, q):
     table = counts(lattice, shape, 2 * q + 8 if shape == "cross" else q * q)
     step = 2 if (lattice == "E8" and shape == "ball") else 1      # squared lengths in E8 are even
     best = max(r for r in range(0, len(table), step) if table[r] <= cap)
-    assert best + step < len(table), "the table of counts is too short"
+    if best + step >= len(table):
+        raise AssertionError("the table of counts is too short")
     return best, table[best]
 
 
@@ -316,7 +317,8 @@ def main():
     src = spec_path.read_text()
     rows = []
     for kind, base in (("G", 6000), ("T", 7000)):
-        assert f'"{kind}": {base}' in src, "the seeds of the second study of this date have changed"
+        if f'"{kind}": {base}' not in src:
+            raise AssertionError("the seeds of the second study of this date have changed")
         for seed in range(3):
             rng = np.random.default_rng(base + seed)
             W = rng.normal(size=(512, 2048)) if kind == "G" else rng.standard_t(4, size=(512, 2048))

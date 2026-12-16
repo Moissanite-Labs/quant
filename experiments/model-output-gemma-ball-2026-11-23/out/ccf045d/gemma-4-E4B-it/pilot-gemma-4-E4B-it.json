@@ -1,7 +1,7 @@
 {
   "mode": "pilot",
   "model_id": "gemma-4-E4B-it",
-  "model_path": "/Users/kethuda/models/gemma-sweep/gemma-4-E4B-it-BF16.gguf",
+  "model_path": "gemma-4-E4B-it-BF16.gguf",
   "model_sha256": "38e0dba6818d18e2b41062c7b3b9083dcfddc44767078c415ff7e13661911ba5",
   "n_layers": 42,
   "pilot_layer": 0,

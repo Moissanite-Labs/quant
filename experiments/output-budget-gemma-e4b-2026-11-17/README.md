@@ -387,7 +387,7 @@ The first record names commit `427291b` only. Its three scores repeated here, tw
 Below, `E` stands for `experiments/output-budget-gemma-e4b-2026-11-17` and `RUN` for the command of the third block.
 
 ```bash
-python3 harness/build_eval_text.py ~/src/llama.cpp eval.txt
+python3 harness/build_eval_text.py "$LLAMA_CPP" eval.txt
 ```
 
 ```bash

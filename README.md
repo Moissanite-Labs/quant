@@ -17,6 +17,12 @@ sili-vertical v2 packs, and the caelis-v1 relational prototype.
 [notes/releases-2026-12.md](notes/releases-2026-12.md) records what
 shipped, with the measured numbers and their limits.
 
+## GGUF v3 export
+
+[`siliquant.gguf`](docs/gguf.md) exports a Hugging Face directory directly to stock llama.cpp. Run `make gguf`, then `python3 -I -B siliquant/gguf/convert.py --hf-dir model/ model.gguf --calibration-text prose.txt`. The converter builds the tokenizer and tensor layout and calibrates one layer at a time on CPU. Use `--python` to run without the C11 library.
+
+On [SmolLM2-135M](docs/gguf.md#smollm2-135m-in-llamacpp), PC-WSC-W quantizes all 210 projections in 91,726,208 bytes. With the same Q4_K and Q4_0 tensor types, text calibration scored 13.209830 PPL and 0.093099 KL versus 13.557780 and 0.117733 for stock llama.cpp + imatrix. The larger 102 MB stock Q4_K_S + imatrix preset scored 12.725016 and 0.043779. On the 30 down projections alone, the default refinement pass improved KL over stock imatrix but lost on PPL. Disabling refinement beat stock on both metrics.
+
 ## SiliQuant V2 Package (`siliquant.codecs`)
 
 The `siliquant` Python package (`dependencies = []`, zero PyTorch required for pure-CPU verification) packages the V2 quantization codecs, algebraic gauges, minimax rotations, Pareto BPW optimizer, and binary wire contracts:

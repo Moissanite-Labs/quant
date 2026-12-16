@@ -87,7 +87,8 @@ rev45 = "X32mix:attn_q=46,attn_k=64,attn_v=64,attn_output=32,ffn_gate=16,ffn_up=
 best35 = "X32mix:attn_q=8,attn_k=16,attn_v=32,attn_output=16,ffn_gate=6,ffn_up=8,ffn_down=8"
 rev35 = "X32mix:attn_q=16,attn_k=32,attn_v=16,attn_output=8,ffn_gate=8,ffn_up=8,ffn_down=6"
 joined = [v for v in new if v.startswith("X32s8mix:") and "dead" not in v][0]
-assert len(mix) == 4
+if len(mix) != 4:
+    raise AssertionError("expected four mixed variants")
 line("best arm at 4.5 bits", best45, base16, 4.5)
 line("reversed arm at 4.5 bits", rev45, base16, 4.5)
 line("best arm at 3.5 bits", best35, base8, 3.5)

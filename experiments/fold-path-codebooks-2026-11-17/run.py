@@ -152,7 +152,8 @@ class Cut:
             k -= 1
         self.count, self.bound = k, float(size[k - 1])
         self.codebook = pts[size_of(shape, pts) <= self.bound + 1e-9]
-        assert len(self.codebook) == self.count
+        if len(self.codebook) != self.count:
+            raise AssertionError("codebook count mismatch")
         self.margin = None
 
     def set_margin(self, cover):
