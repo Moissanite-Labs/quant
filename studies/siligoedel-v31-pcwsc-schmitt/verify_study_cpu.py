@@ -152,23 +152,45 @@ class ExactSchmittOracle:
         return out
 
 
+def compare_shipped_trace(cfg_dict: dict[str, Any], tokens: list[int], protected: frozenset[int]) -> None:
+    """Drive the shipped stabilizer over the same tokens and require an identical trace."""
+    root = str(Path(__file__).resolve().parent)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from siligoedel_v31_core import SchmittConfig as ShippedConfig
+    from siligoedel_v31_core import SchmittProofLoopStabilizer
+
+    oracle = ExactSchmittOracle(ExactSchmittConfig(**cfg_dict), protected_ids=protected)
+    shipped = SchmittProofLoopStabilizer(ShippedConfig(**cfg_dict), protected_ids=sorted(protected))
+    for tok in tokens:
+        oracle.observe(tok)
+        shipped.observe(tok)
+        require(oracle.latched == shipped.latched and oracle.v == shipped.pressure
+                and sorted(oracle.banned) == sorted(shipped.banned_window),
+                "SCHMITT_DRIFT", f"shipped stabilizer diverged at token {tok}")
+
+
 def verify_schmitt_oracle(cfg_dict: dict[str, Any]) -> dict[str, Any]:
     cfg = ExactSchmittConfig(**cfg_dict)
     cfg.validate()
 
     # 1. Zero false positives on non-periodic sequence + short non-loop repetition
+    tokens_clean = list(range(10, 90)) + [5, 6, 7, 5, 6, 7, 91, 92, 93, 94, 95]
+    compare_shipped_trace(cfg_dict, tokens_clean, frozenset({0}))
     s_clean = ExactSchmittOracle(cfg, protected_ids=frozenset({0}))
-    for tok in list(range(10, 90)) + [5, 6, 7, 5, 6, 7, 91, 92, 93, 94, 95]:
+    for tok in tokens_clean:
         s_clean.observe(tok)
     require(not s_clean.latched and s_clean.n_latches == 0 and s_clean.v == 0, "SCHMITT_FP", "false positive on clean seq")
     base_logits = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
     require(s_clean.apply(base_logits) == base_logits, "SCHMITT_CLEAN_MOD", "clean logits altered")
 
     # 2. Periodic cycle (period=4) latches on exact threshold and protects EOS=0
-    s_loop = ExactSchmittOracle(cfg, protected_ids=frozenset({0}))
     cycle = [1, 2, 3, 4]
-    for i in range(24):
-        s_loop.observe(cycle[i % 4])
+    tokens_loop = [cycle[i % 4] for i in range(24)]
+    compare_shipped_trace(cfg_dict, tokens_loop, frozenset({0}))
+    s_loop = ExactSchmittOracle(cfg, protected_ids=frozenset({0}))
+    for tok in tokens_loop:
+        s_loop.observe(tok)
     require(s_loop.latched and s_loop.n_latches == 1, "SCHMITT_NO_LATCH", "failed to latch on period-4 loop")
     penalized = s_loop.apply(base_logits)
     require(penalized[0] == base_logits[0], "SCHMITT_EOS_MOD", "protected EOS modified")
@@ -176,14 +198,17 @@ def verify_schmitt_oracle(cfg_dict: dict[str, Any]) -> dict[str, Any]:
     require(len(s_loop.banned) <= cfg.max_banned, "SCHMITT_BAN_OVERFLOW", "banned set exceeded max_banned")
 
     # 3. Hysteresis release once loop breaks and v drops below theta_low
+    compare_shipped_trace(cfg_dict, tokens_loop + list(range(100, 140)), frozenset({0}))
     for tok in range(100, 140):
         s_loop.observe(tok)
     require((not s_loop.latched) and len(s_loop.banned) == 0 and s_loop.v == 0, "SCHMITT_NO_RELEASE", "failed to unlatch")
 
     # 4. Protected token never enters banned list even on period-3 loop containing EOS=0
+    tokens_eos = [[0, 2, 3][i % 3] for i in range(30)]
+    compare_shipped_trace(cfg_dict, tokens_eos, frozenset({0}))
     s_eos = ExactSchmittOracle(cfg, protected_ids=frozenset({0}))
-    for i in range(30):
-        s_eos.observe([0, 2, 3][i % 3])
+    for tok in tokens_eos:
+        s_eos.observe(tok)
     require(0 not in s_eos.banned, "SCHMITT_EOS_BANNED", "protected EOS entered banned window")
 
     return {
@@ -192,6 +217,38 @@ def verify_schmitt_oracle(cfg_dict: dict[str, Any]) -> dict[str, Any]:
         "hysteresis_release": True,
         "protected_eos_safe": True,
     }
+
+
+def verify_arm_record_counts(name: str, arm: dict[str, Any]) -> None:
+    """Recompute each summary count from the per-record fields it summarises."""
+    pass1, solved = arm["pass1_record_ids"], arm["solved_record_ids"]
+    require(isinstance(pass1, list) and len(pass1) == len(set(pass1)), f"{name}_P1_IDS", "duplicate Pass@1 record ids")
+    require(isinstance(solved, list) and len(solved) == len(set(solved)), f"{name}_PK_IDS", "duplicate Pass@k record ids")
+    require(set(pass1) <= set(solved), f"{name}_P1_SUBSET", "Pass@1 ids must be a subset of Pass@k ids")
+    require(len(pass1) == arm["pass_at_1_count"], f"{name}_P1_LEN", "pass_at_1_count disagrees with pass1_record_ids")
+    require(len(solved) == arm["pass_at_k_count"], f"{name}_PK_LEN", "pass_at_k_count disagrees with solved_record_ids")
+    codes = arm["error_code_counts"]
+    require(isinstance(codes, dict) and codes and all(type(v) is int and v >= 0 for v in codes.values()),
+            f"{name}_ERR_CODES", "invalid error code counts")
+    require(sum(codes.values()) == arm["n_attempts"], f"{name}_ERR_TOTAL", "error code counts must cover every attempt")
+    require(codes.get("OK", 0) == arm["verified_attempts"], f"{name}_VERIFIED", "verified_attempts disagrees with the OK count")
+    require(arm["compiler_rejected_count"] == arm["n_attempts"] - codes.get("OK", 0),
+            f"{name}_REJECTED", "compiler_rejected_count disagrees with the error counts")
+    modules = arm["by_module"]
+    require(isinstance(modules, dict) and modules and all(
+        all(key in m for key in ("pass1", "passk", "total")) for m in modules.values()),
+        f"{name}_MODULES", "missing module breakdown")
+    for key, field in (("pass1", "pass_at_1_count"), ("passk", "pass_at_k_count"), ("total", "n_theorems")):
+        require(sum(m[key] for m in modules.values()) == arm[field],
+                f"{name}_MODULE_{key.upper()}", f"by_module {key} disagrees with {field}")
+    require(0 <= arm["tactic_loop_rejected_count"] <= arm["tactic_loop_all_count"] <= arm["n_attempts"],
+            f"{name}_LOOPS", "inconsistent tactic loop counts")
+    for field, num, den in (("pass_at_1_rate", arm["pass_at_1_count"], arm["n_theorems"]),
+                            ("pass_at_k_rate", arm["pass_at_k_count"], arm["n_theorems"]),
+                            ("attempt_pass_rate", arm["verified_attempts"], arm["n_attempts"]),
+                            ("compiler_rejected_rate", arm["compiler_rejected_count"], arm["n_attempts"])):
+        require(abs(float(arm[field]) - num / den) < 1e-9, f"{name}_RATE_{field.upper()}",
+                f"{field} disagrees with its counts")
 
 
 def main() -> None:
@@ -242,6 +299,8 @@ def main() -> None:
     gates = eval80["head_to_head_gates"]
 
     require(eval80["total_axiom_violations"] == 0, "AXIOM_VIOLATION", "nonzero axiom violations")
+    for name, arm in (("V3", v3), ("V31", v31)):
+        verify_arm_record_counts(name, arm)
     require(gates["gates_pass"] is True, "GATES_FAIL", "head_to_head_gates.gates_pass != True")
     require(v3["pass_at_1_count"] == 8 and v31["pass_at_1_count"] == 8, "PASS1_MISMATCH", "Pass@1 expected 8/80")
     require(v3["pass_at_k_count"] == 20 and v31["pass_at_k_count"] == 20, "PASS4_MISMATCH", "Pass@4 expected 20/80")

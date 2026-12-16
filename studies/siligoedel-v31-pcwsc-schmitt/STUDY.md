@@ -27,7 +27,7 @@ Both arms ran on the same `NVIDIA A100-SXM4-80GB` host with identical `.slqw v4`
 
 Global repetition penalties suppress legitimate repeated Lean syntax (`rw`, `simp`, recurring hypothesis names) and damage passing proofs. The calibrated `SchmittProofLoopStabilizer` (`min_period = 3`, `max_period = 64`, `min_match = 12`, `require_full_period = true`, `theta_low = 4`, `theta_high = 8`, `v_max = 32`, `step_up = 2`, `step_down = 1`, `penalty = 10.0`, `max_banned = 4`, EOS permanently protected) intervenes only when an exact periodic suffix persists long enough to cross $\theta_{\mathrm{high}} = 8$, and stays latched until pressure decays below $\theta_{\mathrm{low}} = 4$.
 
-Across all `320` trajectories, only `8` triggered a latch (`17` latches, `82` token-step interventions). Seven were genuine compiler-rejected tactic loops, and `6/7` (`85.7%`) broke cleanly (for example, `nat_ac_wz` dropped from `384`-token truncated loops to `170` and `173` tokens, and `zEvalPoly_addPoly` dropped from `384` to `322` tokens). Zero of the `30` passing proofs were touched.
+Across all `320` trajectories, `8` candidates triggered a latch (`17` latches, `82` token-step interventions), and `0` of the `30` passing proofs were disrupted (`receipts/STAGE1_VERDICT.json` → `schmitt_loop_stabilizer`). Details beyond those sealed totals - the claim that seven were genuine compiler-rejected tactic loops, that `6/7` broke cleanly, and the individual token drops (e.g. `nat_ac_wz` `384 -> 170/173`, `zEvalPoly_addPoly` `384 -> 322`) - are not recorded in any sealed receipt in this PR and are unverified narrative, not measured claims.
 
 ### Honest Scope Limit of Track 1
 
@@ -51,10 +51,12 @@ To test whether weight-space preconditioning ahead of `D4`/`E8` packing could pu
 | Stage (`2.5299 bpw`, `7.9215 GiB` `.slqw v4`) | Numina Eval NLL | Numina Top-64 KLD | Pure-`Init` Test NLL | Pure-`Init` Top-64 KLD |
 | :--- | :---: | :---: | :---: | :---: |
 | **BF16 Teacher (Streamed, `50.96 GiB`)** | `1.035945` (`PPL 2.8178`) | `0.000000` | `0.934498` (`PPL 2.5459`) | `0.000000` |
-| **`SiliGoedel-V3` Zero-Shot (Published)** | `1.352277` (`+0.3165`) | `0.387614` | `1.217413` | — |
-| **`SiliGoedel-V3` + `K=1` LoRA (Published)** | `1.059470` (`+0.0237`) | `0.154938` | `1.043213` | — |
+| **`SiliGoedel-V3` Zero-Shot (Published)** | `1.352277` (`+0.3165` vs `1.035798`) | `0.387614` | `1.217413` | — |
+| **`SiliGoedel-V3` + `K=1` LoRA (Published)** | `1.059470` (`+0.0237` vs `1.035798`) | `0.154938` | `1.043213` | — |
 | **Track 2 `PC-WSC+DRQ` Zero-Shot (`130` DRQ rounds, `265,764` flips)** | **`1.065899` (`+0.0300`)** | **`0.076899` (`5.04x` lower vs V3)** | **`0.949718` (`+0.0152`)** | **`0.070310`** |
 | **Track 2 + 2-Epoch Multi-Corpus `K=1` LoRA (`605.7 s`)** | **`1.007797` (`-0.0281` vs BF16)** | **`0.064928`** | **`0.918880` (`-0.0156` vs BF16)** | **`0.058114`** |
+
+The `+0.3165` and `+0.0237` deltas are measured against the `16,384`-token parity teacher NLL `1.035798` in `receipts/STAGE1_VERDICT.json` (`bf16_teacher_eval`); the other deltas use the streamed BF16 teacher `1.035945` in the first row (`receipts/track2_pcwsc_cloud_log_summary.json`).
 
 ### Why Track 2 Was Not Shipped in V3.1 (OOM Root Cause & Patched Script)
 
