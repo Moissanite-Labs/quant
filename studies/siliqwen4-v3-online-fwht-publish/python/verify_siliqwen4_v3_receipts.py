@@ -175,6 +175,19 @@ def verify_receipts(receipts_dir: Path, study_dir: Path | None = None) -> dict[s
         require(float(snap.get("energy_j_per_tok", 0.0)) > 0.0, f"Invalid J/tok in {key}")
         require(float(snap.get("energy_tok_per_j", 0.0)) > 0.0, f"Invalid tok/J in {key}")
         require(float(snap.get("energy_wh_run", 0.0)) > 0.0, f"Invalid Wh/run in {key}")
+        energy = float(snap.get("energy_j_run", 0.0))
+        tokens = int(snap.get("total_tokens_processed", 0))
+        wall = float(snap.get("nvml_wall_secs", 0.0))
+        require(energy > 0.0 and tokens > 0 and wall > 0.0, f"Invalid energy, tokens or wall time in {key}")
+        for field, derived, rel in (
+            ("energy_j_per_tok", energy / tokens, 1e-5),
+            ("energy_tok_per_j", tokens / energy, 1e-3),
+            ("energy_wh_run", energy / 3600.0, 1e-5),
+            ("nvml_avg_power_w", energy / wall, 1e-3),
+        ):
+            actual = float(snap.get(field, 0.0))
+            require(abs(actual - derived) <= rel * max(1.0, abs(derived)),
+                    f"{key}: {field} {actual} disagrees with derived {derived}")
 
     # 8. Export manifest & live Hub publish verification
     files = manifest.get("files", [])
