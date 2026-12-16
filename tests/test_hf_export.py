@@ -15,7 +15,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).res
 from siliquant.gguf.bpe import _QWEN
 from siliquant.gguf.calibrate import Calibration, gram_blocks
 from siliquant.gguf.convert import _sources, convert, main
-from siliquant.gguf.hf_export import prepare
+from siliquant.gguf.hf_export import _architecture, prepare
 from siliquant.gguf.q4k import Q40, Q4K
 from siliquant.gguf.reader import read_gguf
 from siliquant.gguf.writer import pack
@@ -243,6 +243,22 @@ class HFExportTests(unittest.TestCase):
         self.assertEqual(meta["tokenizer.ggml.token_type"][5], 6)
         self.assertEqual(meta["tokenizer.ggml.token_type"][8], 2)
         self.assertGreater(meta["tokenizer.ggml.scores"][3], meta["tokenizer.ggml.scores"][4])
+
+    def test_mixed_attention_rejected(self):
+        self.config.update(architectures=["Qwen2ForCausalLM"], num_hidden_layers=4,
+                           sliding_window=128, max_window_layers=2)
+        with self.assertRaisesRegex(ValueError, "mixed per-layer attention"):
+            _architecture(self.config)
+        self.config.update(max_window_layers=4)
+        _, meta, _ = _architecture(self.config)
+        self.assertEqual(meta["attention.sliding_window"], 128)
+        self.config.update(architectures=["Qwen3ForCausalLM"], num_hidden_layers=2,
+                           layer_types=["full_attention", "sliding_attention"])
+        with self.assertRaisesRegex(ValueError, "mixed per-layer attention"):
+            _architecture(self.config)
+        self.config.update(layer_types=["full_attention", "full_attention"])
+        _, meta, _ = _architecture(self.config)
+        self.assertNotIn("attention.sliding_window", meta)
 
     def test_post_processor_and_chat_template(self):
         self.options.update(add_bos_token=False, unk_token="<end>")

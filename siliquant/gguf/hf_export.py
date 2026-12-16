@@ -131,8 +131,27 @@ def _architecture(config):
     if scaling == "linear":
         fields["rope.scaling.type"] = "linear"
         fields["rope.scaling.factor"] = _positive(rope.get("factor"), "rope factor", integer=False)
-    if config.get("sliding_window") and config.get("use_sliding_window", True):
-        fields["attention.sliding_window"] = _positive(config["sliding_window"], "sliding_window")
+    window = config.get("sliding_window")
+    if window and config.get("use_sliding_window", True):
+        window = _positive(window, "sliding_window")
+        layers = fields["block_count"]
+        layer_types = config.get("layer_types")
+        if layer_types is not None:
+            require(isinstance(layer_types, list) and len(layer_types) == layers
+                    and all(t in ("full_attention", "sliding_attention") for t in layer_types),
+                    "HF_CONFIG", "invalid layer_types")
+            require(len(set(layer_types)) == 1,
+                    "HF_CONFIG", "mixed per-layer attention is unsupported; sliding_window "
+                    "must apply to every layer or none")
+            if layer_types[0] == "full_attention":
+                window = None
+        max_window = config.get("max_window_layers")
+        if window and max_window is not None:
+            require(_positive(max_window, "max_window_layers") == layers,
+                    "HF_CONFIG", "mixed per-layer attention is unsupported; max_window_layers "
+                    "must equal num_hidden_layers")
+        if window:
+            fields["attention.sliding_window"] = window
     require(fields["vocab_size"] <= 1 << 20, "HF_CONFIG", "vocabulary exceeds GGUF reader limits")
     return arch, fields, rope if scaling == "llama3" else None
 

@@ -96,7 +96,7 @@ static void product(int n, const double *a, const double *b, double *out) {
     cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, n,n,n,
                 1, a,n, b,n, 0, out,n);
 #else
-    memset(out, 0, n*n*sizeof(*out));
+    memset(out, 0, (size_t)n*n*sizeof(*out));
     for (int i = 0; i < n; ++i)
         for (int k = 0; k < n; ++k)
             for (int j = 0; j < n; ++j) out[i*n+j] += a[i*n+k]*b[k*n+j];
@@ -142,9 +142,9 @@ static int cholesky_inverse(int n, double *a) {
 
 static int fractions(int n, const rational *map, const double *g,
                      double *d, double *shifted) {
-    memset(d, 0, n*n*sizeof(*d));
+    memset(d, 0, (size_t)n*n*sizeof(*d));
     for (int j = 0; j < map->r; ++j) {
-        memcpy(shifted, g, n*n*sizeof(*g));
+        memcpy(shifted, g, (size_t)n*n*sizeof(*g));
         for (int i = 0; i < n; ++i) shifted[i*n+i] += map->pole[j];
         if (cholesky_inverse(n, shifted)) return 1;
         for (int row = 0; row < n; ++row)

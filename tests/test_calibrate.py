@@ -154,6 +154,34 @@ class CalibrationTests(unittest.TestCase):
         actual = capture.inputs(mlp + "down_proj.weight")[256:]
         self.assertLess(max(abs(a-b) for a, b in zip(actual, expected)), 1e-6)
 
+    def test_sliding_window_attention(self):
+        attn = "model.layers.0.self_attn."
+        config = dict(self.config, sliding_window=1)
+        capture = Calibration(config, self.tensors, self.ids)
+        reference = Calibration(config, self.tensors, self.ids, native=False)
+        self.assertEqual(capture.window, 1)
+        embedding = self.tensors["model.embed_tokens.weight"]
+        v = self.tensors[attn + "v_proj.weight"]
+        width, hidden = v.shape
+        repeat = self.config["num_attention_heads"] // self.config["num_key_value_heads"]
+        expected = array("f")
+        for i in self.ids:
+            row = embedding.read(i * hidden, hidden)
+            norm = math.sqrt(sum(t*t for t in row)/len(row) + self.config["rms_norm_eps"])
+            row = [t / norm for t in row]
+            out = [sum(a*b for a, b in zip(row, v.read(j*hidden, hidden)))
+                   for j in range(width)]
+            for _ in range(repeat):
+                expected.extend(out)
+        for actual in (capture.inputs(attn + "o_proj.weight"),
+                       reference.inputs(attn + "o_proj.weight")):
+            self.assertLess(max(abs(a - b) for a, b in zip(actual, expected)), 1e-6)
+
+    def test_mixed_attention_rejected(self):
+        config = dict(self.config, sliding_window=2, max_window_layers=1)
+        with self.assertRaisesRegex(ValueError, "mixed per-layer attention"):
+            Calibration(config, self.tensors, self.ids)
+
     def test_online_exports_use_the_designated_tokens(self):
         text = self.root / "cal.txt"
         text.write_text("acbbda", encoding="utf-8")
