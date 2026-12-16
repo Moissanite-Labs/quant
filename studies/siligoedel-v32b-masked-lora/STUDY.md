@@ -32,7 +32,7 @@ Against `ahrazzle/SiliGoedel-V3.1`, `SiliGoedel-V3.2` gains `13` theorems and lo
 | `WSCompilerCert.lean` | `1 / 16` | `2 / 16` (`+1`) | `1 / 16` | `3 / 16` (`+2`) |
 | `VehicleOperators.lean` | `3 / 16` | `3 / 16` (`0`) | `3 / 16` | `3 / 16` (`0`) |
 
-On the six small context-free `p1..p6` smoke prompts, both zero-shot `PC-WSC+DRQ` and `SiliGoedel-V3.2` pass `2/6` (`p1_nat_add_comm`, `p3_list_reverse_length`) versus `3/6` in `V3`/`V3.1` (where `p2_mul_add_distrib` also passed; `p3_list_reverse_length` passes `lean 4.36.0` cleanly with `[]` axioms via `simp [List.reverse_cons, ih]`, while `p2`/`p4`/`p5`/`p6` do not finish within the single greedy shot).
+On the six small context-free `p1..p6` smoke prompts, graded by `leanchecker --fresh`, `SiliGoedel-V3.2` passes `2/6` (`p3_list_reverse_length`, `p5_bool_demorgan`), versus `3/6` for `V3`/`V3.1` (`p2_mul_add_distrib`, `p3_list_reverse_length`, `p4_nat_ineq_omega`) and `3/6` for zero-shot `PC-WSC+DRQ` (`p3_list_reverse_length`, `p4_nat_ineq_omega`, `p5_bool_demorgan`). Against `V3.1`, `V3.2` gains `p5_bool_demorgan` but loses `p2_mul_add_distrib` and `p4_nat_ineq_omega`, both to `ERR_STATEMENT_TAMPERED`; `p1_add_comm_assoc` fails type-checking in every arm, and `p6_exists_even_square` is statement-tampered in `V3`/`V3.1` and fails type-checking in `V3.2` and zero-shot.
 
 ## Causal Forensics: Collapse of Prefix Re-Echo
 

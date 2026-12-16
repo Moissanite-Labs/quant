@@ -18,7 +18,7 @@ Verifies:
      `-80.95%` vs V3, `0/73` false positives, `592` tokens saved).
   6. Archive `< 8 GiB`, zero lattice round-trip error, bit-exact cold reload (`delta == 0.0`),
      cloud budget cap (`$3.116 <= $3.50`), and verbatim 10 Hz NVML disclaimer.
-  7. Genuine fail-closed mutant suite (`--run-mutants`) killing 7 negative mutations.
+  7. Genuine fail-closed mutant suite (`--run-mutants`) killing 8 negative mutations.
 """
 from __future__ import annotations
 
@@ -221,6 +221,38 @@ def verify_schmitt_oracle(cfg_dict: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def verify_arm_record_counts(name: str, arm: dict[str, Any]) -> None:
+    """Recompute each summary count from the per-record fields it summarises."""
+    pass1, solved = arm["pass1_record_ids"], arm["solved_record_ids"]
+    require(isinstance(pass1, list) and len(pass1) == len(set(pass1)), f"{name}_P1_IDS", "duplicate Pass@1 record ids")
+    require(isinstance(solved, list) and len(solved) == len(set(solved)), f"{name}_PK_IDS", "duplicate Pass@k record ids")
+    require(set(pass1) <= set(solved), f"{name}_P1_SUBSET", "Pass@1 ids must be a subset of Pass@k ids")
+    require(len(pass1) == arm["pass_at_1_count"], f"{name}_P1_LEN", "pass_at_1_count disagrees with pass1_record_ids")
+    require(len(solved) == arm["pass_at_k_count"], f"{name}_PK_LEN", "pass_at_k_count disagrees with solved_record_ids")
+    codes = arm["error_code_counts"]
+    require(isinstance(codes, dict) and codes and all(type(v) is int and v >= 0 for v in codes.values()),
+            f"{name}_ERR_CODES", "invalid error code counts")
+    require(sum(codes.values()) == arm["n_attempts"], f"{name}_ERR_TOTAL", "error code counts must cover every attempt")
+    require(codes.get("OK", 0) == arm["verified_attempts"], f"{name}_VERIFIED", "verified_attempts disagrees with the OK count")
+    require(arm["compiler_rejected_count"] == arm["n_attempts"] - codes.get("OK", 0),
+            f"{name}_REJECTED", "compiler_rejected_count disagrees with the error counts")
+    modules = arm["by_module"]
+    require(isinstance(modules, dict) and modules and all(
+        all(key in m for key in ("pass1", "passk", "total")) for m in modules.values()),
+        f"{name}_MODULES", "missing module breakdown")
+    for key, field in (("pass1", "pass_at_1_count"), ("passk", "pass_at_k_count"), ("total", "n_theorems")):
+        require(sum(m[key] for m in modules.values()) == arm[field],
+                f"{name}_MODULE_{key.upper()}", f"by_module {key} disagrees with {field}")
+    require(0 <= arm["tactic_loop_rejected_count"] <= arm["tactic_loop_all_count"] <= arm["n_attempts"],
+            f"{name}_LOOPS", "inconsistent tactic loop counts")
+    for field, num, den in (("pass_at_1_rate", arm["pass_at_1_count"], arm["n_theorems"]),
+                            ("pass_at_k_rate", arm["pass_at_k_count"], arm["n_theorems"]),
+                            ("attempt_pass_rate", arm["verified_attempts"], arm["n_attempts"]),
+                            ("compiler_rejected_rate", arm["compiler_rejected_count"], arm["n_attempts"])):
+        require(abs(float(arm[field]) - num / den) < 1e-9, f"{name}_RATE_{field.upper()}",
+                f"{field} disagrees with its counts")
+
+
 def verify_receipts_bundle(
     verdict: dict[str, Any],
     a100: dict[str, Any],
@@ -266,6 +298,8 @@ def verify_receipts_bundle(
     t2s = arms["Track2_PCWSC_MaskedLoRA_Schmitt"]
 
     require(eval80["total_axiom_violations"] == 0, "AXIOM_VIOLATION", "nonzero axiom violations")
+    for name, arm in (("V3", v3), ("V31", v31), ("T2L", t2l), ("T2S", t2s)):
+        verify_arm_record_counts(name, arm)
     require(v3["pass_at_1_count"] == 8 and v3["pass_at_k_count"] == 20 and v3["verified_attempts"] == 30, "V3_COUNTS", "V3 mismatch")
     require(v31["pass_at_1_count"] == 8 and v31["pass_at_k_count"] == 20 and v31["verified_attempts"] == 30, "V31_COUNTS", "V3.1 mismatch")
     require(t2l["pass_at_1_count"] == 19 and t2l["pass_at_k_count"] == 37 and t2l["verified_attempts"] == 73, "T2L_COUNTS", "T2_MaskedLoRA mismatch")
@@ -389,7 +423,7 @@ def run_genuine_mutants(
     eval80: dict[str, Any],
     t2: dict[str, Any],
 ) -> dict[str, bool]:
-    """Verify 7 genuine fail-closed negative mutants are cleanly killed."""
+    """Verify 8 genuine fail-closed negative mutants are cleanly killed."""
     killed: dict[str, bool] = {}
 
     # Mutant 1: max_banned = 0 rejected
@@ -474,6 +508,21 @@ def run_genuine_mutants(
         m7_ok = exc.code == "PROMPT_TOKEN_LEAK"
     require(m7_ok, "MUTANT_7_SURVIVED", "re-sealed prompt_token_leak_count=1 mutant survived")
     killed["mutant_resealed_prompt_token_leak"] = True
+
+    # Mutant 8: Re-sealed lean_eval_80_report.json whose Pass@1 summary disagrees with its id list
+    e_mut8 = copy.deepcopy(eval80)
+    e_mut8["summary_by_arm"]["Track2_PCWSC_MaskedLoRA_Schmitt"]["pass_at_1_count"] += 1
+    e_mut8["receipt_sha256"] = seal_payload(e_mut8)
+    v_mut8 = copy.deepcopy(verdict)
+    v_mut8["receipt_links"]["lean_eval_80_report_sha256"] = e_mut8["receipt_sha256"]
+    v_mut8["receipt_sha256"] = seal_payload(v_mut8)
+    m8_ok = False
+    try:
+        verify_receipts_bundle(v_mut8, a100, e_mut8, t2)
+    except StudyVerifyError as exc:
+        m8_ok = exc.code == "T2S_P1_LEN"
+    require(m8_ok, "MUTANT_8_SURVIVED", "re-sealed Pass@1 count/id-list mismatch mutant survived")
+    killed["mutant_resealed_pass1_count_mismatch"] = True
 
     return killed
 
