@@ -628,6 +628,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
     },
     {
+      "name": "moe-router-flip-asymmetry",
+      "title": "MoE router flips under asymmetric quantization",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/moe-router-flip-asymmetry"
+    },
+    {
       "name": "rtx3080-live-llm-a16-eval",
       "title": "Live Real-Weight Open LLM (Qwen2.5-0.5B & SmolLM2-360M) RTX 3080 sm_86 A_16 / Block-H2 / H_16 / E8_Had Evaluation & End-to-End CUDA Transcode Serving",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/rtx3080-live-llm-a16-eval"
