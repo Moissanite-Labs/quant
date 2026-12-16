@@ -1,0 +1,485 @@
+{
+  "study_id": "feistel-had163-rho-star",
+  "date_utc": "2026-12-06",
+  "verdict": "BRAID_WIN",
+  "execution_regime": {
+    "policy": "CPU_ONLY_EXACT_ORACLE",
+    "gpu_api_spend_usd": 0.0,
+    "peak_vmhwm_mib": 36.86,
+    "ram_budget_mib": 300.0
+  },
+  "gates": {
+    "gate_1_formal_lean": {
+      "status": "PASS",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "pure_init": true,
+      "mathlib_imports": 0,
+      "lake_build_errors": 0,
+      "lake_build_warnings": 0,
+      "public_theorems_total": 189,
+      "public_theorems_verified": 189,
+      "fail_closed_coverage_and_axiom_gate": true,
+      "axiom_breakdown": {
+        "total_theorems": 189,
+        "empty": 50,
+        "propext_only": 42,
+        "quot_sound_only": 2,
+        "propext_and_quot_sound": 95,
+        "classical_choice": 0,
+        "sorry_ax": 0,
+        "lean_of_reduce_bool": 0,
+        "lean_trust_compiler": 0,
+        "custom_axioms": 0
+      },
+      "modules": {
+        "BF16BitPack": {
+          "public_theorems": 47,
+          "private_theorems": 30,
+          "axiom_breakdown": {
+            "total_theorems": 47,
+            "empty": 8,
+            "propext_only": 7,
+            "quot_sound_only": 0,
+            "propext_and_quot_sound": 32,
+            "classical_choice": 0,
+            "sorry_ax": 0,
+            "lean_of_reduce_bool": 0,
+            "lean_trust_compiler": 0,
+            "custom_axioms": 0
+          },
+          "verify_axioms_module": "VerifyAxiomsBF16"
+        },
+        "ChantlessFeistelCert": {
+          "public_theorems": 142,
+          "private_theorems": 0,
+          "axiom_breakdown": {
+            "total_theorems": 142,
+            "empty": 42,
+            "propext_only": 35,
+            "quot_sound_only": 2,
+            "propext_and_quot_sound": 63,
+            "classical_choice": 0,
+            "sorry_ax": 0,
+            "lean_of_reduce_bool": 0,
+            "lean_trust_compiler": 0,
+            "custom_axioms": 0
+          },
+          "verify_axioms_module": "VerifyAxiomsChantless"
+        }
+      },
+      "leanchecker_fresh_rc": {
+        "BF16BitPack": 0,
+        "ChantlessFeistelCert": 0,
+        "VerifyAxiomsBF16": 0,
+        "VerifyAxiomsChantless": 0
+      }
+    },
+    "gate_2_c11_determinism": {
+      "status": "PASS",
+      "python_3x_isolated_modes": [
+        "python3 -I -B",
+        "python3 -I -O -B",
+        "python3 -I -B -W error"
+      ],
+      "canonical_sha256": "0bb814be84fe1029d8ab92bf5abe0485c380dfc331b51c5b300257c7ee8265e4",
+      "all_3_bit_identical": true,
+      "bare_assert_count": 0,
+      "c11_asan_ubsan_flags": "-std=c11 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=address,undefined -fno-sanitize-recover=all",
+      "c11_asan_ubsan_rc": 0,
+      "c11_asan_ubsan_stderr_bytes": 0,
+      "c11_pedantic_errors_rc": 0,
+      "c11_elf_left_behind": 0
+    },
+    "gate_3_empirical_braid": {
+      "status": "PASS",
+      "outcome": "BRAID_WIN",
+      "primary_braid_arm": "arm_d1_no_diag_braid_had163_actgram_ef_feistel",
+      "criteria": "Zero-extra-bit Arm D1_no_diag (and pure-rotation Arm D0 at 2b/3b) beats both Arm B and Arm C by >= +0.5 dB out-of-sample output SQNR on heavy-tailed/outlier MoE matrices at exact matched trellis bpw (0.0 extra diag_d bits) with <= 1.15x LUT-free decode overhead",
+      "effective_bpw_by_bitwidth": {
+        "2bit_T4": {
+          "per_arm": {
+            "arm_a_rtn": {
+              "effective_bpw": 2.5,
+              "exact_fraction": "5/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 2.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_b_mirais_unrot": {
+              "effective_bpw": 2.6875,
+              "effective_bpw_byte_padded": 2.75,
+              "exact_fraction": "43/16",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 18,
+              "payload_bpw": 2.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.1875
+            },
+            "arm_c_had163_rtn": {
+              "effective_bpw": 2.5,
+              "exact_fraction": "5/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 2.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_d0_braid_had163_feistel": {
+              "effective_bpw": 2.6875,
+              "effective_bpw_byte_padded": 2.75,
+              "exact_fraction": "43/16",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 18,
+              "payload_bpw": 2.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.1875
+            },
+            "arm_d1_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 4.6875,
+              "effective_bpw_bf16_diag": 3.6875,
+              "effective_bpw_byte_padded_f32_diag": 4.75,
+              "effective_bpw_f32_diag": 4.6875,
+              "effective_bpw_m1024_bf16_diag": 2.703125,
+              "effective_bpw_m1024_f32_diag": 2.71875,
+              "exact_fraction_bf16_diag": "59/16",
+              "exact_fraction_f32_diag": "75/16",
+              "extra_diag_bpw_bf16": 1.0,
+              "extra_diag_bpw_f32": 2.0,
+              "matched_bpw_vs_trellis_arms": false,
+              "packed_bytes_per_row": 18,
+              "payload_bpw": 2.0,
+              "primary_braid_arm": false,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.1875
+            },
+            "arm_d1_no_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 2.6875,
+              "effective_bpw_byte_padded": 2.75,
+              "exact_fraction": "43/16",
+              "extra_diag_bpw": 0.0,
+              "matched_bpw_vs_trellis_arms": true,
+              "packed_bytes_per_row": 18,
+              "payload_bpw": 2.0,
+              "primary_braid_arm": true,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.1875
+            }
+          },
+          "shape": [
+            16,
+            64
+          ],
+          "transition_bits": 4,
+          "trellis_init_state_overhead_k4096_bpw": 0.00293,
+          "trellis_init_state_overhead_vs_rtn_bpw": 0.1875
+        },
+        "3bit_T6": {
+          "per_arm": {
+            "arm_a_rtn": {
+              "effective_bpw": 3.5,
+              "exact_fraction": "7/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 3.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_b_mirais_unrot": {
+              "effective_bpw": 3.65625,
+              "effective_bpw_byte_padded": 3.75,
+              "exact_fraction": "117/32",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 26,
+              "payload_bpw": 3.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.15625
+            },
+            "arm_c_had163_rtn": {
+              "effective_bpw": 3.5,
+              "exact_fraction": "7/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 3.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_d0_braid_had163_feistel": {
+              "effective_bpw": 3.65625,
+              "effective_bpw_byte_padded": 3.75,
+              "exact_fraction": "117/32",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 26,
+              "payload_bpw": 3.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.15625
+            },
+            "arm_d1_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 5.65625,
+              "effective_bpw_bf16_diag": 4.65625,
+              "effective_bpw_byte_padded_f32_diag": 5.75,
+              "effective_bpw_f32_diag": 5.65625,
+              "effective_bpw_m1024_bf16_diag": 3.671875,
+              "effective_bpw_m1024_f32_diag": 3.6875,
+              "exact_fraction_bf16_diag": "149/32",
+              "exact_fraction_f32_diag": "181/32",
+              "extra_diag_bpw_bf16": 1.0,
+              "extra_diag_bpw_f32": 2.0,
+              "matched_bpw_vs_trellis_arms": false,
+              "packed_bytes_per_row": 26,
+              "payload_bpw": 3.0,
+              "primary_braid_arm": false,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.15625
+            },
+            "arm_d1_no_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 3.65625,
+              "effective_bpw_byte_padded": 3.75,
+              "exact_fraction": "117/32",
+              "extra_diag_bpw": 0.0,
+              "matched_bpw_vs_trellis_arms": true,
+              "packed_bytes_per_row": 26,
+              "payload_bpw": 3.0,
+              "primary_braid_arm": true,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.15625
+            }
+          },
+          "shape": [
+            16,
+            64
+          ],
+          "transition_bits": 6,
+          "trellis_init_state_overhead_k4096_bpw": 0.002441,
+          "trellis_init_state_overhead_vs_rtn_bpw": 0.15625
+        },
+        "4bit_T8": {
+          "per_arm": {
+            "arm_a_rtn": {
+              "effective_bpw": 4.5,
+              "exact_fraction": "9/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 4.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_b_mirais_unrot": {
+              "effective_bpw": 4.625,
+              "effective_bpw_byte_padded": 4.625,
+              "exact_fraction": "37/8",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 33,
+              "payload_bpw": 4.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.125
+            },
+            "arm_c_had163_rtn": {
+              "effective_bpw": 4.5,
+              "exact_fraction": "9/2",
+              "extra_diag_bpw": 0.0,
+              "payload_bpw": 4.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.0
+            },
+            "arm_d0_braid_had163_feistel": {
+              "effective_bpw": 4.625,
+              "effective_bpw_byte_padded": 4.625,
+              "exact_fraction": "37/8",
+              "extra_diag_bpw": 0.0,
+              "packed_bytes_per_row": 33,
+              "payload_bpw": 4.0,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.125
+            },
+            "arm_d1_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 6.625,
+              "effective_bpw_bf16_diag": 5.625,
+              "effective_bpw_byte_padded_f32_diag": 6.625,
+              "effective_bpw_f32_diag": 6.625,
+              "effective_bpw_m1024_bf16_diag": 4.640625,
+              "effective_bpw_m1024_f32_diag": 4.65625,
+              "exact_fraction_bf16_diag": "45/8",
+              "exact_fraction_f32_diag": "53/8",
+              "extra_diag_bpw_bf16": 1.0,
+              "extra_diag_bpw_f32": 2.0,
+              "matched_bpw_vs_trellis_arms": false,
+              "packed_bytes_per_row": 33,
+              "payload_bpw": 4.0,
+              "primary_braid_arm": false,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.125
+            },
+            "arm_d1_no_diag_braid_had163_actgram_ef_feistel": {
+              "effective_bpw": 4.625,
+              "effective_bpw_byte_padded": 4.625,
+              "exact_fraction": "37/8",
+              "extra_diag_bpw": 0.0,
+              "matched_bpw_vs_trellis_arms": true,
+              "packed_bytes_per_row": 33,
+              "payload_bpw": 4.0,
+              "primary_braid_arm": true,
+              "row_scale_bpw": 0.5,
+              "trellis_init_state_bpw": 0.125
+            }
+          },
+          "shape": [
+            16,
+            64
+          ],
+          "transition_bits": 8,
+          "trellis_init_state_overhead_k4096_bpw": 0.001953,
+          "trellis_init_state_overhead_vs_rtn_bpw": 0.125
+        }
+      },
+      "bit_width_parity_checked_fail_closed": true,
+      "heavy_tail_outlier_moe_5seed": {
+        "2bit_T4": {
+          "arm_a_rtn_w_db": 8.342,
+          "arm_b_mirais_unrot_w_db": 7.5777,
+          "arm_c_had163_rtn_w_db": 8.8251,
+          "arm_d0_had163_feistel_w_db": 10.5766,
+          "d0_minus_b_w_db": 2.9989,
+          "d0_minus_c_w_db": 1.7515,
+          "arm_b_mirais_unrot_y_db": 10.5516,
+          "arm_c_had163_rtn_y_db": 12.4383,
+          "arm_d0_had163_feistel_y_db": 16.1727,
+          "arm_d1_no_diag_had163_actgram_ef_feistel_y_db": 19.5891,
+          "d1_no_diag_minus_b_y_db": 9.0375,
+          "d1_no_diag_minus_c_y_db": 7.1508,
+          "d1_no_diag_minus_d0_y_db": 3.4164,
+          "d1_no_diag_minus_d1_diag_y_db": 1.1136,
+          "arm_d1_diag_ablation_y_db": 18.4755,
+          "d1_diag_minus_b_y_db": 7.9239,
+          "d1_diag_minus_c_y_db": 6.0372,
+          "ablation_uzu_h64_feistel_y_db": 15.9803,
+          "ablation_greedy_b1_w_db": 7.036,
+          "tail_rmse_arm_b_vs_d0": [
+            3.7568,
+            1.6422
+          ]
+        },
+        "3bit_T6": {
+          "arm_a_rtn_w_db": 11.6052,
+          "arm_b_mirais_unrot_w_db": 10.4153,
+          "arm_c_had163_rtn_w_db": 14.948,
+          "arm_d0_had163_feistel_w_db": 15.7556,
+          "d0_minus_b_w_db": 5.3403,
+          "d0_minus_c_w_db": 0.8076,
+          "arm_b_mirais_unrot_y_db": 11.7033,
+          "arm_c_had163_rtn_y_db": 20.4775,
+          "arm_d0_had163_feistel_y_db": 21.4774,
+          "arm_d1_no_diag_had163_actgram_ef_feistel_y_db": 25.1823,
+          "d1_no_diag_minus_b_y_db": 13.479,
+          "d1_no_diag_minus_c_y_db": 4.7048,
+          "d1_no_diag_minus_d0_y_db": 3.7049,
+          "d1_no_diag_minus_d1_diag_y_db": 0.5883,
+          "arm_d1_diag_ablation_y_db": 24.594,
+          "d1_diag_minus_b_y_db": 12.8907,
+          "d1_diag_minus_c_y_db": 4.1165
+        },
+        "4bit_T8": {
+          "arm_a_rtn_w_db": 15.2218,
+          "arm_b_mirais_unrot_w_db": 9.2357,
+          "arm_c_had163_rtn_w_db": 21.3553,
+          "arm_d0_had163_feistel_w_db": 19.1133,
+          "d0_minus_b_w_db": 9.8776,
+          "d0_minus_c_w_db": -2.242,
+          "arm_b_mirais_unrot_y_db": 10.1137,
+          "arm_c_had163_rtn_y_db": 27.1178,
+          "arm_d0_had163_feistel_y_db": 25.4047,
+          "arm_d1_no_diag_had163_actgram_ef_feistel_y_db": 28.8803,
+          "d1_no_diag_minus_b_y_db": 18.7666,
+          "d1_no_diag_minus_c_y_db": 1.7625,
+          "d1_no_diag_minus_d0_y_db": 3.4756,
+          "d1_no_diag_minus_d1_diag_y_db": -0.4446,
+          "arm_d1_diag_ablation_y_db": 29.3249,
+          "d1_diag_minus_b_y_db": 19.2112,
+          "d1_diag_minus_c_y_db": 2.2071
+        }
+      },
+      "low_rank_correlated_moe_5seed": {
+        "2bit_T4_d1_no_diag_y_db": 25.343,
+        "2bit_T4_d1_no_diag_minus_b_y_db": 9.4731,
+        "2bit_T4_d1_no_diag_minus_c_y_db": 14.8964,
+        "2bit_T4_d1_diag_ablation_y_db": 24.4007,
+        "3bit_T6_d1_no_diag_y_db": 30.1469,
+        "3bit_T6_d1_no_diag_minus_b_y_db": 11.258,
+        "3bit_T6_d1_no_diag_minus_c_y_db": 11.7555,
+        "3bit_T6_d1_diag_ablation_y_db": 29.855,
+        "4bit_T8_d1_no_diag_y_db": 33.0564,
+        "4bit_T8_d1_no_diag_minus_b_y_db": 17.5455,
+        "4bit_T8_d1_no_diag_minus_c_y_db": 8.4769,
+        "4bit_T8_d1_diag_ablation_y_db": 32.9222
+      },
+      "gaussian_null_5seed": {
+        "2bit_T4_d0_minus_b_w_db": 0.0377,
+        "3bit_T6_d0_minus_b_w_db": -0.0715,
+        "4bit_T8_d0_minus_b_w_db": -0.1538,
+        "2bit_T4_d1_no_diag_minus_b_y_db_overfit_disclosure": -2.6147,
+        "2bit_T4_d1_diag_minus_b_y_db_overfit_disclosure": -2.4867
+      },
+      "sparsity_sweep_3seed": {
+        "2bit_T4_d0_minus_b_p1_0": -0.1213,
+        "2bit_T4_d0_minus_b_sparse_min": 0.5476,
+        "2bit_T4_d0_minus_b_sparse_max": 3.0237,
+        "3bit_T6_d0_minus_b_p1_0": -0.0963,
+        "3bit_T6_d0_minus_b_p0_50": 0.896,
+        "3bit_T6_d0_minus_b_peak_p0_0625": 5.1518,
+        "3bit_T6_d0_minus_b_taper_p0_03125": 4.585
+      },
+      "c11_throughput_o2_median5": {
+        "shape": [
+          1024,
+          512
+        ],
+        "arm_b_feistel_bf16_gemv_ns_per_weight": 1.7415,
+        "arm_b_trial_min_max_iqr_ns_per_weight": [
+          1.4191,
+          1.822,
+          0.1034
+        ],
+        "arm_d_had163_feistel_bf16_gemv_ns_per_weight": 1.7244,
+        "arm_d_trial_min_max_iqr_ns_per_weight": [
+          1.5387,
+          1.7906,
+          0.0787
+        ],
+        "arm_d_vs_arm_b_overhead_ratio": 0.990181,
+        "asan_overhead_ratio": 0.778596,
+        "overhead_gate_max_ratio": 1.15,
+        "bench_arm_b_vs_lut_max_abs_err": 1.6451e-05,
+        "explicit_per_row_unrot_ns_per_weight": 13.9946,
+        "x86_l2_l3_cached_64k_lut_ns_per_weight": 1.2401
+      }
+    },
+    "gate_4_hygiene": {
+      "status": "PASS",
+      "host_path_leaks": 0,
+      "pycache_files": 0,
+      "elf_binaries": 0,
+      "dot_lake_removed": true,
+      "hygiene_findings": 0
+    }
+  },
+  "exact_algebraic_catches": [
+    "Tight biased_weights maximum is 109 (at 0xFF), not 111 as commented in upstream moe_trellis.h:9; values 110 and 111 are formally proved unreachable (74 unique levels, exact mean 111/2, exact variance 1477/4, kurtosis 2.8817, 1D entropy 5.9845 bits, 2D entropy 11.9057 bits).",
+    "Exact IEEE-754 parity contrast: BF16 | 0x4300 (exp=134 even) is zero-rounding exact iff x <= 128 (first break at x=129 -> 130 via binade doubling 2*x - 128), whereas FP16 | 0x6400 (exp=25 odd, bit 10 already set) is exact iff x <= 1023 (first break at x=1024 -> 0 via modulo-1024 bit-absorption wraparound).",
+    "Full 32-bit MiraiS Feistel hash is a provable bijection on BitVec 32 (explicit inverse via 0x321337BF and 0xA5CB9243), while 16-bit folded vector_width=2 truncation covers 41,345 / 65,536 (63.0875%, max multiplicity 8) distinct 16-bit byte-pairs and 5,298 unique 2D weight pairs."
+  ],
+  "honest_boundaries_and_obstructions": [
+    "4-bit (T=8) unconditioned codebook ceiling: Arm D0 (Had.16.3 + MiraiS without ActGram-EF) loses -2.24 dB weight / -1.71 dB output to Arm C (Had.16.3 + INT4 RTN) on heavy-tail outliers because fixed biased_weights in [0, 109] clips at [-2.888sigma, +2.784sigma]; adding zero-extra-bit ActGram-EF (primary Arm D1_no_diag) restores +1.76 dB output SQNR over Arm C at exact matched trellis bpw.",
+    "Sparsity destructive-interference crossover (exact per-bitwidth ranges, non-monotonic at 3-bit): within MiraiS Trellis (D0 - B), dense Gaussian p_nnz=1.0 shows slight negative noise (-0.12 dB at 2b, -0.10 dB at 3b), while sparse slabs (p_nnz <= 0.50) gain +0.55..+3.02 dB at 2-bit (p=0.50..0.03125) and +0.90..+5.15 dB at 3-bit (p=0.50..0.0625, tapering to +4.585 dB at p=0.03125); against unrotated RTN with an exact 0 level (Arm A), Had.16.3 smears exact zeros (C - A = -0.24..-2.52 dB for p_nnz <= 0.50) and Arm A overtakes Arm D0 below p_nnz* in (0.0625, 0.10) at 2-bit and (0.20, 0.50) at 3-bit.",
+    "Finite-sample ActGram-EF overfitting on isotropic null: at N_cal = K = 64 (Wishart aspect ratio 1.0, damp=0.05), unconstrained Cholesky ActGram-EF degrades Gaussian-null held-out output SQNR by -2.61 dB (D1_no_diag) / -2.49 dB (D1_diag); production deployments must gate ActGram-EF by N_cal >= 8K and spectral anisotropy, falling back to zero-cost Arm D0 on isotropic slabs.",
+    "Activation-side Had.16.3 fusion is mandatory: amortizing Had.16.3 over M=1024 rows yields 0.9902x GEMV overhead (<= 1.15x, pure +-1 signs for D0/D1_no_diag), whereas naive per-row Had.16.3^T weight unrotation costs 13.99 ns/w (~8.0x slower)."
+  ],
+  "artifact_sha256": {
+    "BF16BitPack.lean": "f95f48cd9269ecbb9a40740cc0baa9e8dd1a41c324cf0491aeec05d89f43eb3d",
+    "VerifyAxiomsBF16.lean": "965496872705451f4e20371c80b94c67d76b6f8ef195622713d7bda1efe4f387",
+    "axioms_bf16.log": "7338df76757129ddcdf6f94471fa8c537b03ae03daf415afa6ff67132c1c6e90",
+    "ChantlessFeistelCert.lean": "8dd86735843b943fe33b41d778cf82b26c10a73aac02b12e3ff49e5bba5cd11b",
+    "VerifyAxiomsChantless.lean": "81d60a881cd0922f9bbaab86e9244f103475c8be711cd44f5178b739c6a5389e",
+    "axioms_chantless.log": "a5a211edeeba9bd29fad734d254a429c947c389f234799f4a8c2bf6324c52dcc",
+    "verify_feistel_had163.py": "50e5f2556fde4b7cf268cc6c8055bd4506580db5accac7d5bb6eb2dca1388542",
+    "feistel_trellis_bench.c": "d8aeadf8864ddf37da512d2c23985013bbcea0d96a6ab062887f1360e001a540",
+    "feistel_had163_results.json": "0bc0eecc686374936eb468e34f0c31121ca09b7b6c3f6f7c6321919a7bec4736",
+    "verify_b1_crossover.py": "489a8eb6e3b3b583f1f6f87554f22eb829f75a8e86c564c554d8adc95f00aafc",
+    "b1_results.json": "fb31d07817b8650b6bd5a8521d36057c4352afcfbb958a2fddb167e986031f3a"
+  }
+}

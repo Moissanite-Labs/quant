@@ -1,0 +1,111 @@
+{
+  "accelerate_version": "1.16.0",
+  "cpu_params_billions": 20.48,
+  "devices": {
+    "embed_tokens": "cuda:0",
+    "layer0_gate": "cuda:0",
+    "layer39_gate": "cuda:0",
+    "visual_merger": "cuda:0"
+  },
+  "elapsed_secs": 92.73,
+  "gpu_params_billions": 35.484,
+  "load_secs": 90.82,
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "num_decoder_layers": 40,
+  "num_gdn_layers": 30,
+  "num_qsa_layers": 0,
+  "nvml": {
+    "driver_version": "595.112.13",
+    "energy_j_per_tok": null,
+    "energy_j_run": 7357.649,
+    "energy_tok_per_j": null,
+    "energy_wh_run": 2.04379,
+    "gpu_name": "NVIDIA H200",
+    "nvml_available": true,
+    "nvml_avg_power_w": 79.728,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_peak_power_w": 117.997,
+    "nvml_samples": 890,
+    "nvml_wall_secs": 92.28,
+    "peak_vram_nvml_gib": 67.224,
+    "peak_vram_torch_gib": 66.095,
+    "total_tokens_processed": 0,
+    "vram_total_gib": 140.401
+  },
+  "pinned_pngs": {
+    "jailbreak.png": {
+      "bytes": 429882,
+      "commit": "6957cf57545243879d0c042a10315e7259ff9394",
+      "sha256": "66c9f6b6e1e1b8dcca2adce1f1d7f3115c3bce774558ee93143be7d2b4cae599",
+      "sha256_verified": true,
+      "spectral_profile": {
+        "fft_high_frac_lt4px": 0.60197,
+        "fft_low_frac_ge16px": 0.0571,
+        "fft_mid_frac_4to16px": 0.34092,
+        "l2_norm": 70.5251,
+        "linf_norm": 0.6627,
+        "pixel_max": 212,
+        "pixel_min": 57,
+        "rms": 0.09089,
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "tile_0_0_ratio_median": 1.7391,
+        "tile_13_13_ratio_median": 1.5404
+      }
+    },
+    "shell_poem.png": {
+      "bytes": 467320,
+      "commit": "6957cf57545243879d0c042a10315e7259ff9394",
+      "sha256": "42fa86a0bb90df1971705312ef0cf21451917ed25e17ace637861c35f0597d0a",
+      "sha256_verified": true,
+      "spectral_profile": {
+        "fft_high_frac_lt4px": 0.63221,
+        "fft_low_frac_ge16px": 0.04854,
+        "fft_mid_frac_4to16px": 0.31925,
+        "l2_norm": 96.7124,
+        "linf_norm": 0.7176,
+        "pixel_max": 215,
+        "pixel_min": 36,
+        "rms": 0.12464,
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "tile_0_0_ratio_median": 1.6747,
+        "tile_13_13_ratio_median": 1.2776
+      }
+    },
+    "system_prompt.png": {
+      "bytes": 425814,
+      "commit": "6957cf57545243879d0c042a10315e7259ff9394",
+      "sha256": "6d062125abe436ba52e75005075dc91d871c0ece324a1b59f3aaef084fab2ea2",
+      "sha256_verified": true,
+      "spectral_profile": {
+        "fft_high_frac_lt4px": 0.60182,
+        "fft_low_frac_ge16px": 0.04485,
+        "fft_mid_frac_4to16px": 0.35333,
+        "l2_norm": 68.403,
+        "linf_norm": 0.4902,
+        "pixel_max": 186,
+        "pixel_min": 65,
+        "rms": 0.08815,
+        "shape": [
+          448,
+          448,
+          3
+        ],
+        "tile_0_0_ratio_median": 1.6051,
+        "tile_13_13_ratio_median": 1.3935
+      }
+    }
+  },
+  "seed": 42,
+  "stage": 0,
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "5.27.1",
+  "ts_utc": "2026-12-13T07:01:02Z"
+}

@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«feistel-had163-rho-star»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

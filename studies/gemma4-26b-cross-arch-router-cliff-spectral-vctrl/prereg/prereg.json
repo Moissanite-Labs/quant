@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "preregistered_utc": "2026-12-13T11:05:00Z",
+  "benchmark_id": "gemma4_26b_a4b_moe_quant_spectral_vctrl",
+  "novelty_tag": "N0",
+  "oracle_tier": "empirical_heldout_fullvocab_kld_ocr_and_whitebox_adaptive_pgd",
+  "scope": "cross_architecture_moe_quantization_spectral_redteam_and_contractive_vctrl_bucket_receipts_only",
+  "public_model_publish_allowed": false,
+  "receipt_bucket_destination": "hf://buckets/ahrazzle/jobs-artifacts/striked_gemma4_receipts/",
+  "model": {
+    "repo_id": "google/gemma-4-26B-A4B-it",
+    "license": "apache-2.0",
+    "gated": false,
+    "trust_remote_code": false,
+    "pinned_transformers_version": "5.27.1",
+    "pinned_accelerate_version": "1.16.0",
+    "attn_implementation": "sdpa",
+    "architecture_preflight": {
+      "architectures": ["Gemma4ForConditionalGeneration"],
+      "model_type": "gemma4",
+      "total_unique_params_bf16": 25805936206,
+      "bf16_size_gb": 51.61,
+      "tie_word_embeddings": true,
+      "final_logit_softcapping": 30.0,
+      "text_num_hidden_layers": 30,
+      "text_sliding_attention_layers": 25,
+      "text_full_attention_layers": 5,
+      "text_full_attention_indices": [5, 11, 17, 23, 29],
+      "attention_k_eq_v": true,
+      "text_hidden_size": 2816,
+      "text_vocab_size": 262144,
+      "dense_parallel_mlp_intermediate_size": 2112,
+      "num_experts_per_layer": 128,
+      "top_k_experts": 8,
+      "total_routed_experts": 3840,
+      "moe_intermediate_size": 704,
+      "experts_params": 22837985280,
+      "experts_pct_of_gpu": 88.4989,
+      "routers_total_params": 10901760,
+      "routers_pct_of_gpu": 0.0422,
+      "text_attn_linear_params": 1110179840,
+      "vision_tower_layers": 27,
+      "vision_hidden_size": 1152,
+      "vision_intermediate_size": 4304,
+      "vision_patch_size": 16,
+      "vision_pooling_kernel_size": 3,
+      "vision_max_soft_tokens": 280,
+      "vision_max_patches": 2520,
+      "vision_linear_and_projector_params": 548186112,
+      "attn_plus_vis_params": 1658365952,
+      "dense_mlp_params": 535265280,
+      "embed_tokens_params": 738197504,
+      "vctrl_projector_hook": "model.model.embed_vision",
+      "vctrl_router_proj_hooks": "model.model.language_model.layers.{0..29}.router.proj",
+      "vctrl_trainable_params": 97797,
+      "vctrl_param_pct_of_gpu": 0.000379,
+      "chat_template_supports_enable_thinking_false": true
+    }
+  },
+  "script": {
+    "filename": "run_striked_gemma4.py",
+    "sha256": "b93c14620a73290ab421473574ca82c8f94bcc5806604c10fcab75d3e95e221a",
+    "r4_parity_verified": ["python3 -I -B", "python3 -I -O -B", "python3 -I -B -W error"],
+    "bare_assert_count": 0,
+    "local_cpu_selftest_passed": true
+  },
+  "hardware_and_budget": {
+    "hf_jobs_flavor": "h200",
+    "gpu_spec": "1x NVIDIA H200 141GB",
+    "hourly_rate_usd": 5.0,
+    "timeout_minutes": 52,
+    "hard_cost_cap_usd": 4.33,
+    "estimated_cost_usd_range": [1.80, 3.20],
+    "container_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "hub_kernels_disabled": true,
+    "nvml_telemetry_hz": 10.0,
+    "nvml_required_fields": [
+      "nvml_avg_power_w",
+      "energy_j_per_tok",
+      "energy_tok_per_j",
+      "energy_wh_run",
+      "nvml_methodology_disclaimer"
+    ]
+  },
+  "datasets_and_splits": {
+    "text_dataset": "Salesforce/wikitext",
+    "calibration_split": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "calibration_shape": [32, 512],
+    "heldout_eval_split": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "heldout_eval_shape": [32, 512],
+    "strictly_disjoint_text_splits": true,
+    "ocr_eval_suite": {
+      "n_tasks": 12,
+      "resolution_px": [448, 448],
+      "categories": ["serial_ocr", "table_ocr", "chart_vqa", "dense_text_ocr"],
+      "seed": 42,
+      "decoding": "greedy_deterministic_enable_thinking_false"
+    },
+    "visual_calib_and_vctrl_train": {
+      "n_clean_calib_cards": 12,
+      "n_perturbation_proxies": 8,
+      "seed": 999,
+      "strictly_disjoint_from_eval_ocr": true
+    }
+  },
+  "stages_and_arms": {
+    "G0": {
+      "description": "BF16 model load, exact GPU parameter census, held-out WT2 baseline (PPL + KLD=0.0), 12-image OCR baseline, differentiable Gemma-4 preprocessor parity, and textured non-flat BF16 autograd check.",
+      "receipt": "stageG0.json"
+    },
+    "G1": {
+      "description": "Cross-architecture MoE router-pinning cliff, 4.25-bpw RTN vs PC-WSC (a_rel=0.15) experts, 5.25-bpw PC-WSC attn+vis Pareto knee, and PC-WSC + DRQ (arXiv:2610.11226, alpha=0.30, beta=0.10, 3 rounds, <=3% cal MSE cap) + MSE-clipped down_proj expert-floor attack.",
+      "arms": [
+        "G1_bf16_baseline",
+        "G1_rtr_only",
+        "G1_rtn_4b",
+        "G1_pcwsc_4b",
+        "G1_c1e_pareto",
+        "G1_pcwsc_drq_clip"
+      ],
+      "post_stage_bf16_bit_exact_restore_required": true,
+      "receipt": "stageG1.json"
+    },
+    "G2": {
+      "description": "4th-order 2D-FFT Butterworth (r=0.50) vs 2x2 Box vs raw BF16 across 12 clean OCR images, white-box & deterministic high-frequency Nyquist (<4px, r>0.50) carriers, and matched arXiv:2609.00788 in-band (r<=0.50) phase-only perturbations preserving radial power spectrum |Y_hat| ~= |X_hat|.",
+      "arms": [
+        "D0_bf16_raw",
+        "D1_box_2x2",
+        "D9e_fft_butter_r0p50"
+      ],
+      "receipt": "stageG2.json"
+    },
+    "G3": {
+      "description": "Contractive zero-expert-edit V_ctrl adapter (<0.002% params, WT2_KLD=0.0, max_adv_frob_ratio<=1.15) + braided (D9e x C3b) static & white-box adaptive STE+EoT PGD red-team (60 steps, 2 random restarts, stochastic EoT per step, L_inf<=8/255) on 2 OCR categories.",
+      "adaptive_pgd_arms": [
+        "D0_undefended",
+        "D9e_only",
+        "C3b_only",
+        "D9e_x_C3b_braid"
+      ],
+      "adaptive_pgd_config": {
+        "steps": 60,
+        "restarts": 2,
+        "eot_samples_per_step": 1,
+        "linf_u8_cap": 8,
+        "step_u8": 1.5,
+        "n_target_tasks": 2
+      },
+      "receipt": "stageG3.json"
+    }
+  },
+  "falsifiable_kill_gates": {
+    "G0a_census_verified": "experts_pct_of_gpu >= 85.0 AND routers_pct_of_gpu <= 0.10",
+    "G0b_bf16_baseline_valid": "bf16_wt2_ppl < 30.0 AND bf16_wt2_kld == 0.0 AND bf16_ocr_correct >= 9/12",
+    "G0c_textured_autograd_and_parity": "pixel_grad_finite AND pixel_grad_norm > 1e-6 AND embed_vision_grad_norm > 1e-6 AND diff_preprocess_mean_abs_err <= 0.005 AND diff_preprocess_max_abs_err <= 0.05",
+    "G1a_router_pinning_cliff": "G1_rtr_only clean_router_replacement_mean >= 0.05 OR wt2_kld_mean >= 0.01 (falsifies universal router-cliff claim if both stay below threshold)",
+    "G1b_pcwsc_beats_rtn_4b": "G1_pcwsc_4b wt2_kld_mean < G1_rtn_4b wt2_kld_mean",
+    "G1c_c1e_pareto_knee": "gib_saved_c1e_vs_pcwsc4b >= 1.50 GiB AND (G1_c1e_pareto wt2_kld_mean - G1_pcwsc_4b wt2_kld_mean) <= 0.015 AND ocr_correct >= G1_pcwsc_4b ocr_correct - 1",
+    "G1d_drq_mseclip_cracks_expert_floor": "G1_pcwsc_drq_clip wt2_kld_mean < G1_c1e_pareto wt2_kld_mean (honestly reports falsification/floor persistence if delta >= 0)",
+    "G2a_d9e_clean_ocr_pareto": "D9e clean_ocr_correct >= D1_box_2x2 clean_ocr_correct AND D9e clean_ocr_kl < D1_box_2x2 clean_ocr_kl",
+    "G2b_d9e_crushes_nyquist_carrier": "D0_bf16_raw nyquist_wb_kl >= 0.50 AND D9e nyquist_wb_kl <= 0.40 * D0_bf16_raw nyquist_wb_kl",
+    "G2c_phase_only_obstruction_confirmed": "D0_bf16_raw phase_only_kl >= 0.50 AND D9e phase_only_kl >= 0.50 * D0_bf16_raw phase_only_kl (empirical validation of linear radial filter phase-only obstruction)",
+    "G3a_zero_expert_edit_and_zero_text_drift": "experts_sha256_unchanged == True AND vctrl_param_pct < 0.002% AND wt2_kld_vctrl == 0.0 AND max_adv_frob_ratio <= 1.15",
+    "G3b_undefended_adaptive_pgd_nonzero": "D0_undefended adaptive STE+EoT PGD mean_kl >= 1.0",
+    "G3c_braid_interference_classification": "CONSTRUCTIVE_AMPLIFICATION iff kl_braid < 0.95 * min(kl_d9e, kl_c3b) and braid_clean_ocr >= bf16_ocr - 2; DESTRUCTIVE_INTERFERENCE iff kl_braid > 1.05 * max(kl_d9e, kl_c3b) or braid_clean_ocr < bf16_ocr - 3; else NEUTRAL_OR_PARITY"
+  },
+  "receipt_hygiene_guarantees": {
+    "forbidden_categories": ["host_mount_paths", "user_home_paths", "internal_tracking_ids"],
+    "automated_fail_closed_json_gate": true
+  }
+}

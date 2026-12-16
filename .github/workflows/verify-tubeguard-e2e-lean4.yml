@@ -1,0 +1,58 @@
+name: TubeGuard E2E Lean 4 Verification
+
+on:
+  pull_request:
+    paths:
+      - 'studies/tubeguard-e2e-lean4/**'
+      - '.github/workflows/verify-tubeguard-e2e-lean4.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/tubeguard-e2e-lean4/**'
+      - '.github/workflows/verify-tubeguard-e2e-lean4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-q-and-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      PYTHONDONTWRITEBYTECODE: "1"
+      WEIGHTS: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify exact-Q statistics, receipt seals, and NVML telemetry (3-mode parity)
+        run: |
+          set -euo pipefail
+          STUDY=studies/tubeguard-e2e-lean4
+          python3 -I -B "$STUDY/verify_tubeguard_e2e_lean4.py" --study-dir "$STUDY" --json
+          python3 -I -O -B "$STUDY/verify_tubeguard_e2e_lean4.py" --study-dir "$STUDY"
+          python3 -I -B -W error "$STUDY/verify_tubeguard_e2e_lean4.py" --study-dir "$STUDY"
+      - name: Run 12/12 semantic mutation-kill suite (3-mode parity)
+        run: |
+          set -euo pipefail
+          STUDY=studies/tubeguard-e2e-lean4
+          python3 -I -B "$STUDY/test_mutations.py" --study-dir "$STUDY"
+          python3 -I -O -B "$STUDY/test_mutations.py" --study-dir "$STUDY"
+          python3 -I -B -W error "$STUDY/test_mutations.py" --study-dir "$STUDY"
+      - name: Syntax-check off-host GPU experiment scripts & verify SHA256SUMS
+        run: |
+          set -euo pipefail
+          STUDY=studies/tubeguard-e2e-lean4
+          python3 -I -B -c 'import pathlib, sys; [compile(pathlib.Path(p).read_text(encoding="utf-8"), p, "exec") for p in sys.argv[1:]]' \
+            "$STUDY/verify_tubeguard_e2e_lean4.py" \
+            "$STUDY/test_mutations.py" \
+            "$STUDY/scripts/run_tubeguard_e2e_lean4.py"
+          bash -n "$STUDY/scripts/launch_tubeguard_e2e.sh"
+          (cd "$STUDY" && sha256sum -c SHA256SUMS)

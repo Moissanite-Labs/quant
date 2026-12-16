@@ -508,9 +508,19 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/audit116r-e8-leaf-stage1-attack"
     },
     {
+      "name": "beehive-e8-bw16-posttrain-kn",
+      "title": "Beehive E8 + H64, Exact RM(1,4) -> E8 -> BW16 Parity, PostTrain-KN, and bent_4 NVFP4/INT4 Study",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/beehive-e8-bw16-posttrain-kn"
+    },
+    {
       "name": "bf16-tbe-bf16x-codec-study",
       "title": "Bit-Exact BF16 Compression Study: GeoRefine TBE vs 12-Bit bf16x",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/bf16-tbe-bf16x-codec-study"
+    },
+    {
+      "name": "equal-byte-sq-e8k-runtime",
+      "title": "Equal-Byte Gosset E_8 Runtime Specification & Bit-Exact C11 Oracle (144 B & 84 B Super-Blocks)",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/equal-byte-sq-e8k-runtime"
     },
     {
       "name": "es-siliquant-holosphere",
@@ -593,6 +603,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-wsp-self-rewriting-audit097r"
     },
     {
+      "name": "feistel-had163-rho-star",
+      "title": "Zero-Extra-Bit Feistel-Had.16.3-BF16 Trellis and MoE Prune-vs-Feistel Crossover (rho*)",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/feistel-had163-rho-star"
+    },
+    {
       "name": "hadwiger-john-siliquant",
       "title": "Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hadwiger-john-siliquant"
@@ -648,6 +663,11 @@
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws"
     },
     {
+      "name": "smollm2_e8_2bpw",
+      "title": "Two-bit shifted E8 on a 30-layer transformer",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/smollm2_e8_2bpw"
+    },
+    {
       "name": "ternary-a16-carving-lockout",
       "title": "Ternary A_16 Extended-Hamming Sign-Flip Switch vs. Clip-at-Zero Lockout (Lean 4.36.0 & Exact Pure-Z/Q Verification)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/ternary-a16-carving-lockout"
@@ -656,6 +676,11 @@
       "name": "track-s20b-gate8-live-eval",
       "title": "Track S20b Live Gate-8 Evaluation (studies/track-s20b-gate8-live-eval)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/track-s20b-gate8-live-eval"
+    },
+    {
+      "name": "wave6_joint_braid",
+      "title": "Joint weight and KV quantisation on SmolLM2-135M",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/wave6_joint_braid"
     }
   ]
 }

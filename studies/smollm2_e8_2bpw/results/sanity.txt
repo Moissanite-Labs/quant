@@ -1,0 +1,1 @@
+Codewords 65536, widths 576/1536, groups 32/64, 23040 dots, 0 mismatches

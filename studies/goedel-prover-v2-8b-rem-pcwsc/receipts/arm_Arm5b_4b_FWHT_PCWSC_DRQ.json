@@ -1,0 +1,38 @@
+{
+  "arm": "Arm5b_4b_FWHT_PCWSC_DRQ",
+  "contrast_margin_nll": -0.902042,
+  "fail_adv": {
+    "adv_amp_postnorm": 16.164039,
+    "adv_amp_prenorm": 293.994123,
+    "fail_amp_gain": 1499.713377,
+    "fail_eval_nll": 0.504126,
+    "fail_eval_pred_tokens": 16326,
+    "fail_eval_sequences": 54
+  },
+  "generation": {
+    "candidates_file": "candidates_Arm5b_4b_FWHT_PCWSC_DRQ.jsonl",
+    "candidates_sha256": "206979523027818089ef450951d7742c9f9d02b4b4f01493e83e4095dddedb58",
+    "gen_wall_secs": 430.13,
+    "k_eval": 4,
+    "mean_gen_tokens": 268.52,
+    "n_theorems": 80,
+    "total_completions": 320,
+    "total_gen_tokens": 85927,
+    "total_prompt_tokens": 346580,
+    "truncated_count": 160,
+    "truncated_rate": 0.5
+  },
+  "ppl_kld": {
+    "n_pred_tokens": 49056,
+    "n_sequences": 96,
+    "test_proof_kld_vs_bf16": 0.007094,
+    "test_proof_nll": 1.406168,
+    "test_proof_ppl": 4.080291,
+    "top1_match_vs_bf16": 0.970258
+  },
+  "quant_bits": 4,
+  "quant_method": "fwht128_pcwsc_drq_g128",
+  "receipt_sha256": "0faded249cee788d891e380b28590a0a275afb5981043677144226a10751e9b4",
+  "rem_eps": 0.0,
+  "rem_frame": "none"
+}

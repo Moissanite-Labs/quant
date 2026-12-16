@@ -1,0 +1,9 @@
+name = "AffineBiasCert"
+version = "0.1.0"
+defaultTargets = ["AffineBiasCert"]
+
+[[lean_lib]]
+name = "AffineBiasCert"
+roots = [
+  "AffineBiasCert",
+]
