@@ -1,0 +1,6 @@
+name = "RouterFlip"
+version = "0.1.0"
+defaultTargets = ["RouterFlip"]
+
+[[lean_lib]]
+name = "RouterFlip"
