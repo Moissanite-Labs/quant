@@ -1,0 +1,69 @@
+name: Wilkinson TubeGuard Unification Verification
+
+on:
+  pull_request:
+    paths:
+      - 'studies/wilkinson-tubeguard-unification/**'
+      - 'docs/WILKINSON_TUBE_ELECTRICAL_TO_NN.md'
+      - '.github/workflows/verify-wilkinson-tubeguard.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'studies/wilkinson-tubeguard-unification/**'
+      - 'docs/WILKINSON_TUBE_ELECTRICAL_TO_NN.md'
+      - '.github/workflows/verify-wilkinson-tubeguard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-exact-q-and-receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      PYTHONDONTWRITEBYTECODE: "1"
+      WEIGHTS: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify exact-Q bounds, SHA256SUMS, and NVML receipts (3-mode parity)
+        run: |
+          set -euo pipefail
+          STUDY=studies/wilkinson-tubeguard-unification
+          python3 -I -B "$STUDY/verify_wilkinson_tubeguard.py" --receipts-dir "$STUDY/receipts" --json
+          python3 -I -O -B "$STUDY/verify_wilkinson_tubeguard.py" --receipts-dir "$STUDY/receipts"
+          python3 -I -B -W error "$STUDY/verify_wilkinson_tubeguard.py" --receipts-dir "$STUDY/receipts"
+      - name: Run 100% mutation-kill suite (3-mode parity)
+        run: |
+          set -euo pipefail
+          STUDY=studies/wilkinson-tubeguard-unification
+          python3 -I -B "$STUDY/test_mutations.py"
+          python3 -I -O -B "$STUDY/test_mutations.py"
+          python3 -I -B -W error "$STUDY/test_mutations.py"
+      - name: Verify Blackwell sm_120 golden CPU reference & harness syntax
+        run: |
+          set -euo pipefail
+          BENCH=studies/wilkinson-tubeguard-unification/brev_sm120_bench
+          python3 -I -B "$BENCH/golden_cpu_ref.py"
+          python3 -I -O -B "$BENCH/golden_cpu_ref.py" > /dev/null
+          python3 -I -B -W error "$BENCH/golden_cpu_ref.py" > /dev/null
+          bash -n "$BENCH/run_brev_sm120_bench.sh"
+      - name: Syntax-check off-host GPU experiment scripts & SHA256SUMS
+        run: |
+          set -euo pipefail
+          STUDY=studies/wilkinson-tubeguard-unification
+          python3 -I -B -c 'import pathlib, sys; [compile(pathlib.Path(p).read_text(encoding="utf-8"), p, "exec") for p in sys.argv[1:]]' \
+            "$STUDY/verify_wilkinson_tubeguard.py" \
+            "$STUDY/test_mutations.py" \
+            "$STUDY/brev_sm120_bench/golden_cpu_ref.py" \
+            "$STUDY/scripts/run_tubeguard_1a_siligoedel.py" \
+            "$STUDY/scripts/run_tubeguard_1b_qwen4_moe.py"
+          (cd "$STUDY" && sha256sum -c SHA256SUMS)

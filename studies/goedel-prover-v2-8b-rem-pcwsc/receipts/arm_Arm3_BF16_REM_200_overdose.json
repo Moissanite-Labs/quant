@@ -1,0 +1,37 @@
+{
+  "arm": "Arm3_BF16_REM_200_overdose",
+  "contrast_margin_nll": 0.894532,
+  "fail_adv": {
+    "adv_amp_postnorm": 13.756774,
+    "adv_amp_prenorm": 257.88951,
+    "fail_amp_gain": 2159.25784,
+    "fail_eval_nll": 2.334784,
+    "fail_eval_pred_tokens": 16326,
+    "fail_eval_sequences": 54
+  },
+  "generation": {
+    "candidates_file": "candidates_Arm3_BF16_REM_200_overdose.jsonl",
+    "candidates_sha256": "2811dc2a7ee8c5d888369c70f7cc0ad4636b0f3d7d278fd5a0edb984c1a3443c",
+    "gen_wall_secs": 240.35,
+    "k_eval": 4,
+    "mean_gen_tokens": 349.82,
+    "n_theorems": 80,
+    "total_completions": 320,
+    "total_gen_tokens": 111943,
+    "total_prompt_tokens": 346580,
+    "truncated_count": 277,
+    "truncated_rate": 0.8656
+  },
+  "ppl_kld": {
+    "n_pred_tokens": 49056,
+    "n_sequences": 96,
+    "test_proof_kld_vs_bf16": 0.046184,
+    "test_proof_nll": 1.440252,
+    "test_proof_ppl": 4.22176,
+    "top1_match_vs_bf16": 0.937826
+  },
+  "quant_bits": 16,
+  "receipt_sha256": "1b07be5d952ac2d82e9e47599d09d40b1fc630a8fcf8621968963e9edd2334eb",
+  "rem_eps": 2.0,
+  "rem_frame": "v_rem"
+}

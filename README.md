@@ -4,6 +4,19 @@ Research on rounding model weights to a few bits each (quantisation), and on the
 
 The repository follows one rule from weft-loom: a path is closed only on a proof. So it keeps a table of proved limits, and a proposal is read against that table before anything is run.
 
+## Released models
+
+The models live on Hugging Face under
+[ahrazzle](https://huggingface.co/ahrazzle), sorted into six
+collections: Best in Class (Custom Stack) for the rewritten engine,
+Best in Class (Standard Stack) for plug-and-play use, Specialist
+Micro-Models, Frontier Architecture POCs, Previous Iterations, and
+Archival Data. December releases include SiliQwen-4-35B-A3B-8GB-B2-Pro
+and SiliGoedel-V3, both running on a single 8 GiB GPU, six
+sili-vertical v2 packs, and the caelis-v1 relational prototype.
+[notes/releases-2026-12.md](notes/releases-2026-12.md) records what
+shipped, with the measured numbers and their limits.
+
 ## SiliQuant V2 Package (`siliquant.codecs`)
 
 The `siliquant` Python package (`dependencies = []`, zero PyTorch required for pure-CPU verification) packages the V2 quantization codecs, algebraic gauges, minimax rotations, Pareto BPW optimizer, and binary wire contracts:

@@ -1,0 +1,8 @@
+lean/.lake/
+build/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+affine_bias_cert
+affine_bias_cert_*
