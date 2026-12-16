@@ -55,7 +55,7 @@ static double reference(const uint8_t *row, const float *inv, const float *x)
                 int q = (p[16 + g * 4 + h / 2] >> (4 * (h % 2))) & 15;
                 int r = h & j;
                 int sign = ((r ^ (r >> 1) ^ (r >> 2)) & 1) ? -1 : 1;
-                w += (double)step * (sign * (2 * q + coset - 16));
+                w += (double)step * (double)(sign * (2 * q + coset - 16));
             }
             y += (w / sqrt(8.0)) * inv[i + j] * x[i + j];
         }

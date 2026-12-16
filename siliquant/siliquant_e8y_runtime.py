@@ -251,7 +251,8 @@ class SiliQuantE8YLinear(nn.Module):
             raise ValueError(f"Backend {backend} does not support {x.device}")
         packed = packed.contiguous()
         inv = inv.float().resolve_neg().contiguous()
-        if x.is_cuda and backend in ("auto", "triton"):
+        # The Triton CUDA kernels are opt-in until a hardware parity receipt exists.
+        if x.is_cuda and backend == "triton":
             if torch.version.cuda and torch.cuda.get_device_capability(x.device)[0] >= 8:
                 try:
                     linear = _triton_linear()
