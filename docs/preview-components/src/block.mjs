@@ -1,10 +1,10 @@
-// One real A16 block from the page's chain figure (docs/index.html #chainFig data-block):
+// One real A16 block from the page's chain figure (docs/paper/index.html #chainFig data-block):
 // Qwen2.5-1.5B release, layer 0 k_proj, row 0, block 0.
 export const Y = [-28,-9,31,14,-4,-5,-4,1,5,6,-8,3,-1,4,-3,12];
 export const C = [0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0];
 export const PARITY = [0,1,2,4,8];          // A16_INFO_POSITIONS complement
 export const FLIP = 5;
-// Same as syndrome() in docs/index.html (check_a16_syndrome_errors): [p0, s3, s2, s1, s0]
+// Same as syndrome() in docs/paper/index.html (check_a16_syndrome_errors): [p0, s3, s2, s1, s0]
 export function syndrome(c) {
   const s = a => a.reduce((x, y) => x + y, 0) & 1;
   return [s(c), s(c.slice(8)), s(c.slice(4, 8).concat(c.slice(12))), s(c.filter((_, i) => i % 4 > 1)), s(c.filter((_, i) => i % 2))];

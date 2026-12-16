@@ -1,0 +1,1521 @@
+{
+  "arm1_snrem_usws_selection": {
+    "causal_controls_at_selected": {
+      "bilateral_all_192": {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999999,
+        "delta_val_kl_vs_v32": -0.000161,
+        "delta_val_nll_vs_v32": -0.000362,
+        "gamma": 0.7,
+        "gram_kind": "centered",
+        "hemisphere_mode": "bilateral",
+        "max_variational_res_rel": 1.6180825563959026e-15,
+        "mean_frob_ratio": 0.973023,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 192,
+        "sum_cal_drift_sq": 0.000861,
+        "sum_pert_frob": 0.601477,
+        "val_kl": 0.043278,
+        "val_nll": 0.680017
+      },
+      "rand_spec_null_matched_frob": {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999998,
+        "delta_val_kl_vs_v32": -0.000179,
+        "delta_val_nll_vs_v32": 1.3e-05,
+        "gamma": 0.7,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.6180825563959026e-15,
+        "mean_frob_ratio": 0.958866,
+        "mode": "rand_spec_null",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.014802,
+        "sum_pert_frob": 0.145722,
+        "val_kl": 0.04326,
+        "val_nll": 0.680392
+      },
+      "usws_attn_reverse_hemisphere": {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999999,
+        "delta_val_kl_vs_v32": -3e-06,
+        "delta_val_nll_vs_v32": 0.000186,
+        "gamma": 0.7,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_attn",
+        "max_variational_res_rel": 1.2815624423156192e-15,
+        "mean_frob_ratio": 0.973527,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 128,
+        "sum_cal_drift_sq": 0.000782,
+        "sum_pert_frob": 0.455755,
+        "val_kl": 0.043436,
+        "val_nll": 0.680565
+      },
+      "usws_mlp": {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999998,
+        "delta_val_kl_vs_v32": -0.000251,
+        "delta_val_nll_vs_v32": -0.00052,
+        "gamma": 0.7,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.6180825563959026e-15,
+        "mean_frob_ratio": 0.972016,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 7.9e-05,
+        "sum_pert_frob": 0.145722,
+        "val_kl": 0.043188,
+        "val_nll": 0.679859
+      },
+      "usws_mlp_beats_attn_val_nll": true,
+      "usws_mlp_beats_rand_null_cal_drift": true,
+      "usws_mlp_beats_rand_null_val_nll": true
+    },
+    "dc_energy_summary_by_hemisphere": {
+      "hemisphere_a_attn_routing": {
+        "count": 128,
+        "max_dc_energy_fraction": 0.041967,
+        "mean_dc_energy_fraction": 0.016454,
+        "min_dc_energy_fraction": 0.014129
+      },
+      "hemisphere_b_mlp_residual": {
+        "count": 64,
+        "max_dc_energy_fraction": 0.016015,
+        "mean_dc_energy_fraction": 0.015664,
+        "min_dc_energy_fraction": 0.0153
+      }
+    },
+    "selected": {
+      "alpha_rel": 0.05,
+      "amgm_max_lhs_over_rhs": 0.999998,
+      "delta_val_kl_vs_v32": -0.000251,
+      "delta_val_nll_vs_v32": -0.00052,
+      "gamma": 0.7,
+      "gram_kind": "centered",
+      "hemisphere_mode": "usws_mlp",
+      "max_variational_res_rel": 1.6180825563959026e-15,
+      "mean_frob_ratio": 0.972016,
+      "mode": "wt_nrem",
+      "n_adapters_smoothed": 64,
+      "sum_cal_drift_sq": 7.9e-05,
+      "sum_pert_frob": 0.145722,
+      "val_kl": 0.043188,
+      "val_nll": 0.679859
+    },
+    "selection_wall_seconds": 104.91,
+    "usws_mlp_grid": [
+      {
+        "alpha_rel": 0.02,
+        "amgm_max_lhs_over_rhs": 0.999797,
+        "delta_val_kl_vs_v32": -9.3e-05,
+        "delta_val_nll_vs_v32": -4.1e-05,
+        "gamma": 0.85,
+        "gram_kind": "raw",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.3716298569002052e-15,
+        "mean_frob_ratio": 0.993213,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 6e-06,
+        "sum_pert_frob": 0.037277,
+        "val_kl": 0.043346,
+        "val_nll": 0.680338
+      },
+      {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999999,
+        "delta_val_kl_vs_v32": -7.9e-05,
+        "delta_val_nll_vs_v32": 4.5e-05,
+        "gamma": 0.7,
+        "gram_kind": "raw",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.194502608850645e-15,
+        "mean_frob_ratio": 0.971908,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 8.1e-05,
+        "sum_pert_frob": 0.146426,
+        "val_kl": 0.04336,
+        "val_nll": 0.680424
+      },
+      {
+        "alpha_rel": 0.15,
+        "amgm_max_lhs_over_rhs": 1.0,
+        "delta_val_kl_vs_v32": -0.000166,
+        "delta_val_nll_vs_v32": -0.000209,
+        "gamma": 0.5,
+        "gram_kind": "raw",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.2129637135466662e-15,
+        "mean_frob_ratio": 0.906402,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.000764,
+        "sum_pert_frob": 0.458966,
+        "val_kl": 0.043273,
+        "val_nll": 0.68017
+      },
+      {
+        "alpha_rel": 0.15,
+        "amgm_max_lhs_over_rhs": 1.0,
+        "delta_val_kl_vs_v32": -0.000146,
+        "delta_val_nll_vs_v32": -0.000177,
+        "gamma": 0.25,
+        "gram_kind": "raw",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.131071624605565e-15,
+        "mean_frob_ratio": 0.864714,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.00172,
+        "sum_pert_frob": 0.688449,
+        "val_kl": 0.043293,
+        "val_nll": 0.680202
+      },
+      {
+        "alpha_rel": 0.5,
+        "amgm_max_lhs_over_rhs": 0.999998,
+        "delta_val_kl_vs_v32": -0.000359,
+        "delta_val_nll_vs_v32": 2.5e-05,
+        "gamma": 0.25,
+        "gram_kind": "raw",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.1405978627791556e-15,
+        "mean_frob_ratio": 0.770452,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.006782,
+        "sum_pert_frob": 1.087856,
+        "val_kl": 0.04308,
+        "val_nll": 0.680404
+      },
+      {
+        "alpha_rel": 0.02,
+        "amgm_max_lhs_over_rhs": 0.999638,
+        "delta_val_kl_vs_v32": -0.000169,
+        "delta_val_nll_vs_v32": -0.000212,
+        "gamma": 0.85,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.7826973348939393e-15,
+        "mean_frob_ratio": 0.993247,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 6e-06,
+        "sum_pert_frob": 0.037045,
+        "val_kl": 0.04327,
+        "val_nll": 0.680167
+      },
+      {
+        "alpha_rel": 0.05,
+        "amgm_max_lhs_over_rhs": 0.999998,
+        "delta_val_kl_vs_v32": -0.000251,
+        "delta_val_nll_vs_v32": -0.00052,
+        "gamma": 0.7,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.6180825563959026e-15,
+        "mean_frob_ratio": 0.972016,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 7.9e-05,
+        "sum_pert_frob": 0.145722,
+        "val_kl": 0.043188,
+        "val_nll": 0.679859
+      },
+      {
+        "alpha_rel": 0.15,
+        "amgm_max_lhs_over_rhs": 1.0,
+        "delta_val_kl_vs_v32": -0.000139,
+        "delta_val_nll_vs_v32": -0.00011,
+        "gamma": 0.5,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.6338564396332658e-15,
+        "mean_frob_ratio": 0.906607,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.000746,
+        "sum_pert_frob": 0.457601,
+        "val_kl": 0.0433,
+        "val_nll": 0.680269
+      },
+      {
+        "alpha_rel": 0.15,
+        "amgm_max_lhs_over_rhs": 1.0,
+        "delta_val_kl_vs_v32": -0.000201,
+        "delta_val_nll_vs_v32": -4e-05,
+        "gamma": 0.25,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.619788464575686e-15,
+        "mean_frob_ratio": 0.864984,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.001679,
+        "sum_pert_frob": 0.686401,
+        "val_kl": 0.043238,
+        "val_nll": 0.680339
+      },
+      {
+        "alpha_rel": 0.5,
+        "amgm_max_lhs_over_rhs": 0.999987,
+        "delta_val_kl_vs_v32": -6.3e-05,
+        "delta_val_nll_vs_v32": 0.000426,
+        "gamma": 0.25,
+        "gram_kind": "centered",
+        "hemisphere_mode": "usws_mlp",
+        "max_variational_res_rel": 1.3688598049328898e-15,
+        "mean_frob_ratio": 0.770566,
+        "mode": "wt_nrem",
+        "n_adapters_smoothed": 64,
+        "sum_cal_drift_sq": 0.006612,
+        "sum_pert_frob": 1.0865,
+        "val_kl": 0.043376,
+        "val_nll": 0.680805
+      }
+    ],
+    "val_anchor_v32": {
+      "masked": true,
+      "masked_token_fraction": 0.415609,
+      "nll": 0.680379,
+      "ppl": 1.9746,
+      "tokens": 5107,
+      "top64_kl_div": 0.043439,
+      "total_tokens": 12288
+    }
+  },
+  "arm2_fwht_sleep_train": {
+    "batch_size": 2,
+    "ce_weight": 0.25,
+    "epochs": 2,
+    "grad_accum": 2,
+    "loss_first": 0.11973,
+    "loss_last": 0.16638,
+    "lr_ac": 5e-05,
+    "lr_dc": 2.5e-05,
+    "max_zero_dc_residual_after_proj": 5.820766091346741e-09,
+    "micro_steps": 190,
+    "nrem_phases": [
+      {
+        "dc_energy_summary_hb": {
+          "hemisphere_b_mlp_residual": {
+            "count": 64,
+            "max_dc_energy_fraction": 0.016056,
+            "mean_dc_energy_fraction": 0.015662,
+            "min_dc_energy_fraction": 0.015275
+          }
+        },
+        "grid": [
+          {
+            "alpha_rel": 0.02,
+            "delta_val_nll": 3e-06,
+            "gamma": 0.85,
+            "max_dc_res": 4.7704895589362195e-18,
+            "mean_frob_ratio": 0.993739,
+            "sum_cal_drift_sq": 7e-06,
+            "val_kl": 0.044632,
+            "val_nll": 0.663695
+          },
+          {
+            "alpha_rel": 0.05,
+            "delta_val_nll": 0.000524,
+            "gamma": 0.75,
+            "max_dc_res": 4.7704895589362195e-18,
+            "mean_frob_ratio": 0.978665,
+            "sum_cal_drift_sq": 7.1e-05,
+            "val_kl": 0.044594,
+            "val_nll": 0.664216
+          },
+          {
+            "alpha_rel": 0.15,
+            "delta_val_nll": 0.000105,
+            "gamma": 0.6,
+            "max_dc_res": 4.336808689942018e-18,
+            "mean_frob_ratio": 0.932785,
+            "sum_cal_drift_sq": 0.000665,
+            "val_kl": 0.044482,
+            "val_nll": 0.663797
+          },
+          {
+            "alpha_rel": 0.15,
+            "delta_val_nll": 0.000417,
+            "gamma": 0.4,
+            "max_dc_res": 4.336808689942018e-18,
+            "mean_frob_ratio": 0.902354,
+            "sum_cal_drift_sq": 0.001495,
+            "val_kl": 0.044465,
+            "val_nll": 0.664109
+          }
+        ],
+        "phase": "nrem_1",
+        "rand_spec_null_at_best_nontrivial": {
+          "alpha_rel": 0.02,
+          "gamma": 0.85,
+          "sum_cal_drift_sq": 0.001562,
+          "val_kl": 0.044582,
+          "val_nll": 0.66403,
+          "wt_beats_null_cal_drift": true,
+          "wt_beats_null_val_nll": true
+        },
+        "selected": {
+          "alpha_rel": 0.02,
+          "delta_val_nll": 3e-06,
+          "gamma": 0.85,
+          "max_dc_res": 4.7704895589362195e-18,
+          "mean_frob_ratio": 0.993739,
+          "sum_cal_drift_sq": 7e-06,
+          "val_kl": 0.044632,
+          "val_nll": 0.663695
+        },
+        "val_pre": {
+          "masked": true,
+          "masked_token_fraction": 0.415609,
+          "nll": 0.663692,
+          "ppl": 1.9419,
+          "tokens": 5107,
+          "top64_kl_div": 0.044753,
+          "total_tokens": 12288
+        },
+        "wall_seconds": 56.14
+      },
+      {
+        "dc_energy_summary_hb": {
+          "hemisphere_b_mlp_residual": {
+            "count": 64,
+            "max_dc_energy_fraction": 0.016056,
+            "mean_dc_energy_fraction": 0.015662,
+            "min_dc_energy_fraction": 0.015273
+          }
+        },
+        "grid": [
+          {
+            "alpha_rel": 0.02,
+            "delta_val_nll": 0.000995,
+            "gamma": 0.85,
+            "max_dc_res": 4.9873299934333204e-18,
+            "mean_frob_ratio": 0.993945,
+            "sum_cal_drift_sq": 7e-06,
+            "val_kl": 0.044222,
+            "val_nll": 0.663112
+          },
+          {
+            "alpha_rel": 0.05,
+            "delta_val_nll": 0.000282,
+            "gamma": 0.75,
+            "max_dc_res": 4.336808689942018e-18,
+            "mean_frob_ratio": 0.979356,
+            "sum_cal_drift_sq": 7.2e-05,
+            "val_kl": 0.044222,
+            "val_nll": 0.662399
+          },
+          {
+            "alpha_rel": 0.15,
+            "delta_val_nll": 0.000925,
+            "gamma": 0.6,
+            "max_dc_res": 5.204170427930421e-18,
+            "mean_frob_ratio": 0.934943,
+            "sum_cal_drift_sq": 0.000702,
+            "val_kl": 0.044071,
+            "val_nll": 0.663042
+          },
+          {
+            "alpha_rel": 0.15,
+            "delta_val_nll": 0.000474,
+            "gamma": 0.4,
+            "max_dc_res": 3.469446951953614e-18,
+            "mean_frob_ratio": 0.905513,
+            "sum_cal_drift_sq": 0.001579,
+            "val_kl": 0.04404,
+            "val_nll": 0.662591
+          },
+          {
+            "alpha_rel": 0.0,
+            "delta_val_nll": 0.0,
+            "gamma": 1.0,
+            "max_dc_res": 0.0,
+            "mean_frob_ratio": 1.0,
+            "sum_cal_drift_sq": 0.0,
+            "val_kl": 0.04404,
+            "val_nll": 0.662117
+          }
+        ],
+        "phase": "nrem_2",
+        "rand_spec_null_at_best_nontrivial": {
+          "alpha_rel": 0.05,
+          "gamma": 0.75,
+          "sum_cal_drift_sq": 0.011933,
+          "val_kl": 0.044112,
+          "val_nll": 0.663702,
+          "wt_beats_null_cal_drift": true,
+          "wt_beats_null_val_nll": true
+        },
+        "selected": {
+          "alpha_rel": 0.0,
+          "delta_val_nll": 0.0,
+          "gamma": 1.0,
+          "max_dc_res": 0.0,
+          "mean_frob_ratio": 1.0,
+          "sum_cal_drift_sq": 0.0,
+          "val_kl": 0.04404,
+          "val_nll": 0.662117
+        },
+        "val_pre": {
+          "masked": true,
+          "masked_token_fraction": 0.415609,
+          "nll": 0.662117,
+          "ppl": 1.9389,
+          "tokens": 5107,
+          "top64_kl_div": 0.04404,
+          "total_tokens": 12288
+        },
+        "wall_seconds": 63.22
+      }
+    ],
+    "opt_steps": 96,
+    "r32_adapter_max_fold_err": 3.725290298461914e-09,
+    "r32_fold_logits_max_abs_diff": 0.15625,
+    "selected_phase": "nrem_2",
+    "stopped_by_time": false,
+    "train_wall_seconds": 704.27,
+    "val_best_nll": 0.662117,
+    "val_history": [
+      {
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.680423,
+        "phase": "init_v32_decoupled",
+        "ppl": 1.9747,
+        "tokens": 5107,
+        "top64_kl_div": 0.043431,
+        "total_tokens": 12288
+      },
+      {
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.663692,
+        "phase": "rem_1",
+        "ppl": 1.9419,
+        "tokens": 5107,
+        "top64_kl_div": 0.044753,
+        "total_tokens": 12288
+      },
+      {
+        "nll": 0.663695,
+        "phase": "nrem_1",
+        "top64_kl_div": 0.044632
+      },
+      {
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.662117,
+        "phase": "rem_2",
+        "ppl": 1.9389,
+        "tokens": 5107,
+        "top64_kl_div": 0.04404,
+        "total_tokens": 12288
+      },
+      {
+        "nll": 0.662117,
+        "phase": "nrem_2",
+        "top64_kl_div": 0.04404
+      }
+    ],
+    "val_init": {
+      "masked": true,
+      "masked_token_fraction": 0.415609,
+      "nll": 0.680423,
+      "ppl": 1.9747,
+      "tokens": 5107,
+      "top64_kl_div": 0.043431,
+      "total_tokens": 12288
+    },
+    "wd_ac": 0.01,
+    "wd_dc": 0.05
+  },
+  "arm3_null_train": {
+    "batch_size": 2,
+    "ce_weight": 0.25,
+    "epochs": 2,
+    "grad_accum": 2,
+    "loss_first": 0.12001,
+    "loss_last": 0.16519,
+    "lr": 5e-05,
+    "micro_steps": 190,
+    "opt_steps": 96,
+    "selected_epoch": 2,
+    "stopped_by_time": false,
+    "train_wall_seconds": 530.85,
+    "val_best_nll": 0.662656,
+    "val_history": [
+      {
+        "epoch": 0,
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.680202,
+        "ppl": 1.9743,
+        "tokens": 5107,
+        "top64_kl_div": 0.043248,
+        "total_tokens": 12288
+      },
+      {
+        "epoch": 1,
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.663936,
+        "ppl": 1.9424,
+        "tokens": 5107,
+        "top64_kl_div": 0.044456,
+        "total_tokens": 12288
+      },
+      {
+        "epoch": 2,
+        "masked": true,
+        "masked_token_fraction": 0.415609,
+        "nll": 0.662656,
+        "ppl": 1.9399,
+        "tokens": 5107,
+        "top64_kl_div": 0.044098,
+        "total_tokens": 12288
+      }
+    ],
+    "val_init": {
+      "masked": true,
+      "masked_token_fraction": 0.415609,
+      "nll": 0.680202,
+      "ppl": 1.9743,
+      "tokens": 5107,
+      "top64_kl_div": 0.043248,
+      "total_tokens": 12288
+    },
+    "wd": 0.01
+  },
+  "arms": {
+    "Arm_Null_MatchedCompute_K2": {
+      "arm": "Arm_Null_MatchedCompute_K2",
+      "candidates_file": "candidates_Arm_Null_MatchedCompute_K2.jsonl",
+      "candidates_sha256": "501f9fce11583b13b86424426a82969e8469b078fdd21ae9866ef4b67d8b780f",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 783.3015,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 3.3745,
+        "energy_j_total": 257914.0706,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.296339,
+        "energy_wh_run": 71.642797,
+        "gpu_temp_c": 60.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 329.2654,
+        "nvml_hz": 9.99,
+        "nvml_samples": 7825,
+        "temp_mean_c": 54.27,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7825,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 76430,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 65.017,
+      "schmitt_summary": {
+        "candidates_intervened": 11,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 91,
+        "total_latches": 18
+      },
+      "throughput_tok_s": 97.57,
+      "total_gen_tokens": 76430,
+      "wall_seconds": 783.3
+    },
+    "Arm_V32_Anchor_Repro": {
+      "arm": "Arm_V32_Anchor_Repro",
+      "candidates_file": "candidates_Arm_V32_Anchor_Repro.jsonl",
+      "candidates_sha256": "21d762117a924c9725322fd05836b99802ecc6d9453b9bc4ad74213d3e13103f",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 789.9077,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.5189,
+        "energy_j_total": 255833.8972,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.396996,
+        "energy_wh_run": 71.064971,
+        "gpu_temp_c": 59.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 323.8782,
+        "nvml_hz": 9.99,
+        "nvml_samples": 7890,
+        "temp_mean_c": 50.68,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7890,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 101565,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 64.914,
+      "schmitt_summary": {
+        "candidates_intervened": 6,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 38,
+        "total_latches": 7
+      },
+      "throughput_tok_s": 128.58,
+      "total_gen_tokens": 101565,
+      "wall_seconds": 789.91
+    },
+    "Arm_V32_SNREM_USWS": {
+      "arm": "Arm_V32_SNREM_USWS",
+      "candidates_file": "candidates_Arm_V32_SNREM_USWS.jsonl",
+      "candidates_sha256": "4fdfc7dc8236175a731d11d24f8e8f0b661efc1082a669819298ccfc9f5f9117",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 791.2953,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.5379,
+        "energy_j_total": 259829.3538,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.39402,
+        "energy_wh_run": 72.174821,
+        "gpu_temp_c": 60.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 328.3595,
+        "nvml_hz": 9.99,
+        "nvml_samples": 7904,
+        "temp_mean_c": 54.44,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7904,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 102378,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 65.009,
+      "schmitt_summary": {
+        "candidates_intervened": 6,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 36,
+        "total_latches": 6
+      },
+      "throughput_tok_s": 129.38,
+      "total_gen_tokens": 102378,
+      "wall_seconds": 791.3
+    },
+    "Arm_V33_FWHT_DC_SleepReplay_K2": {
+      "arm": "Arm_V33_FWHT_DC_SleepReplay_K2",
+      "candidates_file": "candidates_Arm_V33_FWHT_DC_SleepReplay_K2.jsonl",
+      "candidates_sha256": "94b82bbc4b5ef51034c104cee8df07ee53d370d9c8f9f6452993fb0682035275",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 784.899,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 3.3389,
+        "energy_j_total": 257720.3152,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.299503,
+        "energy_wh_run": 71.588976,
+        "gpu_temp_c": 60.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 328.3484,
+        "nvml_hz": 9.99,
+        "nvml_samples": 7840,
+        "temp_mean_c": 53.59,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7840,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 77188,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 65.017,
+      "schmitt_summary": {
+        "candidates_intervened": 14,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 116,
+        "total_latches": 22
+      },
+      "throughput_tok_s": 98.34,
+      "total_gen_tokens": 77188,
+      "wall_seconds": 784.9
+    }
+  },
+  "bf16_teacher_eval": {
+    "numina": {
+      "nll": 1.035945,
+      "ppl": 2.8178,
+      "tokens": 16384
+    },
+    "numina_masked": {
+      "masked": true,
+      "masked_token_fraction": 0.496643,
+      "nll": 0.763507,
+      "ppl": 2.1458,
+      "tokens": 8137,
+      "total_tokens": 16384
+    },
+    "pure_init": {
+      "nll": 0.934498,
+      "ppl": 2.5459,
+      "tokens": 122880
+    },
+    "pure_init_masked": {
+      "masked": true,
+      "masked_token_fraction": 0.206299,
+      "nll": 0.36564,
+      "ppl": 1.4414,
+      "tokens": 10140,
+      "total_tokens": 49152
+    }
+  },
+  "cold_reload_arm2": {
+    "delta_max_abs": 0.0,
+    "keep_d4_packed": false,
+    "label": "Arm_V33_FWHT_DC_SleepReplay_K2",
+    "logits_sha256": "48ab839ac07f1ab1df5b0fc89c99ffbd456cbd6d271c1d4be2398bf04f82f7cd",
+    "probe_tokens": 32,
+    "reload_wall_seconds": 52.92,
+    "verified": true
+  },
+  "cold_reload_by_arm": {
+    "Arm_Null_MatchedCompute_K2": {
+      "delta_max_abs": 0.0,
+      "keep_d4_packed": false,
+      "label": "Arm_Null_MatchedCompute_K2",
+      "logits_sha256": "23580d586c61762ea6d9f8909919683c01d8f190a05d2a7ee879c7003cb33447",
+      "probe_tokens": 32,
+      "reload_wall_seconds": 52.69,
+      "verified": true
+    },
+    "Arm_V32_SNREM_USWS": {
+      "delta_max_abs": 0.0,
+      "keep_d4_packed": false,
+      "label": "Arm_V32_SNREM_USWS",
+      "logits_sha256": "85d8608348e6746cb93da23ae32701bd304607eacd77dabe9391d491de5e56c4",
+      "probe_tokens": 32,
+      "reload_wall_seconds": 52.89,
+      "verified": true
+    },
+    "Arm_V33_FWHT_DC_SleepReplay_K2": {
+      "delta_max_abs": 0.0,
+      "keep_d4_packed": false,
+      "label": "Arm_V33_FWHT_DC_SleepReplay_K2",
+      "logits_sha256": "48ab839ac07f1ab1df5b0fc89c99ffbd456cbd6d271c1d4be2398bf04f82f7cd",
+      "probe_tokens": 32,
+      "reload_wall_seconds": 52.92,
+      "verified": true
+    }
+  },
+  "dataset_splits": {
+    "hard_failure_mining": {
+      "hard_fraction": 0.7849,
+      "hard_weight_raw": 1.35,
+      "median_v32_masked_nll": 0.19874,
+      "n_above_median_nll": 46,
+      "n_banned_marker_proxy": 10,
+      "n_hard_tagged": 73,
+      "n_tampered_sig_proxy": 32,
+      "n_train_pure_prompts": 93,
+      "n_truncated": 61,
+      "wall_seconds": 185.44
+    },
+    "numina": {
+      "cal_masked_chunks": 96,
+      "cal_rows": 112,
+      "cal_tokens": 49152,
+      "dataset": "project-numina/NuminaMath-LEAN",
+      "eval_masked_chunks": 32,
+      "eval_rows": 39,
+      "eval_tokens": 16384,
+      "license": "Apache-2.0",
+      "overlap_uuids": 0,
+      "seq_len": 512,
+      "val_masked_chunks": 16,
+      "val_rows": 21,
+      "val_tokens": 8192
+    },
+    "pure_init_masked": {
+      "cal": {
+        "complete_fit_count": 93,
+        "label": "pure_init_masked",
+        "masked_token_fraction": 0.150916,
+        "masked_tokens": 7186,
+        "max_masked_tokens": 220,
+        "mean_ctx_tokens": 161.91,
+        "mean_masked_tokens": 77.27,
+        "min_masked_tokens": 24,
+        "num_chunks": 93,
+        "total_tokens": 47616,
+        "unique_modules": 35
+      },
+      "interleaved_train": {
+        "label": "v33_interleaved_train",
+        "masked_token_fraction": 0.382172,
+        "masked_tokens": 36982,
+        "max_masked_tokens": 443,
+        "mean_masked_tokens": 195.67,
+        "min_masked_tokens": 24,
+        "num_chunks": 189,
+        "total_tokens": 96768
+      },
+      "overlap_record_ids": 0,
+      "overlap_statement_signatures": 0,
+      "test_ppl": {
+        "complete_fit_count": 85,
+        "label": "pure_init_masked",
+        "masked_token_fraction": 0.206299,
+        "masked_tokens": 10140,
+        "max_masked_tokens": 239,
+        "mean_ctx_tokens": 131.14,
+        "mean_masked_tokens": 105.62,
+        "min_masked_tokens": 18,
+        "num_chunks": 96,
+        "total_tokens": 49152,
+        "unique_modules": 5
+      },
+      "val": {
+        "complete_fit_count": 8,
+        "label": "pure_init_masked",
+        "masked_token_fraction": 0.151123,
+        "masked_tokens": 619,
+        "max_masked_tokens": 174,
+        "mean_ctx_tokens": 171.88,
+        "mean_masked_tokens": 77.38,
+        "min_masked_tokens": 36,
+        "num_chunks": 8,
+        "total_tokens": 4096,
+        "unique_modules": 8
+      }
+    }
+  },
+  "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+  "hardware": {
+    "decode_eval_bs": 40,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "keep_d4_packed": false,
+    "model_vram_alloc_gib": 47.74,
+    "prefill_chunk_bs": 16,
+    "vram_total_gib": 79.25
+  },
+  "lora_artifacts": {
+    "Arm_Null_MatchedCompute_K2": {
+      "bytes": 203500552,
+      "filename": "lora_arm3_null_matched_k2.safetensors",
+      "probe_sha256": "23580d586c61762ea6d9f8909919683c01d8f190a05d2a7ee879c7003cb33447",
+      "rank": 32,
+      "sha256": "2c0be0623991855bbb8b9cca5f0498d969d89ec7d0c1bbdcf19614872548ca4c",
+      "skipped": false
+    },
+    "Arm_V32_Anchor_Repro": {
+      "filename": "lora_k1_recovery.safetensors",
+      "probe_sha256": "130309cec07a75f26c5a90da412258b560aae5d99cca393004f86949f4df698d",
+      "rank": 16,
+      "sha256": "25f45194381028172e533663125a0dfa239f607dde94beda1ec1dcd839703b93"
+    },
+    "Arm_V32_SNREM_USWS": {
+      "bytes": 101788256,
+      "filename": "lora_arm1_snrem_usws.safetensors",
+      "probe_sha256": "85d8608348e6746cb93da23ae32701bd304607eacd77dabe9391d491de5e56c4",
+      "rank": 16,
+      "sha256": "33737298579c25ab65e9cb0f1960a0788278adee88149ac685189fc837319e54"
+    },
+    "Arm_V33_FWHT_DC_SleepReplay_K2": {
+      "bytes": 203500552,
+      "filename": "lora_arm2_v33_fwht_sleep_k2.safetensors",
+      "probe_sha256": "48ab839ac07f1ab1df5b0fc89c99ffbd456cbd6d271c1d4be2398bf04f82f7cd",
+      "rank": 32,
+      "sha256": "1a634ea020ca10851e39ac808a4ebc1f91b5a933685943ae8889bc2e4279ac8b"
+    }
+  },
+  "nll_by_arm": {
+    "Arm_Null_MatchedCompute_K2": {
+      "numina": {
+        "delta_nll": -0.01752,
+        "nll": 1.018425,
+        "ppl": 2.7688,
+        "tokens": 16384,
+        "top64_kl_div": 0.069727
+      },
+      "numina_masked": {
+        "delta_nll": -0.024016,
+        "masked": true,
+        "masked_token_fraction": 0.496643,
+        "nll": 0.739491,
+        "ppl": 2.0949,
+        "tokens": 8137,
+        "top64_kl_div": 0.046062,
+        "total_tokens": 16384
+      },
+      "pure_init": {
+        "delta_nll": -0.004774,
+        "nll": 0.929724,
+        "ppl": 2.5338,
+        "tokens": 122880,
+        "top64_kl_div": 0.063797
+      },
+      "pure_init_masked": {
+        "delta_nll": -0.034625,
+        "masked": true,
+        "masked_token_fraction": 0.206299,
+        "nll": 0.331015,
+        "ppl": 1.3924,
+        "tokens": 10140,
+        "top64_kl_div": 0.039184,
+        "total_tokens": 49152
+      }
+    },
+    "Arm_V32_Anchor_Repro": {
+      "numina": {
+        "delta_nll": -0.006307,
+        "nll": 1.029638,
+        "ppl": 2.8001,
+        "tokens": 16384,
+        "top64_kl_div": 0.069013
+      },
+      "numina_masked": {
+        "delta_nll": -0.009755,
+        "masked": true,
+        "masked_token_fraction": 0.496643,
+        "nll": 0.753752,
+        "ppl": 2.125,
+        "tokens": 8137,
+        "top64_kl_div": 0.044643,
+        "total_tokens": 16384
+      },
+      "pure_init": {
+        "delta_nll": 0.000446,
+        "nll": 0.934944,
+        "ppl": 2.5471,
+        "tokens": 122880,
+        "top64_kl_div": 0.063232
+      },
+      "pure_init_masked": {
+        "delta_nll": -0.012811,
+        "masked": true,
+        "masked_token_fraction": 0.206299,
+        "nll": 0.352829,
+        "ppl": 1.4231,
+        "tokens": 10140,
+        "top64_kl_div": 0.038556,
+        "total_tokens": 49152
+      }
+    },
+    "Arm_V32_SNREM_USWS": {
+      "numina": {
+        "delta_nll": -0.006564,
+        "nll": 1.029381,
+        "ppl": 2.7993,
+        "tokens": 16384,
+        "top64_kl_div": 0.068903
+      },
+      "numina_masked": {
+        "delta_nll": -0.009434,
+        "masked": true,
+        "masked_token_fraction": 0.496643,
+        "nll": 0.754073,
+        "ppl": 2.1256,
+        "tokens": 8137,
+        "top64_kl_div": 0.044664,
+        "total_tokens": 16384
+      },
+      "pure_init": {
+        "delta_nll": 0.000351,
+        "nll": 0.934849,
+        "ppl": 2.5468,
+        "tokens": 122880,
+        "top64_kl_div": 0.06319
+      },
+      "pure_init_masked": {
+        "delta_nll": -0.013168,
+        "masked": true,
+        "masked_token_fraction": 0.206299,
+        "nll": 0.352472,
+        "ppl": 1.4226,
+        "tokens": 10140,
+        "top64_kl_div": 0.038347,
+        "total_tokens": 49152
+      }
+    },
+    "Arm_V33_FWHT_DC_SleepReplay_K2": {
+      "numina": {
+        "delta_nll": -0.017921,
+        "nll": 1.018024,
+        "ppl": 2.7677,
+        "tokens": 16384,
+        "top64_kl_div": 0.069834
+      },
+      "numina_masked": {
+        "delta_nll": -0.023848,
+        "masked": true,
+        "masked_token_fraction": 0.496643,
+        "nll": 0.739659,
+        "ppl": 2.0952,
+        "tokens": 8137,
+        "top64_kl_div": 0.046008,
+        "total_tokens": 16384
+      },
+      "pure_init": {
+        "delta_nll": -0.004792,
+        "nll": 0.929706,
+        "ppl": 2.5338,
+        "tokens": 122880,
+        "top64_kl_div": 0.063792
+      },
+      "pure_init_masked": {
+        "delta_nll": -0.034285,
+        "masked": true,
+        "masked_token_fraction": 0.206299,
+        "nll": 0.331355,
+        "ppl": 1.3929,
+        "tokens": 10140,
+        "top64_kl_div": 0.039408,
+        "total_tokens": 49152
+      }
+    }
+  },
+  "p6_by_arm": {
+    "Arm_Null_MatchedCompute_K2": [
+      {
+        "gen_tokens": 55,
+        "id": "p1_add_comm_assoc",
+        "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n```",
+        "prompt_tokens": 86,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+        "tok_s": 43.86
+      },
+      {
+        "gen_tokens": 57,
+        "id": "p2_mul_add_distrib",
+        "output_text": "```lean4\ntheorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by\n  rw [Nat.add_mul]\n  rw [Nat.mul_comm c a]\n```",
+        "prompt_tokens": 87,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+        "tok_s": 43.86
+      },
+      {
+        "gen_tokens": 68,
+        "id": "p3_list_reverse_length",
+        "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih => simp [List.reverse_append, ih]\n```",
+        "prompt_tokens": 89,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+        "tok_s": 43.86
+      },
+      {
+        "gen_tokens": 56,
+        "id": "p4_nat_ineq_omega",
+        "output_text": "```lean4\ntheorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by\n  omega\n```",
+        "prompt_tokens": 101,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+        "tok_s": 43.86
+      },
+      {
+        "gen_tokens": 48,
+        "id": "p5_bool_demorgan",
+        "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+        "prompt_tokens": 83,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+        "tok_s": 43.86
+      },
+      {
+        "gen_tokens": 52,
+        "id": "p6_exists_even_square",
+        "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+        "prompt_tokens": 91,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+        "tok_s": 43.86
+      }
+    ],
+    "Arm_V32_Anchor_Repro": [
+      {
+        "gen_tokens": 55,
+        "id": "p1_add_comm_assoc",
+        "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n```",
+        "prompt_tokens": 86,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+        "tok_s": 35.1
+      },
+      {
+        "gen_tokens": 128,
+        "id": "p2_mul_add_distrib",
+        "output_text": "I need to prove `(a + b) * c = c * a + b * c` for natural numbers using only core Init.\n\nLet me think about how to prove this. In Lean 4 core, `Nat.mul_add` gives `a * (b + c) = a * b + a * c`. Also `Nat.add_mul` gives `(a + b) * c = a * c + b * c`. And `Nat.mul_comm` gives `a * b = b * a`.\n\nSo the proof is:\n```\n(a + b) * c = a * c + b *",
+        "prompt_tokens": 87,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+        "tok_s": 35.1
+      },
+      {
+        "gen_tokens": 70,
+        "id": "p3_list_reverse_length",
+        "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih =>\n      simp [List.reverse_cons, ih]\n```",
+        "prompt_tokens": 89,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+        "tok_s": 35.1
+      },
+      {
+        "gen_tokens": 128,
+        "id": "p4_nat_ineq_omega",
+        "output_text": "I need to prove `n ≤ 3` given `2*n + m ≤ 10` and `m ≥ 4`.\n\nSince `m ≥ 4`, we have `2*n + m ≥ 2*n + 4`. Combined with `2*n + m ≤ 10`, we get `2*n + 4 ≤ 10`, so `2*n ≤ 6`, hence `n ≤ 3`.\n\nIn Lean 4 with only core Init, I can use `omega` tactic which handles linear arithmetic over Nat.\n\n```lean4\ntheorem p4_nat_ineq_",
+        "prompt_tokens": 101,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+        "tok_s": 35.1
+      },
+      {
+        "gen_tokens": 48,
+        "id": "p5_bool_demorgan",
+        "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+        "prompt_tokens": 83,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+        "tok_s": 35.1
+      },
+      {
+        "gen_tokens": 52,
+        "id": "p6_exists_even_square",
+        "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+        "prompt_tokens": 91,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+        "tok_s": 35.1
+      }
+    ],
+    "Arm_V32_SNREM_USWS": [
+      {
+        "gen_tokens": 55,
+        "id": "p1_add_comm_assoc",
+        "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n```",
+        "prompt_tokens": 86,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+        "tok_s": 37.29
+      },
+      {
+        "gen_tokens": 128,
+        "id": "p2_mul_add_distrib",
+        "output_text": "I need to prove `(a + b) * c = c * a + b * c` for natural numbers using only core Init.\n\nLet me think about how to prove this. In Lean 4 core, `Nat.mul_add` gives `a * (b + c) = a * b + a * c`. Also `Nat.add_mul` gives `(a + b) * c = a * c + b * c`. And `Nat.mul_comm` gives `a * b = b * a`.\n\nSo the proof is:\n```\n(a + b) * c = a * c + b *",
+        "prompt_tokens": 87,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+        "tok_s": 37.29
+      },
+      {
+        "gen_tokens": 70,
+        "id": "p3_list_reverse_length",
+        "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih =>\n      simp [List.reverse_cons, ih]\n```",
+        "prompt_tokens": 89,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+        "tok_s": 37.29
+      },
+      {
+        "gen_tokens": 128,
+        "id": "p4_nat_ineq_omega",
+        "output_text": "I need to prove `n ≤ 3` given `2*n + m ≤ 10` and `m ≥ 4`.\n\nSince `m ≥ 4`, we have `2*n + m ≥ 2*n + 4`. Combined with `2*n + m ≤ 10`, we get `2*n + 4 ≤ 10`, so `2*n ≤ 6`, hence `n ≤ 3`.\n\nIn Lean 4 with only core Init, I can use `omega` tactic which handles linear arithmetic over Nat.\n\n```lean4\ntheorem p4_nat_ineq_",
+        "prompt_tokens": 101,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+        "tok_s": 37.29
+      },
+      {
+        "gen_tokens": 48,
+        "id": "p5_bool_demorgan",
+        "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+        "prompt_tokens": 83,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+        "tok_s": 37.29
+      },
+      {
+        "gen_tokens": 128,
+        "id": "p6_exists_even_square",
+        "output_text": "We need prove theorem: for any n : Nat, exists k, (2*n)*(2*n)=4*k. This is straightforward. Need use ring/nat arithmetic. We can choose k = n*n. Then (2*n)*(2*n) = 4*(n*n). Need prove by ring? In Lean core, `ring` tactic available? Init includes tactics? Lean 4 core has `ring` maybe. We can use `use n*n; ring` likely. But theorem statement uses Nat, ring works semiring. Let's test mentally. `use n * n; ring` should close. Could also",
+        "prompt_tokens": 91,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+        "tok_s": 37.29
+      }
+    ],
+    "Arm_V33_FWHT_DC_SleepReplay_K2": [
+      {
+        "gen_tokens": 56,
+        "id": "p1_add_comm_assoc",
+        "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm a b, Nat.add_assoc]\n```",
+        "prompt_tokens": 86,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+        "tok_s": 43.04
+      },
+      {
+        "gen_tokens": 57,
+        "id": "p2_mul_add_distrib",
+        "output_text": "```lean4\ntheorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by\n  rw [Nat.add_mul]\n  rw [Nat.mul_comm c a]\n```",
+        "prompt_tokens": 87,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+        "tok_s": 43.04
+      },
+      {
+        "gen_tokens": 68,
+        "id": "p3_list_reverse_length",
+        "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih => simp [List.reverse_append, ih]\n```",
+        "prompt_tokens": 89,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+        "tok_s": 43.04
+      },
+      {
+        "gen_tokens": 56,
+        "id": "p4_nat_ineq_omega",
+        "output_text": "```lean4\ntheorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by\n  omega\n```",
+        "prompt_tokens": 101,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+        "tok_s": 43.04
+      },
+      {
+        "gen_tokens": 48,
+        "id": "p5_bool_demorgan",
+        "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+        "prompt_tokens": 83,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+        "tok_s": 43.04
+      },
+      {
+        "gen_tokens": 52,
+        "id": "p6_exists_even_square",
+        "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+        "prompt_tokens": 91,
+        "schmitt": {
+          "enabled": true,
+          "first_latch_step": -1,
+          "max_pressure": 0,
+          "n_interventions": 0,
+          "n_latches": 0
+        },
+        "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+        "tok_s": 43.04
+      }
+    ]
+  },
+  "parent_anchor": {
+    "anchor_probe_logits_sha256": "130309cec07a75f26c5a90da412258b560aae5d99cca393004f86949f4df698d",
+    "anchor_probe_matches_published_v32": true,
+    "archive_bytes": 8505647360,
+    "archive_gib": 7.9215,
+    "lora_k1_sha256": "25f45194381028172e533663125a0dfa239f607dde94beda1ec1dcd839703b93",
+    "repo_id": "ahrazzle/SiliGoedel-V3.2",
+    "revision": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "slqw_sha256": "9780980f6acde724c7980aca23c158948084169069fae23caab4abb5475b4a73"
+  },
+  "receipt_sha256": "9139801bb3077b163dbb99d26e7c72115b9553f353b0ca71cf9db77e6728b430",
+  "schema": "siligoedel_v33_cloud_receipt.v1",
+  "staging_upload": {
+    "arm1_commit": "29ad9802fc6dfccbe2282450aa41f5c87fb6b938",
+    "arm2_commit": "7a85ae7c644d771c9b8e556fd79f15f677fcef15",
+    "arm3_commit": "6475852db0232c8f49a82521186742a2c5c7c936",
+    "private": true,
+    "staging_repo": "ahrazzle/siligoedel-v3-3-staging",
+    "uploaded": true
+  },
+  "total_wall_seconds": 5743.02
+}

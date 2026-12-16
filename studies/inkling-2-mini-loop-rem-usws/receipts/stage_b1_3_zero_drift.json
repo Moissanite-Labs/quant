@@ -1,0 +1,34 @@
+{
+  "control_plane_zero_drift": true,
+  "elapsed_secs": 953.14,
+  "experts_zero_drift": true,
+  "nvml_final": {
+    "driver_version": "595.112.13",
+    "energy_j_per_tok": 1.544957,
+    "energy_j_run": 262012.331,
+    "energy_tok_per_j": 0.647267,
+    "energy_wh_run": 72.7812,
+    "gpu_name": "NVIDIA H200",
+    "nvml_available": true,
+    "nvml_avg_power_w": 276.052,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled at 10 Hz via NVML nvmlDeviceGetPowerUsage and integrated trapezoidally over wall time; excludes host CPU, DRAM, NIC, storage, and datacenter PUE.",
+    "nvml_peak_power_w": 458.425,
+    "nvml_samples": 9411,
+    "nvml_wall_secs": 949.14,
+    "peak_vram_nvml_gib": 56.43,
+    "peak_vram_torch_gib": 51.023,
+    "total_tokens_processed": 169592,
+    "vram_total_gib": 140.401
+  },
+  "stage": "B1-3_zero_drift_and_telemetry",
+  "stage_receipt_sha256": {
+    "stage_b1_0_baseline.json": "3f8dce25b333ac6b2028aed2a783d8165945a27aa9f5f618bbf67f997ff96536",
+    "stage_b1_1_usws.json": "2d3315faf47e27df7f6e20d0fd63686d21b2bd96e9acc1b9c6c834b7faa508e7",
+    "stage_b1_2_rem_ladder.json": "a0be04feb01f8310ed29ef1d7c939395cc6ba39310cd3e326ff863471d45d51a"
+  },
+  "timestamp_utc": "2026-12-13T20:00:06Z",
+  "weights_sha256_control_plane_after": "a83199f06a57b97d21d927707ae9d30b2abbcca5d8fd61b5fbf0125cea5f1359",
+  "weights_sha256_control_plane_before": "a83199f06a57b97d21d927707ae9d30b2abbcca5d8fd61b5fbf0125cea5f1359",
+  "weights_sha256_experts_after": "9361347062f679ac994a40be104123b8b1a828e86654b7ff1bd465a6b13ba839",
+  "weights_sha256_experts_before": "9361347062f679ac994a40be104123b8b1a828e86654b7ff1bd465a6b13ba839"
+}
