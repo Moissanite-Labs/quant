@@ -36,6 +36,7 @@
 \mapdelimiter{parenleft}{0028}\mapdelimiter{parenright}{0029}
 \mapdelimiter{bracketleft}{005B}\mapdelimiter{bracketright}{005D}
 \mapdelimiter{braceleft}{007B}\mapdelimiter{braceright}{007D}
+\mapdelimiter{floorleft}{230A}\mapdelimiter{floorright}{230B}
 \mapdelimiter{radical}{221A}
 \pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
 \pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
@@ -55,7 +56,7 @@ to Woodbury--Tikhonov spectral filtering\par}
 \end{center}
 
 \noindent\textbf{Abstract.}
-Reducing replay error can leave the matrix used to decode it singular in storage. A signed rotation can lower the peak which sets the quantisation range. Under isotropic replay noise the optimal pressure then falls with the square of the peak, whereas the storage threshold for a positive pivot can stay exactly where it was. We derive the crossover, including the case in which the constrained risk has an infimum but no minimiser. In 480 synthetic covariances the least shift admitting a factorisation left no failures, yet the maximum relative error in squared distance on the weak axis was $16.94$. Reusing a rounded weight also reuses its error. We construct a shear on which the error adds at every step and a Walsh symmetry which cancels it at every second step. We calculate the minimum bit budget that keeps specified decisions and makes each required label attainable, and the exact cost of refusing a compensating edit on a protected subspace. In 5,760 integer reductions, omitting the carry bits changed 3,337 winner sets. In an earlier proof-generation experiment, replay improved first attempts while reducing the number of problems solved in four attempts. Arithmetic accounts for every changed winner in the reduction. The loss of breadth in proof generation asks what a consolidation objective ought to reward.
+Reducing replay error can leave the matrix used to decode it singular in storage. A signed rotation can lower the peak which sets the quantisation range. Under isotropic replay noise the optimal pressure then falls with the square of the peak, whereas the storage threshold for a positive pivot can stay exactly where it was. We derive the crossover, including the case in which the constrained risk has an infimum but no minimiser. In 480 synthetic covariances the least shift admitting a factorisation left no failures, yet the maximum relative error in squared distance on the weak axis was $16.94$. A key bit can reduce attention error even when the keys remain indistinguishable, because the coarser values cancel more of the error. A token can keep its margin and lose its place at an expert. Reusing a rounded weight also reuses its error. We construct a shear on which the error adds at every step and a Walsh symmetry which cancels it at every second step. We calculate the minimum bit budget that keeps specified decisions and makes each required label attainable, and the exact cost of refusing a compensating edit on a protected subspace. In 5,760 integer reductions, omitting the carry bits changed 3,337 winner sets. In an earlier proof-generation experiment, replay improved first attempts while reducing the number of problems solved in four attempts. Arithmetic accounts for every changed winner in the reduction. The loss of breadth in proof generation asks what a consolidation objective ought to reward.
 
 \section{What should survive sleep?}
 
@@ -229,6 +230,8 @@ The maximum absolute error along the weak axis still ranged from $3.75$ to $16.9
 
 Given the principal axes we can retain their rounded frame $U$ and the rounded standard deviations $s_i$. All 480 frames remained invertible with $s_i>0$. The represented squared distance is $\norm{\operatorname{diag}(1/s_i)U^{-1}r}_2^2$. We must solve with $U$ because rounding can destroy orthogonality. Keeping the small scale separately avoided recovering it by subtraction of large entries and gave smaller maximum radial errors in every format. These are errors of the represented geometry before the solve. Other directions can be sensitive to errors in the frame itself.
 
+We can isolate the solve by treating every stored entry as a rational number. Of 480 rational symmetric positive definite inputs per precision, 167 in FP32 and 202 in FP64 lost strict positivity in storage. Restrict now to those whose stored leading principal minors were all strictly positive over $\mathbb Q$. In live LAPACK calls, lower Cholesky succeeded while the symmetric eigensolver returned a negative minimum in 33 and 9 cases respectively. Cholesky failed with a positive computed minimum in 36 and 34. We used \texttt{spotrf} and \texttt{ssyevd} in single precision, \texttt{dpotrf} and \texttt{dsyevd} in double, requesting eigenvectors. Over the full panels SciPy's lower Cholesky call on the same row-major arrays disagreed with direct lower factorisation 23 times and once respectively. The disagreements depend on the implementation. The signs of the rational minors do not.
+
 \subsection{What a signed Walsh transform changes}
 
 Rotate the replay rows and the design together so that $H$ stays fixed. Let $H_W$ be the normalised Walsh--Hadamard matrix of order $d$ and $D$ a diagonal of independent uniform signs. We now use $d$ for dimension. The fast Walsh--Hadamard transform (FWHT) evaluates $H_W D x$. For unnormalised Walsh rows $r_i$,
@@ -387,6 +390,44 @@ The menu grows in this limit. With the fixed menu $\{2,3,4,8\}$, weights $(17,1)
 
 For $c_i=i^{-\beta}$, $\beta\in\{1/2,1,2,4\}$, we tested that menu and $\{2,4,8\}$ at $3.5$ and $5.5$ bits per weight, rounding the total budgets down and using integer weights from one to seven. On ranked spectra nearest overflowed in $198/960$ cases and greedy lost to the optimum in $390/960$, with a worst loss ratio of approximately $7.064\times$. Shuffling ranks gave 213 overflows and 423 losses in 960 comparisons. The exact dynamic programme exceeded budget in $0/1{,}920$ \cite{audits}. The loss persists when we remove the association between cost and rank.
 
+\subsection{Which half of the key--value cache should get the bit?}
+
+If all the values agree, how accurately do we have to remember the keys to recover their weighted mean? Write $p_i$ for the clean softmax weights, $o=\sum_i p_i v_i$ and $(u,w)=(b_K,b_V)$. The derivative with respect to logit $i$ is $p_i(v_i-o)$. For mutually independent centred logit and value errors with variances $\alpha_i4^{-u}$ and expected squared norms $\beta_i4^{-w}$ respectively, the tangent risk is
+\[
+ A4^{-u}+B4^{-w},\qquad
+ A=\sum_i p_i^2\alpha_i\norm{v_i-o}_2^2,\qquad B=\sum_i p_i^2\beta_i .
+\]
+Subtracting the risk at $(b,b)$ from that at $(b+r,b-r)$ gives $4^{-b}(4^r-1)(B-A/4^r)$. For an available exchange $r>0$ the split with $b_K>b_V$ therefore beats symmetry iff $A>4^r B$.
+
+At finite precision the keys also decide how much value noise survives. With perturbed weights $p'_i$ at width $u$ and value errors $e_i$, the output error is $F_u+\sum_i p'_i e_i$, where $F_u=\sum_i(p'_i-p_i)v_i$. Put $A_u=\E\norm{F_u}_2^2$ and $P_u=\E\sum_i(p'_i)^2$, the expected inverse participation ratio (IPR). Conditional on the clean data and key errors let the value errors be centred and mutually uncorrelated with common energy $C4^{-w}$. The mixed terms vanish on conditioning. The exact risk and the test for the same exchange become
+\[
+ D(u,w)=A_u+C4^{-w}P_u,\qquad
+ A_b-A_{b+r}>C4^{-b}(4^r P_{b+r}-P_b).
+\]
+A common value error passes through in full even at uniform attention.
+
+At width $b$ store the midpoints of $2^b$ equal left-closed, right-open cells on $[-1,1)$. In order $(2,4),(3,3),(4,2)$, flat keys $(0,0)$ and values $(31,15)/32$ give squared errors $(1,9,49)/1024$. Now take keys $(-8,-7)/16$, query $16\log 2$ and values $(31,-1)/32$. The first mass is $1/3$ and both keys merge at every width. The losses are $(169,49,25)/9216$. How did another key bit help when it recovered nothing about the keys? On this merged cell put $f=1/2-p_1$. The output errors are $f-j/32$ for $j=1,3,7$. At $f=1/6$ coarsening the values cancels more of the key error. Relative to symmetry the value-heavy split wins for $f<1/16$ and the key-heavy split for $f>5/32$, with ties at the respective cuts.
+
+We scaled values by row and varied how we stored keys. With axis outliers, 24 seeds and 36 held-out queries per seed, mean squared error per output coordinate at $(3,3)$ was $.019184$ with raw row peaks, $.015881$ with key channel peaks, $.014777$ with signed FWHT and $.020297$ with principal component analysis (PCA). Channel scaling changed 148 winners against 159 for FWHT, yet changed 458 top-four sets against 322. On a dense rotation at $(2,4)$, reusing the old PCA frame raised error from $.026524$ to $.065677$ and changed 490 of 864 stored winners relative to refitting. At $(3,3)$ the old frame gave lower error on that same rotation.
+
+Exchanging a bit need not release a byte. A page of 16 tokens at width 16 with 64 bytes of scales costs $64+32(u+w)$ bytes. At a cap of 448 bytes every six-bit split admits just one page, whereas five bits admit two. For lengths $9,21,39,57$ we minimised additive distortion at each byte cost and admission count, appending one of 25 layouts or rejecting each request. Enumerating 456,976 plans gave the same 132 nondominated triples. Maximising count first, the whole-page DP overflowed in $0/270$ budgets. Using nearest, floor or fluid page counts to optimise and then charging whole pages gave 252, 269 and 252 overflows. Floor made the shortest request free.
+
+\subsection{Whose margin protects a place in the queue?}
+
+A mixture of experts (MoE) can change its output discontinuously where the full softmax is smooth. Let $S$ index the top $k$ scores $g=Wx$ and allow independent errors $|\Delta W_{im}|\le\rho c_{im}$. Applying~\eqref{eq:margin} across the cut gives the exact box radius
+\[
+ s_i=\sum_m |x_m|c_{im},\qquad
+ \rho_*=\min_{\substack{i\in S,\ j\notin S\\s_i+s_j>0}}\frac{g_i-g_j}{s_i+s_j},
+ \qquad \min\varnothing=\infty .
+\]
+Opposite corners attain each bound. The set survives below $\rho_*$ and can change above it. At a finite endpoint, ties favouring smaller indices preserve it iff every minimising pair has $i<j$. At an isolated swap suppose the common gates agree in the limit and both exchanged weights tend to $p_k$. Cancelling the shared expert outputs leaves a limiting jump $p_k\norm{E_i(x)-E_j(x)}_2$. A finite step can give less.
+
+Give two coordinate inputs identical router scores $(1/4,3/10)$. Round to nearest on $a j/(2^{b-1}-1)$ for integers $|j|\le2^{b-1}-1$, with range $a=1$ for the router and $a=2100$ for the experts. With two outputs per expert, router/expert widths $(8,2)$ and $(4,4)$ each cost three bytes per column. For top one the former separates the scores and the latter ties them. With opposite constant outputs $-2100,2100$ in both coordinates the squared errors are zero and $35{,}280{,}000$. With outputs $(2100,700),(2100,701)$ they are $491{,}401$ and $10{,}201$. Thus $(8,2)$ beats $(4,4)$ iff the first input has mass above $401/29801$. Conversely, take unit ranges, scores $(1,-1)$ and scalar outputs $(2/7,1)$. Even INT2 has radius two with half-step bounds. The squared errors for $(4,2),(3,3),(2,4)$ are $4/49,1/441,0$.
+
+Allow one place per expert. Give tokens of weights one and nine scores $(1,1+\epsilon)$ and $(5,1)$. Lower the first token's second score by $2\epsilon$. The second token keeps its margin of four and loses its place. At $\epsilon=1/1024$, first-in, first-out (FIFO) service loses 45 in weighted score relative to uncapped service after the change. Nearest available loses 36. Rerouting the first token costs just $1/1024$, the optimum. An offline DP appends any feasible subset of at most $k$ experts per token. Only the loads constrain later choices, so retaining the best utility per load vector suffices. It matched 1,536 exhaustive optima.
+
+Why did the cache result reverse? The rotated keys kept a scale per row. Rotation can spread a peak but preserves each row norm, so one shared range must reach at least $\max_i\norm{w_i}_2/\sqrt d$ in dimension $d$. Across 24 seeds with row gains $(1,1,1,2,2,3)$, two choices per token and four places per expert, per-row scaling gave fewer changed sets and lower FIFO mean squared error against uncapped clean outputs than raw storage, signed FWHT or PCA in INT2, INT3, INT4 and FP4 E2M1. In INT4 it changed 184 of 2,304 sets against 392 for FWHT, yet dropped 925 requests against 914. The reversal is consistent with norm differences across rows dominating outliers within rows. We held experts exact and excluded the cost of six scales against one.
+
 \section{The cost of keeping an input unchanged}
 
 Let $P$ project orthogonally onto a protected span and $N=I-P$. Suppose each base layer preserves that span. An edit $E$ preserves invariance precisely when $NEP=0$. To agree pointwise on the span after every word of edited layers we need $EP=0$ at each layer. Necessity follows from words of length one. Sufficiency follows by induction because every common intermediate vector stays in the span. Doubling a vector on an invariant line illustrates the distinction.
@@ -512,6 +553,40 @@ Let $g_i$ be log-probability gradients, $h_i=g_iN$, $K_{ji}=\ip{h_j}{h_i}_F$ and
 
 At a uniform three-way softmax take rewards $(0,3/4,1)$ and scalar scores $(-2,1/2,3/2)$. The repaired vector $(-7/12,0,5/12)$ gives step $43/24$ at unit rate. The middle answer has zero coefficient and positive slope $43/48$. Projecting the step onto the intersection of the required half-spaces can leave only zero. Nor is partial credit necessarily expendable. In the two-sample route experiment of \cite{edits}, a route taken with probability $1/10$ and successful only one time in a hundred conditional on entry retained $337/3010$ of its mean route gradient after clipping partial reward $3/4$.
 
+\subsection{Should we merge the edits before rounding?}
+
+For $k$ adapters the opening polarisation gives a Gram matrix in the input and output metrics,
+\[
+ \mathcal M_{ij}=\tr(L\Delta W_i G\Delta W_j^\top),\qquad
+ \left\|\sum_i\alpha_i\Delta W_i\right\|_{L,G}^2=\alpha^\top\mathcal M\alpha .
+\]
+Here $\norm{D}_{L,G}^2=\tr(LDGD^\top)$. For unit edit energies and $|\mathcal M_{ij}|\le\varepsilon$ off the diagonal, bounding $2|\alpha_i\alpha_j|$ by $\alpha_i^2+\alpha_j^2$ puts the spectrum in $[1-d,1+d]$ for $d=(k-1)\varepsilon$. For $d<1$ the condition number is at most $(1+d)/(1-d)$. For two edits with signed cosine $c$ the eigenvalues are $1\pm c$. Thus $\kappa_2(\mathcal M)\le\sqrt2$ iff $|c|\le3-2\sqrt2$.
+
+For a proposal $D$ and guard $Xe_1=0$, apply~\eqref{eq:schur} to $X-D$ with free coordinates first. The guard fixes the protected residual. How much can we recover by moving the free part? Take
+\[
+ D=\begin{pmatrix}1&2&-1\\-2&1&3\end{pmatrix},\qquad
+ G=\begin{pmatrix}2&1&1\\1&3&1\\1&1&2\end{pmatrix},\qquad
+ L=\begin{pmatrix}3&1\\1&2\end{pmatrix}.
+\]
+The lift uses $A^{-1}B=(1,2)^\top/5$. The metric right projection costs $49/5$, simply zeroing column one costs $14$, and imposing $e_2^\top LX=0$ as well costs $109/2$ at the two-sided optimum.
+
+For $(1/8,1),(-1/16,0)$ keep the larger magnitude per row, elect the sign of each surviving column sum and average agreeing nonzero entries (TIES). The vote gives $-1/16$ in the first coordinate against $1/32$ for the mean. Under $(32x-2)^2+y^2$ the vote costs 17, the mean $5/4$ and its projection onto $y=0$ just one.
+
+Independently dropping entries of each weighted edit with probability $0\le p<1$ and rescaling survivors by $1/(1-p)$ (DARE) preserves the mean. The centred masks are uncorrelated, so the excess expected squared loss against any fixed target is
+\[
+ \frac{p}{1-p}\sum_{i,a,b}L_{aa}G_{bb}(\alpha_i\Delta W_{i,ab})^2.
+\]
+
+Absorb the coefficients into $D_i=\alpha_i\Delta W_i$. The commutator $Q(\sum_i D_i)-\sum_i Q(D_i)$ compares fusion with separate storage. Let $Q$ use nearest rounding with one peak per block and put $u=1/32$. In symmetric INT2, INT3, INT4 and peak-scaled FP4 E2M1, separate rounding preserves $(1,0)+(0,u)$ exactly and fusion loses $u$. For $(1,u)+(u,1)$ fusion is exact and separate rounding loses both small entries.
+
+For full signed two's complement factors of widths $b,f$, inner ranks $r_i$ and nonnegative alignment shifts $d_i$, exact accumulation needs
+\[
+ w=b+f+\left\lfloor\log_2\left(\sum_i r_i2^{d_i}\right)\right\rfloor .
+\]
+Multiplying the two most negative codes attains the positive peak $2^{b+f-2}\sum_i r_i2^{d_i}$ simultaneously in one entry. It bounds every partial magnitude and must be strictly below $2^{w-1}$.
+
+An invertible change of free coordinates can leave the exact fit unchanged and make it much harder to store. Replacing a free predictor $d$ by $b+d/128$ alongside $b$ requires coefficients of opposite signs of size 128 to recover $d$. Across 24 seeds with 12 calibration and 64 test inputs, fitting the Schur projection with the ridge metric $G_b+aI$ ($G_b$ the empirical second moment, $a=1/8$) lowered the mean fused INT4 score from $68.01$ to $17.49$. We scored mean squared test discrepancy from the proposed mean plus four times squared anchor drift, both with $L=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$. Reversing the fitted correlation at test time instead made the unregularised Schur fit lose to Euclidean projection on all 24 seeds even in exact arithmetic.
+
 \section{What can be carried across a change of representation?}
 
 A source inequality can survive every numerical check and still answer the wrong question about a network. Consider a nonnegative doubly stochastic matrix $A$ of order $n\ge3$, the uniform matrix $J$, and $T=J-t(A-J)\ge0$ with $0\le t\le1/2$. Let $\mathcal P(A)$ contain the two-by-two permanents indexed by unordered pairs and let $V$ be the population variance of the pooled row and column sums of $\mathcal P(A)$. The companion argument \cite{geometry} gives the spectral norm bound
@@ -553,6 +628,12 @@ For the non-normal Jordan block $J=(1-\delta)I+KN$, $0<\delta<1$ and $K>0$, a re
 \]
 The cubic law describes the first variation. For a fixed stored block $\rho(B^T)=\rho(B)^T$. A decision can first fail late in the loop even though its spectral stability was settled on the first step. Rounding a residual of $-3/16$ to $-1/4$ changes the multiplier from $13/16$ to $3/4$. Starting from one, the two trajectories first choose different winners against a constant score of $1/2$ at step three and agree again at four \cite{coherence}.
 
+This also changes which edits interfere. Write $\mathcal D_T(E)=\sum_{j<T}J^j E J^{T-1-j}$ for the Fr\'echet derivative of the power map. At $\delta=0$, $\mathcal D_T(N)=TN$. For $K=2$ the calculation above therefore gives
+\[
+ \ip{\mathcal D_T(N)}{\mathcal D_T(N^\top)}_F=4T\binom{T}{3}.
+\]
+The two entries are orthogonal in the one-step Gram. To price their interaction at depth $T$ we must form the Gram after transporting both edits.
+
 \paragraph{The cost of contraction.}
 The damped step $(1-\eta)I+\alpha(W+\Delta)$ has norm at most $q<1$ for every real perturbation $\norm{\Delta}_2\le\varepsilon$ exactly when
 \[
@@ -583,6 +664,17 @@ The mean square then contracts by a factor at most $p+(1-p)(1-\eta/2)^2<1$ per s
 
 On diagonal loops at depth 16 with FP4, INT4 and INT3 writes and drop probabilities $1/4,1/2,3/4$, inverted scaling put the mean squared error outside the interval between tied and fresh errors without dropout in $540/540$ cases. At $p=1/4$, 179 of 180 cases had worst supported radius one. At each higher drop probability all 180 exceeded one. With $\eta=1/2$ the clamp left $0/540$ cases unstable. Simply taking $s=1$ gave lower average error against the clean deterministic trajectory in all nine groups \cite{audits}. The largest safe step need not give the closest trajectory.
 
+\paragraph{A second branch.}
+Suppose a base $F$ runs even when the update $K$ is dropped, as in a feedback loop losing a packet. With the same independent inverted scaling, $A=F+K$ and $z=p/(1-p)$, the second-moment matrix is $M_2=A\otimes A+zK\otimes K$. Take
+\[
+ F=I/2+e_1e_2^\top,\qquad K=e_2w^\top,\qquad w=(3/8,-1/2)^\top .
+\]
+Removing the shear gives a triangular pair with $p_{\max}=4/5$. Restoring it leaves both diagonals intact but $FK\ne KF$. The mean is stable and the solution of $W-AWA^\top=e_2e_2^\top$ has rows $(320/99,32/33)$ and $(32/33,16/11)$. Thus $w^\top Ww=5/11$. The second-moment map sends $W$ to $W-(1-5z/11)e_2e_2^\top$. For $5z/11<1$ two steps strictly decrease $W\succ0$ because $e_2,Ae_2$ span the plane, hence contract the order interval $[-W,W]$. At equality $W$ is fixed. Above it the rank-one determinant formula gives
+\[
+ \det(I-M_2)=\frac{1089}{4096}(1-5z/11)<0 ,
+\]
+so a real eigenvalue exceeds one. The ceiling falls to $p_{\max}=11/16$ and at $p=3/4$ the determinant is $-99/1024$. A diagonal dropout test in a multi-branch loop misses precisely this return path.
+
 \subsection{Recurrence and genuine forgetting}
 
 For a smooth update $F_\mu(h)=h+\alpha(\mu-h^2)$, $\alpha>0$, the two fixed points at $\mu>0$ satisfy $(1-F'_\mu)^2=4\alpha^2\mu$. With smallest code spacing $\delta$ the rounded origin persists whenever $|\alpha\mu|\le\delta/2$, including on the side with no real root. Conversely the contractions $h\mapsto\pm r h$ on $[-c,c]$, $0\le r<1$, can fix or exchange the endpoint codes after rounding. The exact condition is $(1-r)c<g_-(c)/2$, with equality admitted for even rank \cite{storage}. Neither a small Jacobian nor a positive stored pivot certifies that the state has forgotten its start.
@@ -598,6 +690,26 @@ A finite controller forgets all initial states under a word exactly when the ima
  n-1+\sum_x d(x,u)-d(w,u).
 \]
 There must be $n-1$ collisions. A swap decreases the total occupied distance to $u$ by at most one and a merge cannot decrease it. The last collision leaves $w$. For attainment keep $w$ occupied between collisions, move each remaining occupation to $u$ along a shortest path, restoring intermediate occupations by filling the vacancies in order, then merge. Each path costs exactly its length. Capped age with a unit advance resets in $n-1$ steps. A cycle with the single merge from $n-1$ to zero in the \v{C}ern\'y family requires $(n-1)^2$ steps. Appending an invariant bit defeats both resets of the full state. Even the scalar average $x\mapsto x/2$ distinguishes different initial values after every finite number of steps in exact arithmetic. An eviction horizon consequently needs its own state description.
+
+\subsection{What does the next training step inherit?}
+
+On a scalar quadratic put $h=\eta\lambda\in(0,2)$ and round $w-h(w-w^*)$ on $\Delta\mathbb Z$. A round-to-nearest (RTN) fixed point has $|w-w^*|\le\Delta/(2h)$. Fresh stochastic rounding (SR) between adjacent ticks has conditional variance $r(\Delta-r)$ at distance $r$ from the lower tick. Thus $M_t=\E(w_t-w^*)^2$ satisfies $M_{t+1}\le(1-h)^2M_t+\Delta^2/4$. Hence $\limsup M_t\le\Delta^2/[4h(2-h)]$. The ratio to the squared RTN fixed-point bound is $h/(2-h)$. The ceilings cross at $h=1$.
+
+For $\Delta=1$, $w^*=1/4$ and $w_0=1$ the long-run ordering switches at $h=2/3$. RTN stays at one below the switch and settles at zero from the even tie onwards. Under SR, $\E(w_{t+1}-w^*)=(1-h)\E(w_t-w^*)$. For $h\le1$, SR moves from zero to one with probability $h/4$ and back with probability $3h/4$. Its stationary mean squared error is $3/16$, also a lower bound for any integer law of mean $1/4$ since $j^2\ge j$. At $h=3/2$ the stationary masses on $(-1,0,1)$ are $(1,19,8)/28$. Thus the RTN and SR mean squared errors are respectively $9/16$ and $3/16$ at $h=1/4$, but $1/16$ and $29/112$ at $h=3/2$. Starting at zero makes RTN win even at $h=1/4$.
+
+\paragraph{Rounding the Gram.}
+For the Muon Newton--Schulz step $X\mapsto P(XX^\top)X$, put $P(y)=(6889-9550y+4063y^2)/2000$. The singular value map $f(s)=sP(s^2)$ has $f(1)=701/1000$. The larger positive solution of $P(s^2)=1$ is the escape threshold
+\[
+ \sigma_{\rm esc}=\sqrt{\frac{9550+\sqrt{11746472}}{8126}}\in(1.26372,1.26373).
+\]
+Checking the endpoints and both positive roots of $2000f'(s)=6889-28650s^2+20315s^4=0$ on $[0,5/4]$ gives $0\le f\le121/100$. Between $5/4$ and the threshold the gain is below one. Above it the gain exceeds one and there is no further fixed point.
+
+Rounding only the completed Gram can take a step across that boundary. With $G=XX^\top$ and error $E$, the square in $P$ changes by $GE+EG+E^2$. We cannot combine the linear terms when $GE\ne EG$. We started at norm $1.26372$ with 24 pairs of rotated frames at each condition number $1,10,100,1000$. After a single initial cap of $5/4$, $17/96$ FP8 and $66/96$ FP4 trajectories crossed within twenty steps. Reapplying the cap and halving the input until the output differed from the unrounded step by at most $1/25$ in Frobenius norm left $0/96$ in either format. The check requires a reference product. On the unit-norm FP4 orthogonal control it raised mean final orthogonality defect from $.326634$ to $.913634$.
+
+\paragraph{Rounding the denominator.}
+With a fixed nonzero numerator, storing AdamW's second moment as $\hat v$ multiplies the adaptive step by $(\sqrt v+\epsilon)/(\sqrt{\hat v}+\epsilon)$. At unit peak, $\epsilon=10^{-8}$ and $v=2^{-12}$, unsigned INT8 writes zero, amplifying the step $1{,}562{,}501$ times. Scaled FP8 E4M3 (peak mapped to 256) and log8 both recover $v$ exactly. At $2^{-24}$ the scaled FP8 write also vanishes. Reserving zero and rounding positive entries to the nearest log exponent on $S2^{-j}$, $0\le j\le254$, for peak $S$, bounds the in-range multiplier between $2^{-1/4}$ and $2^{1/4}$.
+
+Rounding only the recurrent second moment before bias correction over 128 steps on a diagonal quadratic with spectrum $(1,1/10,1/100,1/1000)$ repeated four times gave mean final losses $.076272$ for log8 and $1988.14$ for FP8 over 24 seeds. Every INT8 run exceeded the stopping limit of a million in magnitude. With all eigenvalues one, INT8 beat log8 on 23 of 24 seeds. Closely spaced levels near the peak become useful again when a single scale resolves all the directions.
 
 \section{What did the network experiments measure?}\label{sec:evidence}
 
@@ -641,12 +753,20 @@ In the replay calculation we can say exactly how much prediction error we have t
 
 A positive final pivot lets us complete the solve. It leaves open how accurately the solve weights a weak direction and how often the network will use that response. If the same layer is to act again, the error worth measuring depends on the remaining steps. At the second application, the very same shear error doubles under the identity and cancels under a reflection.
 
+Can we choose coordinates in which rounding preserves the sign we need? For a photonic two-port at one frequency over $\mathbb Q[i]$, write $Y$ for normalised admittance, $A=I+Y$ and $S=(I-Y)A^{-1}$ for scattering. If $Y+Y^*\succeq0$ then $\norm{Av}_2\ge\norm{v}_2$, so the inverse exists and
+\[
+ A^*(I-S^*S)A=2(Y+Y^*)\succeq0 .
+\]
+Thus the output power never exceeds the incident power. For the port exchange $X$ and $Y=3iX/8$ the Cayley transform is $(55I-48iX)/73$. Rounding its components directly to FP4 E2M1 gives power gain $5/4$. Storing $r,x$ in $Y=rI+ixX$ for $r\in\{0,2^{-16}\}$, $x=j/256$, $1\le j\le256$, then applying the exact transform gave $0/2{,}048$ passivity violations across four formats. As with the covariance factor, we enforce the sign before the solve. The LAPACK examples separate that guarantee from the arithmetic of the solve. The feedback example requires a further test on the second moment when the result returns through another branch.
+
 A more difficult question is what to store about the inputs we will never see again. Saving only the Hessian discards which rival was close to winning. Saving only the winner discards how far its competitors could move. And saving every successful attempt without its problem identity would have hidden the reversal in Table~\ref{tab:proofs}. A replay record that includes the nearest rival, the protected span and the identity of the problem would let us test all three failures on the same update. Whether that information is worth more than the additional replay examples it displaces remains open.
 
 \paragraph{Reproduction.}
 The companion package \cite{joint} contains the hand derivations, test plan, standard-library verifier and per-seed certificate. Seeds 22001 through 22020 index paired instances. The verifier compares rank inversion with actual nearest storage, interval separation with primal hull contact and the Schur price with direct evaluation. The sign controls repeat fixed vectors. Their repetitions do not create independent observations. Three isolated executions agreed byte for byte, 19 counterexamples rejected stronger claims and 14 source mutations failed at the intended checks. These checks establish finite identities on the recorded inputs. The general statements depend on the arguments above.
 
 The studies of repeated writes \cite{coherence} and covariance storage \cite{ellipsoids} each use seeds 91001 through 91020. The rotation, allocation and dropout comparisons \cite{audits} use seeds 110001 through 110020 at widths 8, 16 and 32. They share seed labels across conditions. The counts describe paired comparisons and give no estimate of failure prevalence in trained networks.
+
+The cache, adapter, router and training comparisons each use 24 paired synthetic seeds. Their respective first seeds are 120001, 130001, 140001 and 150001. The accompanying evidence ledger links the derivations, exact checks and numerical panels, including the feedback, passivity and factorisation tests.
 
 \begingroup
 \small

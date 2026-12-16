@@ -39,6 +39,33 @@ The [joint study](https://github.com/Foundation-0/f0/tree/6eaf4d572cf25e45049e79
 | [42] Four-arm verdict | `5ead470a2b018d8cba66920688b677d5a25b1ac3d287ae23bd35a0633c8e21d0` |
 | [42] Proof evaluation | `4545791dc095e1d5af24e7ce5eabb55cebeb7b8bc918d15d81516f49c5c65c79` |
 
+## Additional operator checks
+
+Each link identifies the source revision. The digest covers `certificate.json` for the cache, routing, edit and training studies and `exact.json` for the other three. Isolated, optimised and warnings-as-errors runs reproduced all seven files byte for byte. The four earlier certificates [21,22,25,34] also matched in all three modes.
+
+| Location | Study | Scope |
+|---|---|---|
+| §3.3 | [Stored pivots](https://github.com/aska-physical/works/tree/6ef7d7088a918110ebdc80cb185d0fb55c313676/certs/electrical-control/ipm-lapack-118bus) | Sylvester’s criterion on dyadic entries separates storage loss from disagreement between the two numerical tests. The wrapper comparison uses all inputs. |
+| §4.5 | [Key and value precision](https://github.com/Foundation-0/f0/tree/1696e4ee9fcee26395d271305322782aa8df02db/experiments/asym_kv_quant_pd) | The variance law is conditional. Midpoint coding can reverse the ordering through cancellation. The page objective prices simultaneous reservations and uses additive distortion. |
+| §4.6 | [Choice and service](https://github.com/Foundation-0/f0/tree/2abe99cf129b35720e92aa0f74b38f16cc2e2ec0/experiments/moe_router_quant_caustics) | The radius assumes independent row boxes. The jump is a limit. Six scales compete with one and the clean reference has no capacity limit. Weighted regret and squared output error measure different losses. |
+| §§5.4 and 6.1 | [Composition of edits](https://github.com/Foundation-0/f0/tree/1418cfe6ee51330fadfc908fa4c46dc5d78ebcaf/experiments/weight_edit_quant_commutator) | The protected residual is fixed before the free coordinates are fitted. The signed bound permits both minimum codes. The loop Gram uses the derivative at the unedited block. |
+| §6.2 | [Intermittent feedback](https://github.com/aska-physical/works/tree/096c76d1d8d601c662fd4dc0314476ee2ccfb4a7/certs/electrical-control/ncs-packet-drop-jordan-cliffs) | The two-dimensional example drops one branch independently in time. Its return path changes the ceiling even with the same diagonal entries. |
+| §6.4 | [Rounding during training](https://github.com/Foundation-0/f0/tree/4a6070ce64a4e0fd8c0e4c929ab4e927491ed5fb/experiments/quant_training_newton_schulz) | Only the completed Gram is rounded in the polynomial iteration. The repeated check uses a reference step. The adaptive comparison rounds only the recurrent second moment. |
+| §8 | [Passivity under the Cayley map](https://github.com/aska-physical/works/tree/98b84afc772b4239a9694bceee5c493dd936eea8/certs/photonics/passivity-ep-dac) | The rational test is at one frequency. It assumes exact reconstruction after storage and imposes no broadband guarantee. |
+
+| Record | SHA-256 |
+|---|---|
+| Stored pivots | `21fa67550a3ff2d77452786ccc5b3b4707bd456618e49829d82320c1f86460a3` |
+| Key and value precision | `0e506bfda8296ea3e24102a942ed1427ca80b7ff8f1328ce5bbb1180d9beb0f4` |
+| Choice and service | `9c3286fb6dfe06d875451fc1bdc915efc6e753e5be9eb13c8e679b4593ad303b` |
+| Composition of edits | `9e759b7a1df7fa3c7fb0e374bcda11a59142c32f20d2803dd61337fa62630c4b` |
+| Intermittent feedback | `fc4173e2a60cd6712d6704f21f981dc15220ebf8f398225447dae1e08a91ec11` |
+| Rounding during training | `441e84264ba9b816f7b536ecf54c90e50b8ce9edd529ace7ac34fab19a6e0ed5` |
+| Passivity under the Cayley map | `b71f78bdf24bc1ed62eaa659676131a0609e70d70ceaebcf8b8b64d220dfd17b` |
+| Floating-point factorisations | `077221c2c0eace5741deb25c105cad3fb9042b3ee374c94c3c7bd8f76cd3d566` |
+
+The separate CPU calculation of the factorisations reproduced `summary.json` in all three modes with NumPy 2.5.5 and SciPy 1.18.1. Different arithmetic or library versions can change the numerical decisions.
+
 ## Source revisions
 
 The links identify the recorded revisions. The external repositories [24,28,31,35] document mechanisms only (N0). The analyses and finite computations in [22,25,34] concern the stated operators (N1). They carry no implication of peer review or acceptance.
