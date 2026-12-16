@@ -1,0 +1,10 @@
+{'ranks': {'unique': 65536, 'fixed_points': 65536, 'packet_sha256': '72868536665001485998adcb67ce24857635afc7ece8da0ae9fc9c1098fb0138'}, 'nearest': {'synthetic': 128, 'real': 128, 'steps': [3.814697265625e-06, 0.003000000026077032, 0.25, 1.0, 4.0, 13.0]}, 'checks': {'factors': [{'block': 64, 'conditional': False, 'max_abs': 1.1484174389231327e-08}, {'block': 64, 'conditional': True, 'max_abs': 1.4362544931145749e-08}, {'block': 8, 'conditional': False, 'max_abs': 1.3594795011950822e-08}, {'block': 8, 'conditional': True, 'max_abs': 9.545230772456392e-09}], 'scale_max_abs': 7.450580596923828e-08, 'conditional_changes': 41, 'causal_octets': 512, 'conditional_octets': 256}}
+Native mutants killed 28 at 1T and 8T 918c94c5deb77cc53cbfc0c2b8181c005bd197e5a07029af806ad8e73b267a27
+Verified native traces, mutations, timer arithmetic and replay consistency
+Registration 92c553452c617b148f31d20f2e99dda365281ad0
+96 disjoint windows, 210 matrices, 4064 labels per split, 16 packed streams, 6 A8 evaluations
+Teacher energies, exact bytes, validation interventions, intervals and all ledger entries verified
+Recorded peak KiB 1436352
+a1f625b57cc257a083de193277df9924d91e3f608c4e5f0eaef6daae4966e080  build/check.default
+a1f625b57cc257a083de193277df9924d91e3f608c4e5f0eaef6daae4966e080  build/check.optimized
+a1f625b57cc257a083de193277df9924d91e3f608c4e5f0eaef6daae4966e080  build/check.strict

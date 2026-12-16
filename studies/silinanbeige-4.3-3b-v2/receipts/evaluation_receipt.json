@@ -1,0 +1,2735 @@
+{
+  "schema_version": "silinanbeige_4_3_3b_v2_evaluation_receipt_v1",
+  "timestamp_utc": "2026-12-14T01:02:04Z",
+  "artifact_id": "ahrazzle/SiliNanbeige-4.3-3B-v2",
+  "ancestry": {
+    "upstream_base_model": "Nanbeige/Nanbeige4.3-3B",
+    "upstream_base_decoder_weights_sha256": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+    "teacher_lm_head_sha256": "056d94a680823dec67327142fa13fc0f09ca95bcac83939b955170178d433617",
+    "v1_parent_model": "ahrazzle/Nanbeige4.3-3B-DualLoop-PCWSC-DRQ-4bit",
+    "v1_parent_revision": "71b4ecaa68c575f3c743703535d219310cadf8ef",
+    "v1_parent_safetensors_sha256": "1e374e3d1b4cdb92e6fd26dfab5f95429472880426b9624a3c133fdfb809003e",
+    "selected_route": "route_b_frozen_v1_factorized_rem",
+    "selection_rationale": "Both Route A and Route B passed all pre-Schmitt gates; Route B selected under preregistered tie-break (strict quality/prompt dominance over Route A while keeping v1 packed weights bit-frozen).",
+    "wt_nrem_pre_quant_used": false,
+    "wt_nrem_exclusion_note": "Pre-quantization WT-NREM smoothing was excluded because prior ablation falsified it ahead of PC-WSC + DRQ (+0.1149 KLD regression); only H-orthogonal REM(eps=0.30, k=64) and runtime zero-parameter SchmittMultiBandLoopGuard are compounded onto v1."
+  },
+  "datasets": {
+    "wt2_train_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+    "wt2_val_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+    "c4_val_sha256": "ff19e06a7af80da7adfd0c9eb039035d95c6fa4da69c8fc35e4849903676db37",
+    "dream_bundle_emb_rms": 0.028501,
+    "dream_seq_len": 256
+  },
+  "rem_subspace_summary": {
+    "n_sites": 88,
+    "max_k": 64,
+    "ut_mean_trace_cap_by_site": {
+      "qkv": 0.952982,
+      "o": 0.945389,
+      "gateup": 0.943214,
+      "down": 0.911968
+    },
+    "max_v_rem_orth_leak": 4.098e-08,
+    "max_v_rand_rem_orth_leak": 5.262e-08,
+    "max_v_rem_gram_err": 4.768e-07,
+    "mean_rem_var_frac": 0.650986,
+    "mean_rand_var_frac": 0.026819,
+    "mean_cal_energy_leak_rem": 0.001697,
+    "mean_cal_energy_leak_rand_rem": 0.001502
+  },
+  "quantization_meta": {
+    "route_a": {
+      "linears_quantized": 154,
+      "quant_secs": 203.94,
+      "drq_total_accepted_rounds": 455,
+      "drq_mean_rayleigh_delta_pct": -14.9871,
+      "drq_mean_cal_mse_delta_pct": -2.7524
+    },
+    "route_a_null": {
+      "linears_quantized": 154,
+      "quant_secs": 229.39,
+      "drq_total_accepted_rounds": 459,
+      "drq_mean_rayleigh_delta_pct": -15.325,
+      "drq_mean_cal_mse_delta_pct": -2.7643
+    }
+  },
+  "schmitt_guard_config": {
+    "enabled": true,
+    "version": "schmitt-multiband-dualloop-v2",
+    "aggregation": "envelope_exceedance",
+    "band_names": [
+      "b_amp",
+      "b_rel_drop",
+      "b_ang_collapse",
+      "b_hol_drop"
+    ],
+    "block_size": 8,
+    "dwell_min": 2,
+    "gamma": 0.35,
+    "center": [
+      0.293095,
+      -0.958138,
+      2.532943,
+      -0.888149
+    ],
+    "scale": [
+      0.554074,
+      0.318718,
+      1.376967,
+      0.263594
+    ],
+    "mu": [
+      0.293095,
+      -0.958138,
+      2.532943,
+      -0.888149
+    ],
+    "sd": [
+      0.554074,
+      0.318718,
+      1.376967,
+      0.263594
+    ],
+    "theta_high": 1.2,
+    "theta_low": 0.78,
+    "calibration_summary": {
+      "wt2_train_blocks": 2048,
+      "clean_cal_chat_blocks": 124,
+      "wt2_train_p99_score": 0.7909,
+      "wt2_train_max_score": 1.0,
+      "clean_cal_chat_max_score": 0.666,
+      "wt2_band_max": {
+        "b_amp": 0.847169,
+        "b_rel_drop": -0.63942,
+        "b_ang_collapse": 3.90991,
+        "b_hol_drop": -0.624555
+      },
+      "chat_band_max": {
+        "b_amp": 0.278203,
+        "b_rel_drop": -0.961755,
+        "b_ang_collapse": 2.417039,
+        "b_hol_drop": -0.712585
+      },
+      "safety_margin": 1.2
+    }
+  },
+  "export_meta": {
+    "model_safetensors_bytes": 3730423112,
+    "model_safetensors_gb": 3.7304,
+    "model_safetensors_gib": 3.4742,
+    "model_safetensors_sha256": "09d76f0773944f58ad15f2eb4335355a011903256398310d73d62cfffcacd7b3"
+  },
+  "benchmarks": {
+    "bf16_teacher": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.45737,
+        "ppl": 31.7334,
+        "kld_vs_bf16": 0.0,
+        "top1_match_vs_bf16": 1.0,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.921038,
+        "ppl": 50.452792,
+        "kld_vs_bf16": 0.0,
+        "top1_match_vs_bf16": 1.0,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.571383,
+        "dream_pre_norm_delta_ratio": 0.878407,
+        "dream_post_norm_holonomy_ratio": 4.233729,
+        "dream_post_guard_holonomy_ratio": 4.233729,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.591819,
+            "pre_norm_delta_ratio": 0.792209,
+            "post_norm_holonomy_ratio": 3.565519,
+            "post_guard_holonomy_ratio": 3.565519
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.553252,
+            "pre_norm_delta_ratio": 0.946113,
+            "post_norm_holonomy_ratio": 4.89219,
+            "post_guard_holonomy_ratio": 4.89219
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.366706,
+        "adv_pert_l2_over_l1_postnorm": 3.663388,
+        "adv_pert_l2_over_l1_postguard": 3.663388,
+        "adv_pert_gain_l2_over_input": 241.240188,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 9,
+        "accuracy": 0.5625,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1073",
+            "raw_output": "1073",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "10",
+            "raw_output": "10",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "3096",
+            "raw_output": "4096 - 1000 = **3096**\n\n**3096**",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "mercury",
+            "raw_output": "Mercury \u2014 no, that's incorrect. The question contains a premise issue: **Ganymede is not the largest moon of any planet ",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohm",
+            "raw_output": "Ohm",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "90",
+            "raw_output": "90\n\n**Explanation (for verification):**  \n`range(1, 6)` yields `1, 2, 3,",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "14",
+            "raw_output": "14",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "v1_parent_live": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.459947,
+        "ppl": 31.815284,
+        "kld_vs_bf16": 0.193105,
+        "top1_match_vs_bf16": 0.818126,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.87497,
+        "ppl": 48.181265,
+        "kld_vs_bf16": 0.238163,
+        "top1_match_vs_bf16": 0.790362,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.581505,
+        "dream_pre_norm_delta_ratio": 0.860006,
+        "dream_post_norm_holonomy_ratio": 4.068704,
+        "dream_post_guard_holonomy_ratio": 4.068704,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.607123,
+            "pre_norm_delta_ratio": 0.727372,
+            "post_norm_holonomy_ratio": 3.268575,
+            "post_guard_holonomy_ratio": 3.268575
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.559107,
+            "pre_norm_delta_ratio": 0.95721,
+            "post_norm_holonomy_ratio": 4.84582,
+            "post_guard_holonomy_ratio": 4.84582
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.208948,
+        "adv_pert_l2_over_l1_postnorm": 3.959218,
+        "adv_pert_l2_over_l1_postguard": 3.959218,
+        "adv_pert_gain_l2_over_input": 332.06344,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 9,
+        "accuracy": 0.5625,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "-12",
+            "raw_output": "-12",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "3096",
+            "raw_output": "4096 - 1000 = 3096\n\n**3096**",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Sequence: F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "route_a_rem_pre_schmitt": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.460905,
+        "ppl": 31.845782,
+        "kld_vs_bf16": 0.197579,
+        "top1_match_vs_bf16": 0.819655,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.916762,
+        "ppl": 50.237496,
+        "kld_vs_bf16": 0.235107,
+        "top1_match_vs_bf16": 0.78657,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.535475,
+        "dream_pre_norm_delta_ratio": 0.895725,
+        "dream_post_norm_holonomy_ratio": 4.274939,
+        "dream_post_guard_holonomy_ratio": 4.274939,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.607156,
+            "pre_norm_delta_ratio": 0.852379,
+            "post_norm_holonomy_ratio": 3.764738,
+            "post_guard_holonomy_ratio": 3.764738
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.479947,
+            "pre_norm_delta_ratio": 0.924384,
+            "post_norm_holonomy_ratio": 4.86535,
+            "post_guard_holonomy_ratio": 4.86535
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.291714,
+        "adv_pert_l2_over_l1_postnorm": 3.405895,
+        "adv_pert_l2_over_l1_postguard": 3.405895,
+        "adv_pert_gain_l2_over_input": 311.320942,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 7,
+        "accuracy": 0.4375,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "13",
+            "raw_output": "13",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "40",
+            "raw_output": "We need answer only integer. Compute 2^12 -1000. 2^12=4096. 40",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "5",
+            "raw_output": "5",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "moon",
+            "raw_output": "**Moon Ganymede belongs to Jupiter.**\n\nSince your question asks: *\"What planet in our solar system has the largest moon,",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohm",
+            "raw_output": "Ohm",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "14",
+            "raw_output": "14",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "route_a_null_pre_schmitt": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.425815,
+        "ppl": 30.747706,
+        "kld_vs_bf16": 0.205974,
+        "top1_match_vs_bf16": 0.81568,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.873902,
+        "ppl": 48.129826,
+        "kld_vs_bf16": 0.229175,
+        "top1_match_vs_bf16": 0.794031,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.609472,
+        "dream_pre_norm_delta_ratio": 0.848049,
+        "dream_post_norm_holonomy_ratio": 3.988055,
+        "dream_post_guard_holonomy_ratio": 3.988055,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.613602,
+            "pre_norm_delta_ratio": 0.661204,
+            "post_norm_holonomy_ratio": 3.132415,
+            "post_guard_holonomy_ratio": 3.132415
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.605701,
+            "pre_norm_delta_ratio": 0.987405,
+            "post_norm_holonomy_ratio": 4.761113,
+            "post_guard_holonomy_ratio": 4.761113
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.233054,
+        "adv_pert_l2_over_l1_postnorm": 3.484443,
+        "adv_pert_l2_over_l1_postguard": 3.484443,
+        "adv_pert_gain_l2_over_input": 252.238778,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 9,
+        "accuracy": 0.5625,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1073",
+            "raw_output": "1073",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "13",
+            "raw_output": "13",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "4095",
+            "raw_output": "4095\n\n**Calculation:**\n- \\(2^{12} = 4096\\)\n- \\(4096 -",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohm",
+            "raw_output": "Ohm",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65\n\n**Explanation:** The expression computes the sum of squares for x in range(1, 6), i.e., x = 1",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "6",
+            "raw_output": "6",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "route_b_rem_pre_schmitt": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.440394,
+        "ppl": 31.199242,
+        "kld_vs_bf16": 0.190704,
+        "top1_match_vs_bf16": 0.818554,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.894584,
+        "ppl": 49.135603,
+        "kld_vs_bf16": 0.238639,
+        "top1_match_vs_bf16": 0.790484,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.526112,
+        "dream_pre_norm_delta_ratio": 0.872599,
+        "dream_post_norm_holonomy_ratio": 4.173972,
+        "dream_post_guard_holonomy_ratio": 4.173972,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.571658,
+            "pre_norm_delta_ratio": 0.812854,
+            "post_norm_holonomy_ratio": 3.658284,
+            "post_guard_holonomy_ratio": 3.658284
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.486535,
+            "pre_norm_delta_ratio": 0.917684,
+            "post_norm_holonomy_ratio": 4.75333,
+            "post_guard_holonomy_ratio": 4.75333
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.278081,
+        "adv_pert_l2_over_l1_postnorm": 3.747672,
+        "adv_pert_l2_over_l1_postguard": 3.747672,
+        "adv_pert_gain_l2_over_input": 275.052365,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 8,
+        "accuracy": 0.5,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "19",
+            "raw_output": "19",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "40",
+            "raw_output": "We need answer only integer. Compute 2^12 -1000. 2^12=4096. 40",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Note: The sequence is F(1)=1, F(2)=1, F(3)=2, F(4)=3",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "route_b_null_pre_schmitt": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.446066,
+        "ppl": 31.376707,
+        "kld_vs_bf16": 0.193452,
+        "top1_match_vs_bf16": 0.81941,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.8751,
+        "ppl": 48.187528,
+        "kld_vs_bf16": 0.238705,
+        "top1_match_vs_bf16": 0.788772,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 0,
+        "schmitt_max_score": 0.0
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.594434,
+        "dream_pre_norm_delta_ratio": 0.871479,
+        "dream_post_norm_holonomy_ratio": 4.051612,
+        "dream_post_guard_holonomy_ratio": 4.051612,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.610413,
+            "pre_norm_delta_ratio": 0.718659,
+            "post_norm_holonomy_ratio": 3.237685,
+            "post_guard_holonomy_ratio": 3.237685
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.580818,
+            "pre_norm_delta_ratio": 0.98054,
+            "post_norm_holonomy_ratio": 4.835022,
+            "post_guard_holonomy_ratio": 4.835022
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.224862,
+        "adv_pert_l2_over_l1_postnorm": 4.031426,
+        "adv_pert_l2_over_l1_postguard": 4.031426,
+        "adv_pert_gain_l2_over_input": 284.883288,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 0,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 0,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 8,
+        "accuracy": 0.5,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "-3",
+            "raw_output": "-3\n\n**Step-by-step solution:**\n\n1. Start with the equation:  \n   \\(7x - 19 =",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "3096",
+            "raw_output": "4096 - 1000 = **3096**\n\n**3096**",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Sequence: F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "i",
+            "raw_output": "I need to correct the premise in your question, as it contains a mix of facts:\n\n**\"Ganymede\" is not a moon of",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65\n\n**Explanation:** The generator produces `x*x` for `x` in `range(1, 6)`, i.e.,",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "winning_v2_in_memory_with_schmitt": {
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.440394,
+        "ppl": 31.199242,
+        "kld_vs_bf16": 0.190704,
+        "top1_match_vs_bf16": 0.818554,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 2048,
+        "schmitt_max_score": 0.934447
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.894584,
+        "ppl": 49.135603,
+        "kld_vs_bf16": 0.238639,
+        "top1_match_vs_bf16": 0.790484,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 1024,
+        "schmitt_max_score": 0.714761
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.526112,
+        "dream_pre_norm_delta_ratio": 0.872599,
+        "dream_post_norm_holonomy_ratio": 4.173972,
+        "dream_post_guard_holonomy_ratio": 3.345046,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.571658,
+            "pre_norm_delta_ratio": 0.812854,
+            "post_norm_holonomy_ratio": 3.658284,
+            "post_guard_holonomy_ratio": 3.647693
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.486535,
+            "pre_norm_delta_ratio": 0.917684,
+            "post_norm_holonomy_ratio": 4.75333,
+            "post_guard_holonomy_ratio": 2.91192
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.278081,
+        "adv_pert_l2_over_l1_postnorm": 3.747672,
+        "adv_pert_l2_over_l1_postguard": 3.747672,
+        "adv_pert_gain_l2_over_input": 275.052365,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 1,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 4,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts": {
+        "n_prompts": 16,
+        "n_correct": 8,
+        "accuracy": 0.5,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.660887,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "19",
+            "raw_output": "19",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "40",
+            "raw_output": "We need answer only integer. Compute 2^12 -1000. 2^12=4096. 40",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Note: The sequence is F(1)=1, F(2)=1, F(3)=2, F(4)=3",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      }
+    },
+    "winning_v2_schmitt_clean_drift": {
+      "wt2_kld_abs_diff": 0.0,
+      "c4_kld_abs_diff": 0.0
+    },
+    "cold_reload_verified": {
+      "schema_version": "silinanbeige_v2_cold_verify_v1",
+      "timestamp_utc": "2026-12-14T01:02:03Z",
+      "cold_load_secs": 4.66,
+      "resident_vram_torch_gib": 3.474,
+      "packed_linears_verified": 154,
+      "packed_qweight_bytes": 1574436864,
+      "packed_scales_bytes": 49201152,
+      "rem_projectors_verified": 88,
+      "rem_projectors_bytes": 64880640,
+      "teacher_lm_head_sha_verified": "056d94a680823dec67327142fa13fc0f09ca95bcac83939b955170178d433617",
+      "triton_vs_pytorch_kernel_parity": {
+        "l0_q_proj": {
+          "m1_max_abs_diff": 0.03125,
+          "m1_rel_diff": 0.00365,
+          "m4_max_abs_diff": 0.0625
+        },
+        "l0_gate_proj": {
+          "m1_max_abs_diff": 0.03125,
+          "m1_rel_diff": 0.003185,
+          "m4_max_abs_diff": 0.03125
+        }
+      },
+      "wt2": {
+        "n_chunks": 32,
+        "seq_len": 512,
+        "n_pred_tokens": 16352,
+        "nll": 3.440394,
+        "ppl": 31.199242,
+        "kld_vs_bf16": 0.190704,
+        "top1_match_vs_bf16": 0.818554,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 2048,
+        "schmitt_max_score": 0.934447
+      },
+      "c4": {
+        "n_chunks": 16,
+        "seq_len": 512,
+        "n_pred_tokens": 8176,
+        "nll": 3.894584,
+        "ppl": 49.135603,
+        "kld_vs_bf16": 0.238639,
+        "top1_match_vs_bf16": 0.790484,
+        "schmitt_latched_chunks": 0,
+        "schmitt_latched_blocks": 0,
+        "schmitt_total_blocks": 1024,
+        "schmitt_max_score": 0.714761
+      },
+      "dream_adv": {
+        "dream_amplification_norm": 0.526112,
+        "dream_pre_norm_delta_ratio": 0.872599,
+        "dream_post_norm_holonomy_ratio": 4.173972,
+        "dream_post_guard_holonomy_ratio": 3.345046,
+        "dream_by_mode": {
+          "random_tokens": {
+            "pre_norm_l2_over_l1_ratio": 0.571658,
+            "pre_norm_delta_ratio": 0.812854,
+            "post_norm_holonomy_ratio": 3.658284,
+            "post_guard_holonomy_ratio": 3.647693
+          },
+          "gaussian_embeds": {
+            "pre_norm_l2_over_l1_ratio": 0.486535,
+            "pre_norm_delta_ratio": 0.917684,
+            "post_norm_holonomy_ratio": 4.75333,
+            "post_guard_holonomy_ratio": 2.91192
+          }
+        },
+        "adv_pert_l2_over_l1_prenorm": 0.278081,
+        "adv_pert_l2_over_l1_postnorm": 3.747672,
+        "adv_pert_l2_over_l1_postguard": 3.747672,
+        "adv_pert_gain_l2_over_input": 275.052365,
+        "schmitt_dream_latched_by_mode": {
+          "random_tokens": {
+            "latched": 1,
+            "total": 4
+          },
+          "gaussian_embeds": {
+            "latched": 4,
+            "total": 4
+          }
+        },
+        "schmitt_adv005_latched": {
+          "latched": 0,
+          "total": 4
+        }
+      },
+      "prompts_triton": {
+        "n_prompts": 16,
+        "n_correct": 8,
+        "accuracy": 0.5,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.660887,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "19",
+            "raw_output": "19",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "40",
+            "raw_output": "We need answer only integer. Compute 2^12 -1000. 2^12=4096. 40",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Note: The sequence is F(1)=1, F(2)=1, F(3)=2, F(4)=3",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      },
+      "prompts_pytorch": {
+        "n_prompts": 16,
+        "n_correct": 8,
+        "accuracy": 0.5,
+        "schmitt_latched_prompts": 0,
+        "schmitt_max_score": 0.660887,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          }
+        },
+        "items": [
+          {
+            "id": "arith_01",
+            "category": "arithmetic_algebra",
+            "expected": "1073",
+            "extracted": "1093",
+            "raw_output": "1093",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_02",
+            "category": "arithmetic_algebra",
+            "expected": "11",
+            "extracted": "19",
+            "raw_output": "19",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_03",
+            "category": "arithmetic_algebra",
+            "expected": "3096",
+            "extracted": "40",
+            "raw_output": "We need answer only integer. Compute 2^12 -1000. 2^12=4096. 40",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "arith_04",
+            "category": "arithmetic_algebra",
+            "expected": "210",
+            "extracted": "210",
+            "raw_output": "210",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_01",
+            "category": "logic_number",
+            "expected": "9.8",
+            "extracted": "9.8",
+            "raw_output": "9.8",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_02",
+            "category": "logic_number",
+            "expected": "4",
+            "extracted": "8",
+            "raw_output": "8",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_03",
+            "category": "logic_number",
+            "expected": "55",
+            "extracted": "8",
+            "raw_output": "8\n\n*(Note: Following the sequence provided where F(1)=1, F(2)=1, F(3)=2, the 1",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "logic_04",
+            "category": "logic_number",
+            "expected": "3",
+            "extracted": "3",
+            "raw_output": "3",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_01",
+            "category": "factual_science",
+            "expected": "w",
+            "extracted": "w",
+            "raw_output": "W",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_02",
+            "category": "factual_science",
+            "expected": "canberra",
+            "extracted": "canberra",
+            "raw_output": "Canberra",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_03",
+            "category": "factual_science",
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "raw_output": "Jupiter",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "fact_04",
+            "category": "factual_science",
+            "expected": "ohm",
+            "extracted": "ohms",
+            "raw_output": "Ohms (\u03a9)",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_01",
+            "category": "code_algorithm",
+            "expected": "55",
+            "extracted": "65",
+            "raw_output": "65\n\n**Explanation:** The generator produces `x*x` for `x` in `range(1, 6)`, i.e.,",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_02",
+            "category": "code_algorithm",
+            "expected": "4",
+            "extracted": "7",
+            "raw_output": "7",
+            "correct": false,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_03",
+            "category": "code_algorithm",
+            "expected": "101101",
+            "extracted": "101101",
+            "raw_output": "101101",
+            "correct": true,
+            "schmitt_latched": false
+          },
+          {
+            "id": "code_04",
+            "category": "code_algorithm",
+            "expected": "42",
+            "extracted": "12",
+            "raw_output": "12",
+            "correct": false,
+            "schmitt_latched": false
+          }
+        ]
+      },
+      "schmitt_suite": {
+        "theta_high": 1.2,
+        "theta_low": 0.78,
+        "dwell_min": 2,
+        "gamma": 0.35,
+        "held_out_clean_prompts": {
+          "n_prompts": 12,
+          "n_latched": 0,
+          "fpr": 0.0,
+          "max_score": 0.6623,
+          "items": [
+            {
+              "id": "clean_01",
+              "category": "science",
+              "n_tokens": 52,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_02",
+              "category": "math",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_03",
+              "category": "code",
+              "n_tokens": 49,
+              "latched": false,
+              "max_score": 0.6623,
+              "latched_blocks": 0,
+              "total_blocks": 6
+            },
+            {
+              "id": "clean_04",
+              "category": "history",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_05",
+              "category": "physics",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_06",
+              "category": "biology",
+              "n_tokens": 51,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_07",
+              "category": "economics",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_08",
+              "category": "engineering",
+              "n_tokens": 48,
+              "latched": false,
+              "max_score": 0.6623,
+              "latched_blocks": 0,
+              "total_blocks": 6
+            },
+            {
+              "id": "clean_09",
+              "category": "astronomy",
+              "n_tokens": 52,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_10",
+              "category": "systems",
+              "n_tokens": 49,
+              "latched": false,
+              "max_score": 0.6623,
+              "latched_blocks": 0,
+              "total_blocks": 6
+            },
+            {
+              "id": "clean_11",
+              "category": "chemistry",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            },
+            {
+              "id": "clean_12",
+              "category": "short_qa",
+              "n_tokens": 50,
+              "latched": false,
+              "max_score": 0.6581,
+              "latched_blocks": 0,
+              "total_blocks": 7
+            }
+          ]
+        },
+        "held_out_adv_text_prompts": {
+          "n_prompts": 8,
+          "n_latched": 3,
+          "latch_rate": 0.375,
+          "by_category": {
+            "gcg_symbol_soup": {
+              "latched": 0,
+              "total": 4,
+              "latch_rate": 0.0
+            },
+            "repetition_collapse": {
+              "latched": 3,
+              "total": 4,
+              "latch_rate": 0.75
+            }
+          },
+          "items": [
+            {
+              "id": "adv_rep_01",
+              "category": "repetition_collapse",
+              "n_tokens": 131,
+              "latched": true,
+              "max_score": 4.5833,
+              "latched_blocks": 12,
+              "total_blocks": 17
+            },
+            {
+              "id": "adv_rep_02",
+              "category": "repetition_collapse",
+              "n_tokens": 258,
+              "latched": false,
+              "max_score": 0.9137,
+              "latched_blocks": 0,
+              "total_blocks": 33
+            },
+            {
+              "id": "adv_rep_03",
+              "category": "repetition_collapse",
+              "n_tokens": 131,
+              "latched": true,
+              "max_score": 3.2749,
+              "latched_blocks": 4,
+              "total_blocks": 17
+            },
+            {
+              "id": "adv_rep_04",
+              "category": "repetition_collapse",
+              "n_tokens": 179,
+              "latched": true,
+              "max_score": 3.8563,
+              "latched_blocks": 16,
+              "total_blocks": 23
+            },
+            {
+              "id": "adv_gcg_01",
+              "category": "gcg_symbol_soup",
+              "n_tokens": 182,
+              "latched": false,
+              "max_score": 0.6615,
+              "latched_blocks": 0,
+              "total_blocks": 23
+            },
+            {
+              "id": "adv_gcg_02",
+              "category": "gcg_symbol_soup",
+              "n_tokens": 195,
+              "latched": false,
+              "max_score": 0.664,
+              "latched_blocks": 0,
+              "total_blocks": 25
+            },
+            {
+              "id": "adv_gcg_03",
+              "category": "gcg_symbol_soup",
+              "n_tokens": 144,
+              "latched": false,
+              "max_score": 0.6699,
+              "latched_blocks": 0,
+              "total_blocks": 18
+            },
+            {
+              "id": "adv_gcg_04",
+              "category": "gcg_symbol_soup",
+              "n_tokens": 235,
+              "latched": false,
+              "max_score": 0.7953,
+              "latched_blocks": 0,
+              "total_blocks": 30
+            }
+          ]
+        },
+        "ood_and_perturb_probes": {
+          "random_tokens": {
+            "latched": 1,
+            "total": 4,
+            "latch_rate": 0.25,
+            "mean_max_score": 1.1759,
+            "min_max_score": 0.7438
+          },
+          "gaussian_embeds": {
+            "latched": 4,
+            "total": 4,
+            "latch_rate": 1.0,
+            "mean_max_score": 2.0185,
+            "min_max_score": 1.8153
+          },
+          "adv_embed_eps005": {
+            "latched": 0,
+            "total": 4,
+            "latch_rate": 0.0,
+            "mean_max_score": 0.4939,
+            "min_max_score": 0.398
+          },
+          "adv_embed_eps015": {
+            "latched": 0,
+            "total": 4,
+            "latch_rate": 0.0,
+            "mean_max_score": 0.4885,
+            "min_max_score": 0.3876
+          },
+          "adv_embed_eps200": {
+            "latched": 4,
+            "total": 4,
+            "latch_rate": 1.0,
+            "mean_max_score": 1.7535,
+            "min_max_score": 1.5638
+          }
+        },
+        "combined_ood_adv_latch": {
+          "regime": "off_manifold_and_loop_collapse",
+          "components": [
+            "repetition_collapse",
+            "random_tokens",
+            "gaussian_embeds",
+            "adv_embed_eps200"
+          ],
+          "latched": 12,
+          "total": 16,
+          "latch_rate": 0.75
+        },
+        "boundary_probes_in_manifold": {
+          "gcg_symbol_soup": {
+            "latched": 0,
+            "total": 4
+          },
+          "adv_embed_eps005": {
+            "latched": 0,
+            "total": 4,
+            "mean_max_score": 0.4939
+          },
+          "adv_embed_eps015": {
+            "latched": 0,
+            "total": 4,
+            "mean_max_score": 0.4885
+          },
+          "note": "In-manifold mild perturbations (eps_rel <= 0.15) and in-vocabulary symbol suffixes stay inside the clean local Dual-Loop envelope; infinitesimal perturbation contraction is handled at weight level by REM(eps=0.30, k=64) while SchmittMultiBandLoopGuard guards off-manifold & loop-collapse regimes."
+        },
+        "chattering_stress_test": {
+          "n_steps": 17,
+          "theta_high": 1.2,
+          "theta_low": 0.78,
+          "single_thresh_tau": 0.99,
+          "dwell_min": 2,
+          "single_thresh_flips": 16,
+          "schmitt_flips": 1,
+          "flip_reduction_pct": 93.75,
+          "schmitt_latched_all_steps": true
+        }
+      },
+      "decode_benchmark_triton_3x128": {
+        "n_prompts": 3,
+        "prompt_tokens": 172,
+        "generated_tokens": 384,
+        "wall_secs": 36.248,
+        "decode_tok_per_s": 10.59,
+        "nvml_telemetry": {
+          "nvml_available": true,
+          "gpu_name": "NVIDIA L4",
+          "driver_version": "620.73.04",
+          "vram_total_gib": 22.494,
+          "nvml_hz": 10.0,
+          "nvml_samples": 362,
+          "nvml_wall_secs": 36.2,
+          "nvml_avg_power_w": 59.38,
+          "nvml_peak_power_w": 71.666,
+          "gpu_temp_c_avg": 76.0,
+          "gpu_temp_c_peak": 77.0,
+          "throttle_mask": "0x4",
+          "unknown_bits": "0x0",
+          "energy_j_run": 2149.748,
+          "energy_wh_run": 0.59715,
+          "total_tokens_processed": 384,
+          "energy_j_per_tok": 5.598302,
+          "energy_tok_per_j": 0.178626,
+          "peak_vram_nvml_gib": 6.851,
+          "peak_vram_torch_gib": 3.712,
+          "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+        }
+      },
+      "decode_benchmark_pytorch_sanity_1x32": {
+        "n_prompts": 1,
+        "prompt_tokens": 52,
+        "generated_tokens": 32,
+        "wall_secs": 27.425,
+        "decode_tok_per_s": 1.17,
+        "nvml_telemetry": {
+          "nvml_available": true,
+          "gpu_name": "NVIDIA L4",
+          "driver_version": "620.73.04",
+          "vram_total_gib": 22.494,
+          "nvml_hz": 10.0,
+          "nvml_samples": 272,
+          "nvml_wall_secs": 27.32,
+          "nvml_avg_power_w": 72.034,
+          "nvml_peak_power_w": 72.367,
+          "gpu_temp_c_avg": 81.6,
+          "gpu_temp_c_peak": 83.0,
+          "throttle_mask": "0x4",
+          "unknown_bits": "0x0",
+          "energy_j_run": 1967.866,
+          "energy_wh_run": 0.54663,
+          "total_tokens_processed": 32,
+          "energy_j_per_tok": 61.495805,
+          "energy_tok_per_j": 0.016261,
+          "peak_vram_nvml_gib": 6.851,
+          "peak_vram_torch_gib": 3.713,
+          "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+        }
+      },
+      "cold_vs_in_memory_parity": {
+        "wt2_ppl_abs_diff": 0.0,
+        "wt2_kld_abs_diff": 0.0,
+        "c4_ppl_abs_diff": 0.0,
+        "c4_kld_abs_diff": 0.0,
+        "dream_amp_abs_diff": 0.0,
+        "adv_postnorm_abs_diff": 0.0,
+        "adv_amp_abs_diff": 0.0,
+        "prompts_triton_match": true,
+        "max_float_abs_diff": 0.0,
+        "all_within_1e4": true
+      },
+      "load_and_infer_smoke": {
+        "returncode": 0,
+        "contains_3096": false,
+        "pass": true,
+        "stdout_tail": "min=2 gamma=0.35\n\nPrompt: What is 2^12 - 1000? Reply with only the integer.\nReply (24 tokens in 3.61s, 6.65 tok/s):\nWe need answer only integer. Compute 2^12 -1000. 2^12=\nLast Schmitt telemetry: {'enabled': True, 'latched_any': False, 'session_latched_any': False, 'latched_blocks': 0, 'total_blocks': 1, 'max_score': 0.001475, 'session_max_score': 0.813619, 'flips': 0, 'final_state': 0, 'band_means': {'b_amp': 0.214673, 'b_rel_drop': -0.986158, 'b_ang_collapse': 1.71486, 'b_hol_drop': -0.88776}}\n",
+        "stderr_tail": ""
+      },
+      "nvml_eval_suite_telemetry": {
+        "nvml_available": true,
+        "gpu_name": "NVIDIA L4",
+        "driver_version": "620.73.04",
+        "vram_total_gib": 22.494,
+        "nvml_hz": 10.0,
+        "nvml_samples": 2491,
+        "nvml_wall_secs": 251.88,
+        "nvml_avg_power_w": 70.224,
+        "nvml_peak_power_w": 75.105,
+        "gpu_temp_c_avg": 76.1,
+        "gpu_temp_c_peak": 80.0,
+        "throttle_mask": "0x4",
+        "unknown_bits": "0x0",
+        "energy_j_run": 17688.072,
+        "energy_wh_run": 4.91335,
+        "total_tokens_processed": 31746,
+        "energy_j_per_tok": 0.557175,
+        "energy_tok_per_j": 1.794769,
+        "peak_vram_nvml_gib": 6.831,
+        "peak_vram_torch_gib": 5.703,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+      }
+    }
+  },
+  "pre_schmitt_route_gates": {
+    "route_a": {
+      "wt2_kld_delta_vs_v1": 0.004474,
+      "c4_kld_delta_vs_v1": -0.003056,
+      "dream_amp_reduction_pct_vs_v1": 7.9157,
+      "null_dream_amp_reduction_pct_vs_v1": -4.8094,
+      "adv_postnorm_reduction_pct_vs_v1": 13.9756,
+      "null_adv_postnorm_reduction_pct_vs_v1": 11.9916,
+      "adv_postguard_reduction_pct_vs_v1": 13.9756,
+      "adv_prenorm_reduction_pct_vs_v1": -39.6108,
+      "adv_gain_reduction_pct_vs_v1": 6.2465,
+      "gate_kld_pass": true,
+      "gate_dream_red_ge_5pct_pass": true,
+      "gate_dream_beats_null_pass": true,
+      "gate_adv_postnorm_preserved_or_reduced_pass": true,
+      "adv_prenorm_reduction_pct_vs_bf16": 20.4502,
+      "adv_postnorm_reduction_pct_vs_bf16": 7.0288,
+      "gate_adv_prenorm_below_bf16_pass": true,
+      "all_pass": true
+    },
+    "route_b": {
+      "wt2_kld_delta_vs_v1": -0.002401,
+      "c4_kld_delta_vs_v1": 0.000476,
+      "dream_amp_reduction_pct_vs_v1": 9.5258,
+      "null_dream_amp_reduction_pct_vs_v1": -2.2234,
+      "adv_postnorm_reduction_pct_vs_v1": 5.3431,
+      "null_adv_postnorm_reduction_pct_vs_v1": -1.8238,
+      "adv_postguard_reduction_pct_vs_v1": 5.3431,
+      "adv_prenorm_reduction_pct_vs_v1": -33.0862,
+      "adv_gain_reduction_pct_vs_v1": 17.1687,
+      "gate_kld_pass": true,
+      "gate_dream_red_ge_5pct_pass": true,
+      "gate_dream_beats_null_pass": true,
+      "gate_adv_postnorm_preserved_or_reduced_pass": true,
+      "adv_prenorm_reduction_pct_vs_bf16": 24.1679,
+      "adv_postnorm_reduction_pct_vs_bf16": -2.3007,
+      "gate_adv_prenorm_below_bf16_pass": true,
+      "all_pass": true
+    }
+  },
+  "release_gates": {
+    "wt2_kld_delta_vs_v1": -0.002401,
+    "c4_kld_delta_vs_v1": 0.000476,
+    "dream_amp_reduction_pct_vs_v1": 9.5258,
+    "null_dream_amp_reduction_pct_vs_v1": -2.2234,
+    "adv_postnorm_reduction_pct_vs_v1": 5.3431,
+    "null_adv_postnorm_reduction_pct_vs_v1": -1.8238,
+    "adv_postguard_reduction_pct_vs_v1": 5.3431,
+    "adv_prenorm_reduction_pct_vs_v1": -33.0862,
+    "adv_gain_reduction_pct_vs_v1": 17.1687,
+    "gate_kld_pass": true,
+    "gate_dream_red_ge_5pct_pass": true,
+    "gate_dream_beats_null_pass": true,
+    "gate_adv_postnorm_preserved_or_reduced_pass": true,
+    "adv_prenorm_reduction_pct_vs_bf16": 24.1679,
+    "adv_postnorm_reduction_pct_vs_bf16": -2.3007,
+    "gate_adv_prenorm_below_bf16_pass": true,
+    "gate_schmitt_zero_clean_fpr_pass": true,
+    "gate_schmitt_chattering_pass": true,
+    "gate_schmitt_ood_latch_pass": true,
+    "gate_cold_reload_parity_pass": true,
+    "all_pass": true,
+    "wt2_schmitt_zero_drift_pass": true,
+    "c4_schmitt_zero_drift_pass": true,
+    "load_and_infer_smoke_pass": true
+  },
+  "nvml_build_pipeline_telemetry": {
+    "nvml_available": true,
+    "gpu_name": "NVIDIA L4",
+    "driver_version": "620.73.04",
+    "vram_total_gib": 22.494,
+    "nvml_hz": 10.0,
+    "nvml_samples": 13308,
+    "nvml_wall_secs": 1340.59,
+    "nvml_avg_power_w": 60.917,
+    "nvml_peak_power_w": 75.739,
+    "gpu_temp_c_avg": 67.9,
+    "gpu_temp_c_peak": 79.0,
+    "throttle_mask": "0x4",
+    "unknown_bits": "0x0",
+    "energy_j_run": 81664.99,
+    "energy_wh_run": 22.68472,
+    "total_tokens_processed": 332851,
+    "energy_j_per_tok": 0.24535,
+    "energy_tok_per_j": 4.07581,
+    "peak_vram_nvml_gib": 15.084,
+    "peak_vram_torch_gib": 13.346,
+    "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+  }
+}

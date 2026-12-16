@@ -1,0 +1,112 @@
+{
+  "created_utc": "2026-12-13T15:56:16Z",
+  "datasets_and_splits": {
+    "adversarial_perturbation_eval": "4 held-out WT2 validation chunks (4 x 256 tokens) with 5% RMS Gaussian embedding perturbation (seed 9043)",
+    "calibration_split": {
+      "dataset": "Salesforce/wikitext",
+      "expected_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+      "file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens, strictly bs=1)"
+    },
+    "d3_cross_loop_chunks": "First 8 held-out WT2 validation chunks (8 x 512 = 4,096 tokens, strictly bs=1), tracking Loop-1 vs Loop-2 hidden-state drift and holonomy across all 22 physical layers",
+    "evaluation_split": {
+      "dataset": "Salesforce/wikitext",
+      "expected_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+      "file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens, strictly disjoint from calibration, strictly bs=1)"
+    },
+    "exact_check_prompts": "16 deterministic exact-answer prompts (4 arithmetic/algebra, 4 logic/number, 4 factual/science, 4 code/algorithm; greedy decode, max_new_tokens=32; batched bs in {8, 4} enabled ONLY after live 16/16 item-by-item parity check vs bs=1 in Stage P0)",
+    "synthetic_dream_calibration": "16 disjoint sequences x 256 tokens (8 random vocab tokens + 8 RMS-matched Gaussian embeddings; seeds 3043/3044)",
+    "synthetic_dream_evaluation": "8 held-out sequences x 256 tokens (4 random tokens + 4 RMS-matched Gaussian embeddings; seeds 7043/7044)"
+  },
+  "environment_and_compute_budget": {
+    "artifact_hygiene": {
+      "local_weights_downloaded": 0,
+      "neutral_json_guard": "Fail-closed byte guard rejecting host paths and non-public tracking labels before atomic fsync+rename",
+      "public_hf_model_uploads": 0
+    },
+    "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "estimated_cost_usd": "0.21-0.27",
+    "flavor": "l4x1",
+    "hard_budget_cap_usd": 0.333333,
+    "hourly_rate_usd": 0.8,
+    "platform": "Hugging Face Jobs",
+    "script_revision": "v2_ram_first_fused_zcache_triu_hessian",
+    "script_sha256": "3b837909f6c6a2ac83cab88698cd47b4dc09c90779a29249dfc4f44667f8a87a",
+    "script_verification": {
+      "bare_asserts": 0,
+      "cpu_selftest_before_gpu": true,
+      "neutral_source_check": "PASS"
+    },
+    "seed": 42,
+    "target_runtime_mins": "16-20",
+    "telemetry": "10 Hz NVML nvmlDeviceGetPowerUsage (trapezoidal wall-time integration; board-level GPU power only, excludes host CPU/DRAM/NIC/storage/PUE)",
+    "timeout_mins": 25,
+    "transformers_version": "4.51.1"
+  },
+  "execution_stages_and_selection_rules": {
+    "best_wt_3b_selection": "Among {(5e-2, 0.50), (5e-2, 0.35), (1.5e-1, 0.50), (1.5e-1, 0.35)}, select lowest 3-bit RTN KLD vs BF16 (tie-break highest 16-prompt accuracy, then lowest 3-bit RTN PPL).",
+    "eps_star_selection": "Among eps in (0, 1.5], select highest mean(dream_rel_reduction, adv_rel_reduction) with BF16 KLD <= 0.05, prompts >= 9/16, and max(dream_red, adv_red) > 0; tie-break lowest KLD; if none preserve prompts>=9/16, relax prompt constraint while keeping KLD <= 0.05 and positive suppression; deterministic fallback eps* = 0.30.",
+    "stage_order": [
+      "P0_parity_and_fast_hessian_rem_prep -> stage_p0_parity.json",
+      "P2_rem_ladder_and_overdose_cliff (FIRST, zero Cholesky) -> stage_p2_rem_ladder.json",
+      "P1c_uncapped_3bit_rtn_and_torpor_freeze (3-a_rel cached Cholesky) -> stage_p1c_uncapped_rtn.json",
+      "P1c_pcwsc_drq_showdown_and_uncapped_summary (ONE-PASS 10 pairs) -> stage_p1c_pcwsc_uncapped.json",
+      "P3_bidirectional_braid_and_zero_drift -> stage_p3_braid.json + SHA256SUMS"
+    ]
+  },
+  "locked_preregistration_sha256": "3e209837f179b0275282bdb4546073791541707b28f487e26640c0559ef3fd99",
+  "matched_null_controls": {
+    "P1c_null_unif_per_matrix": "Per-matrix Frobenius-norm-matched uniform scaling W_unif^(m) = rho_m * W^(m) matched to (a_rel=1.5e-1, gamma=0.50) in BF16 and 3-bit RTN",
+    "P1c_torpor_freeze_global_scalar": "Passive uniform global-scalar scaling W_torpor = gamma_eff * W matching total decoder Frobenius norm of best_wt_3b (3-bit) and wt_safe_1 (4-bit) to test active anisotropic consolidation vs passive torpor-freeze",
+    "P2_null_rand_raw": "Unconstrained Haar-random k=64 orthonormal frame in R^d at eps in {0.30, 1.00, 2.00} U {eps*}",
+    "P2_null_rand_rem_orth": "Haar-random k=64 orthonormal frame strictly inside P_perp (orth_leak < 1e-4) at eps in {0.30, 1.00, 2.00} U {eps*}",
+    "P3_braid_wt_nullrand": "wt_safe_1(1e-2, 0.75) composed with matched V_rand_REM(eps*, k=64) in BF16 and 4-bit PC-WSC+DRQ"
+  },
+  "mathematical_operators": {
+    "bidirectional_braid_zero_cholesky": "WT->REM: W_WT(I - eps V V^T); REM->WT: W_WT - eps (W V)(V - (1 - gamma) Q_REM)^T where Q_REM = a (H + aI)^{-1} V_REM solved once during the a_rel=1e-2 pass",
+    "cached_wt_nrem_resolvent": "ONE-PASS 3-a_rel Cholesky for a_rel in {1e-2, 5e-2, 1.5e-1}: solve Z(a) = a W (H + aI)^{-1} once per a_rel via stacked site TRSM, verify exact zero-GEMM AM-GM identity tr(Z H Z^T) = a * sum((W - Z) * Z) <= a/4 ||W||_F^2, reconstruct any gamma via W_WT(a, gamma) = W - (1 - gamma) Z(a) with zero extra Cholesky solves",
+    "dual_loop_joint_hessian": "H_l^joint = 0.5 * (H_l^(1) + H_l^(2)) in fp32 over 88 decoder input sites (22 layers x {qkv, o, gateup, down}), ZERO full d x d eigh calls, layers_per_chunk=8, calib_bs=1",
+    "quantizers": {
+      "pcwsc_drq": "ONE-PASS dual-loop PC-WSC (a_rel=0.15, transposed coalesced blocks) + GEMM-accelerated DRQ (alpha=0.30, beta=0.10, max_rounds=3, max_cal_inc=0.03) across 7x4-bit and 3x3-bit (arm, bit) pairs with zero WT Cholesky recomputation",
+      "rtn": "Per-group-128 symmetric RTN with fp16 scales (4-bit and 3-bit)"
+    },
+    "rem_anti_hebbian_rank64": "W_REM(eps) = W (I - eps V_REM V_REM^T), k=64 orthonormal V_REM strictly orthogonal to protected calibration subspace U_T (orth_leak < 1e-4), evaluated across eps in {0.05, 0.15, 0.30, 0.50, 0.75, 1.00, 1.50, 2.00, 2.50}"
+  },
+  "model_and_architecture": {
+    "architecture": "Looped decoder transformer (22 physical layers x 2 loops = 44 effective layers, 154 decoder linear weights across 88 input sites)",
+    "dtype": "bfloat16",
+    "expected_weights_sha256_before": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+    "model_id": "Nanbeige/Nanbeige4.3-3B"
+  },
+  "preregistered_gates": {
+    "P0_parity": "VERIFIED iff weights_sha256_before, calib/eval token SHAs, BF16 PPL (within 0.02 of 31.7334), 9/16 prompts, Holonomy (within 0.005), DreamAmp/AdvAmp (within 0.005), L0 qkv calib cosine/gen_cond (within 1e-3), and REM orth_leak < 1e-4 all pass.",
+    "P1b_uncapped_3b_vs_hard_shy": "VERIFIED iff all 4 uncapped configs stay Gibbs-free (global_max_abs <= 1.45) AND best_wt_3b beats Part-1 Hard-SHY (3b RTN KLD < 1.6794 and PPL < 76.45) AND beats torpor_freeze_3b; PARTIAL if Gibbs-free, beats Part-2 capped (< 2.28749), and beats torpor_freeze_3b and base; else FALSIFIED.",
+    "P1c_3b_pcwsc_drq": "VERIFIED iff best_wt_3b + 3b PC-WSC+DRQ has lower KLD than BOTH base + 3b PC-WSC+DRQ AND torpor_freeze_3b + 3b PC-WSC+DRQ; PARTIAL if beats torpor; else FALSIFIED.",
+    "P1c_4b_pcwsc_drq": "VERIFIED iff wt_safe_1 + 4b PC-WSC+DRQ has lower KLD than BOTH base + 4b PC-WSC+DRQ AND torpor_freeze_4b + 4b PC-WSC+DRQ; PARTIAL if beats torpor and within +0.02 KLD of base; else FALSIFIED.",
+    "P2a_therapeutic_window": "VERIFIED iff at eps* in (0, 1.5]: BF16 KLD <= 0.05, prompts >= 9/16, max(dream_red, adv_red) >= 0.05, beats null_rand_rem_orth on suppression, and beats null_rand_raw on Pareto KLD; PARTIAL if KLD <= 0.05, positive suppression, and KLD < null_rand_raw; else FALSIFIED.",
+    "P2b_live_overdose_cliff": "VERIFIED iff across eps in {1.50, 2.00, 2.50}: sharp KLD cliff (max_kld_high > 0.50 or max_step_ratio >= 3.0 or kld_2p5/kld_1p0 >= 3.0) AND (max_kld_high > 0.50 or PPL ratio >= 1.50 or min_prompts <= 5); PARTIAL if partial cliff/collapse or kld_2p5/kld_1p0 >= 2.0; else FALSIFIED.",
+    "P3_braid": "VERIFIED iff 4b PC-WSC+DRQ braid beats base, 4b PC-WSC+DRQ interaction_delta_kld <= 0.01, and BF16 braid stays safe (KLD <= 0.06, interaction_delta_kld <= 0.01); PARTIAL if non-destructive & BF16 safe; else FALSIFIED. Exact all-22-layer commutator norm reported alongside.",
+    "torpor_freeze_anti_example": "VERIFIED iff active anisotropic WT-NREM beats passive global-scalar torpor_freeze at BOTH 3-bit (best_wt_3b < torpor_3b and wt(1.5e-1,0.50) < null_unif) AND 4-bit (wt_safe_1 < torpor_4b in BF16 and 4-bit RTN); PARTIAL if exactly one bitwidth passes; else FALSIFIED.",
+    "zero_drift": "VERIFIED iff weights_sha256_after == weights_sha256_before == expected_weights_sha256_before."
+  },
+  "reference_parity_anchors": {
+    "base_3b_pcwsc_drq_kld": 1.15602,
+    "base_3b_rtn_kld": 3.59069,
+    "base_4b_pcwsc_drq_kld": 0.19311,
+    "base_4b_rtn_kld": 0.474534,
+    "bf16_adv_amp": 0.366706,
+    "bf16_dream_amp": 0.571383,
+    "bf16_global_max_abs": 1.414062,
+    "bf16_holonomy_ratio": 5.341537,
+    "bf16_prompts_correct": 9,
+    "bf16_wt2_ppl": 31.7334,
+    "d1_l0_qkv_calib_cosine": 0.014497,
+    "d1_l0_qkv_calib_gen_cond": 3987.686279,
+    "part1_hard_shy_3b_rtn_kld": 1.6794,
+    "part1_hard_shy_3b_rtn_ppl": 76.45,
+    "part1_hard_shy_gibbs_max_abs": 2.296875,
+    "part2_capped_3b_rtn_kld": 2.33749
+  },
+  "study_id": "sleep-consolidation-nanbeige43-part2b"
+}

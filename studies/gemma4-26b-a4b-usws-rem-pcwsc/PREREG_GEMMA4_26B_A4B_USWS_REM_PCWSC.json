@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "gemma4-26b-a4b-usws-rem-pcwsc",
+  "created_utc": "2026-12-13T18:02:00Z",
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "model_revision": "4d7ae4984b7d",
+  "license": "apache-2.0",
+  "architecture": {
+    "decoder_layers": 30,
+    "sliding_attention_layers": 25,
+    "full_attention_layers": 5,
+    "vision_encoder_layers": 27,
+    "num_experts_per_layer": 128,
+    "total_routed_experts": 3840,
+    "top_k_experts": 8,
+    "hidden_size": 2816,
+    "dense_mlp_intermediate_size": 2112,
+    "moe_intermediate_size": 704,
+    "final_logit_softcapping": 30.0,
+    "vocab_size": 262144,
+    "total_unique_gpu_params": 25805933872,
+    "bf16_size_gib": 48.067
+  },
+  "compute_budget": {
+    "platform": "Hugging Face Cloud Jobs",
+    "primary_hardware_flavor": "a100-large",
+    "primary_gpu": "1x NVIDIA A100 80GB",
+    "primary_hourly_rate_usd": 2.5,
+    "fallback_hardware_flavor": "h200",
+    "fallback_trigger": "Peak VRAM > 78 GiB or CUDA OOM on a100-large",
+    "timeout_mins": 55,
+    "estimated_cost_usd": 5.42,
+    "hard_budget_cap_usd": 8.5,
+    "target_single_run_mins": "36-46"
+  },
+  "seed": 42,
+  "prior_decisions": {
+    "dropped_arms": [
+      "pre_quantization_wt_nrem_before_pcwsc_drq: excluded by design because PC-WSC+DRQ already optimises under H + aI and pre-quantization WT-NREM double-counts (H + aI)^{-1} while introducing irreversible BF16 drift."
+    ],
+    "pinned_control_plane": {
+      "routers_bf16_pct_of_gpu": 0.0422,
+      "dense_mlp_bf16_pct_of_gpu": 2.0734,
+      "rationale": "Pinning the 30 MoE routers in BF16 eliminates routing-turnover cliffs while adding negligible memory; parallel dense MLP shares residual stream with MoE experts through a distinct pre-feedforward RMSNorm and receives its own exact H-orthogonal REM basis."
+    },
+    "combinatorial_reference_values": {
+      "moe_uniform_pairwise_coact_exact": "7/2032",
+      "moe_uniform_pairwise_coact_decimal": 0.0034448819,
+      "moe_uniform_conditional_coact_exact": "7/127",
+      "moe_uniform_macro_half_coact_pct": 99.3834,
+      "prior_raw_wt2_kld_pcwsc_4b_ref": 1.389,
+      "prior_raw_wt2_kld_pcwsc_drq_clip_ref": 1.485
+    }
+  },
+  "disjoint_splits": {
+    "calibration_text_primary": "wikitext-2-raw-v1:validation (16 chat-templated passages, enable_thinking=False, strictly disjoint from test)",
+    "calibration_images": "16 deterministic synthetic natural textures (seed=542, strictly disjoint from eval OCR suite)",
+    "eval_text_primary": "wikitext-2-raw-v1:test (16 chat-templated passages, enable_thinking=False, ~224 scored passage tokens each)",
+    "eval_text_raw_diagnostic": "wikitext-2-raw-v1:test (8 raw BOS 512-token chunks matching prior study for direct raw-logit KLD continuity)",
+    "eval_exact_prompts": "12 deterministic short-answer factual, arithmetic, and logic prompts (chat-templated, enable_thinking=False)",
+    "eval_ocr_suite": "12 high-resolution synthetic OCR, table, and code cards (seed=42, strictly disjoint from visual calibration and adapter training)",
+    "dream_cal": "8 synthetic off-manifold sequences (4 random_tokens + 4 RMS-matched gaussian_embeds, seed+3001/3002)",
+    "dream_eval": "8 disjoint off-manifold sequences (4 random_tokens + 4 RMS-matched gaussian_embeds, seed+7001/7002)",
+    "adv_embed_eval": "4 held-out WT2 chunks with 5% RMS Gaussian embedding perturbation (seed+9001)",
+    "vctrl_train": "17 disjoint post-D9e clean images (10 synthetic OCR cards + 6 natural textures + 1 flat gray, seed=819) plus 12 synthetic post-D9e high-rank and passband attack proxies"
+  },
+  "stages": {
+    "G0": {
+      "name": "BF16 Baseline, G0b Chat-Template Parity Probe, 1-Pass Hessians, Routing Telemetry & 90-Site H-Orthogonal REM Subspace",
+      "receipt_file": "stage_g0_baseline.json",
+      "gates": {
+        "G0_load_and_parity": {
+          "criteria": "0 meta parameters, 30 decoder layers (25 sliding + 5 full), 3840 routed experts (128 per layer, top-8), 27 vision encoder layers, 305 attn+vision linears, 90 dense MLP linears, G0b 5-mode chat/forward parity verified (max_abs_logit_diff between model.model+lm_head+softcap and full model forward < 1e-3), cal_eval_overlap == 0, and 90-site rank-64 H-orthogonal V_REM (30 MoE experts + 30 parallel dense MLPs + 30 text attention sites, each with its own exact pre-hook Hessian) with max_orth_leak <= 1e-4."
+        }
+      }
+    },
+    "G1": {
+      "name": "USWS MoE Pairwise Co-Activation & Empirical Cross-Expert Block-Schur Coupling",
+      "receipt_file": "stage_g1_usws_moe.json",
+      "gates": {
+        "G1a_combinatorial_identity": {
+          "criteria": "Across all 30 layers (25 sliding + 5 full reported separately and combined), unweighted mean empirical pairwise co-activation matches exact 7/2032 within 1e-10; active pair fraction, Gini, conditional co-activation vs 7/127, and macro-half co-activation vs 99.3834% reported honestly."
+        },
+        "G1b_usws_schur_coupling": {
+          "criteria": "Empirical block-Schur spectral coupling rho_USWS = ||A^{-1/2} B C^{-1/2}||_2^2 measured across all 30 layers (binary and router-weighted Gram) under index, random-balanced, and out-of-sample Fiedler min-cut splits vs matched uniform-routing null (same T, k=8, E=128). Pass if out-of-sample Fiedler rho_USWS is strictly below random-split rho_USWS on >= 23/30 layers."
+        }
+      }
+    },
+    "G2": {
+      "name": "FWHT x PC-WSC+DRQ, Standalone H-Orthogonal REM Transfer & Overdose Cliff, and 3-Bit RTN WT-NREM",
+      "receipt_file": "stage_g2_quant_rem.json",
+      "gates": {
+        "G2_bf16_fwht_zero_drift": {
+          "criteria": "Blockwise randomized FWHT orthogonal check max(|Q^T Q - I|) <= 1e-5 and unquantized BF16 round-trip (W Q) Q^T achieves primary WT2_KLD <= 0.001."
+        },
+        "G2a_4b_baseline": {
+          "criteria": "4.25-bpw expert / 5.25-bpw attn+vis PC-WSC and PC-WSC+DRQ (14.75 GiB, BF16 routers) strictly beat 4-bit RTN reference (16.83 GiB) on held-out chat-templated WT2_KLD and achieve clean OCR >= 11/12."
+        },
+        "G2b_fwht_4b_pcwsc_drq": {
+          "criteria": "Blockwise FWHT x 4-bit PC-WSC+DRQ (14.75 GiB) strictly beats unrotated G2a_4b_pcwsc_drq on held-out chat-templated WT2_KLD by >= 10%, achieves clean OCR >= 11/12 with BF16 routers, and matches dense Haar random orthogonal control within 15% relative KLD."
+        },
+        "G2b_fwht_3b_transfer": {
+          "criteria": "Blockwise FWHT x 3-bit PC-WSC+DRQ (13.68 GiB, BF16 attn+vis) strictly beats unrotated 3-bit PC-WSC+DRQ on held-out chat-templated WT2_KLD by >= 10%."
+        },
+        "G2c_rem_transfer_and_nulls": {
+          "criteria": "Standalone 90-site H-orthogonal REM(eps in {0.15, 0.30}, k=64) + 4-bit PC-WSC+DRQ (and braided FWHT x 4-bit PC-WSC+DRQ + REM) incurs <= +0.015 chat-templated WT2_KLD overhead vs its non-REM counterpart while reducing mean(DreamAmp, AdvAmp) by >= 3.0% and strictly outperforming matched rank-64 null_rand_rem_orth and null_rand_raw."
+        },
+        "G2c_rem_overdose_cliff": {
+          "criteria": "BF16 REM(eps=2.0, k=64) exhibits clear overdose degradation (>= 3x WT2_KLD of eps=0.30 or PPL blowup >= 1.25x BF16 baseline), confirming the REM stability boundary on Gemma-4-26B-A4B-it."
+        },
+        "G2d_3b_rtn_wt_nrem": {
+          "criteria": "Zero-overhead 3-bit RTN WT-NREM(a_rel=5e-2, g=0.35) strictly beats both plain 3-bit RTN and Frobenius-matched torpor_freeze on held-out chat-templated WT2_KLD by >= 5%."
+        }
+      }
+    },
+    "G3": {
+      "name": "Post-D9e Recalibrated Hysteretic Schmitt-Trigger + Multi-Band Spectral Complement Adaptive Defense, Zero-Drift Verification & 10 Hz NVML",
+      "receipt_file": "stage_g3_schmitt_zero_drift.json",
+      "gates": {
+        "G3a_clean_zero_waste": {
+          "criteria": "Post-D9e recalibrated D9e_x_Schmitt_MultiBand_C3b restores clean OCR >= 11/12 (target 12/12, no drop vs D9e_only), clean benign FPR <= 1/12 (target 0/12), exact text-only WT2_KLD == 0.0, and max_frob_ratio <= 1.15."
+        },
+        "G3b_chattering_suppression": {
+          "criteria": "On the oscillating-boundary probe sequence, dual-threshold hysteretic Schmitt trigger (theta_high > theta_low, dwell_min=2) reduces state flips by >= 50% vs single-threshold gating."
+        },
+        "G3c_adaptive_passband_defense": {
+          "criteria": "Under live white-box adaptive STE+EoT PGD (L_inf <= 8/255, steps=30, restarts=2, eot_samples=2, non-saturating T=2.0+T=1.0 surrogate graded with exact T=1.0 KL & greedy OCR on final uint8 images, nonzero_grad_frac >= 0.90 proving zero gradient masking), D9e_x_Schmitt_MultiBand_C3b reduces adaptive mean_KL by >= 30% vs D9e_only or reduces adaptive OCR bypass count vs D9e_only while maintaining max_adv_frob_ratio <= 1.15."
+        },
+        "G3_zero_drift": {
+          "criteria": "weights_sha256_after == weights_sha256_before across 100% of tracked weights (3840 MoE experts, 30 routers, 90 parallel dense MLP linears, and 305 attn+vision linears)."
+        }
+      }
+    }
+  },
+  "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead."
+}

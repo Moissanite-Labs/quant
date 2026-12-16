@@ -1,0 +1,171 @@
+{
+  "schema": "sleep_consolidation_preregistration_v1",
+  "prereg_id": "sleep-consolidation-nanbeige43-pilot-2026-12-13",
+  "locked_preregistration_sha256": "7e571bd5a94c35bad8ba84512ddef2fef1d66b600af926bff54da57c2edddc22",
+  "provenance_note": "Public mirror of the pre-execution locked preregistration. All numerical thresholds, operators, dataset hashes, and verdict rules are preserved verbatim; internal tracking labels and local path strings were removed for public archival.",
+  "created_utc": "2026-12-13T12:48:00Z",
+  "status": "LOCKED_BEFORE_EXECUTION",
+  "title": "Live-GPU Real-Weight Test of Molecular NREM-SHY Protected-Subspace Downscaling & REM Anti-Hebbian Spurious-Loop Unlearning on Nanbeige/Nanbeige4.3-3B",
+  "model": {
+    "model_id": "Nanbeige/Nanbeige4.3-3B",
+    "license": "apache-2.0",
+    "architecture": "22 physical decoder layers x 2 recurrent loops (44 effective layers, 154 decoder linear projections across 88 input-covariance sites)",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "trust_remote_code": true,
+    "verified_initial_weights_sha256": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415"
+  },
+  "environment_and_compute_budget": {
+    "platform": "Hugging Face Jobs",
+    "flavor": "l4x1",
+    "hourly_rate_usd": 0.8,
+    "timeout_mins": 38,
+    "max_possible_cost_usd": 0.5067,
+    "estimated_cost_usd": "0.30-0.42",
+    "hard_budget_cap_usd": 0.9,
+    "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "transformers_version": "4.51.1",
+    "seed": 42,
+    "script_sha256": "11b3b044b429479691540417273587fb1f8e391c38e313917597f91663be96fa",
+    "script_verification": {
+      "bare_asserts": 0,
+      "python_3x_I_parity": "EXACT_MATCH (-I -B, -I -O -B, -I -B -W error)"
+    },
+    "telemetry": "10 Hz NVML nvmlDeviceGetPowerUsage (trapezoidal wall-time integration; board-level GPU power only, excludes host CPU/DRAM/NIC/storage/PUE)",
+    "artifact_hygiene": {
+      "local_weights_downloaded": 0,
+      "public_hf_model_uploads": 0,
+      "neutral_json_guard": "Fail-closed byte guard rejecting host paths and non-public tracking labels before atomic write"
+    }
+  },
+  "datasets_and_splits": {
+    "calibration_split": {
+      "dataset": "Salesforce/wikitext",
+      "file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens)",
+      "expected_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4"
+    },
+    "evaluation_split": {
+      "dataset": "Salesforce/wikitext",
+      "file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "shape": "32 x 512 (16,384 tokens, strictly disjoint from calibration)",
+      "expected_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29"
+    },
+    "exact_check_prompts": "16 deterministic exact-answer prompts (4 arithmetic/algebra, 4 logic/number, 4 factual/science, 4 code/algorithm; greedy decode)",
+    "d3_cross_loop_chunks": "First 8 held-out WT2 validation chunks (8 x 512 = 4,096 tokens), tracking per-layer Loop-1 vs Loop-2 hidden-state error across all 22 physical layers",
+    "synthetic_dream_calibration": "16 disjoint sequences x 256 tokens (8 random high-entropy vocab tokens + 8 RMS-matched Gaussian embeddings; seeds 3043/3044)",
+    "synthetic_dream_evaluation": "8 held-out sequences x 256 tokens (4 random tokens + 4 RMS-matched Gaussian embeddings; seeds 7043/7044, strictly disjoint from dream calibration)",
+    "adversarial_perturbation_eval": "4 held-out WT2 validation chunks (4 x 256 tokens) with 5% RMS Gaussian embedding perturbation (seed 9043)"
+  },
+  "mathematical_operators": {
+    "dual_loop_joint_hessian": "H_l^joint = 0.5 * (H_l^(1) + H_l^(2)) over 88 decoder input sites (22 layers x {qkv, o, gateup, down})",
+    "nrem_shy_operator": {
+      "spectral_split": "H^joint = U Lambda U^T; P_T = U_T U_T^T spans top eigenvectors capturing tau in {0.95 (primary), 0.90, 0.98} of tr(H^joint); P_perp = I - P_T",
+      "transform": "W_SHY(gamma) = W P_T + gamma * W P_perp = gamma * W + (1 - gamma) * (W U_T) U_T^T",
+      "gamma_sweep": [0.75, 0.5, 0.25, 0.0],
+      "primary_config": {
+        "tau": 0.95,
+        "gamma": 0.5
+      }
+    },
+    "rem_anti_hebbian_operator": {
+      "dream_covariance": "H_REM = E[(h_dream^(2) - mean(h_dream^(2))) (h_dream^(2) - mean(h_dream^(2)))^T]",
+      "orthogonal_projection": "H_tilde_REM = P_perp H_REM P_perp (strictly orthogonal to P_T; exact top-k eigenvectors via dual Gram matrix with 2-pass Gram-Schmidt & QR)",
+      "transform": "W_REM(eps) = W (I - eps * V_REM V_REM^T)",
+      "k_sweep": [16, 64],
+      "eps_sweep": [0.05, 0.15, 0.35, 0.7, 1.0],
+      "primary_config": {
+        "k": 64,
+        "eps": 0.35
+      },
+      "overdose_probe": {
+        "k": 64,
+        "eps": 1.0
+      }
+    },
+    "sleep_cycle_braid": {
+      "operator": "W_braid = W (P_T + gamma P_perp) (I - eps V_REM V_REM^T) = W (I - eps V_REM V_REM^T) (P_T + gamma P_perp) since V_REM subset P_perp",
+      "commutativity_assertion": "max|W_SHY_then_REM - W_REM_then_SHY| < 1e-3 on L0 and L11"
+    },
+    "quantizers": {
+      "group_size": 128,
+      "effective_bpw": {
+        "4bit": 4.125,
+        "3bit": 3.125
+      },
+      "pcwsc_a_rel": 0.15,
+      "drq": {
+        "alpha": 0.3,
+        "beta": 0.1,
+        "rounds": 3,
+        "max_cal_inc": 0.03
+      }
+    }
+  },
+  "matched_null_controls": {
+    "S1_null_uniform": "Uniform global shrinkage W_unif(gamma) = gamma * W (no synaptic tags) across gamma in {0.75, 0.50, 0.25, 0.0} in BF16 and gamma=0.50 at 4-bit & 3-bit RTN",
+    "S1_null_rand": "Haar-random orthogonal subspace of exact same dimension as P_perp shrunk by gamma across gamma in {0.75, 0.50, 0.25, 0.0} in BF16 and gamma=0.50 at 4-bit & 3-bit RTN",
+    "S2_null_rand": "Haar-random k-dim orthonormal basis V_rand strictly inside P_perp contracted with identical eps in {0.15, 0.35, 1.0} for k in {16, 64} on strict 3-bit RTN (and k=64 on Q4 post-quant diagnostic)",
+    "S3_null_braid": "NREM-SHY (tau=0.95, gamma=0.50) composed with V_rand (k=64, eps=0.35) quantized via strict 3-bit RTN"
+  },
+  "numeric_thresholds": {
+    "s0_bf16_wt2_ppl_expected": 31.7334,
+    "s0_bf16_wt2_ppl_abs_tol": 0.02,
+    "s0_bf16_prompts_expected": 9,
+    "s0_bf16_prompts_total": 16,
+    "s0_bf16_holonomy_expected": 5.341537,
+    "s0_bf16_holonomy_abs_tol": 0.005,
+    "s0_l0_qkv_cosine_expected": 0.014497,
+    "s0_l0_qkv_cosine_abs_tol": 0.001,
+    "s0_l0_qkv_gen_cond_expected": 3987.686279,
+    "s0_l0_qkv_gen_cond_rel_tol": 0.001,
+    "s0_rem_orth_leak_max": 0.0001,
+    "s1a_primary_bf16_kld_max": 0.05,
+    "s1a_null_kld_min": 0.25
+  },
+  "preregistered_kill_gates_and_verdict_rules": {
+    "S0_parity_gate": {
+      "criteria": [
+        "weights_sha256_before == f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+        "calib_tokens_sha256 == c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+        "eval_tokens_sha256 == d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+        "|BF16_WT2_PPL - 31.7334| < 0.02",
+        "BF16_prompts == 9/16",
+        "|BF16_holonomy - 5.341537| < 0.005",
+        "L0 qkv cosine_sim within 1e-3 of 0.014497 and gen_cond within 1e-3 rel of 3987.686279",
+        "max|U_T^T V_REM| < 1e-4 and max|U_T^T V_rand| < 1e-4 across all 88 sites"
+      ],
+      "on_failure": "ABORT_RUN_FAIL_CLOSED"
+    },
+    "S1a_bf16_sanity_gate": {
+      "VERIFIED_if": "NREM-SHY (tau=0.95, gamma=0.50) achieves BF16 WT2_KLD <= 0.05 AND strictly reduces both mean group-128 max|W| and Frobenius norm vs BF16 baseline AND beats both S1_null_uniform and S1_null_rand, while both nulls degrade (KLD > 0.25)",
+      "FALSIFIED_otherwise": "Report exact BF16 KLD, norm ratios, and null comparisons honestly"
+    },
+    "S1b_rtn_quant_gate": {
+      "VERIFIED_if": "NREM-SHY strictly reduces held-out WT2_KLD vs vanilla RTN baseline at 4-bit (4.125 bpw) and/or 3-bit (3.125 bpw) at primary config (tau=0.95, gamma=0.50) and/or sweep minimum, and strictly beats S1_null_uniform and S1_null_rand",
+      "FALSIFIED_otherwise": "Report FALSIFIED honestly with exact KLD/PPL deltas"
+    },
+    "S1c_pcwsc_drq_showdown_gate": {
+      "VERIFIED_if": "NREM-SHY + PC-WSC+DRQ strictly reduces held-out WT2_KLD vs baseline PC-WSC+DRQ at 4-bit and/or 3-bit",
+      "FALSIFIED_otherwise": "Report FALSIFIED honestly (noting whether Hessian-optimal PC-WSC already absorbs the nullspace downscaling gain)"
+    },
+    "S2_rem_unlearning_gate": {
+      "VERIFIED_if": "On strict 3.125-bpw quantized model, REM (k=64, eps=0.35) strictly reduces out-of-sample dream_amplification_norm AND/OR Stage D3 cross-loop amplification ratio vs both baseline and matched S2_null_rand without catastrophic real WT2_KLD degradation, and overdose sweep (eps=0.70, 1.00) exhibits measurable regime shift",
+      "FALSIFIED_otherwise": "Report FALSIFIED or PARTIAL honestly across RTN_3b, PC-WSC+DRQ_3b, and post-quant Q4 diagnostic"
+    },
+    "S3_braid_gate": {
+      "CONSTRUCTIVE_GAIN": "Braid (NREM-SHY x REM) strictly beats min(standalone NREM-SHY, standalone REM) on metric",
+      "DESTRUCTIVE_INTERFERENCE": "Braid is strictly worse than max(standalone NREM-SHY, standalone REM) on metric",
+      "INTERMEDIATE_TRADEOFF": "Braid lies between standalone NREM-SHY and standalone REM",
+      "zero_weight_drift": "weights_sha256_after == weights_sha256_before (fail-closed)"
+    }
+  },
+  "per_stage_receipt_files": [
+    "stage_s0_baseline_and_spectrum.json",
+    "stage_s1_nrem_shy_sanity_and_rtn.json",
+    "stage_s1_nrem_shy_showdown.json",
+    "stage_s2_rem_unlearning.json",
+    "stage_s3_sleep_braid.json",
+    "sleep_pilot_summary.json"
+  ]
+}

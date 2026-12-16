@@ -1,0 +1,13 @@
+Offline projection quantization study
+SPDX-License-Identifier: Apache-2.0
+
+This distribution adapts the finite doubled E8 lattice construction,
+bit packing, transformer arithmetic, grouped decoder, fixed-width controls
+and adaptive CPU pool from the Apache-2.0 studies at revisions
+47b272b63d87559e109b234ce73f3ffd499193dd,
+1a1d3e191c1b69f6b83ff1bd76c6044d4152302d,
+a2d01ee5030357a381941025d8f1a0ae82cefb8d and
+bea8c3c660635a4ee299f2652f7f58a27dc16202.
+Changes include a different codebook and wire format, new fit and
+validation routines, kernels, tests, measurements and documentation.
+No checkpoint, packed model, dataset or tokenizer is distributed here.

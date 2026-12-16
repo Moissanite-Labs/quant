@@ -1,0 +1,291 @@
+{
+  "ablation": {
+    "dual_shell_radii": [
+      0.96,
+      1.44
+    ],
+    "dual_shell_ratio": "2/3",
+    "reserved_dual_states": 16,
+    "results": {
+      "gaussian": {
+        "H4": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0356156752956,
+            "mse": 0.0387975142391
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 0.0356156752956,
+            "mse": 0.0355264188523
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 0.0663702021931,
+            "mse": 0.0619317758769
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 0.103534663347,
+            "mse": 0.0905748971316
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 0.0375756904873,
+            "mse": 0.0434849639989
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0518222331641,
+            "mse": 0.0514305565113,
+            "seed_count": 10
+          }
+        },
+        "unrotated": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 0.034368777084,
+            "mse": 0.0377951177963
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 0.034368777084,
+            "mse": 0.0344482520564
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 0.0663702021931,
+            "mse": 0.0619317758769
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 0.103534663347,
+            "mse": 0.0905748971316
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 0.0287518920753,
+            "mse": 0.0277764684307
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0523870177585,
+            "mse": 0.0522130665868,
+            "seed_count": 10
+          }
+        }
+      },
+      "outlier": {
+        "H4": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.000409371815533
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0277871495933
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0592277766691,
+            "mse": 0.0455354562469,
+            "seed_count": 10
+          }
+        },
+        "unrotated": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.000409371815533
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 1.87427532699e-05,
+            "mse": 0.0100093718155
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 0.131547373756,
+            "mse": 0.0819319408382
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0524973243673,
+            "mse": 0.0414971108384,
+            "seed_count": 10
+          }
+        }
+      },
+      "pcwsc": {
+        "H4": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0349335219762,
+            "mse": 0.0316540988562
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 0.0349335219762,
+            "mse": 0.0293330995916
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 0.056325136537,
+            "mse": 0.0473226861936
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 0.0997333215031,
+            "mse": 0.0807109515689
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 0.0342359882643,
+            "mse": 0.0379541691216
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0544835247949,
+            "mse": 0.0450311032698,
+            "seed_count": 10
+          }
+        },
+        "unrotated": {
+          "2I-120": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0336179655371,
+            "mse": 0.0307589301257
+          },
+          "2I-dual-256": {
+            "bpw": 2.0,
+            "cosine": 0.0336179655371,
+            "mse": 0.0286070919466
+          },
+          "2O-48": {
+            "bpw": 1.39624062518,
+            "cosine": 0.056325136537,
+            "mse": 0.0473226861936
+          },
+          "D4-24": {
+            "bpw": 1.14624062518,
+            "cosine": 0.0997333215031,
+            "mse": 0.0807109515689
+          },
+          "int2-hypercube": {
+            "bpw": 2.0,
+            "cosine": 0.0416121631815,
+            "mse": 0.0329313166748
+          },
+          "random120-x10": {
+            "bpw": 1.7267226489,
+            "cosine": 0.0506924015717,
+            "mse": 0.0429643780132,
+            "seed_count": 10
+          }
+        }
+      }
+    },
+    "samples_per_distribution": 512,
+    "scale": "per-block absmax, shared scale excluded",
+    "single_shell_radius": 1.2
+  },
+  "core_json": "{\"antipodal\":true,\"covering_cos2\":[7,3,16],\"design11\":true,\"dot_spectrum\":{\"+1/2\":20,\"+phi/2\":12,\"+phi^-1/2\":12,\"-1\":1,\"-1/2\":20,\"-phi/2\":12,\"-phi^-1/2\":12,\"0\":30,\"1\":1},\"edge_midpoint_cos2\":[5,1,8],\"h4_orthogonal\":true,\"nearest_trap\":{\"exact_tie\":[36,87,112],\"float_first_minus_second_sign\":1,\"float_split_tie\":true,\"u\":[9,-9,9,1]},\"unit_norm\":true,\"vertices\":120}\n",
+  "core_json_sha256": "5b46369565ad81e0b05d34c89649368531b3a035a4edbe699df3050f578bd96a",
+  "exactness": "coordinates (a,b) denote (a+b*sqrt(5))/4; no floating point in geometry certification",
+  "geometry": {
+    "covering": {
+      "cell": [
+        0,
+        21,
+        22,
+        29
+      ],
+      "cell_count": 600,
+      "cos2_denominator": 16,
+      "cos2_pair": [
+        7,
+        3
+      ],
+      "edge_midpoint_cos2_denominator": 8,
+      "edge_midpoint_cos2_pair": [
+        5,
+        1
+      ],
+      "empty_caps_exact": true
+    },
+    "degree12_actual": "133/4096",
+    "degree12_sphere": "33/1024",
+    "spectrum": {
+      "+1/2": 20,
+      "+phi/2": 12,
+      "+phi^-1/2": 12,
+      "-1": 1,
+      "-1/2": 20,
+      "-phi/2": 12,
+      "-phi^-1/2": 12,
+      "0": 30,
+      "1": 1
+    },
+    "trap": {
+      "exact_dot_pair": [
+        18,
+        18
+      ],
+      "exact_tie": [
+        36,
+        87,
+        112
+      ],
+      "float_first_minus_second_sign": 1,
+      "float_split_tie": true,
+      "u": [
+        9,
+        -9,
+        9,
+        1
+      ]
+    },
+    "zonal_moments": [
+      "1",
+      "1/4",
+      "1/8",
+      "5/64",
+      "7/128",
+      "21/512"
+    ]
+  },
+  "mutants": {
+    "false_accepts": 0,
+    "rejected": 72,
+    "total": 72
+  },
+  "study": "600cell-2i-spherical-11design-codebook",
+  "weights": 0
+}

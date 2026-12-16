@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="448" viewBox="0 0 1140 448" role="img" aria-labelledby="title desc">
+<title id="title">Held-out perplexity and full decoding speed</title>
+<desc id="desc">Both tuned models halve E15 perplexity. Both are faster than the E15 median. INT2 WS remains faster.</desc>
+<rect width="1140" height="448" fill="#f8fafc"/>
+<text x="28" y="38" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#152b3c">Held-out perplexity</text>
+<text x="28" y="65" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">FP32 activations  /  lower is better</text>
+<text x="606" y="38" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#152b3c">Full decode at 8 threads</text>
+<text x="606" y="65" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">A8 tokens/s  /  median and middle 50% of seven trials</text>
+<path d="M570.00 25L570.00 420" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<path d="M181.00 110L181.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="181.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">0</text>
+<path d="M240.00 110L240.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="240.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">40</text>
+<path d="M299.00 110L299.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="299.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">80</text>
+<path d="M358.00 110L358.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="358.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">120</text>
+<path d="M417.00 110L417.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="417.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">160</text>
+<path d="M476.00 110L476.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="476.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">200</text>
+<text x="28" y="134" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">H128 E15 G</text>
+<path d="M181.00 129L445.86 129" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<circle cx="445.86" cy="129" r="5.5" fill="#526576"/>
+<text x="540" y="134" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">179.57</text>
+<text x="28" y="175" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Two steps per row</text>
+<path d="M181.00 170L343.02 170" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<circle cx="343.02" cy="170" r="5.5" fill="#526576"/>
+<text x="540" y="175" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">109.85</text>
+<text x="28" y="216" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Group 64</text>
+<path d="M181.00 211L330.96 211" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<circle cx="330.96" cy="211" r="5.5" fill="#526576"/>
+<text x="540" y="216" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">101.67</text>
+<text x="28" y="257" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#006f65">Group 64 tuned</text>
+<path d="M181.00 252L310.31 252" stroke="#006f65" stroke-width="3" stroke-linecap="round"/>
+<circle cx="310.31" cy="252" r="5.5" fill="#006f65"/>
+<text x="540" y="257" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#006f65">87.67</text>
+<text x="28" y="298" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Group 32</text>
+<path d="M181.00 293L326.94 293" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<circle cx="326.94" cy="293" r="5.5" fill="#526576"/>
+<text x="540" y="298" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">98.94</text>
+<text x="28" y="339" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#1756a0">Group 32 tuned</text>
+<path d="M181.00 334L302.12 334" stroke="#1756a0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="302.12" cy="334" r="5.5" fill="#1756a0"/>
+<text x="540" y="339" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#1756a0">82.12</text>
+<text x="28" y="380" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">FP32</text>
+<path d="M181.00 375L236.90 375" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<circle cx="236.90" cy="375" r="5.5" fill="#526576"/>
+<text x="540" y="380" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">37.90</text>
+<path d="M759.00 110L759.00 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="759.0" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">80</text>
+<path d="M824.56 110L824.56 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="824.5555555555555" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">100</text>
+<path d="M890.11 110L890.11 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="890.1111111111111" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">120</text>
+<path d="M955.67 110L955.67 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="955.6666666666666" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">140</text>
+<path d="M1021.22 110L1021.22 389" stroke="#d8e0e7" stroke-width="1" stroke-linecap="round"/>
+<text x="1021.2222222222222" y="99" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="middle" fill="#526576">160</text>
+<text x="606" y="134" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">H128 E15 G</text>
+<path d="M844.96 129L887.70 129" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<path d="M844.96 124L844.96 134" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M887.70 124L887.70 134" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="877.81" cy="129" r="5.5" fill="#526576"/>
+<text x="1118" y="134" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">116.25</text>
+<text x="606" y="175" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Q2_K</text>
+<path d="M861.47 170L933.75 170" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<path d="M861.47 165L861.47 175" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M933.75 165L933.75 175" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="871.52" cy="170" r="5.5" fill="#526576"/>
+<text x="1118" y="175" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">114.33</text>
+<text x="606" y="216" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">INT2 WS</text>
+<path d="M949.12 211L994.61 211" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<path d="M949.12 206L949.12 216" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M994.61 206L994.61 216" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="967.11" cy="211" r="5.5" fill="#526576"/>
+<text x="1118" y="216" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">143.49</text>
+<text x="606" y="257" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#006f65">Group 64 tuned</text>
+<path d="M890.51 252L954.34 252" stroke="#006f65" stroke-width="3" stroke-linecap="round"/>
+<path d="M890.51 247L890.51 257" stroke="#006f65" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M954.34 247L954.34 257" stroke="#006f65" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="901.77" cy="252" r="5.5" fill="#006f65"/>
+<text x="1118" y="257" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#006f65">123.56</text>
+<text x="606" y="298" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Group 64</text>
+<path d="M912.52 293L967.22 293" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<path d="M912.52 288L912.52 298" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M967.22 288L967.22 298" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="921.78" cy="293" r="5.5" fill="#526576"/>
+<text x="1118" y="298" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">129.66</text>
+<text x="606" y="339" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="14" text-anchor="start" fill="#1756a0">Group 32 tuned</text>
+<path d="M896.97 334L938.24 334" stroke="#1756a0" stroke-width="3" stroke-linecap="round"/>
+<path d="M896.97 329L896.97 339" stroke="#1756a0" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M938.24 329L938.24 339" stroke="#1756a0" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="911.92" cy="334" r="5.5" fill="#1756a0"/>
+<text x="1118" y="339" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="15" text-anchor="end" fill="#1756a0">126.65</text>
+<text x="606" y="380" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="14" text-anchor="start" fill="#526576">Group 32</text>
+<path d="M922.48 375L948.53 375" stroke="#526576" stroke-width="3" stroke-linecap="round"/>
+<path d="M922.48 370L922.48 380" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M948.53 370L948.53 380" stroke="#526576" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="944.53" cy="375" r="5.5" fill="#526576"/>
+<text x="1118" y="380" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="15" text-anchor="end" fill="#526576">136.60</text>
+<text x="28" y="423" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="start" fill="#526576">32 windows with 127 next-token labels each</text>
+<text x="606" y="423" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="13" text-anchor="start" fill="#526576">Each trial times 12 greedy steps after two prefix tokens</text>
+</svg>

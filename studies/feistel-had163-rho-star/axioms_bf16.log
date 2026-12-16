@@ -1,0 +1,47 @@
+'UzuFeistelBraid.hash_mul_inv_right' does not depend on any axioms
+'UzuFeistelBraid.hash_mul_inv_left' does not depend on any axioms
+'UzuFeistelBraid.avalanche_mul_inv_right' does not depend on any axioms
+'UzuFeistelBraid.avalanche_mul_inv_left' does not depend on any axioms
+'UzuFeistelBraid.feistelFold_involutive' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.hashWithoutFinalFold_left_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.hashWithoutFinalFold_right_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fullFeistelHash_left_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fullFeistelHash_right_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fullFeistelHash_injective' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fullFeistelHash_surjective' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.statePairFolded_lo' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.statePairFolded_hi' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.evenMultiplier_collision' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeightNat_le_109' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeightByte_le_109' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeightByte_min_witness' does not depend on any axioms
+'UzuFeistelBraid.biasedWeightByte_max_witness' does not depend on any axioms
+'UzuFeistelBraid.biasedWeightByte_unreachable_110_111' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeight_uniform_sum_exact' does not depend on any axioms
+'UzuFeistelBraid.biasedWeight_uniform_sq_centered_sum_exact' does not depend on any axioms
+'UzuFeistelBraid.biasedWeightsSWAR_toNat_exact' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeightsSWAR_lane_eq' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.biasedWeightsSWAR_lanes_le_109' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.bf16_or_4300_exact_piecewise' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.bf16_or_4300_exact_iff' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.bf16_or_4300_first_break_129' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.bf16_dual_lane_pack_exact' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fp16_or_6400_exact_iff' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.fp16_or_6400_first_break_1024' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.storePermuted_involutive' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.storePermuted_mod4_bit_action' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_orthog' depends on axioms: [propext]
+'UzuFeistelBraid.Had163_orthog_left' depends on axioms: [propext]
+'UzuFeistelBraid.H16_orthog' depends on axioms: [propext]
+'UzuFeistelBraid.H16_symm' depends on axioms: [propext]
+'UzuFeistelBraid.Had163_ne_H16' depends on axioms: [propext]
+'UzuFeistelBraid.Had163_not_symmetric' depends on axioms: [propext]
+'UzuFeistelBraid.Had163_transpose_left_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_transpose_right_inv' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_inner_scale16' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_parseval_norm_sq' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_transpose_parseval_norm_sq' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_trellis_distortion_isometry' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.trellis_bf16_bias_correction_exact' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.Had163_trellis_bf16_end_to_end_dot' depends on axioms: [propext, Quot.sound]
+'UzuFeistelBraid.perturbed_Had163_not_orthog' depends on axioms: [propext]

@@ -1,0 +1,143 @@
+{
+  "b2_locked_preregistration_sha256": "99a4d100ca4718ec0eb9df0dbda6a9acb32958f82e73417016b81505ab53d1ff",
+  "checkpoint_release_gate": {
+    "go_conditions": [
+      "gate_2_control_plane_rem PASS",
+      "eps_star wt2_kld <= 0.05 and concise_kld <= 0.05",
+      "eps_star concise_acc >= baseline_concise_acc - 0.05",
+      "eps_star mean_suppression strictly beats both null_rand_rem_orth and null_rand_raw",
+      "bit-exact zero_drift restore verified for both control plane and experts"
+    ],
+    "target_repo": "ahrazzle/Inkling-2-Mini-LoopREM"
+  },
+  "datasets": {
+    "b1_eval_concise_prompts": 12,
+    "b1_eval_loop_trap_prompts": 8,
+    "b1_seq_len": 256,
+    "b1_wt2_cal_chunks": 16,
+    "b1_wt2_eval_chunks": 16,
+    "b2_clean_sanity_prompts": 4,
+    "b2_loop_trap_prompts": 16,
+    "b2_prompts_total": 20,
+    "wikitext2_repo": "Salesforce/wikitext",
+    "wt2_train_file": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "wt2_train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "wt2_val_file": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "wt2_val_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+  },
+  "falsifiable_gates": {
+    "gate_1_usws_looped_moe": {
+      "cross_pass_hessian_p1_p2_over_null_gt": 1.0,
+      "max_mean_pair_abs_err_le": 1e-08,
+      "min_physical_layers_fiedler_beats_random": 18
+    },
+    "gate_2_control_plane_rem": {
+      "eps_star_concise_kld_le": 0.05,
+      "eps_star_mean_suppression_gt": 0.05,
+      "eps_star_wt2_kld_le": 0.05,
+      "must_beat_both_rank64_nulls_on_suppression": true,
+      "require_bit_exact_zero_drift_restore": true,
+      "require_experts_untouched_sha_match": true
+    },
+    "gate_3_overdose_cliff": {
+      "kld_ratio_1p5_over_0p3_ge_or_2p0_ge": [
+        2.0,
+        4.0
+      ],
+      "overdose_eps_set": [
+        1.5,
+        2.0
+      ]
+    },
+    "gate_4_schmitt_pac_controller": {
+      "clean_prompt_fpr_le": 0.25,
+      "dwell_violations_eq": 0,
+      "live_accuracy_drop_pp_le": 10.0,
+      "require_nonnegative_chatter_reduction_vs_single_mid": true
+    }
+  },
+  "hardware_and_budget": {
+    "track_b1_container": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "track_b1_dequant_note": "ModelOpt NVFP4/MXFP8 experts dequantize in pure PyTorch via Inkling2LoopDequantizeExperts; no Blackwell-only kernels required.",
+    "track_b1_flavor": "h200",
+    "track_b1_gpu_vram_gb": 141,
+    "track_b1_hard_cap_usd": 3.75,
+    "track_b1_hourly_usd": 5.0,
+    "track_b1_max_possible_usd": 1.833,
+    "track_b1_timeout_mins": 22,
+    "track_b1_transformers_version": "5.27.1",
+    "track_b2_gpu_usd": 0.0,
+    "track_b2_runtime": "read-only JSONL streaming via thinkingmachines/inkling-2-mini"
+  },
+  "locked_utc": "2026-12-13T18:38:30Z",
+  "model": {
+    "architecture": "Inkling2LoopForConditionalGeneration",
+    "control_plane_breakdown": {
+      "attn_projections": 120,
+      "loop_message_gate_down_proj": 48,
+      "moe_routers": 24
+    },
+    "control_plane_targets": 192,
+    "core_loop_layers": [
+      6,
+      17
+    ],
+    "experts_modified": false,
+    "license": "Apache-2.0",
+    "loop_num_passes": 3,
+    "num_logical_routed_steps": 48,
+    "num_physical_layers": 24,
+    "num_routed_experts": 128,
+    "repo_id": "thinkingmachines/Inkling-2-Mini",
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "top_k": 8
+  },
+  "operators": {
+    "rem_component_ablations": [
+      "loop_controllers_only",
+      "attn_plus_controllers_no_router"
+    ],
+    "rem_eps_ladder": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.5,
+      2.0
+    ],
+    "rem_matched_nulls": [
+      "null_rand_rem_orth",
+      "null_rand_raw"
+    ],
+    "rem_protected_rank_rule": "min(1024, max(256, d_in // 4))",
+    "rem_rank_k": 64,
+    "rem_safe_selection_candidates": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "schmitt_pac": {
+      "delta_max": 0.2,
+      "dwell_required": 3,
+      "ema_alpha": 0.25,
+      "min_chunks": 192,
+      "min_dwell_theorem": 2,
+      "pac_r": 4,
+      "pac_r2": 16,
+      "theta_high": 0.5,
+      "theta_low": 0.26
+    },
+    "seed": 42,
+    "usws_ridge_rel": 0.05,
+    "usws_uniform_macro_half_exact": "1 - 2 * comb(64, 8) / comb(128, 8)",
+    "usws_uniform_pair_exact": "7/2032"
+  },
+  "preregistration_amendment_note": "Amended Track B1 WT2 parquet SHA-256 digests to verified Salesforce/wikitext LFS hashes, guarded Inkling2LoopConfig loop_config access, registered parity-checked hybrid_grouped_batched MoE dispatch (batched_mm for n_tok<=12 decode, grouped_mm for n_tok>12 prefill) to bypass torch 2.6 memory_clock_rate auto-dispatch bug, enabled parity-checked batch-4 prefill and left-padded batched greedy decode, and migrated final execution from queued a100-large to available h200 (141 GB, 22m timeout) under the same $3.75 cumulative cap; all falsifiable gates, datasets, targets, and Track B2 stayed untouched under their locked protocol.",
+  "schema_version": "1.0.0",
+  "scripts_sha256": {
+    "run_b1_inkling2_loop_rem_usws.py": "049ce118961516f18cc32972a174ca92689fdcb1660b64f792fd2ff0507e745a",
+    "run_b2_schmitt_pac_commandcode.py": "c3c6bf56c3fe1c3d12ffc27ae253819e352a2ec07a750d7033691e3e788a0e18"
+  },
+  "study_id": "inkling-2-mini-loop-rem-usws-2026-12-13"
+}
