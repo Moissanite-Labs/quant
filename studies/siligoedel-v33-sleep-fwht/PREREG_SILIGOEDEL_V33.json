@@ -1,0 +1,123 @@
+{
+  "schema": "siligoedel_v33_preregistration.v1",
+  "date_utc": "2026-12-14",
+  "study_id": "siligoedel-v33-sleep-fwht",
+  "parent_anchor": {
+    "repo_id": "ahrazzle/SiliGoedel-V3.2",
+    "revision": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "slqw_file": "siligoedel_v3_2.slqw",
+    "slqw_sha256": "9780980f6acde724c7980aca23c158948084169069fae23caab4abb5475b4a73",
+    "lora_file": "lora_k1_recovery.safetensors",
+    "lora_sha256": "25f45194381028172e533663125a0dfa239f607dde94beda1ec1dcd839703b93",
+    "cold_reload_probe_logits_sha256": "130309cec07a75f26c5a90da412258b560aae5d99cca393004f86949f4df698d",
+    "baseline_metrics": {
+      "pass_at_1_count": 19,
+      "pass_at_4_count": 37,
+      "verified_attempts": 73,
+      "total_attempts": 320,
+      "tactic_loop_rejected": 4,
+      "schmitt_fp_disruptions": 0,
+      "total_axiom_violations": 0,
+      "numina_full_nll": 1.029626,
+      "numina_masked_nll": 0.753871,
+      "pure_init_full_nll": 0.93495,
+      "pure_init_masked_nll": 0.352445
+    }
+  },
+  "upstream_teacher": {
+    "repo_id": "PrincetonPLI/Goedel-Prover-V3",
+    "revision": "a3c768ef80fa584bee63777bc68eecaf6c0858ca",
+    "license": "Apache-2.0"
+  },
+  "datasets": {
+    "numina_repo": "project-numina/NuminaMath-LEAN",
+    "numina_revision": "51fa67f1f647ae1ecd81eef9f19306aa8a7b3a94",
+    "numina_parquet": "data/train-00000-of-00001.parquet",
+    "pure_init_sha256": {
+      "cal_train_128.jsonl": "e923e968c2c5b5c13ae160670f916ef360dc2e35ee056e2669ada26a91cffc34",
+      "test_ppl_96.jsonl": "60e5fbd2ce9c2b6b893ea0ae6e3447b6dce525a7a21b40235052fc7d564076e1",
+      "test_eval_80.jsonl": "00617c16d2552bb3e6e789ec9ee172b6e637936a4a03581190dba80cb893be24"
+    },
+    "zero_held_out_contamination_invariant": "Zero record_id, UUID, or statement_signature overlap between training/calibration/val splits and held-out test_ppl_96 / test_eval_80."
+  },
+  "budget_and_hardware": {
+    "hardware_flavor": "a100-large",
+    "hourly_rate_usd": 2.5,
+    "max_total_spend_usd": 6.5,
+    "script_max_wall_mins": 135.0,
+    "job_timeout_mins": 140
+  },
+  "arms": {
+    "Arm_V32_Anchor_Repro": {
+      "description": "Exact live ahrazzle/SiliGoedel-V3.2 reloaded on identical runner with calibrated Schmitt stabilizer.",
+      "training_steps": 0,
+      "adapter_rank": 16
+    },
+    "Arm_V32_SNREM_USWS": {
+      "description": "Zero-training calibration-only Woodbury-Tikhonov smooth spectral consolidation (WT-NREM) with Unihemispheric Split-Weight Consolidation (USWS-MLP: Hemisphere B 64 mlp.down_proj adapters smoothed on subspace Gram, Hemisphere A 128 attention/GDN adapters untouched). Val ablation compares USWS-MLP (H_V and centered H_{c,V}), USWS-Attn, Bilateral, and Matched-Frobenius Random Spectral Perturbation Null.",
+      "training_steps": 0,
+      "adapter_rank": 16,
+      "val_grid_alpha_gamma": [
+        [0.02, 0.85],
+        [0.05, 0.7],
+        [0.15, 0.5],
+        [0.15, 0.25],
+        [0.5, 0.25]
+      ]
+    },
+    "Arm_V33_FWHT_DC_SleepReplay_K2": {
+      "description": "Mean-Centered H64 FWHT Orthogonal DC-AC LoRA split (P_AC + P_DC = I, decoupled DC LR/WD, exact zero-DC AC constraint, exact zero-drift init from V3.2) trained over 2 alternating REM-Replay -> NREM-Spectral-Consolidation cycles on strictly disjoint training chunks (96 Numina masked + 93 Pure-Init masked, 1.35x prioritized hard-failure replay, KL + 0.25*CE strictly on loss_mask == 1), exported losslessly as r=32 safetensors.",
+      "epochs": 2,
+      "adapter_rank_exported": 32,
+      "batch_size": 2,
+      "grad_accum": 2,
+      "lr_ac": 5e-05,
+      "lr_dc": 2.5e-05,
+      "wd_ac": 0.01,
+      "wd_dc": 0.05,
+      "ce_weight": 0.25,
+      "hard_replay_weight": 1.35,
+      "nrem_grid_alpha_gamma": [
+        [0.02, 0.85],
+        [0.05, 0.75],
+        [0.15, 0.6],
+        [0.15, 0.4]
+      ]
+    },
+    "Arm_Null_MatchedCompute_K2": {
+      "description": "Matched-capacity (r=32), matched-init (zero-drift V3.2), matched-data (exact 189 training chunks + 1.35x hard replay), matched-compute (2 epochs, bs=2, grad_accum=2, lr=5e-5, KL + 0.25*CE on loss_mask == 1) causal null WITHOUT H64 FWHT DC-AC separation and WITHOUT WT-NREM sleep spectral consolidation.",
+      "epochs": 2,
+      "adapter_rank_exported": 32,
+      "batch_size": 2,
+      "grad_accum": 2,
+      "lr": 5e-05,
+      "wd": 0.01,
+      "ce_weight": 0.25,
+      "hard_replay_weight": 1.35
+    }
+  },
+  "promote_gate_for_public_v33_release": {
+    "min_pass_at_4_count": 41,
+    "min_pass_at_4_delta_vs_v32": 4,
+    "min_verified_attempts": 80,
+    "max_tactic_loop_rejected": 4,
+    "max_schmitt_fp_disruptions": 0,
+    "max_total_axiom_violations": 0,
+    "require_cold_reload_delta_eq_zero": true,
+    "require_no_nll_regression_vs_v32": {
+      "numina_full_nll_max": 1.029626,
+      "numina_masked_nll_max": 0.753871,
+      "pure_init_full_nll_max": 0.93495,
+      "pure_init_masked_nll_max": 0.352445
+    },
+    "require_nvml_10hz_with_disclaimer": true,
+    "require_gpu_payload_under_8gib": true
+  },
+  "oracle": {
+    "lean_version": "4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "leanchecker_fresh": true,
+    "axiom_mode": "pure_init",
+    "allow_shaped_partial": false
+  }
+}

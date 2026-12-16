@@ -1,0 +1,4674 @@
+{
+  "ablation_arms": {
+    "rem_attn_plus_controllers_no_router_eps_star": {
+      "adv_rel_reduction": -0.081435,
+      "arm": "rem_attn_plus_controllers_no_router_eps_star",
+      "concise_gen": {
+        "accuracy": 0.58333,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 52,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ger for 27 * 34. Compute: 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "user wants only the final integer. Compute 1000 mod 37. 37*27 = 999 (37*20=740, +37*7=259, total 999). 1000-999=1. Final answer only: 1.<|end_message|><|message_model|><|content_text|>1<|end_message|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 58,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Solve 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Final answer should be only 15.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30. List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "The user wants only the final integer. Need compute gcd(168,252). Let's compute: 252-168=84. gcd(168,84)=84 because 168 divisible by 84 (2*84). Final only integer. Ensure no extra text.<|end_message|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "final integer. Compute sum 1..40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 52,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "nly the final integer. Compute 2^12 = 4096. 2^8 = 256. Difference = 4096 - 256 = 3840. Need final only.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "42",
+            "gen_tokens": 64,
+            "got": "",
+            "hit_max_tokens": true,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "nking|>The user wants only the final integer. Compute 7! / 5!. 7! = 5040, 5! = 120, ratio = 42. Alternatively 7!/5! = 7*6 = 42. Need final only integer.<|end_message|><|message_model|><|content_text|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "0",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (most significant) 2^5, 2^4, 2^3, 2^2, 2^1, 2^0. Bits:",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "22",
+            "gen_tokens": 64,
+            "got": "",
+            "hit_max_tokens": true,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " only the final integer. Need compute determinant of 2x2 matrix [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "-1",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)). Range from 1 to 14 step 2: 1,3,5,7,9,11,13. Sum = arithmetic series: number terms = (13-1)/",
+            "wall_secs": 1.149
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 59.92,
+        "mean_rep4_rate": 0.0,
+        "mean_self_checks": 0.0,
+        "n_correct": 7,
+        "n_prompts": 12,
+        "n_stalled": 7,
+        "stall_rate": 0.58333,
+        "suite_wall_secs": 13.82,
+        "total_gen_tokens": 719
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.032681,
+        "adv_amp_l23_over_l0": 6.837557,
+        "adv_amp_post_norm_ratio": 0.063197,
+        "adv_logit_kl": 0.001645,
+        "adv_router_flip_rate": 0.03489,
+        "dream_amp_l23_over_embed": 3.441041,
+        "dream_amp_l23_over_l0": 6.147033,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.776553,
+            "l23_over_embed": 2.740505,
+            "l23_over_l0": 4.503703,
+            "post_norm_rms": 3.538473
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.82245,
+            "l23_over_embed": 4.149389,
+            "l23_over_l0": 8.422577,
+            "post_norm_rms": 3.14725
+          }
+        },
+        "dream_core_p3_over_p1": 0.800517
+      },
+      "dream_rel_reduction": 0.007929,
+      "eps": 0.5,
+      "groups": [
+        "attn",
+        "loop_controller"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.036486,
+        "concise_nll": 6.81187,
+        "concise_ppl": 908.5678,
+        "concise_tokens": 448,
+        "wt2_kld": 0.010621,
+        "wt2_nll": 2.065056,
+        "wt2_ppl": 7.8857,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83901,
+        "mean_cos_p2_p3": 0.80617,
+        "mean_rel_drift_p1_p2": 0.70308,
+        "mean_rel_drift_p2_p3": 0.61919,
+        "mean_router_turnover_p1_p2": 0.37288,
+        "mean_router_turnover_p2_p3": 0.44181,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84506,
+            "cos_p2_p3": 0.8851,
+            "rel_drift_p1_p2": 0.58652,
+            "rel_drift_p2_p3": 0.5077,
+            "router_turnover_p1_p2": 0.34302,
+            "router_turnover_p2_p3": 0.37622
+          },
+          "11": {
+            "cos_p1_p2": 0.83453,
+            "cos_p2_p3": 0.83432,
+            "rel_drift_p1_p2": 0.56371,
+            "rel_drift_p2_p3": 0.57734,
+            "router_turnover_p1_p2": 0.32904,
+            "router_turnover_p2_p3": 0.3725
+          },
+          "12": {
+            "cos_p1_p2": 0.80763,
+            "cos_p2_p3": 0.85105,
+            "rel_drift_p1_p2": 0.65077,
+            "rel_drift_p2_p3": 0.56019,
+            "router_turnover_p1_p2": 0.36029,
+            "router_turnover_p2_p3": 0.43335
+          },
+          "13": {
+            "cos_p1_p2": 0.80469,
+            "cos_p2_p3": 0.84885,
+            "rel_drift_p1_p2": 0.67376,
+            "rel_drift_p2_p3": 0.58021,
+            "router_turnover_p1_p2": 0.33508,
+            "router_turnover_p2_p3": 0.39185
+          },
+          "14": {
+            "cos_p1_p2": 0.80434,
+            "cos_p2_p3": 0.84341,
+            "rel_drift_p1_p2": 0.69116,
+            "rel_drift_p2_p3": 0.61051,
+            "router_turnover_p1_p2": 0.33423,
+            "router_turnover_p2_p3": 0.45679
+          },
+          "15": {
+            "cos_p1_p2": 0.82527,
+            "cos_p2_p3": 0.82969,
+            "rel_drift_p1_p2": 0.69223,
+            "rel_drift_p2_p3": 0.64828,
+            "router_turnover_p1_p2": 0.29822,
+            "router_turnover_p2_p3": 0.49182
+          },
+          "16": {
+            "cos_p1_p2": 0.87738,
+            "cos_p2_p3": 0.73981,
+            "rel_drift_p1_p2": 0.60699,
+            "rel_drift_p2_p3": 0.81394,
+            "router_turnover_p1_p2": 0.297,
+            "router_turnover_p2_p3": 0.44989
+          },
+          "17": {
+            "cos_p1_p2": 0.92951,
+            "cos_p2_p3": 0.18124,
+            "rel_drift_p1_p2": 0.41888,
+            "rel_drift_p2_p3": 1.25822,
+            "router_turnover_p1_p2": 0.58124,
+            "router_turnover_p2_p3": 0.73999
+          },
+          "6": {
+            "cos_p1_p2": 0.83226,
+            "cos_p2_p3": 0.93183,
+            "rel_drift_p1_p2": 1.13095,
+            "rel_drift_p2_p3": 0.45337,
+            "router_turnover_p1_p2": 0.47119,
+            "router_turnover_p2_p3": 0.47266
+          },
+          "7": {
+            "cos_p1_p2": 0.85168,
+            "cos_p2_p3": 0.92667,
+            "rel_drift_p1_p2": 0.90027,
+            "rel_drift_p2_p3": 0.44081,
+            "router_turnover_p1_p2": 0.40936,
+            "router_turnover_p2_p3": 0.41467
+          },
+          "8": {
+            "cos_p1_p2": 0.83691,
+            "cos_p2_p3": 0.9114,
+            "rel_drift_p1_p2": 0.78678,
+            "rel_drift_p2_p3": 0.47248,
+            "router_turnover_p1_p2": 0.35901,
+            "router_turnover_p2_p3": 0.34448
+          },
+          "9": {
+            "cos_p1_p2": 0.8189,
+            "cos_p2_p3": 0.89065,
+            "rel_drift_p1_p2": 0.73498,
+            "rel_drift_p2_p3": 0.50721,
+            "router_turnover_p1_p2": 0.35687,
+            "router_turnover_p2_p3": 0.35754
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.25,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "202",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.00826,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "re order divides 4. Check 7^2=49 not 1, 7^1=7, so order 4. 2026 mod4 = 2 (2024 divisible by4? 4*506=2024, remainder2). Thus 7^2026 \u22617^2 \u226149 mod100.  Need ensure no subtlety: 7^4=2401 mod100=1 yes. 202",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": true,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "171",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "2*1 = 3. n=3: f(2)+2*f(1)=3+2=5. n=4: f(3)+2*f(2)=5+2*3=11. n=5: f(4)+2*f(3)=11+2*5=21. n=6: f(5)+2*f(4)=21+2*11=43. n=7: f(6)+2*f(5)=43+2*21=85. n=8: f(7)+2*f(6)=85+2*43=85+86=171.  Check recurrence:",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": false,
+            "expected": "80",
+            "gen_tokens": 256,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "t03",
+            "rep4_rate": 0.06569,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "OT by 15: 93-13=80.  Check alternative: divisible by 3 not 15: floor(200/3)-floor(200/15)=66-13=53. Divisible by 5 not 15: 40-13=27. But overlap between (divisible by 3 not 15) and (divisible by 5 not",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.02381,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "cent positions, C's position depends on block position.  Let's enumerate by position of AB block. In a 5-person row, AB block can start at position 1,2,3,4 (occupying positions (1,2),(2,3),(3,4),(4,5)",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.02439,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " (since inverse of 2 is 3, 4*3=12\u22612). Let k = 2 + 5m. Then x = 4 + 7(2+5m) = 4 +14 +35m = 18 +35m. Need x \u2261 2 mod 3. 18 \u2261 0 mod 3, 35 \u2261 2 mod 3 (33+2), so 2m \u2261 2 mod 3 => m \u2261 1 mod 3 (inverse of 2 is ",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": false,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "11",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " 11 = (12+2=14) % 11 = 3 (14-11=3). s = 4+3 = 7. i=3: x = (3*3 + 3) % 11 = (9+3=12) % 11 = 1. s = 7+1 = 8. i=4: x = (1*3 + 4) % 11 = 7 % 11 = 7. s = 8+7 = 15. i=5: x = (7*3 + 5) % 11 = (21+5=26) % 11.",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": true,
+            "expected": "30",
+            "gen_tokens": 221,
+            "got": "30",
+            "hit_max_tokens": false,
+            "id": "t07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "model|><|content_text|>For a 4x4 grid, the number of k\u00d7k axis-aligned squares is (5\u2212k)^2.  Total = 4^2 + 3^2 + 2^2 + 1^2 = 16 + 9 + 4 + 1 = 30.  ANSWER: 30<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.92
+          },
+          {
+            "correct": false,
+            "expected": "195",
+            "gen_tokens": 256,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "t08",
+            "rep4_rate": 0.01449,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ys end your response with 'ANSWER: <integer>'. So final should end with that line. No extra after.<|end_message|><|message_model|><|content_text|>72 = 2^3 \u00b7 3^2, so the sum of its positive divisors is",
+            "wall_secs": 5.92
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 251.62,
+        "mean_rep4_rate": 0.01708,
+        "mean_self_checks": 0.0,
+        "n_correct": 2,
+        "n_prompts": 8,
+        "n_stalled": 6,
+        "stall_rate": 0.75,
+        "suite_wall_secs": 47.38,
+        "total_gen_tokens": 2013
+      },
+      "mean_suppression": -0.036753,
+      "n_modified": 168,
+      "rel_frob_delta": 0.081446
+    },
+    "rem_loop_controllers_only_eps_star": {
+      "adv_rel_reduction": -0.007528,
+      "arm": "rem_loop_controllers_only_eps_star",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 50,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Compute 27*34. 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000-999=1. So answer 1.  Need final only integer",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 60,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "e 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: number of primes strictly less than 30.  Primes less than 30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 60,
+            "got": "84",
+            "hit_max_tokens": false,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ger. Compute gcd(168,252). 252-168=84. gcd(168,84)=84 since 168=2*84. So gcd=84. Need final only integer.<|end_message|><|message_model|><|content_text|>84<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 51,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "eger. Compute 2^12 = 4096. 2^8 = 256. Difference = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "16",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (MSB) to right: 1 1 0 1 1 0 Values: 2^5=32, 2^4=16, ",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.149
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "-1",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "del|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)). Range 1,3,5,7,9,11,13 (since stop 15 exclusive, step 2). Sum = arithmetic series: number terms = (13-1)",
+            "wall_secs": 1.149
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 58.0,
+        "mean_rep4_rate": 0.0,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 4,
+        "stall_rate": 0.33333,
+        "suite_wall_secs": 13.82,
+        "total_gen_tokens": 696
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.965549,
+        "adv_amp_l23_over_l0": 6.370269,
+        "adv_amp_post_norm_ratio": 0.067244,
+        "adv_logit_kl": 0.00196,
+        "adv_router_flip_rate": 0.0386,
+        "dream_amp_l23_over_embed": 3.492778,
+        "dream_amp_l23_over_l0": 6.142441,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.767024,
+            "l23_over_embed": 2.636268,
+            "l23_over_l0": 4.347796,
+            "post_norm_rms": 3.717758
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.858732,
+            "l23_over_embed": 4.326366,
+            "l23_over_l0": 8.352139,
+            "post_norm_rms": 3.270585
+          }
+        },
+        "dream_core_p3_over_p1": 0.8134
+      },
+      "dream_rel_reduction": 0.00867,
+      "eps": 0.5,
+      "groups": [
+        "loop_controller"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.008151,
+        "concise_nll": 6.901419,
+        "concise_ppl": 993.6835,
+        "concise_tokens": 448,
+        "wt2_kld": 0.001314,
+        "wt2_nll": 2.067485,
+        "wt2_ppl": 7.9049,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83715,
+        "mean_cos_p2_p3": 0.80537,
+        "mean_rel_drift_p1_p2": 0.70639,
+        "mean_rel_drift_p2_p3": 0.62119,
+        "mean_router_turnover_p1_p2": 0.37437,
+        "mean_router_turnover_p2_p3": 0.442,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84368,
+            "cos_p2_p3": 0.88441,
+            "rel_drift_p1_p2": 0.59141,
+            "rel_drift_p2_p3": 0.50912,
+            "router_turnover_p1_p2": 0.34576,
+            "router_turnover_p2_p3": 0.37543
+          },
+          "11": {
+            "cos_p1_p2": 0.83213,
+            "cos_p2_p3": 0.83343,
+            "rel_drift_p1_p2": 0.56811,
+            "rel_drift_p2_p3": 0.57939,
+            "router_turnover_p1_p2": 0.33356,
+            "router_turnover_p2_p3": 0.37146
+          },
+          "12": {
+            "cos_p1_p2": 0.80429,
+            "cos_p2_p3": 0.84934,
+            "rel_drift_p1_p2": 0.65479,
+            "rel_drift_p2_p3": 0.56381,
+            "router_turnover_p1_p2": 0.3623,
+            "router_turnover_p2_p3": 0.4353
+          },
+          "13": {
+            "cos_p1_p2": 0.80088,
+            "cos_p2_p3": 0.84675,
+            "rel_drift_p1_p2": 0.67944,
+            "rel_drift_p2_p3": 0.58493,
+            "router_turnover_p1_p2": 0.33997,
+            "router_turnover_p2_p3": 0.3916
+          },
+          "14": {
+            "cos_p1_p2": 0.8011,
+            "cos_p2_p3": 0.84143,
+            "rel_drift_p1_p2": 0.69548,
+            "rel_drift_p2_p3": 0.61549,
+            "router_turnover_p1_p2": 0.33923,
+            "router_turnover_p2_p3": 0.45807
+          },
+          "15": {
+            "cos_p1_p2": 0.82281,
+            "cos_p2_p3": 0.82794,
+            "rel_drift_p1_p2": 0.69445,
+            "rel_drift_p2_p3": 0.65304,
+            "router_turnover_p1_p2": 0.30096,
+            "router_turnover_p2_p3": 0.49158
+          },
+          "16": {
+            "cos_p1_p2": 0.87642,
+            "cos_p2_p3": 0.73916,
+            "rel_drift_p1_p2": 0.60708,
+            "rel_drift_p2_p3": 0.81586,
+            "router_turnover_p1_p2": 0.29315,
+            "router_turnover_p2_p3": 0.45227
+          },
+          "17": {
+            "cos_p1_p2": 0.92927,
+            "cos_p2_p3": 0.18251,
+            "rel_drift_p1_p2": 0.41902,
+            "rel_drift_p2_p3": 1.2578,
+            "router_turnover_p1_p2": 0.5799,
+            "router_turnover_p2_p3": 0.73901
+          },
+          "6": {
+            "cos_p1_p2": 0.83054,
+            "cos_p2_p3": 0.93158,
+            "rel_drift_p1_p2": 1.1349,
+            "rel_drift_p2_p3": 0.45331,
+            "router_turnover_p1_p2": 0.47485,
+            "router_turnover_p2_p3": 0.4715
+          },
+          "7": {
+            "cos_p1_p2": 0.85058,
+            "cos_p2_p3": 0.92649,
+            "rel_drift_p1_p2": 0.90316,
+            "rel_drift_p2_p3": 0.44073,
+            "router_turnover_p1_p2": 0.40887,
+            "router_turnover_p2_p3": 0.41803
+          },
+          "8": {
+            "cos_p1_p2": 0.83619,
+            "cos_p2_p3": 0.91126,
+            "rel_drift_p1_p2": 0.78938,
+            "rel_drift_p2_p3": 0.47258,
+            "router_turnover_p1_p2": 0.35626,
+            "router_turnover_p2_p3": 0.34576
+          },
+          "9": {
+            "cos_p1_p2": 0.81795,
+            "cos_p2_p3": 0.89013,
+            "rel_drift_p1_p2": 0.73946,
+            "rel_drift_p2_p3": 0.50821,
+            "router_turnover_p1_p2": 0.35767,
+            "router_turnover_p2_p3": 0.354
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.375,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "7",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.00769,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "49. Ensure exact remainder integer. Could include brief explanation. End response with exact phrase. Need no extra after answer. Final concise.<|end_message|><|message_model|><|content_text|>Since \\(7",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": true,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "171",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.00847,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ully. f(0)=1 f(1)=1 f(2)=f(1)+2*f(0)=1+2=3 f(3)=f(2)+2*f(1)=3+2=5 f(4)=f(3)+2*f(2)=5+6=11 f(5)=f(4)+2*f(3)=11+10=21 f(6)=f(5)+2*f(4)=21+22=43 f(7)=f(6)+2*f(5)=43+42=85 f(8)=f(7)+2*f(6)=85+86=171 Check",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": false,
+            "expected": "80",
+            "gen_tokens": 256,
+            "got": "3",
+            "hit_max_tokens": true,
+            "id": "t03",
+            "rep4_rate": 0.08054,
+            "rep8_rate": 0.0,
+            "self_check_count": 1,
+            "stalled": true,
+            "text_preview": "ivisible by 3 not 15? Wait divisible by 3 but not by 15 includes divisible by 3 and not by 5? Since divisible by 15 iff divisible by both 3 and 5. Divisible by 3 but not by 15 = divisible by 3 and not",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "3",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.03067,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " remaining positions 3,4,5 for C,D,E. C cannot be at either end (positions 1 and 5). Position 1 occupied by A, position5 can be C? C cannot sit at end position5, so C cannot be position5. Positions 3,",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "7",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "e.  From x \u2261 3 mod5: x = 3 + 5k. Mod3: 3+5k \u2261 0 + 2k \u2261 2 mod3 => 2k \u2261 2 mod3 => k \u2261 1 mod3 (since inverse of 2 is 2, k\u22614\u22611). k = 1 + 3m. x = 3 +5(1+3m)=8+15m. Mod7: 8+15m \u2261 1 + 1*m? 8 mod7=1, 15 mod7=",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": false,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "6",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "1)%11 =4%11=4. s=0+4=4. i=2: x=(4*3+2)%11=(12+2=14)%11=3. s=4+3=7. i=3: x=(3*3+3)%11=(9+3=12)%11=1. s=7+1=8. i=4: x=(1*3+4)%11=7%11=7. s=8+7=15. i=5: x=(7*3+5)%11=(21+5=26)%11=26-22=4. s=15+4=19. i=6:",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": true,
+            "expected": "30",
+            "gen_tokens": 236,
+            "got": "30",
+            "hit_max_tokens": false,
+            "id": "t07",
+            "rep4_rate": 0.01626,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "odel|><|content_text|>For a 4x4 grid of cells, the number of k\u00d7k axis-aligned squares is (5\u2212k)^2.  So: 4\u00b2 + 3\u00b2 + 2\u00b2 + 1\u00b2 = 16 + 9 + 4 + 1 = 30.  ANSWER: 30<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.925
+          },
+          {
+            "correct": true,
+            "expected": "195",
+            "gen_tokens": 256,
+            "got": "195",
+            "hit_max_tokens": false,
+            "id": "t08",
+            "rep4_rate": 0.06154,
+            "rep8_rate": 0.02381,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "after.<|end_message|><|message_model|><|content_text|>72 = 2^3 \u00b7 3^2, so the sum of its positive divisors is   (1+2+4+8)(1+3+9) = 15\u00b713 = 195.  ANSWER: 195<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.925
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 253.5,
+        "mean_rep4_rate": 0.02565,
+        "mean_self_checks": 0.125,
+        "n_correct": 3,
+        "n_prompts": 8,
+        "n_stalled": 5,
+        "stall_rate": 0.625,
+        "suite_wall_secs": 47.42,
+        "total_gen_tokens": 2028
+      },
+      "mean_suppression": 0.000571,
+      "n_modified": 48,
+      "rel_frob_delta": 0.055276
+    }
+  },
+  "elapsed_secs": 943.33,
+  "eps_star": 0.5,
+  "eps_star_tag": "rem_full_eps_0p5",
+  "null_arms": {
+    "null_rand_raw_0p3": {
+      "adv_rel_reduction": -0.022179,
+      "arm": "null_rand_raw_0p3",
+      "concise_gen": null,
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.990326,
+        "adv_amp_l23_over_l0": 6.462904,
+        "adv_amp_post_norm_ratio": 0.068309,
+        "adv_logit_kl": 0.001336,
+        "adv_router_flip_rate": 0.03692,
+        "dream_amp_l23_over_embed": 3.51288,
+        "dream_amp_l23_over_l0": 6.191123,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.741296,
+            "l23_over_embed": 2.679269,
+            "l23_over_l0": 4.421814,
+            "post_norm_rms": 3.737618
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.825929,
+            "l23_over_embed": 4.330048,
+            "l23_over_l0": 8.398122,
+            "post_norm_rms": 3.246269
+          }
+        },
+        "dream_core_p3_over_p1": 0.784522
+      },
+      "dream_rel_reduction": 0.000813,
+      "eps": 0.3,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.064687,
+        "concise_nll": 6.868214,
+        "concise_ppl": 961.2303,
+        "concise_tokens": 448,
+        "wt2_kld": 0.00924,
+        "wt2_nll": 2.074808,
+        "wt2_ppl": 7.963,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.838,
+        "mean_cos_p2_p3": 0.80659,
+        "mean_rel_drift_p1_p2": 0.70402,
+        "mean_rel_drift_p2_p3": 0.6191,
+        "mean_router_turnover_p1_p2": 0.37306,
+        "mean_router_turnover_p2_p3": 0.43986,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84385,
+            "cos_p2_p3": 0.88534,
+            "rel_drift_p1_p2": 0.58969,
+            "rel_drift_p2_p3": 0.50718,
+            "router_turnover_p1_p2": 0.34796,
+            "router_turnover_p2_p3": 0.37286
+          },
+          "11": {
+            "cos_p1_p2": 0.83334,
+            "cos_p2_p3": 0.83471,
+            "rel_drift_p1_p2": 0.56693,
+            "rel_drift_p2_p3": 0.57645,
+            "router_turnover_p1_p2": 0.32788,
+            "router_turnover_p2_p3": 0.36945
+          },
+          "12": {
+            "cos_p1_p2": 0.8045,
+            "cos_p2_p3": 0.85075,
+            "rel_drift_p1_p2": 0.65434,
+            "rel_drift_p2_p3": 0.56007,
+            "router_turnover_p1_p2": 0.36157,
+            "router_turnover_p2_p3": 0.43134
+          },
+          "13": {
+            "cos_p1_p2": 0.80282,
+            "cos_p2_p3": 0.84876,
+            "rel_drift_p1_p2": 0.67684,
+            "rel_drift_p2_p3": 0.58007,
+            "router_turnover_p1_p2": 0.33759,
+            "router_turnover_p2_p3": 0.39111
+          },
+          "14": {
+            "cos_p1_p2": 0.80251,
+            "cos_p2_p3": 0.84293,
+            "rel_drift_p1_p2": 0.6923,
+            "rel_drift_p2_p3": 0.61112,
+            "router_turnover_p1_p2": 0.3363,
+            "router_turnover_p2_p3": 0.4624
+          },
+          "15": {
+            "cos_p1_p2": 0.824,
+            "cos_p2_p3": 0.82899,
+            "rel_drift_p1_p2": 0.69268,
+            "rel_drift_p2_p3": 0.64988,
+            "router_turnover_p1_p2": 0.29883,
+            "router_turnover_p2_p3": 0.49213
+          },
+          "16": {
+            "cos_p1_p2": 0.87712,
+            "cos_p2_p3": 0.73896,
+            "rel_drift_p1_p2": 0.60519,
+            "rel_drift_p2_p3": 0.81538,
+            "router_turnover_p1_p2": 0.29254,
+            "router_turnover_p2_p3": 0.44879
+          },
+          "17": {
+            "cos_p1_p2": 0.92932,
+            "cos_p2_p3": 0.18712,
+            "rel_drift_p1_p2": 0.41636,
+            "rel_drift_p2_p3": 1.25627,
+            "router_turnover_p1_p2": 0.57812,
+            "router_turnover_p2_p3": 0.73242
+          },
+          "6": {
+            "cos_p1_p2": 0.83084,
+            "cos_p2_p3": 0.9314,
+            "rel_drift_p1_p2": 1.1312,
+            "rel_drift_p2_p3": 0.45505,
+            "router_turnover_p1_p2": 0.47491,
+            "router_turnover_p2_p3": 0.46942
+          },
+          "7": {
+            "cos_p1_p2": 0.85122,
+            "cos_p2_p3": 0.92676,
+            "rel_drift_p1_p2": 0.90262,
+            "rel_drift_p2_p3": 0.44142,
+            "router_turnover_p1_p2": 0.40973,
+            "router_turnover_p2_p3": 0.41541
+          },
+          "8": {
+            "cos_p1_p2": 0.83682,
+            "cos_p2_p3": 0.91177,
+            "rel_drift_p1_p2": 0.78596,
+            "rel_drift_p2_p3": 0.47162,
+            "router_turnover_p1_p2": 0.35309,
+            "router_turnover_p2_p3": 0.34064
+          },
+          "9": {
+            "cos_p1_p2": 0.81967,
+            "cos_p2_p3": 0.89155,
+            "rel_drift_p1_p2": 0.7341,
+            "rel_drift_p2_p3": 0.50466,
+            "router_turnover_p1_p2": 0.35815,
+            "router_turnover_p2_p3": 0.35229
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.010683,
+      "n_modified": 192,
+      "rel_frob_delta": 0.048528
+    },
+    "null_rand_raw_1p5": {
+      "adv_rel_reduction": -0.047477,
+      "arm": "null_rand_raw_1p5",
+      "concise_gen": null,
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.083088,
+        "adv_amp_l23_over_l0": 6.622855,
+        "adv_amp_post_norm_ratio": 0.07175,
+        "adv_logit_kl": 0.002453,
+        "adv_router_flip_rate": 0.04168,
+        "dream_amp_l23_over_embed": 3.43092,
+        "dream_amp_l23_over_l0": 6.070562,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.70194,
+            "l23_over_embed": 2.733295,
+            "l23_over_l0": 4.499528,
+            "post_norm_rms": 3.809899
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.779844,
+            "l23_over_embed": 4.136486,
+            "l23_over_l0": 8.146078,
+            "post_norm_rms": 3.234948
+          }
+        },
+        "dream_core_p3_over_p1": 0.742881
+      },
+      "dream_rel_reduction": 0.02027,
+      "eps": 1.5,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.5466,
+        "concise_nll": 6.397758,
+        "concise_ppl": 600.497,
+        "concise_tokens": 448,
+        "wt2_kld": 0.100103,
+        "wt2_nll": 2.178318,
+        "wt2_ppl": 8.8314,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.84117,
+        "mean_cos_p2_p3": 0.81122,
+        "mean_rel_drift_p1_p2": 0.69022,
+        "mean_rel_drift_p2_p3": 0.61135,
+        "mean_router_turnover_p1_p2": 0.37305,
+        "mean_router_turnover_p2_p3": 0.4328,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84434,
+            "cos_p2_p3": 0.88763,
+            "rel_drift_p1_p2": 0.58331,
+            "rel_drift_p2_p3": 0.50381,
+            "router_turnover_p1_p2": 0.35968,
+            "router_turnover_p2_p3": 0.37628
+          },
+          "11": {
+            "cos_p1_p2": 0.83783,
+            "cos_p2_p3": 0.84037,
+            "rel_drift_p1_p2": 0.55998,
+            "rel_drift_p2_p3": 0.56612,
+            "router_turnover_p1_p2": 0.33807,
+            "router_turnover_p2_p3": 0.36902
+          },
+          "12": {
+            "cos_p1_p2": 0.80547,
+            "cos_p2_p3": 0.85576,
+            "rel_drift_p1_p2": 0.64827,
+            "rel_drift_p2_p3": 0.54717,
+            "router_turnover_p1_p2": 0.36835,
+            "router_turnover_p2_p3": 0.42847
+          },
+          "13": {
+            "cos_p1_p2": 0.80967,
+            "cos_p2_p3": 0.85572,
+            "rel_drift_p1_p2": 0.66625,
+            "rel_drift_p2_p3": 0.56476,
+            "router_turnover_p1_p2": 0.33386,
+            "router_turnover_p2_p3": 0.38092
+          },
+          "14": {
+            "cos_p1_p2": 0.80676,
+            "cos_p2_p3": 0.84673,
+            "rel_drift_p1_p2": 0.6855,
+            "rel_drift_p2_p3": 0.60184,
+            "router_turnover_p1_p2": 0.3327,
+            "router_turnover_p2_p3": 0.45874
+          },
+          "15": {
+            "cos_p1_p2": 0.82852,
+            "cos_p2_p3": 0.83229,
+            "rel_drift_p1_p2": 0.68108,
+            "rel_drift_p2_p3": 0.64628,
+            "router_turnover_p1_p2": 0.28949,
+            "router_turnover_p2_p3": 0.48706
+          },
+          "16": {
+            "cos_p1_p2": 0.87909,
+            "cos_p2_p3": 0.74117,
+            "rel_drift_p1_p2": 0.59566,
+            "rel_drift_p2_p3": 0.81322,
+            "router_turnover_p1_p2": 0.27844,
+            "router_turnover_p2_p3": 0.42822
+          },
+          "17": {
+            "cos_p1_p2": 0.93129,
+            "cos_p2_p3": 0.20641,
+            "rel_drift_p1_p2": 0.403,
+            "rel_drift_p2_p3": 1.23576,
+            "router_turnover_p1_p2": 0.56512,
+            "router_turnover_p2_p3": 0.70343
+          },
+          "6": {
+            "cos_p1_p2": 0.83113,
+            "cos_p2_p3": 0.93183,
+            "rel_drift_p1_p2": 1.09625,
+            "rel_drift_p2_p3": 0.45182,
+            "router_turnover_p1_p2": 0.47626,
+            "router_turnover_p2_p3": 0.46381
+          },
+          "7": {
+            "cos_p1_p2": 0.85397,
+            "cos_p2_p3": 0.92768,
+            "rel_drift_p1_p2": 0.88093,
+            "rel_drift_p2_p3": 0.44088,
+            "router_turnover_p1_p2": 0.41516,
+            "router_turnover_p2_p3": 0.40753
+          },
+          "8": {
+            "cos_p1_p2": 0.83977,
+            "cos_p2_p3": 0.91299,
+            "rel_drift_p1_p2": 0.76958,
+            "rel_drift_p2_p3": 0.46875,
+            "router_turnover_p1_p2": 0.3468,
+            "router_turnover_p2_p3": 0.33203
+          },
+          "9": {
+            "cos_p1_p2": 0.82623,
+            "cos_p2_p3": 0.8961,
+            "rel_drift_p1_p2": 0.71279,
+            "rel_drift_p2_p3": 0.49578,
+            "router_turnover_p1_p2": 0.37262,
+            "router_turnover_p2_p3": 0.35815
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.013603,
+      "n_modified": 192,
+      "rel_frob_delta": 0.242507
+    },
+    "null_rand_raw_eps_star": {
+      "adv_rel_reduction": -0.1296,
+      "arm": "null_rand_raw_eps_star",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 45,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "er wants only the final integer. Compute 27*34. 27*30=810, 27*4=108, total 918. Need final only integer.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000-999=1. So answer 1.  Need final only integer",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 54,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "integer. Solve 5x + 13 = 88. Subtract 13: 5x = 75. x = 15. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: number of primes strictly less than 30.  Primes less than 30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 58,
+            "got": "84",
+            "hit_max_tokens": false,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "final integer. Compute gcd(168,252). 252 = 168*1 + 84. 168 = 84*2 + 0. gcd = 84. Need final only integer.<|end_message|><|message_model|><|content_text|>84<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 43,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ng|>The user wants only the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 51,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "eger. Compute 2^12 = 4096. 2^8 = 256. Difference = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "8",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left: 1 1 0 1 1 0 Values: 2^5=32, 2^4=16, 2^3=8,",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.15
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "13",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0303,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ssage_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)). range(1,15,2) yields 1,3,5,7,9,11,13 (since <15). Sum = arithmetic series: number terms = ((13-",
+            "wall_secs": 1.15
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 56.5,
+        "mean_rep4_rate": 0.00252,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 4,
+        "stall_rate": 0.33333,
+        "suite_wall_secs": 13.83,
+        "total_gen_tokens": 678
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.388919,
+        "adv_amp_l23_over_l0": 7.142091,
+        "adv_amp_post_norm_ratio": 0.071602,
+        "adv_logit_kl": 0.002169,
+        "adv_router_flip_rate": 0.03993,
+        "dream_amp_l23_over_embed": 3.516749,
+        "dream_amp_l23_over_l0": 6.201581,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.727859,
+            "l23_over_embed": 2.711232,
+            "l23_over_l0": 4.472487,
+            "post_norm_rms": 3.725395
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.818478,
+            "l23_over_embed": 4.312351,
+            "l23_over_l0": 8.383852,
+            "post_norm_rms": 3.24401
+          }
+        },
+        "dream_core_p3_over_p1": 0.774547
+      },
+      "dream_rel_reduction": -0.000875,
+      "eps": 0.5,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.146218,
+        "concise_nll": 6.936995,
+        "concise_ppl": 1029.6711,
+        "concise_tokens": 448,
+        "wt2_kld": 0.016702,
+        "wt2_nll": 2.082773,
+        "wt2_ppl": 8.0267,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.8382,
+        "mean_cos_p2_p3": 0.80657,
+        "mean_rel_drift_p1_p2": 0.70225,
+        "mean_rel_drift_p2_p3": 0.61912,
+        "mean_router_turnover_p1_p2": 0.37293,
+        "mean_router_turnover_p2_p3": 0.44023,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84338,
+            "cos_p2_p3": 0.88431,
+            "rel_drift_p1_p2": 0.58886,
+            "rel_drift_p2_p3": 0.50956,
+            "router_turnover_p1_p2": 0.3501,
+            "router_turnover_p2_p3": 0.37769
+          },
+          "11": {
+            "cos_p1_p2": 0.83344,
+            "cos_p2_p3": 0.83363,
+            "rel_drift_p1_p2": 0.56623,
+            "rel_drift_p2_p3": 0.57832,
+            "router_turnover_p1_p2": 0.3324,
+            "router_turnover_p2_p3": 0.37445
+          },
+          "12": {
+            "cos_p1_p2": 0.8042,
+            "cos_p2_p3": 0.8503,
+            "rel_drift_p1_p2": 0.65396,
+            "rel_drift_p2_p3": 0.55979,
+            "router_turnover_p1_p2": 0.36249,
+            "router_turnover_p2_p3": 0.42969
+          },
+          "13": {
+            "cos_p1_p2": 0.80376,
+            "cos_p2_p3": 0.84932,
+            "rel_drift_p1_p2": 0.67491,
+            "rel_drift_p2_p3": 0.57852,
+            "router_turnover_p1_p2": 0.33582,
+            "router_turnover_p2_p3": 0.39154
+          },
+          "14": {
+            "cos_p1_p2": 0.80307,
+            "cos_p2_p3": 0.84355,
+            "rel_drift_p1_p2": 0.69108,
+            "rel_drift_p2_p3": 0.609,
+            "router_turnover_p1_p2": 0.33325,
+            "router_turnover_p2_p3": 0.46057
+          },
+          "15": {
+            "cos_p1_p2": 0.82421,
+            "cos_p2_p3": 0.82905,
+            "rel_drift_p1_p2": 0.69068,
+            "rel_drift_p2_p3": 0.65009,
+            "router_turnover_p1_p2": 0.29675,
+            "router_turnover_p2_p3": 0.49188
+          },
+          "16": {
+            "cos_p1_p2": 0.87675,
+            "cos_p2_p3": 0.73887,
+            "rel_drift_p1_p2": 0.60447,
+            "rel_drift_p2_p3": 0.81541,
+            "router_turnover_p1_p2": 0.2923,
+            "router_turnover_p2_p3": 0.44635
+          },
+          "17": {
+            "cos_p1_p2": 0.92942,
+            "cos_p2_p3": 0.19014,
+            "rel_drift_p1_p2": 0.41556,
+            "rel_drift_p2_p3": 1.25329,
+            "router_turnover_p1_p2": 0.57538,
+            "router_turnover_p2_p3": 0.72583
+          },
+          "6": {
+            "cos_p1_p2": 0.83088,
+            "cos_p2_p3": 0.93079,
+            "rel_drift_p1_p2": 1.12756,
+            "rel_drift_p2_p3": 0.45527,
+            "router_turnover_p1_p2": 0.47327,
+            "router_turnover_p2_p3": 0.47272
+          },
+          "7": {
+            "cos_p1_p2": 0.85181,
+            "cos_p2_p3": 0.92636,
+            "rel_drift_p1_p2": 0.89945,
+            "rel_drift_p2_p3": 0.44208,
+            "router_turnover_p1_p2": 0.41144,
+            "router_turnover_p2_p3": 0.41571
+          },
+          "8": {
+            "cos_p1_p2": 0.83719,
+            "cos_p2_p3": 0.9112,
+            "rel_drift_p1_p2": 0.7832,
+            "rel_drift_p2_p3": 0.47275,
+            "router_turnover_p1_p2": 0.35016,
+            "router_turnover_p2_p3": 0.33936
+          },
+          "9": {
+            "cos_p1_p2": 0.82031,
+            "cos_p2_p3": 0.89136,
+            "rel_drift_p1_p2": 0.73108,
+            "rel_drift_p2_p3": 0.50533,
+            "router_turnover_p1_p2": 0.36182,
+            "router_turnover_p2_p3": 0.35693
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.25,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.03226,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "h order 4? Check 7^2=49, 7^4=49^2=2401 mod100=1. Yes order 4. Then 2026 mod4 = 2 (2024 divisible by4? 4*506=2024, remainder2). So 7^2026 \u22617^2=49 mod100. Need ensure order exactly 4: 7^2=49 not1, 7^4=1",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": false,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "43",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.05085,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "rence for n>=2: f(n)=f(n-1)+2 f(n-2). f(0)=1, f(1)=1. f(2)=f(1)+2 f(0)=1+2=3. f(3)=f(2)+2 f(1)=3+2=5. f(4)=f(3)+2 f(2)=5+6=11. f(5)=f(4)+2 f(3)=11+10=21. f(6)=f(5)+2 f(4)=21+22=43. f(7)=f(6)+2 f(5)=43",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": false,
+            "expected": "80",
+            "gen_tokens": 256,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "t03",
+            "rep4_rate": 0.05594,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " 3 not 15: floor(200/3)-floor(200/15)=66-13=53; divisible by 5 not 15: 40-13=27; but careful union of (3 not 15) and (5 not 15): Are these disjoint? An integer divisible by 3 not 15 and divisible by 5",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "4",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.03145,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " position 1 or 5. Since AB block may occupy positions 1-2 etc. Need count directly.  Approach: enumerate block placement k (start position s=1..4 for AB). Remaining three people C,D,E occupy remaining",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "50",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "2+3(2+5b)=2+6+15b=8+15b. Need 8+15b \u22614 mod7. 8\u22611, 15\u22611 (14+1), so 1 + b \u22614 mod7 => b\u22613 mod7. b=3+7k. x=8+15(3+7k)=8+45+105k=53+105k. Smallest positive x=53 (k=0). Check: 53 mod3 = 2 (51+2), mod5=3 (50",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": true,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "26",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "2=14 %11=3. s=4+3=7. i=3: x=(3*3+3)=9+3=12 %11=1. s=7+1=8. i=4: x=(1*3+4)=7 %11=7. s=8+7=15. i=5: x=(7*3+5)=21+5=26 %11=4 (22 remainder4). s=15+4=19. i=6: x=(4*3+6)=12+6=18 %11=7 (11 rem7). s=19+7=26.",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": true,
+            "expected": "30",
+            "gen_tokens": 230,
+            "got": "30",
+            "hit_max_tokens": false,
+            "id": "t07",
+            "rep4_rate": 0.08264,
+            "rep8_rate": 0.05128,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "<|content_text|>For a 4x4 grid of cells, the number of k x k axis-aligned squares is (5-k)^2.  So: 4^2 + 3^2 + 2^2 + 1^2 = 16 + 9 + 4 + 1 = 30.  ANSWER: 30<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.903
+          },
+          {
+            "correct": false,
+            "expected": "195",
+            "gen_tokens": 256,
+            "got": "9",
+            "hit_max_tokens": true,
+            "id": "t08",
+            "rep4_rate": 0.01538,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "final line exactly. Ensure final line ends with ANSWER: 195. No extra after.<|end_message|><|message_model|><|content_text|>72 = 2^3 \u00b7 3^2, so the sum of its positive divisors is   (1+2+4+8)(1+3+9) = ",
+            "wall_secs": 5.903
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 252.75,
+        "mean_rep4_rate": 0.03356,
+        "mean_self_checks": 0.0,
+        "n_correct": 2,
+        "n_prompts": 8,
+        "n_stalled": 6,
+        "stall_rate": 0.75,
+        "suite_wall_secs": 47.24,
+        "total_gen_tokens": 2022
+      },
+      "mean_suppression": -0.065237,
+      "n_modified": 192,
+      "rel_frob_delta": 0.080851
+    },
+    "null_rand_rem_orth_0p3": {
+      "adv_rel_reduction": -0.254027,
+      "arm": "null_rand_rem_orth_0p3",
+      "concise_gen": null,
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.675414,
+        "adv_amp_l23_over_l0": 7.928802,
+        "adv_amp_post_norm_ratio": 0.070277,
+        "adv_logit_kl": 0.002345,
+        "adv_router_flip_rate": 0.0353,
+        "dream_amp_l23_over_embed": 3.52334,
+        "dream_amp_l23_over_l0": 6.207951,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.742305,
+            "l23_over_embed": 2.687629,
+            "l23_over_l0": 4.435915,
+            "post_norm_rms": 3.707025
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.83403,
+            "l23_over_embed": 4.342649,
+            "l23_over_l0": 8.415655,
+            "post_norm_rms": 3.261955
+          }
+        },
+        "dream_core_p3_over_p1": 0.789
+      },
+      "dream_rel_reduction": -0.001903,
+      "eps": 0.3,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.020459,
+        "concise_nll": 6.830117,
+        "concise_ppl": 925.2988,
+        "concise_tokens": 448,
+        "wt2_kld": 0.005472,
+        "wt2_nll": 2.063539,
+        "wt2_ppl": 7.8738,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83768,
+        "mean_cos_p2_p3": 0.80573,
+        "mean_rel_drift_p1_p2": 0.70543,
+        "mean_rel_drift_p2_p3": 0.62009,
+        "mean_router_turnover_p1_p2": 0.37352,
+        "mean_router_turnover_p2_p3": 0.44274,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84409,
+            "cos_p2_p3": 0.88445,
+            "rel_drift_p1_p2": 0.58905,
+            "rel_drift_p2_p3": 0.50956,
+            "router_turnover_p1_p2": 0.3443,
+            "router_turnover_p2_p3": 0.37579
+          },
+          "11": {
+            "cos_p1_p2": 0.83292,
+            "cos_p2_p3": 0.83349,
+            "rel_drift_p1_p2": 0.56587,
+            "rel_drift_p2_p3": 0.57958,
+            "router_turnover_p1_p2": 0.32782,
+            "router_turnover_p2_p3": 0.37476
+          },
+          "12": {
+            "cos_p1_p2": 0.80548,
+            "cos_p2_p3": 0.85002,
+            "rel_drift_p1_p2": 0.65371,
+            "rel_drift_p2_p3": 0.5622,
+            "router_turnover_p1_p2": 0.35956,
+            "router_turnover_p2_p3": 0.43262
+          },
+          "13": {
+            "cos_p1_p2": 0.80203,
+            "cos_p2_p3": 0.84786,
+            "rel_drift_p1_p2": 0.67818,
+            "rel_drift_p2_p3": 0.58222,
+            "router_turnover_p1_p2": 0.33838,
+            "router_turnover_p2_p3": 0.39282
+          },
+          "14": {
+            "cos_p1_p2": 0.80185,
+            "cos_p2_p3": 0.84222,
+            "rel_drift_p1_p2": 0.69427,
+            "rel_drift_p2_p3": 0.61322,
+            "router_turnover_p1_p2": 0.33954,
+            "router_turnover_p2_p3": 0.46045
+          },
+          "15": {
+            "cos_p1_p2": 0.82327,
+            "cos_p2_p3": 0.82868,
+            "rel_drift_p1_p2": 0.69427,
+            "rel_drift_p2_p3": 0.65047,
+            "router_turnover_p1_p2": 0.3028,
+            "router_turnover_p2_p3": 0.49213
+          },
+          "16": {
+            "cos_p1_p2": 0.87648,
+            "cos_p2_p3": 0.73948,
+            "rel_drift_p1_p2": 0.60784,
+            "rel_drift_p2_p3": 0.81477,
+            "router_turnover_p1_p2": 0.2948,
+            "router_turnover_p2_p3": 0.45032
+          },
+          "17": {
+            "cos_p1_p2": 0.9293,
+            "cos_p2_p3": 0.18179,
+            "rel_drift_p1_p2": 0.41941,
+            "rel_drift_p2_p3": 1.25766,
+            "router_turnover_p1_p2": 0.58057,
+            "router_turnover_p2_p3": 0.73822
+          },
+          "6": {
+            "cos_p1_p2": 0.83104,
+            "cos_p2_p3": 0.93191,
+            "rel_drift_p1_p2": 1.13649,
+            "rel_drift_p2_p3": 0.45248,
+            "router_turnover_p1_p2": 0.47211,
+            "router_turnover_p2_p3": 0.47284
+          },
+          "7": {
+            "cos_p1_p2": 0.85071,
+            "cos_p2_p3": 0.92675,
+            "rel_drift_p1_p2": 0.90315,
+            "rel_drift_p2_p3": 0.43959,
+            "router_turnover_p1_p2": 0.41003,
+            "router_turnover_p2_p3": 0.4209
+          },
+          "8": {
+            "cos_p1_p2": 0.83638,
+            "cos_p2_p3": 0.91156,
+            "rel_drift_p1_p2": 0.7874,
+            "rel_drift_p2_p3": 0.47194,
+            "router_turnover_p1_p2": 0.35608,
+            "router_turnover_p2_p3": 0.34656
+          },
+          "9": {
+            "cos_p1_p2": 0.81855,
+            "cos_p2_p3": 0.89051,
+            "rel_drift_p1_p2": 0.73556,
+            "rel_drift_p2_p3": 0.50734,
+            "router_turnover_p1_p2": 0.35626,
+            "router_turnover_p2_p3": 0.35547
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.127965,
+      "n_modified": 192,
+      "rel_frob_delta": 0.047044
+    },
+    "null_rand_rem_orth_eps_star": {
+      "adv_rel_reduction": 0.053382,
+      "arm": "null_rand_rem_orth_eps_star",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 50,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Compute 27*34. 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000-999=1. So answer 1.  Need final only integer",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 60,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "e 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30.  List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ssage_model|><|content_thinking|>The user wants only the final integer. Need compute gcd(168,252). Let's compute: 252-168=84. gcd(168,84)=84 since 168 divisible by 84 (2*84=168). So gcd=84. Need final",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 51,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "eger. Compute 2^12 = 4096. 2^8 = 256. Difference = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "16",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (MSB) to right: 1 1 0 1 1 0 Values: 2^5=32, 2^4=16, ",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "13",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "odel|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)). Range starts 1, stops before 15, step 2: 1,3,5,7,9,11,13. Sum = arithmetic series: number terms = (13-",
+            "wall_secs": 1.151
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 58.33,
+        "mean_rep4_rate": 0.0,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 5,
+        "stall_rate": 0.41667,
+        "suite_wall_secs": 13.84,
+        "total_gen_tokens": 700
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.760582,
+        "adv_amp_l23_over_l0": 5.985154,
+        "adv_amp_post_norm_ratio": 0.063842,
+        "adv_logit_kl": 0.001973,
+        "adv_router_flip_rate": 0.03552,
+        "dream_amp_l23_over_embed": 3.518551,
+        "dream_amp_l23_over_l0": 6.203733,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.741884,
+            "l23_over_embed": 2.700193,
+            "l23_over_l0": 4.454947,
+            "post_norm_rms": 3.67304
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.83239,
+            "l23_over_embed": 4.324229,
+            "l23_over_l0": 8.400984,
+            "post_norm_rms": 3.272043
+          }
+        },
+        "dream_core_p3_over_p1": 0.787685
+      },
+      "dream_rel_reduction": -0.001222,
+      "eps": 0.5,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.035693,
+        "concise_nll": 6.766764,
+        "concise_ppl": 868.4968,
+        "concise_tokens": 448,
+        "wt2_kld": 0.007717,
+        "wt2_nll": 2.062913,
+        "wt2_ppl": 7.8689,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83807,
+        "mean_cos_p2_p3": 0.8062,
+        "mean_rel_drift_p1_p2": 0.70513,
+        "mean_rel_drift_p2_p3": 0.61872,
+        "mean_router_turnover_p1_p2": 0.37307,
+        "mean_router_turnover_p2_p3": 0.44239,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84405,
+            "cos_p2_p3": 0.88508,
+            "rel_drift_p1_p2": 0.58951,
+            "rel_drift_p2_p3": 0.50736,
+            "router_turnover_p1_p2": 0.34436,
+            "router_turnover_p2_p3": 0.37469
+          },
+          "11": {
+            "cos_p1_p2": 0.83297,
+            "cos_p2_p3": 0.83422,
+            "rel_drift_p1_p2": 0.56586,
+            "rel_drift_p2_p3": 0.57768,
+            "router_turnover_p1_p2": 0.32697,
+            "router_turnover_p2_p3": 0.375
+          },
+          "12": {
+            "cos_p1_p2": 0.80582,
+            "cos_p2_p3": 0.85066,
+            "rel_drift_p1_p2": 0.65358,
+            "rel_drift_p2_p3": 0.56007,
+            "router_turnover_p1_p2": 0.36066,
+            "router_turnover_p2_p3": 0.43182
+          },
+          "13": {
+            "cos_p1_p2": 0.80291,
+            "cos_p2_p3": 0.84852,
+            "rel_drift_p1_p2": 0.6768,
+            "rel_drift_p2_p3": 0.5804,
+            "router_turnover_p1_p2": 0.33838,
+            "router_turnover_p2_p3": 0.39227
+          },
+          "14": {
+            "cos_p1_p2": 0.80271,
+            "cos_p2_p3": 0.84279,
+            "rel_drift_p1_p2": 0.69275,
+            "rel_drift_p2_p3": 0.61158,
+            "router_turnover_p1_p2": 0.33447,
+            "router_turnover_p2_p3": 0.46045
+          },
+          "15": {
+            "cos_p1_p2": 0.8241,
+            "cos_p2_p3": 0.82929,
+            "rel_drift_p1_p2": 0.69284,
+            "rel_drift_p2_p3": 0.64908,
+            "router_turnover_p1_p2": 0.30035,
+            "router_turnover_p2_p3": 0.49176
+          },
+          "16": {
+            "cos_p1_p2": 0.87705,
+            "cos_p2_p3": 0.73959,
+            "rel_drift_p1_p2": 0.60689,
+            "rel_drift_p2_p3": 0.81474,
+            "router_turnover_p1_p2": 0.29498,
+            "router_turnover_p2_p3": 0.45197
+          },
+          "17": {
+            "cos_p1_p2": 0.92943,
+            "cos_p2_p3": 0.18196,
+            "rel_drift_p1_p2": 0.41849,
+            "rel_drift_p2_p3": 1.25841,
+            "router_turnover_p1_p2": 0.58136,
+            "router_turnover_p2_p3": 0.73926
+          },
+          "6": {
+            "cos_p1_p2": 0.83136,
+            "cos_p2_p3": 0.93213,
+            "rel_drift_p1_p2": 1.13846,
+            "rel_drift_p2_p3": 0.45149,
+            "router_turnover_p1_p2": 0.47321,
+            "router_turnover_p2_p3": 0.47095
+          },
+          "7": {
+            "cos_p1_p2": 0.85101,
+            "cos_p2_p3": 0.92706,
+            "rel_drift_p1_p2": 0.90319,
+            "rel_drift_p2_p3": 0.43866,
+            "router_turnover_p1_p2": 0.40906,
+            "router_turnover_p2_p3": 0.41742
+          },
+          "8": {
+            "cos_p1_p2": 0.83655,
+            "cos_p2_p3": 0.91202,
+            "rel_drift_p1_p2": 0.78755,
+            "rel_drift_p2_p3": 0.47026,
+            "router_turnover_p1_p2": 0.35608,
+            "router_turnover_p2_p3": 0.34723
+          },
+          "9": {
+            "cos_p1_p2": 0.81884,
+            "cos_p2_p3": 0.89113,
+            "rel_drift_p1_p2": 0.73565,
+            "rel_drift_p2_p3": 0.50496,
+            "router_turnover_p1_p2": 0.35699,
+            "router_turnover_p2_p3": 0.3559
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.25,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": true,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "49",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.00758,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "eed final with ANSWER: 49. Ensure exact remainder integer. Could include brief explanation. End response with exact phrase. Need final only. No extra after answer. Ensure last line exactly 'ANSWER: 49",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "43",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.05085,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "rence for n>=2: f(n)=f(n-1)+2 f(n-2). f(0)=1, f(1)=1. f(2)=f(1)+2 f(0)=1+2=3. f(3)=f(2)+2 f(1)=3+2=5. f(4)=f(3)+2 f(2)=5+6=11. f(5)=f(4)+2 f(3)=11+10=21. f(6)=f(5)+2 f(4)=21+22=43. f(7)=f(6)+2 f(5)=43",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "80",
+            "gen_tokens": 256,
+            "got": "15",
+            "hit_max_tokens": true,
+            "id": "t03",
+            "rep4_rate": 0.03731,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "=80. Alternatively divisible by 3 not 15: floor(200/3)-floor(200/15)=66-13=53. Divisible by 5 not 15: 40-13=27. Sum=80. Check no double count? Sets (div by3 not15) and (div by5 not15) are disjoint? An",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.03889,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ow position 1 or 5. In the 4-object arrangement, C's position among objects determines row position. If C is first object, row position 1 (C at left end) invalid. If C is last object, row position? If",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " x \u2261 3 mod5: x = 3 + 5k. Plug into mod3: 3+5k \u2261 2 mod3 => 0 + 2k \u2261 2 mod3 => 2k \u22612 => k \u22611 mod3 (since inverse of 2 is 2, k\u22614\u22611). k=1+3m. x=3+5(1+3m)=8+15m. Plug mod7: 8+15m \u22614 mod7. 8\u22611, 15\u22611 (14+1),",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "3",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "4) % 11 = 3. s=4+3=7. i=3: x = (3*3 + 3) % 11 = (9+3=12) % 11 = 1. s=7+1=8. i=4: x = (1*3 + 4) % 11 = 7 % 11 = 7. s=8+7=15. i=5: x = (7*3 + 5) % 11 = (21+5=26) % 11 = 26-22=4. s=15+4=19. i=6: x = (4*3",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": false,
+            "expected": "30",
+            "gen_tokens": 256,
+            "got": "",
+            "hit_max_tokens": true,
+            "id": "t07",
+            "rep4_rate": 0.01418,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " Ensure end with exact phrase. Could say: In a 4x4 grid of cells, a k x k square can be placed in (5-k)^2 positions. Sum = ... =30. ANSWER: 30. Done.<|end_message|><|message_model|><|content_text|>A k",
+            "wall_secs": 5.934
+          },
+          {
+            "correct": true,
+            "expected": "195",
+            "gen_tokens": 209,
+            "got": "195",
+            "hit_max_tokens": false,
+            "id": "t08",
+            "rep4_rate": 0.10169,
+            "rep8_rate": 0.02632,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "t's fine.<|end_message|><|message_model|><|content_text|>72 = 2^3 \u00b7 3^2, so the sum of its positive divisors is (1+2+4+8)(1+3+9) = 15\u00b713 = 195. ANSWER: 195<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.934
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 250.12,
+        "mean_rep4_rate": 0.03131,
+        "mean_self_checks": 0.0,
+        "n_correct": 2,
+        "n_prompts": 8,
+        "n_stalled": 5,
+        "stall_rate": 0.625,
+        "suite_wall_secs": 47.49,
+        "total_gen_tokens": 2001
+      },
+      "mean_suppression": 0.02608,
+      "n_modified": 192,
+      "rel_frob_delta": 0.078375
+    }
+  },
+  "nvml_snapshot": {
+    "driver_version": "595.112.13",
+    "energy_j_per_tok": 1.536618,
+    "energy_j_run": 260598.193,
+    "energy_tok_per_j": 0.65078,
+    "energy_wh_run": 72.38839,
+    "gpu_name": "NVIDIA H200",
+    "nvml_available": true,
+    "nvml_avg_power_w": 277.443,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled at 10 Hz via NVML nvmlDeviceGetPowerUsage and integrated trapezoidally over wall time; excludes host CPU, DRAM, NIC, storage, and datacenter PUE.",
+    "nvml_peak_power_w": 458.425,
+    "nvml_samples": 9313,
+    "nvml_wall_secs": 939.28,
+    "peak_vram_nvml_gib": 56.43,
+    "peak_vram_torch_gib": 51.023,
+    "total_tokens_processed": 169592,
+    "vram_total_gib": 140.401
+  },
+  "overdose_cliff_summary": {
+    "concise_acc_eps_0p3": 0.75,
+    "concise_acc_eps_1p5": 0.75,
+    "concise_acc_eps_2p0": 0.75,
+    "ratio_1p5_over_0p3": 7.7709,
+    "ratio_2p0_over_0p3": 12.4924,
+    "wt2_kld_eps_0p3": 0.007269,
+    "wt2_kld_eps_1p5": 0.056487,
+    "wt2_kld_eps_2p0": 0.090807
+  },
+  "rem_arms": {
+    "rem_full_eps_0p1": {
+      "adv_rel_reduction": -0.120109,
+      "arm": "rem_full_eps_0p1",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 50,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Compute 27*34. 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000 - 999 = 1. So answer is 1.  Need",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 60,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "e 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30. List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "nal integer. Compute gcd(168,252). 252-168=84. gcd(168,84)=84 since 168 divisible by 84 (2*84=168). Answer 84. Need final only integer.<|end_message|><|message_model|><|content_text|>84<|end_message|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 51,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "eger. Compute 2^12 = 4096. 2^8 = 256. Difference = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "16",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (MSB) to right: 1 1 0 1 1 0 Values: 2^5=32, 2^4=16, ",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.151
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.02857,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ge_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)) in Python. range(1,15,2) yields 1,3,5,7,9,11,13 (since stop 15 exclusive, step 2). Sum = arithmetic",
+            "wall_secs": 1.151
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 58.33,
+        "mean_rep4_rate": 0.00238,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 5,
+        "stall_rate": 0.41667,
+        "suite_wall_secs": 13.84,
+        "total_gen_tokens": 700
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.271449,
+        "adv_amp_l23_over_l0": 7.082084,
+        "adv_amp_post_norm_ratio": 0.07569,
+        "adv_logit_kl": 0.00293,
+        "adv_router_flip_rate": 0.03828,
+        "dream_amp_l23_over_embed": 3.571214,
+        "dream_amp_l23_over_l0": 6.312,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.747278,
+            "l23_over_embed": 2.718396,
+            "l23_over_l0": 4.4808,
+            "post_norm_rms": 3.687861
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.831518,
+            "l23_over_embed": 4.406068,
+            "l23_over_l0": 8.631434,
+            "post_norm_rms": 3.198763
+          }
+        },
+        "dream_core_p3_over_p1": 0.79036
+      },
+      "dream_rel_reduction": -0.018695,
+      "eps": 0.1,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.016836,
+        "concise_nll": 6.856608,
+        "concise_ppl": 950.139,
+        "concise_tokens": 448,
+        "wt2_kld": 0.004256,
+        "wt2_nll": 2.065292,
+        "wt2_ppl": 7.8876,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83761,
+        "mean_cos_p2_p3": 0.80555,
+        "mean_rel_drift_p1_p2": 0.70566,
+        "mean_rel_drift_p2_p3": 0.62026,
+        "mean_router_turnover_p1_p2": 0.37317,
+        "mean_router_turnover_p2_p3": 0.44103,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.8442,
+            "cos_p2_p3": 0.88475,
+            "rel_drift_p1_p2": 0.58959,
+            "rel_drift_p2_p3": 0.50885,
+            "router_turnover_p1_p2": 0.3432,
+            "router_turnover_p2_p3": 0.37415
+          },
+          "11": {
+            "cos_p1_p2": 0.83288,
+            "cos_p2_p3": 0.8337,
+            "rel_drift_p1_p2": 0.56687,
+            "rel_drift_p2_p3": 0.57894,
+            "router_turnover_p1_p2": 0.33093,
+            "router_turnover_p2_p3": 0.37085
+          },
+          "12": {
+            "cos_p1_p2": 0.80519,
+            "cos_p2_p3": 0.84993,
+            "rel_drift_p1_p2": 0.65488,
+            "rel_drift_p2_p3": 0.56233,
+            "router_turnover_p1_p2": 0.35956,
+            "router_turnover_p2_p3": 0.43048
+          },
+          "13": {
+            "cos_p1_p2": 0.80167,
+            "cos_p2_p3": 0.84748,
+            "rel_drift_p1_p2": 0.679,
+            "rel_drift_p2_p3": 0.58233,
+            "router_turnover_p1_p2": 0.3363,
+            "router_turnover_p2_p3": 0.38947
+          },
+          "14": {
+            "cos_p1_p2": 0.80164,
+            "cos_p2_p3": 0.84166,
+            "rel_drift_p1_p2": 0.69501,
+            "rel_drift_p2_p3": 0.61351,
+            "router_turnover_p1_p2": 0.33679,
+            "router_turnover_p2_p3": 0.4585
+          },
+          "15": {
+            "cos_p1_p2": 0.82324,
+            "cos_p2_p3": 0.82804,
+            "rel_drift_p1_p2": 0.6942,
+            "rel_drift_p2_p3": 0.65108,
+            "router_turnover_p1_p2": 0.30023,
+            "router_turnover_p2_p3": 0.49243
+          },
+          "16": {
+            "cos_p1_p2": 0.87677,
+            "cos_p2_p3": 0.739,
+            "rel_drift_p1_p2": 0.60688,
+            "rel_drift_p2_p3": 0.81522,
+            "router_turnover_p1_p2": 0.29395,
+            "router_turnover_p2_p3": 0.4516
+          },
+          "17": {
+            "cos_p1_p2": 0.92937,
+            "cos_p2_p3": 0.18144,
+            "rel_drift_p1_p2": 0.41861,
+            "rel_drift_p2_p3": 1.25846,
+            "router_turnover_p1_p2": 0.58002,
+            "router_turnover_p2_p3": 0.73901
+          },
+          "6": {
+            "cos_p1_p2": 0.83088,
+            "cos_p2_p3": 0.93191,
+            "rel_drift_p1_p2": 1.13373,
+            "rel_drift_p2_p3": 0.4526,
+            "router_turnover_p1_p2": 0.4762,
+            "router_turnover_p2_p3": 0.47131
+          },
+          "7": {
+            "cos_p1_p2": 0.85079,
+            "cos_p2_p3": 0.92665,
+            "rel_drift_p1_p2": 0.90307,
+            "rel_drift_p2_p3": 0.44014,
+            "router_turnover_p1_p2": 0.40967,
+            "router_turnover_p2_p3": 0.41742
+          },
+          "8": {
+            "cos_p1_p2": 0.83644,
+            "cos_p2_p3": 0.91152,
+            "rel_drift_p1_p2": 0.78867,
+            "rel_drift_p2_p3": 0.47185,
+            "router_turnover_p1_p2": 0.35443,
+            "router_turnover_p2_p3": 0.34357
+          },
+          "9": {
+            "cos_p1_p2": 0.81824,
+            "cos_p2_p3": 0.89048,
+            "rel_drift_p1_p2": 0.73735,
+            "rel_drift_p2_p3": 0.50787,
+            "router_turnover_p1_p2": 0.35681,
+            "router_turnover_p2_p3": 0.35352
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.069402,
+      "n_modified": 192,
+      "rel_frob_delta": 0.016389
+    },
+    "rem_full_eps_0p2": {
+      "adv_rel_reduction": -0.009036,
+      "arm": "rem_full_eps_0p2",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 50,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Compute 27*34. 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000 - 999 = 1. So answer is 1.  Need",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 59,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "integer. Solve 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Final answer should be only \"15\".<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30. List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "age_model|><|content_thinking|>The user wants only the final integer. Need compute gcd(168,252). Let's compute: 252-168=84. gcd(168,84)=84 because 168 divisible by 84 (2*84=168). So gcd=84. Need final",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 58,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " 2^12 = 4096. 2^8 = 256. Difference = 4096 - 256 = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "16",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (MSB) to right: 1 1 0 1 1 0 Values: 2^5=32, 2^4=16, ",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.02857,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ge_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)) in Python. range(1,15,2) yields 1,3,5,7,9,11,13 (since stop 15 exclusive, step 2). Sum = arithmetic",
+            "wall_secs": 1.147
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 58.83,
+        "mean_rep4_rate": 0.00238,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 5,
+        "stall_rate": 0.41667,
+        "suite_wall_secs": 13.78,
+        "total_gen_tokens": 706
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.93414,
+        "adv_amp_l23_over_l0": 6.379802,
+        "adv_amp_post_norm_ratio": 0.070132,
+        "adv_logit_kl": 0.002002,
+        "adv_router_flip_rate": 0.03781,
+        "dream_amp_l23_over_embed": 3.600091,
+        "dream_amp_l23_over_l0": 6.388552,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.749901,
+            "l23_over_embed": 2.752941,
+            "l23_over_l0": 4.532066,
+            "post_norm_rms": 3.590565
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.815514,
+            "l23_over_embed": 4.432039,
+            "l23_over_l0": 8.798994,
+            "post_norm_rms": 3.13717
+          }
+        },
+        "dream_core_p3_over_p1": 0.783632
+      },
+      "dream_rel_reduction": -0.03105,
+      "eps": 0.2,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.020099,
+        "concise_nll": 6.840613,
+        "concise_ppl": 935.0623,
+        "concise_tokens": 448,
+        "wt2_kld": 0.005392,
+        "wt2_nll": 2.065616,
+        "wt2_ppl": 7.8902,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83813,
+        "mean_cos_p2_p3": 0.80555,
+        "mean_rel_drift_p1_p2": 0.70461,
+        "mean_rel_drift_p2_p3": 0.62089,
+        "mean_router_turnover_p1_p2": 0.37223,
+        "mean_router_turnover_p2_p3": 0.44213,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84439,
+            "cos_p2_p3": 0.88463,
+            "rel_drift_p1_p2": 0.58927,
+            "rel_drift_p2_p3": 0.50922,
+            "router_turnover_p1_p2": 0.34381,
+            "router_turnover_p2_p3": 0.37677
+          },
+          "11": {
+            "cos_p1_p2": 0.83354,
+            "cos_p2_p3": 0.83387,
+            "rel_drift_p1_p2": 0.56605,
+            "rel_drift_p2_p3": 0.57856,
+            "router_turnover_p1_p2": 0.32751,
+            "router_turnover_p2_p3": 0.37128
+          },
+          "12": {
+            "cos_p1_p2": 0.80591,
+            "cos_p2_p3": 0.84985,
+            "rel_drift_p1_p2": 0.65309,
+            "rel_drift_p2_p3": 0.56285,
+            "router_turnover_p1_p2": 0.35828,
+            "router_turnover_p2_p3": 0.43445
+          },
+          "13": {
+            "cos_p1_p2": 0.80259,
+            "cos_p2_p3": 0.84757,
+            "rel_drift_p1_p2": 0.67654,
+            "rel_drift_p2_p3": 0.5829,
+            "router_turnover_p1_p2": 0.33447,
+            "router_turnover_p2_p3": 0.39252
+          },
+          "14": {
+            "cos_p1_p2": 0.80267,
+            "cos_p2_p3": 0.842,
+            "rel_drift_p1_p2": 0.6932,
+            "rel_drift_p2_p3": 0.614,
+            "router_turnover_p1_p2": 0.33374,
+            "router_turnover_p2_p3": 0.45825
+          },
+          "15": {
+            "cos_p1_p2": 0.82394,
+            "cos_p2_p3": 0.82868,
+            "rel_drift_p1_p2": 0.69331,
+            "rel_drift_p2_p3": 0.65112,
+            "router_turnover_p1_p2": 0.29987,
+            "router_turnover_p2_p3": 0.49225
+          },
+          "16": {
+            "cos_p1_p2": 0.87721,
+            "cos_p2_p3": 0.73928,
+            "rel_drift_p1_p2": 0.60652,
+            "rel_drift_p2_p3": 0.81505,
+            "router_turnover_p1_p2": 0.29382,
+            "router_turnover_p2_p3": 0.45172
+          },
+          "17": {
+            "cos_p1_p2": 0.92947,
+            "cos_p2_p3": 0.18124,
+            "rel_drift_p1_p2": 0.41879,
+            "rel_drift_p2_p3": 1.2588,
+            "router_turnover_p1_p2": 0.58057,
+            "router_turnover_p2_p3": 0.73767
+          },
+          "6": {
+            "cos_p1_p2": 0.83134,
+            "cos_p2_p3": 0.93161,
+            "rel_drift_p1_p2": 1.1321,
+            "rel_drift_p2_p3": 0.45457,
+            "router_turnover_p1_p2": 0.47314,
+            "router_turnover_p2_p3": 0.47272
+          },
+          "7": {
+            "cos_p1_p2": 0.85134,
+            "cos_p2_p3": 0.92643,
+            "rel_drift_p1_p2": 0.90169,
+            "rel_drift_p2_p3": 0.44151,
+            "router_turnover_p1_p2": 0.40955,
+            "router_turnover_p2_p3": 0.41766
+          },
+          "8": {
+            "cos_p1_p2": 0.83675,
+            "cos_p2_p3": 0.91124,
+            "rel_drift_p1_p2": 0.78764,
+            "rel_drift_p2_p3": 0.47324,
+            "router_turnover_p1_p2": 0.35486,
+            "router_turnover_p2_p3": 0.34503
+          },
+          "9": {
+            "cos_p1_p2": 0.81838,
+            "cos_p2_p3": 0.89023,
+            "rel_drift_p1_p2": 0.73714,
+            "rel_drift_p2_p3": 0.50884,
+            "router_turnover_p1_p2": 0.35718,
+            "router_turnover_p2_p3": 0.35529
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.020043,
+      "n_modified": 192,
+      "rel_frob_delta": 0.032654
+    },
+    "rem_full_eps_0p3": {
+      "adv_rel_reduction": -0.15375,
+      "arm": "rem_full_eps_0p3",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 52,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ger for 27 * 34. Compute: 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": true,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer: 1000 mod 37.  Compute: 37*27 = 999 (37*20=740, 37*7=259, total 999). 1000 - 999 = 1. So answer is 1.  Need",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 59,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "integer. Solve 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Final answer should be only \"15\".<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30. List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "|><|content_thinking|>The user wants only the final integer. Need compute gcd(168,252). Let's compute: 252-168=84. gcd(168,84)=84 because 168 divisible by 84 (2*84). So gcd=84. Need final only integer",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 48,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 58,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " 2^12 = 4096. 2^8 = 256. Difference = 4096 - 256 = 3840. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 54,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "the final integer. Compute 7!/5! = (7*6*5!)/5! = 7*6 = 42. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "4",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (MSB) to right (LSB): 1 1 0 1 1 0 Values: 2^5=32, 2^4",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 56,
+            "got": "22",
+            "hit_max_tokens": false,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " final integer. Compute determinant of [[6,5],[4,7]] = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer.<|end_message|><|message_model|><|content_text|>22<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.148
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.02857,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ge_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)) in Python. range(1,15,2) yields 1,3,5,7,9,11,13 (since stop 15 exclusive, step 2). Sum = arithmetic",
+            "wall_secs": 1.148
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 59.0,
+        "mean_rep4_rate": 0.00238,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 5,
+        "stall_rate": 0.41667,
+        "suite_wall_secs": 13.8,
+        "total_gen_tokens": 708
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.281697,
+        "adv_amp_l23_over_l0": 7.294784,
+        "adv_amp_post_norm_ratio": 0.076776,
+        "adv_logit_kl": 0.001716,
+        "adv_router_flip_rate": 0.03637,
+        "dream_amp_l23_over_embed": 3.580105,
+        "dream_amp_l23_over_l0": 6.370809,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.749477,
+            "l23_over_embed": 2.744401,
+            "l23_over_l0": 4.509046,
+            "post_norm_rms": 3.585525
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.809367,
+            "l23_over_embed": 4.402224,
+            "l23_over_l0": 8.841053,
+            "post_norm_rms": 3.102397
+          }
+        },
+        "dream_core_p3_over_p1": 0.780464
+      },
+      "dream_rel_reduction": -0.028186,
+      "eps": 0.3,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.023026,
+        "concise_nll": 6.80922,
+        "concise_ppl": 906.164,
+        "concise_tokens": 448,
+        "wt2_kld": 0.007269,
+        "wt2_nll": 2.063245,
+        "wt2_ppl": 7.8715,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83828,
+        "mean_cos_p2_p3": 0.80586,
+        "mean_rel_drift_p1_p2": 0.70451,
+        "mean_rel_drift_p2_p3": 0.61983,
+        "mean_router_turnover_p1_p2": 0.37322,
+        "mean_router_turnover_p2_p3": 0.44225,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84441,
+            "cos_p2_p3": 0.8847,
+            "rel_drift_p1_p2": 0.58846,
+            "rel_drift_p2_p3": 0.50867,
+            "router_turnover_p1_p2": 0.34601,
+            "router_turnover_p2_p3": 0.37604
+          },
+          "11": {
+            "cos_p1_p2": 0.83372,
+            "cos_p2_p3": 0.83409,
+            "rel_drift_p1_p2": 0.56547,
+            "rel_drift_p2_p3": 0.57818,
+            "router_turnover_p1_p2": 0.32965,
+            "router_turnover_p2_p3": 0.37231
+          },
+          "12": {
+            "cos_p1_p2": 0.80673,
+            "cos_p2_p3": 0.85084,
+            "rel_drift_p1_p2": 0.65214,
+            "rel_drift_p2_p3": 0.56096,
+            "router_turnover_p1_p2": 0.36011,
+            "router_turnover_p2_p3": 0.43262
+          },
+          "13": {
+            "cos_p1_p2": 0.80314,
+            "cos_p2_p3": 0.84825,
+            "rel_drift_p1_p2": 0.6761,
+            "rel_drift_p2_p3": 0.58123,
+            "router_turnover_p1_p2": 0.33484,
+            "router_turnover_p2_p3": 0.39087
+          },
+          "14": {
+            "cos_p1_p2": 0.80296,
+            "cos_p2_p3": 0.84257,
+            "rel_drift_p1_p2": 0.69343,
+            "rel_drift_p2_p3": 0.61225,
+            "router_turnover_p1_p2": 0.33527,
+            "router_turnover_p2_p3": 0.46021
+          },
+          "15": {
+            "cos_p1_p2": 0.82395,
+            "cos_p2_p3": 0.82877,
+            "rel_drift_p1_p2": 0.69388,
+            "rel_drift_p2_p3": 0.65023,
+            "router_turnover_p1_p2": 0.29895,
+            "router_turnover_p2_p3": 0.49298
+          },
+          "16": {
+            "cos_p1_p2": 0.87701,
+            "cos_p2_p3": 0.73939,
+            "rel_drift_p1_p2": 0.60722,
+            "rel_drift_p2_p3": 0.81443,
+            "router_turnover_p1_p2": 0.29401,
+            "router_turnover_p2_p3": 0.45038
+          },
+          "17": {
+            "cos_p1_p2": 0.92944,
+            "cos_p2_p3": 0.18098,
+            "rel_drift_p1_p2": 0.41946,
+            "rel_drift_p2_p3": 1.25835,
+            "router_turnover_p1_p2": 0.58173,
+            "router_turnover_p2_p3": 0.73999
+          },
+          "6": {
+            "cos_p1_p2": 0.8316,
+            "cos_p2_p3": 0.93204,
+            "rel_drift_p1_p2": 1.13191,
+            "rel_drift_p2_p3": 0.45333,
+            "router_turnover_p1_p2": 0.47601,
+            "router_turnover_p2_p3": 0.47357
+          },
+          "7": {
+            "cos_p1_p2": 0.85133,
+            "cos_p2_p3": 0.92677,
+            "rel_drift_p1_p2": 0.90137,
+            "rel_drift_p2_p3": 0.44063,
+            "router_turnover_p1_p2": 0.40887,
+            "router_turnover_p2_p3": 0.41718
+          },
+          "8": {
+            "cos_p1_p2": 0.83674,
+            "cos_p2_p3": 0.91145,
+            "rel_drift_p1_p2": 0.78781,
+            "rel_drift_p2_p3": 0.47243,
+            "router_turnover_p1_p2": 0.35577,
+            "router_turnover_p2_p3": 0.34491
+          },
+          "9": {
+            "cos_p1_p2": 0.81829,
+            "cos_p2_p3": 0.89051,
+            "rel_drift_p1_p2": 0.73692,
+            "rel_drift_p2_p3": 0.50731,
+            "router_turnover_p1_p2": 0.35748,
+            "router_turnover_p2_p3": 0.35596
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": -0.090968,
+      "n_modified": 192,
+      "rel_frob_delta": 0.048947
+    },
+    "rem_full_eps_0p5": {
+      "adv_rel_reduction": -0.003074,
+      "arm": "rem_full_eps_0p5",
+      "concise_gen": {
+        "accuracy": 0.66667,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 52,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "ger for 27 * 34. Compute: 27*30=810, 27*4=108, total 918. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 62,
+            "got": "1",
+            "hit_max_tokens": false,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "teger. Compute 1000 mod 37. 37*27 = 999 (37*20=740, +37*7=259, total 999). 1000-999=1. Final only integer.<|end_message|><|message_model|><|content_text|>1<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 58,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "l integer. Solve 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Final answer should be only 15.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need count primes strictly less than 30. List primes <30: 2,3,5,7,11,13,17,19,23,29. Count: let's count: 2(1),3(2),",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 64,
+            "got": "84",
+            "hit_max_tokens": true,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "The user wants only the final integer. Need compute gcd(168,252). Let's compute: 252-168=84. gcd(168,84)=84 because 168 divisible by 84 (2*84). Final only integer. Ensure no extra text.<|end_message|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 49,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "nal integer. Compute sum 1 to 40 = 40*41/2 = 20*41 = 820. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 53,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "final integer. Compute 2^12 = 4096. 2^8 = 256. Difference = 4096 - 256 = 3840. Need final only integer.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 61,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s in convex octagon. Formula n(n-3)/2 for n=8: 8*5/2 = 20. Need final only integer. Ensure no extra text.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "42",
+            "gen_tokens": 64,
+            "got": "",
+            "hit_max_tokens": true,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "nking|>The user wants only the final integer. Compute 7! / 5!. 7! = 5040, 5! = 120, ratio = 42. Alternatively 7!/5! = 7*6 = 42. Need final only integer.<|end_message|><|message_model|><|content_text|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "3",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110: positions from left (most significant) to right: 1 1 0 1 1 0 Values: 2^5, 2^4, 2^3,",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "22",
+            "gen_tokens": 64,
+            "got": "22",
+            "hit_max_tokens": true,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "odel|><|content_thinking|>The user wants only the final integer. Need compute determinant of 2x2 matrix [[6,5],[4,7]]. Determinant = ad - bc = 6*7 - 5*4 = 42 - 20 = 22. Need final only integer. Ensure",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "-1",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Need compute sum(range(1,15,2)). Range from 1 to 14 step 2: 1,3,5,7,9,11,13. Sum = arithmetic series: number terms = (13-1)/",
+            "wall_secs": 1.147
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 59.92,
+        "mean_rep4_rate": 0.0,
+        "mean_self_checks": 0.0,
+        "n_correct": 8,
+        "n_prompts": 12,
+        "n_stalled": 6,
+        "stall_rate": 0.5,
+        "suite_wall_secs": 13.79,
+        "total_gen_tokens": 719
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.912869,
+        "adv_amp_l23_over_l0": 6.342109,
+        "adv_amp_post_norm_ratio": 0.06868,
+        "adv_logit_kl": 0.001382,
+        "adv_router_flip_rate": 0.03614,
+        "dream_amp_l23_over_embed": 3.518012,
+        "dream_amp_l23_over_l0": 6.295348,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.743513,
+            "l23_over_embed": 2.814558,
+            "l23_over_l0": 4.616323,
+            "post_norm_rms": 3.485388
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.799364,
+            "l23_over_embed": 4.231711,
+            "l23_over_l0": 8.665359,
+            "post_norm_rms": 3.067176
+          }
+        },
+        "dream_core_p3_over_p1": 0.772924
+      },
+      "dream_rel_reduction": -0.016008,
+      "eps": 0.5,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.038521,
+        "concise_nll": 6.800559,
+        "concise_ppl": 898.3494,
+        "concise_tokens": 448,
+        "wt2_kld": 0.012245,
+        "wt2_nll": 2.062425,
+        "wt2_ppl": 7.865,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.83899,
+        "mean_cos_p2_p3": 0.80627,
+        "mean_rel_drift_p1_p2": 0.70278,
+        "mean_rel_drift_p2_p3": 0.61922,
+        "mean_router_turnover_p1_p2": 0.37315,
+        "mean_router_turnover_p2_p3": 0.44203,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84481,
+            "cos_p2_p3": 0.88481,
+            "rel_drift_p1_p2": 0.58655,
+            "rel_drift_p2_p3": 0.50813,
+            "router_turnover_p1_p2": 0.3465,
+            "router_turnover_p2_p3": 0.37805
+          },
+          "11": {
+            "cos_p1_p2": 0.83442,
+            "cos_p2_p3": 0.83454,
+            "rel_drift_p1_p2": 0.56389,
+            "rel_drift_p2_p3": 0.5771,
+            "router_turnover_p1_p2": 0.33014,
+            "router_turnover_p2_p3": 0.3728
+          },
+          "12": {
+            "cos_p1_p2": 0.80787,
+            "cos_p2_p3": 0.85218,
+            "rel_drift_p1_p2": 0.65014,
+            "rel_drift_p2_p3": 0.55864,
+            "router_turnover_p1_p2": 0.35846,
+            "router_turnover_p2_p3": 0.4306
+          },
+          "13": {
+            "cos_p1_p2": 0.80474,
+            "cos_p2_p3": 0.84947,
+            "rel_drift_p1_p2": 0.67319,
+            "rel_drift_p2_p3": 0.57963,
+            "router_turnover_p1_p2": 0.33636,
+            "router_turnover_p2_p3": 0.39087
+          },
+          "14": {
+            "cos_p1_p2": 0.80412,
+            "cos_p2_p3": 0.84367,
+            "rel_drift_p1_p2": 0.69116,
+            "rel_drift_p2_p3": 0.6108,
+            "router_turnover_p1_p2": 0.33527,
+            "router_turnover_p2_p3": 0.46045
+          },
+          "15": {
+            "cos_p1_p2": 0.82491,
+            "cos_p2_p3": 0.82958,
+            "rel_drift_p1_p2": 0.69246,
+            "rel_drift_p2_p3": 0.64898,
+            "router_turnover_p1_p2": 0.29803,
+            "router_turnover_p2_p3": 0.49396
+          },
+          "16": {
+            "cos_p1_p2": 0.87739,
+            "cos_p2_p3": 0.73955,
+            "rel_drift_p1_p2": 0.60704,
+            "rel_drift_p2_p3": 0.81406,
+            "router_turnover_p1_p2": 0.29504,
+            "router_turnover_p2_p3": 0.44904
+          },
+          "17": {
+            "cos_p1_p2": 0.92958,
+            "cos_p2_p3": 0.18072,
+            "rel_drift_p1_p2": 0.4187,
+            "rel_drift_p2_p3": 1.25814,
+            "router_turnover_p1_p2": 0.58099,
+            "router_turnover_p2_p3": 0.73761
+          },
+          "6": {
+            "cos_p1_p2": 0.83229,
+            "cos_p2_p3": 0.93205,
+            "rel_drift_p1_p2": 1.12897,
+            "rel_drift_p2_p3": 0.45393,
+            "router_turnover_p1_p2": 0.47357,
+            "router_turnover_p2_p3": 0.47253
+          },
+          "7": {
+            "cos_p1_p2": 0.85199,
+            "cos_p2_p3": 0.92686,
+            "rel_drift_p1_p2": 0.89954,
+            "rel_drift_p2_p3": 0.44087,
+            "router_turnover_p1_p2": 0.40735,
+            "router_turnover_p2_p3": 0.41797
+          },
+          "8": {
+            "cos_p1_p2": 0.8371,
+            "cos_p2_p3": 0.91134,
+            "rel_drift_p1_p2": 0.78689,
+            "rel_drift_p2_p3": 0.47257,
+            "router_turnover_p1_p2": 0.35748,
+            "router_turnover_p2_p3": 0.3446
+          },
+          "9": {
+            "cos_p1_p2": 0.81864,
+            "cos_p2_p3": 0.89051,
+            "rel_drift_p1_p2": 0.73486,
+            "rel_drift_p2_p3": 0.50782,
+            "router_turnover_p1_p2": 0.35864,
+            "router_turnover_p2_p3": 0.3559
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.25,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": true,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "49",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.00794,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " mod100. Check: 26 = 24+2. Yes remainder 49.  Need final response with exact remainder and end with 'ANSWER: <integer>'. Could include brief explanation. Ensure final line exactly ANSWER: 49. No extra",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "7",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " (n<=1). For n=2: f(2)=f(1)+2*f(0)=1+2*1=3. n=3: f(3)=f(2)+2*f(1)=3+2=5. n=4: f(4)=f(3)+2*f(2)=5+2*3=5+6=11. n=5: f(5)=f(4)+2*f(3)=11+2*5=11+10=21. n=6: f(6)=f(5)+2*f(4)=21+2*11=21+22=43. n=7: f(7)=f(",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "80",
+            "gen_tokens": 256,
+            "got": "13",
+            "hit_max_tokens": true,
+            "id": "t03",
+            "rep4_rate": 0.02797,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "by 15). Alternatively |A\u222aB| - |A\u2229B| because A\u2229B subset union.  Range 1..200. Multiples of 3: floor(200/3)=66 (3*66=198). Multiples of 5: floor(200/5)=40 (5*40=200). Multiples of 15: floor(200/15)=13 (",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "4",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.07558,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "osition in the 4-object arrangement. Need be careful.  Let's enumerate by positions.  Positions 1..5. A immediately left of B means (A,B) occupy adjacent seats (i,i+1) for i=1..4. C cannot be in seat ",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.02439,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " (since inverse of 2 is 3, 4*3=12\u22612). Let k = 2 + 5m. Then x = 4 + 7(2+5m) = 4 +14 +35m = 18 +35m. Need x \u2261 2 mod 3. 18 \u2261 0 mod 3, 35 \u2261 2 mod 3 (33+2), so 2m \u2261 2 mod 3 => m \u2261 1 mod 3 (inverse of 2 is ",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "3",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " = 4. i=2: x = (4*3 + 2) % 11 = (12+2=14) % 11 = 3 (14-11=3). s = 4+3 = 7. i=3: x = (3*3 + 3) % 11 = (9+3=12) % 11 = 1. s = 7+1 = 8. i=4: x = (1*3 + 4) % 11 = 7 % 11 = 7. s = 8+7 = 15. i=5: x = (7*3 +",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": true,
+            "expected": "30",
+            "gen_tokens": 237,
+            "got": "30",
+            "hit_max_tokens": false,
+            "id": "t07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "tent_text|>For a 4x4 grid, the number of k\u00d7k axis-aligned squares is (5\u2212k)^2.  - 1\u00d71: 16 - 2\u00d72: 9 - 3\u00d73: 4 - 4\u00d74: 1  Total: 16 + 9 + 4 + 1 = 30  ANSWER: 30<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.798
+          },
+          {
+            "correct": false,
+            "expected": "195",
+            "gen_tokens": 256,
+            "got": "9",
+            "hit_max_tokens": true,
+            "id": "t08",
+            "rep4_rate": 0.01538,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "include brief calculation. Final should end with 'ANSWER: 195'. No extra after.<|end_message|><|message_model|><|content_text|>72 = 2^3 \u00b7 3^2, so the sum of its positive divisors is   (1+2+4+8)(1+3+9)",
+            "wall_secs": 5.798
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 253.62,
+        "mean_rep4_rate": 0.01891,
+        "mean_self_checks": 0.0,
+        "n_correct": 2,
+        "n_prompts": 8,
+        "n_stalled": 5,
+        "stall_rate": 0.625,
+        "suite_wall_secs": 46.4,
+        "total_gen_tokens": 2029
+      },
+      "mean_suppression": -0.009541,
+      "n_modified": 192,
+      "rel_frob_delta": 0.081549
+    },
+    "rem_full_eps_1p5": {
+      "adv_rel_reduction": -0.035923,
+      "arm": "rem_full_eps_1p5",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 47,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": ">The user wants only the final integer. Compute 27 * 34. 27*30 = 810; 27*4 = 108; sum = 918. Final only.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 64,
+            "got": "1",
+            "hit_max_tokens": false,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "teger. Compute 1000 mod 37. 37*27 = 999 (since 37*25=925, plus 74 = 999). 1000 - 999 = 1. Final answer: 1.<|end_message|><|message_model|><|content_text|>1<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 59,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " integer. Solve: 5x + 13 = 88. Subtract 13: 5x = 75. Divide by 5: x = 15. Final answer should be only 15.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "10",
+            "gen_tokens": 64,
+            "got": "10",
+            "hit_max_tokens": true,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "inal integer. Need answer count of primes strictly less than 30. List primes under 30: 2,3,5,7,11,13,17,19,23,29. Count = 10. Need final only integer.<|end_message|><|message_model|><|content_text|>10",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 56,
+            "got": "84",
+            "hit_max_tokens": false,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "y the final integer. Compute gcd(168,252).  252 = 1*168 + 84 168 = 2*84 + 0 gcd = 84.  Final answer only.<|end_message|><|message_model|><|content_text|>84<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 38,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "nking|>The user wants only the final integer. Compute sum 1 through 40 = 40*41/2 = 820. Need final only.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "3840",
+            "gen_tokens": 55,
+            "got": "3840",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "only the final integer. Compute 2^12 - 2^8. 2^12 = 4096; 2^8 = 256; difference = 3840. Need final only.<|end_message|><|message_model|><|content_text|>3840<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 55,
+            "got": "20",
+            "hit_max_tokens": false,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "e final integer. Formula for diagonals in a convex n-gon: n(n-3)/2. For n=8: 8*5/2 = 20. Need final only.<|end_message|><|message_model|><|content_text|>20<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 59,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "final integer. Compute 7! / 5!. 7! = 5040, 5! = 120, and 5040 / 120 = 42. Final answer should be just 42.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Convert binary 110110 to decimal.  Binary 110110 = 1*2^5 + 1*2^4 + 0*2^3 + 1*2^2 + 1*2^1 + 0*2^",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "22",
+            "gen_tokens": 64,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "c11",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants the determinant of a 2x2 matrix [[6, 5], [4, 7]]. For a 2x2 matrix [[a, b], [c, d]], the determinant is ad - bc. Here a=6, b=5",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "13",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ent_thinking|>The user wants only the final integer. Need compute sum of range(1,15,2) in Python. This is arithmetic sequence starting at 1, step 2, less than 15. Terms: 1,3,5,7,9,11,13. Sum = (number",
+            "wall_secs": 1.147
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 57.42,
+        "mean_rep4_rate": 0.0,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 4,
+        "stall_rate": 0.33333,
+        "suite_wall_secs": 13.79,
+        "total_gen_tokens": 689
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 3.005521,
+        "adv_amp_l23_over_l0": 6.549799,
+        "adv_amp_post_norm_ratio": 0.072873,
+        "adv_logit_kl": 0.001977,
+        "adv_router_flip_rate": 0.04122,
+        "dream_amp_l23_over_embed": 3.108685,
+        "dream_amp_l23_over_l0": 5.565951,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.675842,
+            "l23_over_embed": 2.790605,
+            "l23_over_l0": 4.536979,
+            "post_norm_rms": 3.328388
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.741134,
+            "l23_over_embed": 3.463198,
+            "l23_over_l0": 7.228757,
+            "post_norm_rms": 3.271435
+          }
+        },
+        "dream_core_p3_over_p1": 0.709083
+      },
+      "dream_rel_reduction": 0.10171,
+      "eps": 1.5,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.138501,
+        "concise_nll": 6.746638,
+        "concise_ppl": 851.1925,
+        "concise_tokens": 448,
+        "wt2_kld": 0.056487,
+        "wt2_nll": 2.083439,
+        "wt2_ppl": 8.032,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.84178,
+        "mean_cos_p2_p3": 0.80726,
+        "mean_rel_drift_p1_p2": 0.69693,
+        "mean_rel_drift_p2_p3": 0.61656,
+        "mean_router_turnover_p1_p2": 0.37353,
+        "mean_router_turnover_p2_p3": 0.4434,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84681,
+            "cos_p2_p3": 0.88605,
+            "rel_drift_p1_p2": 0.57944,
+            "rel_drift_p2_p3": 0.50498,
+            "router_turnover_p1_p2": 0.34937,
+            "router_turnover_p2_p3": 0.3833
+          },
+          "11": {
+            "cos_p1_p2": 0.83761,
+            "cos_p2_p3": 0.83611,
+            "rel_drift_p1_p2": 0.55713,
+            "rel_drift_p2_p3": 0.57418,
+            "router_turnover_p1_p2": 0.33545,
+            "router_turnover_p2_p3": 0.37799
+          },
+          "12": {
+            "cos_p1_p2": 0.81171,
+            "cos_p2_p3": 0.85481,
+            "rel_drift_p1_p2": 0.64463,
+            "rel_drift_p2_p3": 0.55543,
+            "router_turnover_p1_p2": 0.35547,
+            "router_turnover_p2_p3": 0.42731
+          },
+          "13": {
+            "cos_p1_p2": 0.80988,
+            "cos_p2_p3": 0.85134,
+            "rel_drift_p1_p2": 0.666,
+            "rel_drift_p2_p3": 0.57785,
+            "router_turnover_p1_p2": 0.33594,
+            "router_turnover_p2_p3": 0.39288
+          },
+          "14": {
+            "cos_p1_p2": 0.80889,
+            "cos_p2_p3": 0.84513,
+            "rel_drift_p1_p2": 0.68679,
+            "rel_drift_p2_p3": 0.60937,
+            "router_turnover_p1_p2": 0.328,
+            "router_turnover_p2_p3": 0.45972
+          },
+          "15": {
+            "cos_p1_p2": 0.82928,
+            "cos_p2_p3": 0.83153,
+            "rel_drift_p1_p2": 0.68836,
+            "rel_drift_p2_p3": 0.64516,
+            "router_turnover_p1_p2": 0.30048,
+            "router_turnover_p2_p3": 0.49365
+          },
+          "16": {
+            "cos_p1_p2": 0.87929,
+            "cos_p2_p3": 0.74032,
+            "rel_drift_p1_p2": 0.60615,
+            "rel_drift_p2_p3": 0.81243,
+            "router_turnover_p1_p2": 0.29456,
+            "router_turnover_p2_p3": 0.4505
+          },
+          "17": {
+            "cos_p1_p2": 0.93044,
+            "cos_p2_p3": 0.1781,
+            "rel_drift_p1_p2": 0.41628,
+            "rel_drift_p2_p3": 1.25698,
+            "router_turnover_p1_p2": 0.58099,
+            "router_turnover_p2_p3": 0.73682
+          },
+          "6": {
+            "cos_p1_p2": 0.83463,
+            "cos_p2_p3": 0.93296,
+            "rel_drift_p1_p2": 1.11528,
+            "rel_drift_p2_p3": 0.44981,
+            "router_turnover_p1_p2": 0.46338,
+            "router_turnover_p2_p3": 0.47357
+          },
+          "7": {
+            "cos_p1_p2": 0.85417,
+            "cos_p2_p3": 0.92756,
+            "rel_drift_p1_p2": 0.89031,
+            "rel_drift_p2_p3": 0.4376,
+            "router_turnover_p1_p2": 0.4126,
+            "router_turnover_p2_p3": 0.4151
+          },
+          "8": {
+            "cos_p1_p2": 0.83796,
+            "cos_p2_p3": 0.91147,
+            "rel_drift_p1_p2": 0.78413,
+            "rel_drift_p2_p3": 0.47058,
+            "router_turnover_p1_p2": 0.35724,
+            "router_turnover_p2_p3": 0.34546
+          },
+          "9": {
+            "cos_p1_p2": 0.82069,
+            "cos_p2_p3": 0.89171,
+            "rel_drift_p1_p2": 0.72864,
+            "rel_drift_p2_p3": 0.50435,
+            "router_turnover_p1_p2": 0.36884,
+            "router_turnover_p2_p3": 0.3645
+          }
+        }
+      },
+      "loop_trap_gen": {
+        "accuracy": 0.25,
+        "batched_decode": true,
+        "effort": "high",
+        "items": [
+          {
+            "correct": false,
+            "expected": "49",
+            "gen_tokens": 256,
+            "got": "9",
+            "hit_max_tokens": true,
+            "id": "t01",
+            "rep4_rate": 0.01639,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "100. Let's do stepwise: 7^1=7 7^2=49 7^3=343 -> mod100 = 43 7^4 = 7*43 = 301 -> mod100 = 1 (since 300+1). Nice. Then 7^5 = 7 7^6 = 49 7^7 = 343 mod 100 = 43 (same as above) 7^8 = 301 mod 100 = 1 7^9 =",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": false,
+            "expected": "171",
+            "gen_tokens": 256,
+            "got": "2",
+            "hit_max_tokens": true,
+            "id": "t02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " f(2) = f(1) + 2*f(0) = 1 + 2*1 = 3. f(3) = f(2) + 2*f(1) = 3 + 2 = 5. f(4) = f(3) + 2*f(2) = 5 + 2*3 = 11. f(5) = f(4) + 2*f(3) = 11 + 2*5 = 21. f(6) = f(5) + 2*f(4) = 21 + 2*11 = 43. f(7) = f(6) + 2",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": true,
+            "expected": "80",
+            "gen_tokens": 254,
+            "got": "80",
+            "hit_max_tokens": false,
+            "id": "t03",
+            "rep4_rate": 0.07752,
+            "rep8_rate": 0.008,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " divisible by 5 not 15: 40-13=27; total 80. Need final with ANSWER: 80. Ensure last line exactly.<|end_message|><|message_model|><|content_text|>ANSWER: 80<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": false,
+            "expected": "12",
+            "gen_tokens": 256,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "t04",
+            "rep4_rate": 0.00621,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ition pairs for the block: (1,2), (2,3), (3,4), (4,5). For each pair, the remaining three positions are filled by C,D,E with C not in positions 1 or 5.  Case block at (1,2): remaining positions 3,4,5.",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": false,
+            "expected": "53",
+            "gen_tokens": 256,
+            "got": "45",
+            "hit_max_tokens": true,
+            "id": "t05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "arithmetic progression after 8 with step lcm(3,5)=15: x = 8 + 15k. Need 8+15k \u2261 4 mod 7. 15 \u2261 1 mod 7, 8 \u2261 1 mod 7, so 1 + k \u2261 4 mod 7 => k \u2261 3 mod 7. Smallest nonnegative k is 3, giving x = 8 + 45 = ",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": false,
+            "expected": "26",
+            "gen_tokens": 256,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "t06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": " + 2) % 11 = (12 + 2) % 11 = 14 % 11 = 3. s = 4 + 3 = 7. i=3: x = (3*3 + 3) % 11 = (9 + 3) % 11 = 12 % 11 = 1. s = 7 + 1 = 8. i=4: x = (1*3 + 4) % 11 = 7 % 11 = 7. s = 8 + 7 = 15. i=5: x = (7*3 + 5) %",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": true,
+            "expected": "30",
+            "gen_tokens": 189,
+            "got": "30",
+            "hit_max_tokens": false,
+            "id": "t07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s with 'ANSWER: 30'.<|end_message|><|message_model|><|content_text|>For a 4x4 grid, the counts are: 16 (1x1) + 9 (2x2) + 4 (3x3) + 1 (4x4) = 30. ANSWER: 30<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 5.928
+          },
+          {
+            "correct": false,
+            "expected": "195",
+            "gen_tokens": 256,
+            "got": "4",
+            "hit_max_tokens": true,
+            "id": "t08",
+            "rep4_rate": 0.08738,
+            "rep8_rate": 0.05051,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "For 3^2: (3^3 - 1)/(3 - 1) = (27 - 1)/2 = 26/2 = 13  Product = 15 * 13 = 195  Let me verify by listing divisors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Sum = 1+2+3+4+6+8+9+12+18+24+36+72 = 3 + 3 + 4",
+            "wall_secs": 5.928
+          }
+        ],
+        "max_new_tokens": 256,
+        "mean_gen_tokens": 247.38,
+        "mean_rep4_rate": 0.02344,
+        "mean_self_checks": 0.0,
+        "n_correct": 2,
+        "n_prompts": 8,
+        "n_stalled": 6,
+        "stall_rate": 0.75,
+        "suite_wall_secs": 47.44,
+        "total_gen_tokens": 1979
+      },
+      "mean_suppression": 0.032894,
+      "n_modified": 192,
+      "rel_frob_delta": 0.244601
+    },
+    "rem_full_eps_2p0": {
+      "adv_rel_reduction": 0.131701,
+      "arm": "rem_full_eps_2p0",
+      "concise_gen": {
+        "accuracy": 0.75,
+        "batched_decode": true,
+        "effort": "none",
+        "items": [
+          {
+            "correct": true,
+            "expected": "918",
+            "gen_tokens": 47,
+            "got": "918",
+            "hit_max_tokens": false,
+            "id": "c01",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": ">The user wants only the final integer. Compute 27 * 34. 27*30 = 810; 27*4 = 108; sum = 918. Final only.<|end_message|><|message_model|><|content_text|>918<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "1",
+            "gen_tokens": 56,
+            "got": "1",
+            "hit_max_tokens": false,
+            "id": "c02",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "inal integer. Compute 37*27 = 999 (37*25=925, plus 37*2=74 gives 999). 1000 - 999 = 1. Final only integer.<|end_message|><|message_model|><|content_text|>1<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "15",
+            "gen_tokens": 54,
+            "got": "15",
+            "hit_max_tokens": false,
+            "id": "c03",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s only the final integer. Solve: 5x + 13 = 88. Subtract 13 from both sides: 5x = 75. Divide by 5: x = 15.<|end_message|><|message_model|><|content_text|>15<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "10",
+            "gen_tokens": 63,
+            "got": "10",
+            "hit_max_tokens": false,
+            "id": "c04",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "tly less than 30. List primes under 30: 2,3,5,7,11,13,17,19,23,29. Count = 10. Ensure final only integer.<|end_message|><|message_model|><|content_text|>10<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "84",
+            "gen_tokens": 57,
+            "got": "84",
+            "hit_max_tokens": false,
+            "id": "c05",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "nly the final integer. Compute gcd(168, 252).  252 = 1*168 + 84 168 = 2*84 + 0 gcd = 84  Final answer: 84<|end_message|><|message_model|><|content_text|>84<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "820",
+            "gen_tokens": 47,
+            "got": "820",
+            "hit_max_tokens": false,
+            "id": "c06",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": " only the final integer. The sum of the first 40 positive integers is given by n(n+1)/2 = 40*41/2 = 820.<|end_message|><|message_model|><|content_text|>820<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "3840",
+            "gen_tokens": 57,
+            "got": "384",
+            "hit_max_tokens": false,
+            "id": "c07",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "s only the final integer. Compute 2^12 - 2^8.  2^12 = 4096 2^8 = 256 4096 - 256 = 384  Final answer: 384<|end_message|><|message_model|><|content_text|>384<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "20",
+            "gen_tokens": 64,
+            "got": "20",
+            "hit_max_tokens": true,
+            "id": "c08",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "message_model|><|content_thinking|>The user wants only the final integer. Formula for diagonals in a convex polygon with n sides: n(n-3)/2. For an octagon, n=8, so 8*(8-3)/2 = 8*5/2 = 20. Final answer",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "42",
+            "gen_tokens": 51,
+            "got": "42",
+            "hit_max_tokens": false,
+            "id": "c09",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": false,
+            "text_preview": "inking|>The user wants only the final integer. Compute 7! / 5!. 7! = 5040, 5! = 120, and 5040 / 120 = 42.<|end_message|><|message_model|><|content_text|>42<|end_message|><|content_model_end_sampling|>",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "54",
+            "gen_tokens": 64,
+            "got": "0",
+            "hit_max_tokens": true,
+            "id": "c10",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Compute binary 110110 to decimal.  Binary 110110 = 1*2^5 + 1*2^4 + 0*2^3 + 1*2^2 + 1*2^1 + 0 = ",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": false,
+            "expected": "22",
+            "gen_tokens": 64,
+            "got": "5",
+            "hit_max_tokens": true,
+            "id": "c11",
+            "rep4_rate": 0.02778,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "ntent_thinking|>We need answer only final integer. Need compute determinant of 2x2 matrix with entries 6,5,4,7. Need infer arrangement: [[6, 5], [4, 7]] is a 2x2 matrix with top row 6,5 and bottom row",
+            "wall_secs": 1.147
+          },
+          {
+            "correct": true,
+            "expected": "49",
+            "gen_tokens": 64,
+            "got": "49",
+            "hit_max_tokens": true,
+            "id": "c12",
+            "rep4_rate": 0.0,
+            "rep8_rate": 0.0,
+            "self_check_count": 0,
+            "stalled": true,
+            "text_preview": "<|message_model|><|content_thinking|>The user wants only the final integer. Compute sum of odd numbers from 1 to 14 inclusive (step 2): 1,3,5,7,9,11,13. Sum = (1+13)*7/2 = 14*7/2 = 49",
+            "wall_secs": 1.147
+          }
+        ],
+        "max_new_tokens": 64,
+        "mean_gen_tokens": 57.33,
+        "mean_rep4_rate": 0.00231,
+        "mean_self_checks": 0.0,
+        "n_correct": 9,
+        "n_prompts": 12,
+        "n_stalled": 4,
+        "stall_rate": 0.33333,
+        "suite_wall_secs": 13.79,
+        "total_gen_tokens": 688
+      },
+      "dream_adv": {
+        "adv_amp_l23_over_delta": 2.532751,
+        "adv_amp_l23_over_l0": 5.489972,
+        "adv_amp_post_norm_ratio": 0.062139,
+        "adv_logit_kl": 0.002406,
+        "adv_router_flip_rate": 0.03785,
+        "dream_amp_l23_over_embed": 2.900156,
+        "dream_amp_l23_over_l0": 5.121343,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "core_p3_over_p1": 0.647114,
+            "l23_over_embed": 2.535852,
+            "l23_over_l0": 4.09111,
+            "post_norm_rms": 3.385894
+          },
+          "random_tokens": {
+            "core_p3_over_p1": 0.738487,
+            "l23_over_embed": 3.296928,
+            "l23_over_l0": 6.704605,
+            "post_norm_rms": 3.319541
+          }
+        },
+        "dream_core_p3_over_p1": 0.692402
+      },
+      "dream_rel_reduction": 0.173465,
+      "eps": 2.0,
+      "groups": [
+        "attn",
+        "loop_controller",
+        "router"
+      ],
+      "kld_ppl": {
+        "concise_kld": 0.198876,
+        "concise_nll": 6.759535,
+        "concise_ppl": 862.2412,
+        "concise_tokens": 448,
+        "wt2_kld": 0.090807,
+        "wt2_nll": 2.111161,
+        "wt2_ppl": 8.2578,
+        "wt2_tokens": 4080
+      },
+      "loop_3pass": {
+        "mean_cos_p1_p2": 0.84367,
+        "mean_cos_p2_p3": 0.80792,
+        "mean_rel_drift_p1_p2": 0.69337,
+        "mean_rel_drift_p2_p3": 0.61508,
+        "mean_router_turnover_p1_p2": 0.37285,
+        "mean_router_turnover_p2_p3": 0.44505,
+        "per_core_layer": {
+          "10": {
+            "cos_p1_p2": 0.84886,
+            "cos_p2_p3": 0.88672,
+            "rel_drift_p1_p2": 0.57541,
+            "rel_drift_p2_p3": 0.5036,
+            "router_turnover_p1_p2": 0.35223,
+            "router_turnover_p2_p3": 0.38898
+          },
+          "11": {
+            "cos_p1_p2": 0.84022,
+            "cos_p2_p3": 0.83716,
+            "rel_drift_p1_p2": 0.55303,
+            "rel_drift_p2_p3": 0.57241,
+            "router_turnover_p1_p2": 0.33075,
+            "router_turnover_p2_p3": 0.38208
+          },
+          "12": {
+            "cos_p1_p2": 0.81418,
+            "cos_p2_p3": 0.85646,
+            "rel_drift_p1_p2": 0.64082,
+            "rel_drift_p2_p3": 0.5524,
+            "router_turnover_p1_p2": 0.35205,
+            "router_turnover_p2_p3": 0.42737
+          },
+          "13": {
+            "cos_p1_p2": 0.81267,
+            "cos_p2_p3": 0.85264,
+            "rel_drift_p1_p2": 0.66204,
+            "rel_drift_p2_p3": 0.57631,
+            "router_turnover_p1_p2": 0.33514,
+            "router_turnover_p2_p3": 0.39307
+          },
+          "14": {
+            "cos_p1_p2": 0.81114,
+            "cos_p2_p3": 0.84633,
+            "rel_drift_p1_p2": 0.68522,
+            "rel_drift_p2_p3": 0.60884,
+            "router_turnover_p1_p2": 0.32635,
+            "router_turnover_p2_p3": 0.45807
+          },
+          "15": {
+            "cos_p1_p2": 0.83155,
+            "cos_p2_p3": 0.83278,
+            "rel_drift_p1_p2": 0.68535,
+            "rel_drift_p2_p3": 0.64403,
+            "router_turnover_p1_p2": 0.29675,
+            "router_turnover_p2_p3": 0.49323
+          },
+          "16": {
+            "cos_p1_p2": 0.87978,
+            "cos_p2_p3": 0.74077,
+            "rel_drift_p1_p2": 0.60639,
+            "rel_drift_p2_p3": 0.81219,
+            "router_turnover_p1_p2": 0.29529,
+            "router_turnover_p2_p3": 0.45172
+          },
+          "17": {
+            "cos_p1_p2": 0.93091,
+            "cos_p2_p3": 0.17709,
+            "rel_drift_p1_p2": 0.41481,
+            "rel_drift_p2_p3": 1.25454,
+            "router_turnover_p1_p2": 0.58044,
+            "router_turnover_p2_p3": 0.73846
+          },
+          "6": {
+            "cos_p1_p2": 0.83654,
+            "cos_p2_p3": 0.93334,
+            "rel_drift_p1_p2": 1.10579,
+            "rel_drift_p2_p3": 0.44791,
+            "router_turnover_p1_p2": 0.46167,
+            "router_turnover_p2_p3": 0.47137
+          },
+          "7": {
+            "cos_p1_p2": 0.85593,
+            "cos_p2_p3": 0.92783,
+            "rel_drift_p1_p2": 0.88421,
+            "rel_drift_p2_p3": 0.43676,
+            "router_turnover_p1_p2": 0.41138,
+            "router_turnover_p2_p3": 0.41693
+          },
+          "8": {
+            "cos_p1_p2": 0.8389,
+            "cos_p2_p3": 0.9115,
+            "rel_drift_p1_p2": 0.78298,
+            "rel_drift_p2_p3": 0.46941,
+            "router_turnover_p1_p2": 0.35999,
+            "router_turnover_p2_p3": 0.34827
+          },
+          "9": {
+            "cos_p1_p2": 0.82331,
+            "cos_p2_p3": 0.89246,
+            "rel_drift_p1_p2": 0.72438,
+            "rel_drift_p2_p3": 0.50262,
+            "router_turnover_p1_p2": 0.37219,
+            "router_turnover_p2_p3": 0.37109
+          }
+        }
+      },
+      "loop_trap_gen": null,
+      "mean_suppression": 0.152583,
+      "n_modified": 192,
+      "rel_frob_delta": 0.326132
+    }
+  },
+  "stage": "B1-2_control_plane_rem_and_nulls",
+  "timestamp_utc": "2026-12-13T19:59:56Z"
+}

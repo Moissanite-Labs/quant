@@ -1,0 +1,1695 @@
+{
+  "arm_telemetry": {
+    "Arm_0_V32Sleep_BF16": {
+      "arm": "Arm_0_V32Sleep_BF16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 207.48,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.538684,
+        "energy_j_total": 57389.495,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3939,
+        "energy_wh_run": 15.94153,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 60.14,
+        "gpu_temp_c_peak": 69.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 526.887,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 686.001,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1082,
+        "nvml_wall_seconds": 108.92,
+        "peak_vram_nvml_gib": 63.658,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22606,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 0,
+      "schmitt_latches": 0,
+      "total_decode_steps": 22606,
+      "total_gen_tokens": 22606,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 108.95,
+      "zero_peeking_verified": true
+    },
+    "Arm_0s_Stock_BF16": {
+      "arm": "Arm_0s_Stock_BF16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 197.42,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.613745,
+        "energy_j_total": 56668.601,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3826,
+        "energy_wh_run": 15.74128,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 51.61,
+        "gpu_temp_c_peak": 64.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 516.341,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 682.027,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1090,
+        "nvml_wall_seconds": 109.75,
+        "peak_vram_nvml_gib": 62.621,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21681,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": false,
+      "schmitt_interventions": 0,
+      "schmitt_latches": 0,
+      "total_decode_steps": 21681,
+      "total_gen_tokens": 21681,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 109.82,
+      "zero_peeking_verified": true
+    },
+    "Arm_1_Stock_Joint1b46": {
+      "arm": "Arm_1_Stock_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 207.78,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.55699,
+        "energy_j_total": 57726.598,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3911,
+        "energy_wh_run": 16.03517,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 59.52,
+        "gpu_temp_c_peak": 69.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 531.583,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 688.943,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1079,
+        "nvml_wall_seconds": 108.59,
+        "peak_vram_nvml_gib": 64.83,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22576,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": false,
+      "schmitt_interventions": 0,
+      "schmitt_latches": 0,
+      "total_decode_steps": 22576,
+      "total_gen_tokens": 22576,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 108.65,
+      "zero_peeking_verified": true
+    },
+    "Arm_2_V32Sleep_PlainNVFP4": {
+      "arm": "Arm_2_V32Sleep_PlainNVFP4",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 189.09,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.787152,
+        "energy_j_total": 57270.404,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3588,
+        "energy_wh_run": 15.90845,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 59.2,
+        "gpu_temp_c_peak": 69.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 527.442,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 691.651,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1079,
+        "nvml_wall_seconds": 108.58,
+        "peak_vram_nvml_gib": 64.303,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 20548,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 67,
+      "schmitt_latches": 13,
+      "total_decode_steps": 20548,
+      "total_gen_tokens": 20548,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 108.67,
+      "zero_peeking_verified": true
+    },
+    "Arm_3_V32Sleep_Joint1b46": {
+      "arm": "Arm_3_V32Sleep_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 194.67,
+      "margin_distribution": {
+        "count": 21812,
+        "mean": 7.49713,
+        "p01": 0.0,
+        "p05": 0.25,
+        "p10": 0.625,
+        "p25": 2.0,
+        "p50": 8.375,
+        "p75": 12.125,
+        "p90": 13.875,
+        "p99": 16.3125
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.659626,
+        "energy_j_total": 58011.753,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.376,
+        "energy_wh_run": 16.11438,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 59.61,
+        "gpu_temp_c_peak": 69.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 517.802,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 693.622,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1114,
+        "nvml_wall_seconds": 112.03,
+        "peak_vram_nvml_gib": 64.654,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21812,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 9,
+      "schmitt_latches": 2,
+      "total_decode_steps": 21812,
+      "total_gen_tokens": 21812,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 112.05,
+      "zero_peeking_verified": true
+    },
+    "Arm_4_V32Sleep_Joint1b46_HoneX24_5pct": {
+      "arm": "Arm_4_V32Sleep_Joint1b46_HoneX24_5pct",
+      "empirical_escalation_rate": 0.049886,
+      "escalated_change_rate": 0.372677,
+      "escalated_steps": 1076,
+      "escalated_token_changed": 401,
+      "fp_catchup_calls": 1076,
+      "fp_catchup_tokens": 93762,
+      "gen_tok_per_s": 81.64,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.0101,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 3276,
+          "state_bytes": 24,
+          "target_rate_exact": 0.04998779
+        },
+        "empirical_rate": 0.049886,
+        "escalated": 1076,
+        "final_debt_q32": -9391833088,
+        "final_debt_tokens": -2.186707,
+        "final_drift_q32": 652432,
+        "final_tau_float": 0.252025,
+        "final_tau_q32": 1082438912,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 8.84314,
+        "min_debt_tokens": -33.696594,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "00b5844000000000000034d0fdffffff90f4090000000000",
+        "steps": 21569,
+        "target_rate": 0.049988,
+        "tau0_float": 0.25,
+        "tau0_q32": 1073741824,
+        "tau_max_float": 0.284578,
+        "tau_min_float": 0.237532,
+        "trace_fnv64": "fd4cb67196911510",
+        "unconditional_budget_theorem": {
+          "escalated": 1076,
+          "passed": true,
+          "steps": 21569,
+          "upper_bound_exact_float": 1095.136719
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 4.439052,
+        "energy_j_total": 95745.912,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.2253,
+        "energy_wh_run": 26.59609,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 49.34,
+        "gpu_temp_c_peak": 63.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 362.429,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 681.532,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 2625,
+        "nvml_wall_seconds": 264.18,
+        "peak_vram_nvml_gib": 112.863,
+        "peak_vram_torch_gib": 106.669,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21569,
+        "vram_total_gib": 140.401
+      },
+      "policy": "honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 4,
+      "schmitt_latches": 1,
+      "total_decode_steps": 21569,
+      "total_gen_tokens": 21569,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 264.19,
+      "zero_peeking_verified": true
+    },
+    "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct": {
+      "arm": "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct",
+      "empirical_escalation_rate": 0.099439,
+      "escalated_change_rate": 0.29436,
+      "escalated_steps": 2181,
+      "escalated_token_changed": 642,
+      "fp_catchup_calls": 2181,
+      "fp_catchup_tokens": 104829,
+      "gen_tok_per_s": 59.14,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.0552,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 6553,
+          "state_bytes": 24,
+          "target_rate_exact": 0.09999084
+        },
+        "empirical_rate": 0.099439,
+        "escalated": 2181,
+        "final_debt_q32": -51965657088,
+        "final_debt_tokens": -12.099197,
+        "final_drift_q32": -8883599,
+        "final_tau_float": 0.515452,
+        "final_tau_q32": 2213851383,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 9.518799,
+        "min_debt_tokens": -131.754059,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "f7b0f4830000000000009be6f3ffffff717278ffffffffff",
+        "steps": 21933,
+        "target_rate": 0.099991,
+        "tau0_float": 0.375,
+        "tau0_q32": 1610612736,
+        "tau_max_float": 0.682656,
+        "tau_min_float": 0.362888,
+        "trace_fnv64": "02d0367d30bc00a5",
+        "unconditional_budget_theorem": {
+          "escalated": 2181,
+          "passed": true,
+          "steps": 21933,
+          "upper_bound_exact_float": 2209.999207
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 5.411853,
+        "energy_j_total": 118698.178,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.1848,
+        "energy_wh_run": 32.97172,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 46.02,
+        "gpu_temp_c_peak": 62.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 320.152,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 677.862,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 3683,
+        "nvml_wall_seconds": 370.76,
+        "peak_vram_nvml_gib": 112.865,
+        "peak_vram_torch_gib": 106.669,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21933,
+        "vram_total_gib": 140.401
+      },
+      "policy": "honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 4,
+      "schmitt_latches": 1,
+      "total_decode_steps": 21933,
+      "total_gen_tokens": 21933,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 370.85,
+      "zero_peeking_verified": true
+    },
+    "Arm_6_V32Sleep_Joint1b46_Random10_Null": {
+      "arm": "Arm_6_V32Sleep_Joint1b46_Random10_Null",
+      "empirical_escalation_rate": 0.102937,
+      "escalated_change_rate": 0.034942,
+      "escalated_steps": 2404,
+      "escalated_token_changed": 84,
+      "fp_catchup_calls": 2404,
+      "fp_catchup_tokens": 117547,
+      "gen_tok_per_s": 57.46,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 5.367963,
+        "energy_j_total": 125363.409,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.1863,
+        "energy_wh_run": 34.82317,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 44.67,
+        "gpu_temp_c_peak": 60.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 308.456,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 670.598,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 4036,
+        "nvml_wall_seconds": 406.42,
+        "peak_vram_nvml_gib": 113.01,
+        "peak_vram_torch_gib": 106.669,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 23354,
+        "vram_total_gib": 140.401
+      },
+      "policy": "random",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 18,
+      "schmitt_latches": 3,
+      "total_decode_steps": 23354,
+      "total_gen_tokens": 23354,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 406.43,
+      "zero_peeking_verified": true
+    }
+  },
+  "datasets": {
+    "dev_test_cal_overlap": [
+      0,
+      0,
+      0
+    ],
+    "test_eval_80_sha256": "00617c16d2552bb3e6e789ec9ee172b6e637936a4a03581190dba80cb893be24",
+    "wt2_test_sha256": "c5b5caea5bd655cb221545a484f2f0f59d35092a17a66840d7b9513d0b99687d"
+  },
+  "estimated_h200_cost_usd": 2.7526,
+  "gpu_name": "NVIDIA H200",
+  "kill_gates": {
+    "KG1_stacking_constructive_braid": {
+      "pass1_arm0_bf16": 29,
+      "pass1_arm0s_stock_bf16": 28,
+      "pass1_arm1_stock_joint1b46": 16,
+      "pass1_arm2_plain_nvfp4": 16,
+      "pass1_arm3_v32_joint1b46": 19,
+      "pass1_arm4_honex5": 23,
+      "pass1_arm5_honex10": 23,
+      "passed": true,
+      "sqnr_arm2_plain_db": 20.4574,
+      "sqnr_arm3_db": 22.2624
+    },
+    "KG2_honex24_causal_control": {
+      "aligned_token_match_arm5": 0.256636,
+      "aligned_token_match_arm6": 0.053058,
+      "arm4_abs_err_pp": 0.011,
+      "arm4_rate_pct": 4.989,
+      "arm5_abs_err_pp": 0.056,
+      "arm5_rate_pct": 9.944,
+      "pass1_arm5_honex10": 23,
+      "pass1_arm6_random10": 19,
+      "passed": true,
+      "zero_bf16_peeking_all_arms": true
+    },
+    "KG3_hf_publish_eligibility": {
+      "arm3_retention_vs_arm0_bf16": 0.6552,
+      "arm4_retention_vs_arm0_bf16": 0.7931,
+      "arm5_retention_vs_arm0_bf16": 0.7931,
+      "passed": false,
+      "threshold_arm3_min": 0.85,
+      "threshold_arm45_min": 0.92
+    }
+  },
+  "lean436_verification": {
+    "grading_wall_secs": 60.99,
+    "summary_by_arm": {
+      "Arm_0_V32Sleep_BF16": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 5,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 13,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 4,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 51,
+        "error_code_counts": {
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 16,
+          "ERR_STATEMENT_TAMPERED": 29,
+          "OK": 29
+        },
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 282.57,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2acdcb30d0c2c3ba",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "56a51bd78d899592",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "991a26ec38e2dee9",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ae6127c4324a6c3f",
+          "b357014230ed03e6",
+          "ba97d407a957b3e0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.265708,
+          0.471892
+        ],
+        "pass_at_1_count": 29,
+        "pass_at_1_rate": 0.3625,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 1,
+        "truncated_rejected_count": 43
+      },
+      "Arm_0s_Stock_BF16": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 3,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 52,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 1,
+          "ERR_LEAN_SYNTAX": 5,
+          "ERR_LEAN_TYPECHECK": 20,
+          "ERR_STATEMENT_TAMPERED": 26,
+          "OK": 28
+        },
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 271.01,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "713636ff07bc8b60",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ae6127c4324a6c3f",
+          "b357014230ed03e6",
+          "ba97d407a957b3e0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.254546,
+          0.4592
+        ],
+        "pass_at_1_count": 28,
+        "pass_at_1_rate": 0.35,
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 2,
+        "truncated_rejected_count": 43
+      },
+      "Arm_1_Stock_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 12,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 64,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 9,
+          "ERR_STATEMENT_TAMPERED": 43,
+          "OK": 16
+        },
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 282.2,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.127028,
+          0.300462
+        ],
+        "pass_at_1_count": 16,
+        "pass_at_1_rate": 0.2,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 2,
+        "truncated_rejected_count": 50
+      },
+      "Arm_2_V32Sleep_PlainNVFP4": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 10,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 64,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 9,
+          "ERR_BANNED_SORRY": 1,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 17,
+          "ERR_STATEMENT_TAMPERED": 34,
+          "OK": 16
+        },
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 256.85,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.127028,
+          0.300462
+        ],
+        "pass_at_1_count": 16,
+        "pass_at_1_rate": 0.2,
+        "sorry_or_axiom_rejected_count": 1,
+        "tactic_loop_rejected_count": 5,
+        "truncated_rejected_count": 40
+      },
+      "Arm_3_V32Sleep_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 12,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 61,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 7,
+          "ERR_BANNED_SORRY": 3,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 10,
+          "ERR_LEAN_UNCLOSED_STRING": 1,
+          "ERR_STATEMENT_TAMPERED": 37,
+          "OK": 19
+        },
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 272.65,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "dec99c9157a6845f",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6"
+        ],
+        "pass_at_1_ci95": [
+          0.157647,
+          0.341408
+        ],
+        "pass_at_1_count": 19,
+        "pass_at_1_rate": 0.2375,
+        "sorry_or_axiom_rejected_count": 6,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 46
+      },
+      "Arm_4_V32Sleep_Joint1b46_HoneX24_5pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 4,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 57,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 5,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 2,
+          "ERR_LEAN_TYPECHECK": 12,
+          "ERR_STATEMENT_TAMPERED": 36,
+          "OK": 23
+        },
+        "mathlib_hallucination_rejected_count": 4,
+        "mean_gen_tokens": 269.61,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "3a02f7b8024daabd",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.199869,
+          0.394603
+        ],
+        "pass_at_1_count": 23,
+        "pass_at_1_rate": 0.2875,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 1,
+        "truncated_rejected_count": 44
+      },
+      "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 3,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 57,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 11,
+          "ERR_STATEMENT_TAMPERED": 35,
+          "OK": 23
+        },
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 274.16,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.199869,
+          0.394603
+        ],
+        "pass_at_1_count": 23,
+        "pass_at_1_rate": 0.2875,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 1,
+        "truncated_rejected_count": 44
+      },
+      "Arm_6_V32Sleep_Joint1b46_Random10_Null": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 11,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 61,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 10,
+          "ERR_LEAN_UNCLOSED_STRING": 1,
+          "ERR_STATEMENT_TAMPERED": 38,
+          "OK": 19
+        },
+        "mathlib_hallucination_rejected_count": 4,
+        "mean_gen_tokens": 291.93,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "99c0d7921762f5b0",
+          "b83ecfdde924ac6e",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "dec99c9157a6845f",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.157647,
+          0.341408
+        ],
+        "pass_at_1_count": 19,
+        "pass_at_1_rate": 0.2375,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 1,
+        "truncated_rejected_count": 51
+      }
+    },
+    "total_axiom_violations": 0,
+    "total_rows_graded": 640,
+    "unique_pairs_verified": 420
+  },
+  "lineage": {
+    "flagship_repo": "ahrazzle/SiliGoedel-V3.2",
+    "flagship_rev": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "lora_sleep_file": "lora_arm1_snrem_usws.safetensors",
+    "lora_sleep_sha256": "33737298579c25ab65e9cb0f1960a0788278adee88149ac685189fc837319e54",
+    "upstream_base_repo": "PrincetonPLI/Goedel-Prover-V3",
+    "upstream_base_rev": "a3c768ef80fa584bee63777bc68eecaf6c0858ca",
+    "vit_tensors_stripped": 333
+  },
+  "mcnemar_holm_comparisons": {
+    "Arm0_V32Sleep_vs_Arm0s_StockBF16": {
+      "a_only": 4,
+      "arm_a": "Arm_0_V32Sleep_BF16",
+      "arm_b": "Arm_0s_Stock_BF16",
+      "b_only": 3,
+      "n_discordant": 7,
+      "net_delta": 1,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 1.0
+    },
+    "Arm3_vs_Arm0_BF16": {
+      "a_only": 4,
+      "arm_a": "Arm_3_V32Sleep_Joint1b46",
+      "arm_b": "Arm_0_V32Sleep_BF16",
+      "b_only": 14,
+      "n_discordant": 18,
+      "net_delta": -10,
+      "p_holm_bonferroni": 0.21618653,
+      "p_two_sided": 0.03088379
+    },
+    "Arm3_vs_Arm1_StockJoint1b46": {
+      "a_only": 4,
+      "arm_a": "Arm_3_V32Sleep_Joint1b46",
+      "arm_b": "Arm_1_Stock_Joint1b46",
+      "b_only": 1,
+      "n_discordant": 5,
+      "net_delta": 3,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.375
+    },
+    "Arm3_vs_Arm2_PlainNVFP4": {
+      "a_only": 6,
+      "arm_a": "Arm_3_V32Sleep_Joint1b46",
+      "arm_b": "Arm_2_V32Sleep_PlainNVFP4",
+      "b_only": 3,
+      "n_discordant": 9,
+      "net_delta": 3,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.5078125
+    },
+    "Arm4_HoneX5_vs_Arm3": {
+      "a_only": 5,
+      "arm_a": "Arm_4_V32Sleep_Joint1b46_HoneX24_5pct",
+      "arm_b": "Arm_3_V32Sleep_Joint1b46",
+      "b_only": 1,
+      "n_discordant": 6,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.21875
+    },
+    "Arm5_HoneX10_vs_Arm3": {
+      "a_only": 5,
+      "arm_a": "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct",
+      "arm_b": "Arm_3_V32Sleep_Joint1b46",
+      "b_only": 1,
+      "n_discordant": 6,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.21875
+    },
+    "Arm5_HoneX10_vs_Arm6_Random10": {
+      "a_only": 6,
+      "arm_a": "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct",
+      "arm_b": "Arm_6_V32Sleep_Joint1b46_Random10_Null",
+      "b_only": 2,
+      "n_discordant": 8,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.2890625
+    }
+  },
+  "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+  "receipt_sha256": "6f20c23b9a43bbcddcc36a060debb613adb3deaed4e0506956e658e5c3db8974",
+  "schema_version": "siligoedel-v33-joint1b46-honex-v1",
+  "sqnr_per_layer_audit_sha256": "123e43f16567823ee202cf3dec6ecdfe7cab73d0353876ecf3ab3853d52d19b4",
+  "sqnr_summary_by_arm": {
+    "Arm_1_Stock_Joint1b46": {
+      "bf16_linear_bytes": 48653926400,
+      "build_wall_seconds": 23.32,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": 0.42258,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 116654336,
+          "rel_rmse": 0.077092,
+          "sel4_frac": 0.38977,
+          "sqnr_db": 22.2598
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": 0.42028,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 1049886976,
+          "rel_rmse": 0.077065,
+          "sel4_frac": 0.39552,
+          "sqnr_db": 22.2629
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": 0.41968,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 3849585792,
+          "rel_rmse": 0.077061,
+          "sel4_frac": 0.39674,
+          "sqnr_db": 22.2633
+        }
+      },
+      "effective_bpw_linear": 5.5625,
+      "linear_compression_ratio_vs_bf16": 2.8764,
+      "lora_merged_count": 0,
+      "n_quantized_matrices": 400,
+      "overall_bypass_frac": 0.41979,
+      "overall_rel_rmse": 0.077069,
+      "overall_sel4_frac": 0.39687,
+      "overall_sqnr_db": 22.2624,
+      "packed_linear_bytes": 16914844800,
+      "quantized_params": 24326963200,
+      "scheme": "joint1b_46"
+    },
+    "Arm_2_V32Sleep_PlainNVFP4": {
+      "bf16_linear_bytes": 48653926400,
+      "build_wall_seconds": 9.73,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 1.0,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 9625928448,
+          "rel_rmse": 0.094925,
+          "sel4_frac": 0.0,
+          "sqnr_db": 20.4524
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": 1.0,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 94371968,
+          "rel_rmse": 0.094156,
+          "sel4_frac": 0.0,
+          "sqnr_db": 20.523
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": 1.0,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 849346688,
+          "rel_rmse": 0.094763,
+          "sel4_frac": 0.0,
+          "sqnr_db": 20.4672
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": 1.0,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 3114271296,
+          "rel_rmse": 0.094837,
+          "sel4_frac": 0.0,
+          "sqnr_db": 20.4605
+        }
+      },
+      "effective_bpw_linear": 4.5,
+      "linear_compression_ratio_vs_bf16": 3.5556,
+      "lora_merged_count": 192,
+      "n_quantized_matrices": 400,
+      "overall_bypass_frac": 1.0,
+      "overall_rel_rmse": 0.094871,
+      "overall_sel4_frac": 0.0,
+      "overall_sqnr_db": 20.4574,
+      "packed_linear_bytes": 13683918400,
+      "quantized_params": 24326963200,
+      "scheme": "plain_nvfp4"
+    },
+    "Arm_3_V32Sleep_Joint1b46": {
+      "bf16_linear_bytes": 48653926400,
+      "build_wall_seconds": 23.31,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": 0.42258,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 116654336,
+          "rel_rmse": 0.077092,
+          "sel4_frac": 0.38977,
+          "sqnr_db": 22.2598
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": 0.42028,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 1049886976,
+          "rel_rmse": 0.077065,
+          "sel4_frac": 0.39552,
+          "sqnr_db": 22.2629
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": 0.41968,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 3849585792,
+          "rel_rmse": 0.077061,
+          "sel4_frac": 0.39674,
+          "sqnr_db": 22.2633
+        }
+      },
+      "effective_bpw_linear": 5.5625,
+      "linear_compression_ratio_vs_bf16": 2.8764,
+      "lora_merged_count": 192,
+      "n_quantized_matrices": 400,
+      "overall_bypass_frac": 0.41979,
+      "overall_rel_rmse": 0.077069,
+      "overall_sel4_frac": 0.39687,
+      "overall_sqnr_db": 22.2624,
+      "packed_linear_bytes": 16914844800,
+      "quantized_params": 24326963200,
+      "scheme": "joint1b_46"
+    }
+  },
+  "stage0_dev_calibration": {
+    "dev_margin_distribution": {
+      "count": 3642,
+      "mean": 6.27363,
+      "p01": 0.0,
+      "p05": 0.25,
+      "p10": 0.375,
+      "p25": 1.25,
+      "p50": 5.75,
+      "p75": 11.0,
+      "p90": 13.1875,
+      "p99": 15.82375
+    },
+    "dev_test_overlap": 0,
+    "n_dev_theorems": 16,
+    "n_dev_tokens": 3642,
+    "tau0_10_float": 0.375,
+    "tau0_5_float": 0.25,
+    "tau0_q32_10": 1610612736,
+    "tau0_q32_5": 1073741824
+  },
+  "teacher_forced_gold_proof_diagnostics": {
+    "Arm_2_V32Sleep_PlainNVFP4": {
+      "flip_rate_vs_arm0_bf16": 0.026854,
+      "honex24_10pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 0.3508,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 6553,
+            "state_bytes": 24,
+            "target_rate_exact": 0.09999084
+          },
+          "empirical_rate": 0.096483,
+          "escalated": 406,
+          "final_debt_q32": -63400050688,
+          "final_debt_tokens": -14.761475,
+          "final_drift_q32": -24249625,
+          "final_tau_float": 2.063707,
+          "final_tau_q32": 8863552488,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 7.406006,
+          "min_debt_tokens": -23.972443,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "e8134f10020000000000103df1ffffffe7fa8dfeffffffff",
+          "steps": 4208,
+          "target_rate": 0.099991,
+          "tau0_float": 2.0,
+          "tau0_q32": 8589934592,
+          "tau_max_float": 2.141138,
+          "tau_min_float": 1.896305,
+          "trace_fnv64": "0025422da5791f2f",
+          "unconditional_budget_theorem": {
+            "escalated": 406,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 437.661484
+          }
+        },
+        "escalated_tokens": 406,
+        "escalation_rate": 0.096483,
+        "flip_precision": 0.275862,
+        "flip_recall": 0.99115,
+        "precision_lift_vs_base": 10.2728,
+        "total_flips": 113,
+        "true_flips_caught": 112
+      },
+      "honex24_5pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 0.1343,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 3276,
+            "state_bytes": 24,
+            "target_rate_exact": 0.04998779
+          },
+          "empirical_rate": 0.051331,
+          "escalated": 216,
+          "final_debt_q32": 24272437248,
+          "final_debt_tokens": 5.651367,
+          "final_drift_q32": 68875341,
+          "final_tau_float": 0.899834,
+          "final_tau_q32": 3864759576,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 10.24292,
+          "min_debt_tokens": -8.077026,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "188d5be6000000000000c0a6050000004df41a0400000000",
+          "steps": 4208,
+          "target_rate": 0.049988,
+          "tau0_float": 1.0,
+          "tau0_q32": 4294967296,
+          "tau_max_float": 1.007421,
+          "tau_min_float": 0.89234,
+          "trace_fnv64": "1af9cf10774f985d",
+          "unconditional_budget_theorem": {
+            "escalated": 216,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 227.298645
+          }
+        },
+        "escalated_tokens": 216,
+        "escalation_rate": 0.051331,
+        "flip_precision": 0.324074,
+        "flip_recall": 0.619469,
+        "precision_lift_vs_base": 12.0682,
+        "total_flips": 113,
+        "true_flips_caught": 70
+      },
+      "margin_quantiles": {
+        "mean": 8.77391,
+        "p01": 0.125,
+        "p05": 0.75,
+        "p10": 2.0,
+        "p25": 5.625,
+        "p50": 9.625,
+        "p75": 12.125,
+        "p90": 13.6875,
+        "p99": 16.0
+      },
+      "mean_gold_proof_nll": 0.180963,
+      "n_tokens": 4208,
+      "neg_margin_flip_auroc": 0.973364,
+      "random_10pct_matched_null": {
+        "escalated_tokens": 405,
+        "escalation_rate": 0.096245,
+        "flip_precision": 0.017284,
+        "flip_recall": 0.061947,
+        "total_flips": 113,
+        "true_flips_caught": 7
+      },
+      "total_flips_vs_arm0_bf16": 113
+    },
+    "Arm_3_V32Sleep_Joint1b46": {
+      "flip_rate_vs_arm0_bf16": 0.026378,
+      "honex24_10pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 3.0837,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 6553,
+            "state_bytes": 24,
+            "target_rate_exact": 0.09999084
+          },
+          "empirical_rate": 0.069154,
+          "escalated": 291,
+          "final_debt_q32": -557321289728,
+          "final_debt_tokens": -129.761475,
+          "final_drift_q32": -54447631,
+          "final_tau_float": 1.558084,
+          "final_tau_q32": 6691921270,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.900009,
+          "min_debt_tokens": -131.972443,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "769dde8e010000000000103d7efffffff131c1fcffffffff",
+          "steps": 4208,
+          "target_rate": 0.099991,
+          "tau0_float": 0.375,
+          "tau0_q32": 1610612736,
+          "tau_max_float": 1.563578,
+          "tau_min_float": 0.373682,
+          "trace_fnv64": "40e78475292b48f4",
+          "unconditional_budget_theorem": {
+            "escalated": 291,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 437.661484
+          }
+        },
+        "escalated_tokens": 291,
+        "escalation_rate": 0.069154,
+        "flip_precision": 0.347079,
+        "flip_recall": 0.90991,
+        "precision_lift_vs_base": 13.1577,
+        "total_flips": 111,
+        "true_flips_caught": 101
+      },
+      "honex24_5pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 1.7668,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 3276,
+            "state_bytes": 24,
+            "target_rate_exact": 0.04998779
+          },
+          "empirical_rate": 0.032319,
+          "escalated": 136,
+          "final_debt_q32": -319324946432,
+          "final_debt_tokens": -74.348633,
+          "final_drift_q32": -30329414,
+          "final_tau_float": 0.500646,
+          "final_tau_q32": 2150260212,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.0,
+          "min_debt_tokens": -79.564209,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "f45d2a80000000000000c0a6b5ffffffba3531feffffffff",
+          "steps": 4208,
+          "target_rate": 0.049988,
+          "tau0_float": 0.25,
+          "tau0_q32": 1073741824,
+          "tau_max_float": 0.515136,
+          "tau_min_float": 0.25,
+          "trace_fnv64": "afc41e702cebce47",
+          "unconditional_budget_theorem": {
+            "escalated": 136,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 227.298645
+          }
+        },
+        "escalated_tokens": 136,
+        "escalation_rate": 0.032319,
+        "flip_precision": 0.5,
+        "flip_recall": 0.612613,
+        "precision_lift_vs_base": 18.955,
+        "total_flips": 111,
+        "true_flips_caught": 68
+      },
+      "margin_quantiles": {
+        "mean": 8.7212,
+        "p01": 0.125,
+        "p05": 0.75,
+        "p10": 2.0,
+        "p25": 5.875,
+        "p50": 9.5,
+        "p75": 12.0,
+        "p90": 13.625,
+        "p99": 16.0
+      },
+      "mean_gold_proof_nll": 0.181067,
+      "n_tokens": 4208,
+      "neg_margin_flip_auroc": 0.983967,
+      "random_10pct_matched_null": {
+        "escalated_tokens": 289,
+        "escalation_rate": 0.068679,
+        "flip_precision": 0.027682,
+        "flip_recall": 0.072072,
+        "total_flips": 111,
+        "true_flips_caught": 8
+      },
+      "total_flips_vs_arm0_bf16": 111
+    },
+    "bf16_arm0_mean_nll": 0.181726,
+    "total_proof_tokens": 4208
+  },
+  "timestamp_utc": "2026-12-14T18:39:07Z",
+  "trajectory_match_vs_arm0_bf16": {
+    "Arm_0s_Stock_BF16": {
+      "aligned_token_match_rate": 0.270388,
+      "exact_seq_match_count": 18,
+      "exact_seq_match_rate": 0.225,
+      "mean_first_mismatch_pos": 69.58,
+      "mean_prefix_match_ratio": 0.371444,
+      "n_theorems": 80
+    },
+    "Arm_1_Stock_Joint1b46": {
+      "aligned_token_match_rate": 0.036254,
+      "exact_seq_match_count": 7,
+      "exact_seq_match_rate": 0.0875,
+      "mean_first_mismatch_pos": 6.36,
+      "mean_prefix_match_ratio": 0.101241,
+      "n_theorems": 80
+    },
+    "Arm_2_V32Sleep_PlainNVFP4": {
+      "aligned_token_match_rate": 0.054651,
+      "exact_seq_match_count": 8,
+      "exact_seq_match_rate": 0.1,
+      "mean_first_mismatch_pos": 12.66,
+      "mean_prefix_match_ratio": 0.151876,
+      "n_theorems": 80
+    },
+    "Arm_3_V32Sleep_Joint1b46": {
+      "aligned_token_match_rate": 0.049039,
+      "exact_seq_match_count": 9,
+      "exact_seq_match_rate": 0.1125,
+      "mean_first_mismatch_pos": 10.44,
+      "mean_prefix_match_ratio": 0.141436,
+      "n_theorems": 80
+    },
+    "Arm_4_V32Sleep_Joint1b46_HoneX24_5pct": {
+      "aligned_token_match_rate": 0.11981,
+      "exact_seq_match_count": 14,
+      "exact_seq_match_rate": 0.175,
+      "mean_first_mismatch_pos": 29.73,
+      "mean_prefix_match_ratio": 0.238942,
+      "n_theorems": 80
+    },
+    "Arm_5_V32Sleep_Joint1b46_HoneX24_10pct": {
+      "aligned_token_match_rate": 0.256636,
+      "exact_seq_match_count": 19,
+      "exact_seq_match_rate": 0.2375,
+      "mean_first_mismatch_pos": 71.22,
+      "mean_prefix_match_ratio": 0.367377,
+      "n_theorems": 80
+    },
+    "Arm_6_V32Sleep_Joint1b46_Random10_Null": {
+      "aligned_token_match_rate": 0.053058,
+      "exact_seq_match_count": 8,
+      "exact_seq_match_rate": 0.1,
+      "mean_first_mismatch_pos": 11.88,
+      "mean_prefix_match_ratio": 0.134014,
+      "n_theorems": 80
+    }
+  },
+  "vram_total_gib": 139.803,
+  "wall_seconds_total": 1981.91,
+  "wikitext2_ppl_by_arm": {
+    "Arm_0_V32Sleep_BF16": {
+      "mean_nll": 2.128588,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.402989,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.28
+    },
+    "Arm_0s_Stock_BF16": {
+      "mean_nll": 2.132211,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.433489,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.27
+    },
+    "Arm_1_Stock_Joint1b46": {
+      "mean_nll": 2.154537,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.623896,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.27
+    },
+    "Arm_2_V32Sleep_PlainNVFP4": {
+      "mean_nll": 2.159472,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.666556,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.28
+    },
+    "Arm_3_V32Sleep_Joint1b46": {
+      "mean_nll": 2.151564,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.598297,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.28
+    }
+  }
+}

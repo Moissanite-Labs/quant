@@ -676,6 +676,11 @@
       "name": "track-s20b-gate8-live-eval",
       "title": "Track S20b Live Gate-8 Evaluation (studies/track-s20b-gate8-live-eval)",
       "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/track-s20b-gate8-live-eval"
+    },
+    {
+      "name": "wave6_joint_braid",
+      "title": "Joint weight and KV quantisation on SmolLM2-135M",
+      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/wave6_joint_braid"
     }
   ]
 }

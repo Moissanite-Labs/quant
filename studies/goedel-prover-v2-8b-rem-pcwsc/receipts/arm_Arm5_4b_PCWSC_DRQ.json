@@ -1,0 +1,38 @@
+{
+  "arm": "Arm5_4b_PCWSC_DRQ",
+  "contrast_margin_nll": -0.891247,
+  "fail_adv": {
+    "adv_amp_postnorm": 17.355096,
+    "adv_amp_prenorm": 312.563465,
+    "fail_amp_gain": 1546.517503,
+    "fail_eval_nll": 0.523822,
+    "fail_eval_pred_tokens": 16326,
+    "fail_eval_sequences": 54
+  },
+  "generation": {
+    "candidates_file": "candidates_Arm5_4b_PCWSC_DRQ.jsonl",
+    "candidates_sha256": "87345dc2abe5d5ac5fb2a58a9c5d02700653a6e9fb449eef0155864a54693695",
+    "gen_wall_secs": 430.41,
+    "k_eval": 4,
+    "mean_gen_tokens": 277.56,
+    "n_theorems": 80,
+    "total_completions": 320,
+    "total_gen_tokens": 88820,
+    "total_prompt_tokens": 346580,
+    "truncated_count": 159,
+    "truncated_rate": 0.4969
+  },
+  "ppl_kld": {
+    "n_pred_tokens": 49056,
+    "n_sequences": 96,
+    "test_proof_kld_vs_bf16": 0.014879,
+    "test_proof_nll": 1.415069,
+    "test_proof_ppl": 4.116769,
+    "top1_match_vs_bf16": 0.959944
+  },
+  "quant_bits": 4,
+  "quant_method": "pcwsc_drq_g128",
+  "receipt_sha256": "cdebbb0942508c09fe0d32c1dfb44ae9bf5d480d585047cbd99ef94d6aa7c683",
+  "rem_eps": 0.0,
+  "rem_frame": "none"
+}

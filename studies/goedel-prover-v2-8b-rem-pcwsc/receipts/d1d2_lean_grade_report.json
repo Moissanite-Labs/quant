@@ -1,0 +1,564 @@
+{
+  "axiom_mode": "pure_init",
+  "candidates_file": "d1d2_all_candidates.jsonl",
+  "candidates_sha256": "403f3d8eeb5a315d70535b9682935b627ac7ce16802046ed2c002745431c74ab",
+  "exported_failures_count": 0,
+  "exported_failures_sha256": "",
+  "graded_utc": "2026-12-13T22:02:28Z",
+  "grading_wall_secs": 460.18,
+  "group_key": "arm",
+  "lean_version": "4.36.0",
+  "prefix_cache_stats": {
+    "axiom_mode": "pure_init",
+    "build_wall_s": 21.244,
+    "compiled_chained": 75,
+    "compiled_ok": 80,
+    "compiled_standalone": 5,
+    "deadline_stopped": false,
+    "eligible_prefixes": 80,
+    "failed_compile": 0,
+    "sealed_readonly": true,
+    "skipped_ineligible": 0,
+    "unique_prefixes_total": 80
+  },
+  "receipt_sha256": "d95924389a25bc0f5de4c05acfabb25e4fe0ebcb48b6cf0bd9b7eaaa7f116b14",
+  "schema": "goedel_v2_8b_lean_grade_report.v1",
+  "split_name": "test_pure_init",
+  "summary_by_group": {
+    "Arm0_BF16_base": {
+      "attempt_pass_rate": 0.0875,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 4,
+          "passk": 4,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 2,
+          "passk": 6,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 292,
+      "compiler_rejected_rate": 0.9125,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 2,
+        "ERR_BANNED_SORRY": 2,
+        "ERR_EMPTY_PROOF": 2,
+        "ERR_LEAN_SYNTAX": 8,
+        "ERR_LEAN_TYPECHECK": 167,
+        "ERR_STATEMENT_TAMPERED": 111,
+        "OK": 28
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 227,
+      "mathlib_hallucination_rejected_rate": 0.709375,
+      "mean_gen_tokens": 275.24,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 6,
+      "pass_at_1_rate": 0.075,
+      "pass_at_k_count": 10,
+      "pass_at_k_rate": 0.125,
+      "solved_record_ids": [
+        "12729614ef282783",
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "2d7ed7e72c2db36c",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "991a26ec38e2dee9",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 2,
+      "tactic_loop_all_count": 15,
+      "tactic_loop_rejected_count": 15,
+      "tactic_loop_rejected_rate": 0.046875,
+      "truncated_rejected_count": 158,
+      "truncated_rejected_rate": 0.49375,
+      "verified_attempts": 28
+    },
+    "Arm1_BF16_REM_015": {
+      "attempt_pass_rate": 0.065625,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 2,
+          "passk": 4,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 2,
+          "passk": 4,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 299,
+      "compiler_rejected_rate": 0.934375,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 2,
+        "ERR_BANNED_SORRY": 1,
+        "ERR_LEAN_SYNTAX": 7,
+        "ERR_LEAN_TYPECHECK": 176,
+        "ERR_STATEMENT_TAMPERED": 113,
+        "OK": 21
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 235,
+      "mathlib_hallucination_rejected_rate": 0.734375,
+      "mean_gen_tokens": 272.24,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 4,
+      "pass_at_1_rate": 0.05,
+      "pass_at_k_count": 8,
+      "pass_at_k_rate": 0.1,
+      "solved_record_ids": [
+        "12729614ef282783",
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 1,
+      "tactic_loop_all_count": 13,
+      "tactic_loop_rejected_count": 13,
+      "tactic_loop_rejected_rate": 0.040625,
+      "truncated_rejected_count": 157,
+      "truncated_rejected_rate": 0.490625,
+      "verified_attempts": 21
+    },
+    "Arm2_BF16_REM_030": {
+      "attempt_pass_rate": 0.05,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 1,
+          "passk": 3,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 2,
+          "passk": 3,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 304,
+      "compiler_rejected_rate": 0.95,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 2,
+        "ERR_BANNED_SORRY": 4,
+        "ERR_LEAN_SYNTAX": 32,
+        "ERR_LEAN_TYPECHECK": 154,
+        "ERR_STATEMENT_TAMPERED": 112,
+        "OK": 16
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 230,
+      "mathlib_hallucination_rejected_rate": 0.71875,
+      "mean_gen_tokens": 271.18,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 3,
+      "pass_at_1_rate": 0.0375,
+      "pass_at_k_count": 6,
+      "pass_at_k_rate": 0.075,
+      "solved_record_ids": [
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 5,
+      "tactic_loop_all_count": 9,
+      "tactic_loop_rejected_count": 9,
+      "tactic_loop_rejected_rate": 0.028125,
+      "truncated_rejected_count": 153,
+      "truncated_rejected_rate": 0.478125,
+      "verified_attempts": 16
+    },
+    "Arm3_BF16_REM_200_overdose": {
+      "attempt_pass_rate": 0.028125,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 1,
+          "passk": 2,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 1,
+          "passk": 3,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 311,
+      "compiler_rejected_rate": 0.971875,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 2,
+        "ERR_BANNED_SORRY": 2,
+        "ERR_LEAN_RESOURCE_LIMIT": 1,
+        "ERR_LEAN_SYNTAX": 144,
+        "ERR_LEAN_TYPECHECK": 32,
+        "ERR_STATEMENT_TAMPERED": 130,
+        "OK": 9
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 55,
+      "mathlib_hallucination_rejected_rate": 0.171875,
+      "mean_gen_tokens": 349.82,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "3a02f7b8024daabd",
+        "588189f9c57372a8"
+      ],
+      "pass_at_1_count": 2,
+      "pass_at_1_rate": 0.025,
+      "pass_at_k_count": 5,
+      "pass_at_k_rate": 0.0625,
+      "solved_record_ids": [
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 5,
+      "tactic_loop_all_count": 215,
+      "tactic_loop_rejected_count": 214,
+      "tactic_loop_rejected_rate": 0.66875,
+      "truncated_rejected_count": 275,
+      "truncated_rejected_rate": 0.859375,
+      "verified_attempts": 9
+    },
+    "Arm4_4b_RTN": {
+      "attempt_pass_rate": 0.071875,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 4,
+          "passk": 6,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 2,
+          "passk": 4,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 297,
+      "compiler_rejected_rate": 0.928125,
+      "error_code_counts": {
+        "ERR_BANNED_SORRY": 3,
+        "ERR_LEAN_SYNTAX": 4,
+        "ERR_LEAN_TYPECHECK": 166,
+        "ERR_STATEMENT_TAMPERED": 124,
+        "OK": 23
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 248,
+      "mathlib_hallucination_rejected_rate": 0.775,
+      "mean_gen_tokens": 290.4,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "ae6127c4324a6c3f",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 6,
+      "pass_at_1_rate": 0.075,
+      "pass_at_k_count": 10,
+      "pass_at_k_rate": 0.125,
+      "solved_record_ids": [
+        "12729614ef282783",
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "ae6127c4324a6c3f",
+        "b83ecfdde924ac6e",
+        "c804a37d2f83b56a",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 5,
+      "tactic_loop_all_count": 17,
+      "tactic_loop_rejected_count": 17,
+      "tactic_loop_rejected_rate": 0.053125,
+      "truncated_rejected_count": 172,
+      "truncated_rejected_rate": 0.5375,
+      "verified_attempts": 23
+    },
+    "Arm5_4b_PCWSC_DRQ": {
+      "attempt_pass_rate": 0.084375,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 5,
+          "passk": 5,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 1,
+          "passk": 1,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 3,
+          "passk": 5,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 293,
+      "compiler_rejected_rate": 0.915625,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 4,
+        "ERR_BANNED_SORRY": 4,
+        "ERR_DISALLOWED_AXIOM": 1,
+        "ERR_LEAN_SYNTAX": 7,
+        "ERR_LEAN_TYPECHECK": 166,
+        "ERR_STATEMENT_TAMPERED": 111,
+        "OK": 27
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 223,
+      "mathlib_hallucination_rejected_rate": 0.696875,
+      "mean_gen_tokens": 277.56,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "0dcfa089acf4f3c6",
+        "12729614ef282783",
+        "2890827e089bc6b7",
+        "2aaf57fcbb084c15",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 9,
+      "pass_at_1_rate": 0.1125,
+      "pass_at_k_count": 11,
+      "pass_at_k_rate": 0.1375,
+      "solved_record_ids": [
+        "0dcfa089acf4f3c6",
+        "12729614ef282783",
+        "2890827e089bc6b7",
+        "2aaf57fcbb084c15",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "936f1584aef58ded",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 4,
+      "tactic_loop_all_count": 11,
+      "tactic_loop_rejected_count": 11,
+      "tactic_loop_rejected_rate": 0.034375,
+      "truncated_rejected_count": 159,
+      "truncated_rejected_rate": 0.496875,
+      "verified_attempts": 27
+    },
+    "Arm5b_4b_FWHT_PCWSC_DRQ": {
+      "attempt_pass_rate": 0.075,
+      "by_module": {
+        "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+          "pass1": 4,
+          "passk": 4,
+          "total": 16
+        },
+        "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+          "pass1": 0,
+          "passk": 0,
+          "total": 16
+        },
+        "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+          "pass1": 3,
+          "passk": 3,
+          "total": 16
+        }
+      },
+      "compiler_rejected_count": 296,
+      "compiler_rejected_rate": 0.925,
+      "error_code_counts": {
+        "ERR_BANNED_SECONDARY_DECL": 3,
+        "ERR_BANNED_SORRY": 3,
+        "ERR_DISALLOWED_AXIOM": 1,
+        "ERR_EMPTY_PROOF": 2,
+        "ERR_LEAN_SYNTAX": 9,
+        "ERR_LEAN_TYPECHECK": 171,
+        "ERR_STATEMENT_TAMPERED": 107,
+        "OK": 24
+      },
+      "k_per_theorem": 4.0,
+      "mathlib_hallucination_rejected_count": 221,
+      "mathlib_hallucination_rejected_rate": 0.690625,
+      "mean_gen_tokens": 268.52,
+      "n_attempts": 320,
+      "n_theorems": 80,
+      "pass1_record_ids": [
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "pass_at_1_count": 7,
+      "pass_at_1_rate": 0.0875,
+      "pass_at_k_count": 7,
+      "pass_at_k_rate": 0.0875,
+      "solved_record_ids": [
+        "2890827e089bc6b7",
+        "2b1896f6f2d0a03e",
+        "3a02f7b8024daabd",
+        "588189f9c57372a8",
+        "713636ff07bc8b60",
+        "b83ecfdde924ac6e",
+        "de66474040b24395"
+      ],
+      "sorry_or_axiom_rejected_count": 3,
+      "tactic_loop_all_count": 7,
+      "tactic_loop_rejected_count": 7,
+      "tactic_loop_rejected_rate": 0.021875,
+      "truncated_rejected_count": 159,
+      "truncated_rejected_rate": 0.496875,
+      "verified_attempts": 24
+    }
+  },
+  "total_axiom_violations": 0,
+  "total_candidates_graded": 2240,
+  "total_verified_attempts": 148,
+  "union_pass_rate": 0.1875,
+  "union_theorems_solved": 15,
+  "union_theorems_total": 80,
+  "unique_candidates_verified": 1860,
+  "use_leanchecker_fresh": true,
+  "verified_proofs_count": 148,
+  "verified_proofs_sha256": "e2feae170eb7ef4b29eccdc6eb091039e110aa8ac961834a536612258fab2caf"
+}
