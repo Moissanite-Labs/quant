@@ -177,7 +177,7 @@ def verify_receipts(receipts_dir: Path, study_dir: Path | None = None) -> dict[s
     prompts = cold_rec.get("exact_prompts_12", {})
     require(int(prompts.get("correct", 0)) == 12 and int(prompts.get("total", 0)) == 12, "Exact prompts must be 12/12")
     ocr = cold_rec.get("highres_ocr_12", {})
-    require(int(ocr.get("correct", 0)) >= 11 and int(ocr.get("total", 0)) == 12, "High-res OCR must be >= 11/12")
+    require(int(ocr.get("correct", 0)) == 12 and int(ocr.get("total", 0)) == 12, "High-res OCR must be 12/12")
 
     smoke = cold_rec.get("load_and_infer_smoke", {})
     require(smoke == cold_ev.get("load_and_infer_smoke"), "Smoke receipt mismatch")
@@ -200,6 +200,19 @@ def verify_receipts(receipts_dir: Path, study_dir: Path | None = None) -> dict[s
         require(float(w.get("energy_j_per_tok", 0.0)) > 0.0, f"Non-positive J/tok in {wname}")
         require(float(w.get("energy_tok_per_j", 0.0)) > 0.0, f"Non-positive tok/J in {wname}")
         require(float(w.get("energy_wh_run", 0.0)) > 0.0, f"Non-positive Wh in {wname}")
+        energy = float(w.get("energy_j_total", 0.0))
+        tokens = int(w.get("tokens_measured", 0))
+        wall = float(w.get("wall_secs", 0.0))
+        require(energy > 0.0 and tokens > 0 and wall > 0.0, f"Non-positive energy, tokens or wall time in {wname}")
+        for field, derived, rel in (
+            ("energy_j_per_tok", energy / tokens, 1e-5),
+            ("energy_tok_per_j", tokens / energy, 1e-3),
+            ("energy_wh_run", energy / 3600.0, 1e-5),
+            ("nvml_avg_power_w", energy / wall, 1e-3),
+        ):
+            actual = float(w.get(field, 0.0))
+            require(abs(actual - derived) <= rel * max(1.0, abs(derived)),
+                    f"{wname}: {field} {actual} disagrees with derived {derived}")
         require(NVML_VERBATIM_DISCLAIMER in str(w.get("methodology_disclaimer", "")), f"Missing disclaimer in {wname}")
 
     # 7. Export manifest & Hub publication receipt consistency
