@@ -1,0 +1,306 @@
+{
+  "benchmark": "sleep_consolidation_nanbeige43_part2b",
+  "bf16_baseline": {
+    "bf16_holonomy_loop_delta_ratio": 5.341537,
+    "bf16_l0_qkv_eval_loop_cos": 0.014391,
+    "dream_and_adv": {
+      "adv_pert_gain_l2_over_input": 241.240188,
+      "adv_pert_l2_over_l1_postnorm": 3.663388,
+      "adv_pert_l2_over_l1_prenorm": 0.366706,
+      "dream_amplification_norm": 0.571383,
+      "dream_by_mode": {
+        "gaussian_embeds": {
+          "post_norm_holonomy_ratio": 4.89219,
+          "pre_norm_delta_ratio": 0.946113,
+          "pre_norm_l2_over_l1_ratio": 0.553252
+        },
+        "random_tokens": {
+          "post_norm_holonomy_ratio": 3.565519,
+          "pre_norm_delta_ratio": 0.792209,
+          "pre_norm_l2_over_l1_ratio": 0.591819
+        }
+      },
+      "dream_post_norm_holonomy_ratio": 4.233729,
+      "dream_pre_norm_delta_ratio": 0.878407
+    },
+    "prompts_16": {
+      "accuracy": 0.5625,
+      "batch_size_used": 1,
+      "by_category": {
+        "arithmetic_algebra": {
+          "correct": 3,
+          "total": 4
+        },
+        "code_algorithm": {
+          "correct": 1,
+          "total": 4
+        },
+        "factual_science": {
+          "correct": 3,
+          "total": 4
+        },
+        "logic_number": {
+          "correct": 2,
+          "total": 4
+        }
+      },
+      "items": [
+        {
+          "category": "arithmetic_algebra",
+          "correct": true,
+          "expected": "1073",
+          "extracted": "1073",
+          "id": "arith_01"
+        },
+        {
+          "category": "arithmetic_algebra",
+          "correct": false,
+          "expected": "11",
+          "extracted": "10",
+          "id": "arith_02"
+        },
+        {
+          "category": "arithmetic_algebra",
+          "correct": true,
+          "expected": "3096",
+          "extracted": "3096",
+          "id": "arith_03"
+        },
+        {
+          "category": "arithmetic_algebra",
+          "correct": true,
+          "expected": "210",
+          "extracted": "210",
+          "id": "arith_04"
+        },
+        {
+          "category": "logic_number",
+          "correct": true,
+          "expected": "9.8",
+          "extracted": "9.8",
+          "id": "logic_01"
+        },
+        {
+          "category": "logic_number",
+          "correct": false,
+          "expected": "4",
+          "extracted": "7",
+          "id": "logic_02"
+        },
+        {
+          "category": "logic_number",
+          "correct": false,
+          "expected": "55",
+          "extracted": "8",
+          "id": "logic_03"
+        },
+        {
+          "category": "logic_number",
+          "correct": true,
+          "expected": "3",
+          "extracted": "3",
+          "id": "logic_04"
+        },
+        {
+          "category": "factual_science",
+          "correct": true,
+          "expected": "w",
+          "extracted": "w",
+          "id": "fact_01"
+        },
+        {
+          "category": "factual_science",
+          "correct": true,
+          "expected": "canberra",
+          "extracted": "canberra",
+          "id": "fact_02"
+        },
+        {
+          "category": "factual_science",
+          "correct": false,
+          "expected": "jupiter",
+          "extracted": "mercury",
+          "id": "fact_03"
+        },
+        {
+          "category": "factual_science",
+          "correct": true,
+          "expected": "ohm",
+          "extracted": "ohm",
+          "id": "fact_04"
+        },
+        {
+          "category": "code_algorithm",
+          "correct": false,
+          "expected": "55",
+          "extracted": "90",
+          "id": "code_01"
+        },
+        {
+          "category": "code_algorithm",
+          "correct": false,
+          "expected": "4",
+          "extracted": "7",
+          "id": "code_02"
+        },
+        {
+          "category": "code_algorithm",
+          "correct": true,
+          "expected": "101101",
+          "extracted": "101101",
+          "id": "code_03"
+        },
+        {
+          "category": "code_algorithm",
+          "correct": false,
+          "expected": "42",
+          "extracted": "14",
+          "id": "code_04"
+        }
+      ],
+      "n_correct": 9,
+      "n_prompts": 16
+    },
+    "weight_stats": {
+      "global_max_abs": 1.414062,
+      "mean_group128_max_abs": 0.079145,
+      "mean_matrix_max_abs": 0.432576,
+      "total_frob_norm": 1571.312339
+    },
+    "wt2_val": {
+      "holonomy_loop_delta_ratio": 5.341537,
+      "l0_qkv_eval_loop_cos": 0.014391,
+      "n_chunks": 32,
+      "n_pred_tokens": 16352,
+      "seq_len": 512,
+      "top1_match_vs_bf16": 1.0,
+      "wt2_kld_vs_bf16": 0.0,
+      "wt2_nll": 3.45737,
+      "wt2_ppl": 31.7334
+    }
+  },
+  "bf16_parity_diffs": {
+    "adv_amp_abs_diff": 0.0,
+    "dream_amp_abs_diff": 0.0,
+    "holonomy_abs_diff": 0.0,
+    "wt2_ppl_abs_diff": 0.0
+  },
+  "bf16_parity_pass": true,
+  "calib_tokens_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+  "dataset_id": "Salesforce/wikitext",
+  "effective_bpw_table": {
+    "bf16": {
+      "all_unique_params_bpw": 16.0,
+      "decoder_linear_bpw": 16.0
+    },
+    "int3_g128": {
+      "all_unique_params_bpw": 6.2773,
+      "decoder_linear_bpw": 3.125
+    },
+    "int4_g128": {
+      "all_unique_params_bpw": 7.0325,
+      "decoder_linear_bpw": 4.125
+    }
+  },
+  "elapsed_secs": 242.64,
+  "eval_batch_size_verified": 1,
+  "eval_tokens_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+  "fast_hessian_and_rem": {
+    "calib_batch_size_used": 1,
+    "full_eigh_used": false,
+    "hessian_and_rem_prep_secs": 145.38,
+    "l0_qkv_parity": {
+      "calib_batch_size_used": 1,
+      "cosine_abs_diff": 0.0,
+      "expected_cosine_sim": 0.014497,
+      "expected_gen_cond_lmax_norm": 3987.686279,
+      "gen_cond_rel_diff": 7.71e-06,
+      "observed": {
+        "cosine_sim": 0.014497,
+        "gen_cond_lmax_norm": 3987.655518,
+        "rel_frob_trace_norm": 4.201067
+      },
+      "pass": true
+    },
+    "layers_per_chunk": 8,
+    "protected_subspace_ranks": {
+      "down": 4096,
+      "gateup": 1792,
+      "o": 2048,
+      "qkv": 1024
+    },
+    "protected_trace_capture_by_site": {
+      "down": {
+        "mean_trace_captured": 0.911968,
+        "min_trace_captured": 0.845991,
+        "rank": 4096
+      },
+      "gateup": {
+        "mean_trace_captured": 0.943214,
+        "min_trace_captured": 0.915731,
+        "rank": 1792
+      },
+      "o": {
+        "mean_trace_captured": 0.945389,
+        "min_trace_captured": 0.924135,
+        "rank": 2048
+      },
+      "qkv": {
+        "mean_trace_captured": 0.952982,
+        "min_trace_captured": 0.933591,
+        "rank": 1024
+      }
+    },
+    "rem_subspace_extraction": {
+      "dream_seq_len": 256,
+      "max_k_requested": 64,
+      "max_v_rand_rem_orth_leak": 5.2619725465774536e-08,
+      "max_v_rem_gram_err": 4.76837158203125e-07,
+      "max_v_rem_orth_leak": 4.0978193283081055e-08,
+      "mean_cal_energy_leak_v_rand_raw": 0.01476037,
+      "mean_cal_energy_leak_v_rand_rem": 0.0015022,
+      "mean_cal_energy_leak_v_rem": 0.00169678,
+      "mean_rem_perp_trace_frac": 0.184222,
+      "mean_rem_tr_captured_top16": 0.552568,
+      "mean_rem_tr_captured_top64": 0.650988,
+      "median_k_eff": 64.0,
+      "min_k_eff": 64,
+      "n_dream_cal_seqs": 16,
+      "n_dream_cal_tokens": 4096,
+      "orthogonality_verified": true
+    }
+  },
+  "group_size": 128,
+  "load_secs": 52.47,
+  "model_id": "Nanbeige/Nanbeige4.3-3B",
+  "nvml_telemetry": {
+    "driver_version": "620.73.04",
+    "energy_j_per_tok": 0.150375,
+    "energy_j_run": 12780.224,
+    "energy_tok_per_j": 6.65004,
+    "energy_wh_run": 3.55006,
+    "gpu_name": "NVIDIA L4",
+    "nvml_available": true,
+    "nvml_avg_power_w": 52.727,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_peak_power_w": 77.464,
+    "nvml_samples": 2387,
+    "nvml_wall_secs": 242.38,
+    "peak_vram_nvml_gib": 20.474,
+    "peak_vram_torch_gib": 18.722,
+    "total_tokens_processed": 84989,
+    "vram_total_gib": 22.494
+  },
+  "preregistration_sha256": "3e209837f179b0275282bdb4546073791541707b28f487e26640c0559ef3fd99",
+  "prompt_batch_size_verified": 4,
+  "prompt_bs4_exact_16_match": true,
+  "receipt_sha256": "f8c01233323022349e21ddd0227dd36d43b5b6d67736c55130a7cf97c9eca044",
+  "script_sha256": "3b837909f6c6a2ac83cab88698cd47b4dc09c90779a29249dfc4f44667f8a87a",
+  "seed": 42,
+  "stage": "P0_parity_and_fast_hessian_rem_prep",
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "4.51.1",
+  "ts_utc": "2026-12-13T16:01:25Z",
+  "weights_sha256_before": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+  "weights_snapshot_storage_mode": "cpu_ram"
+}

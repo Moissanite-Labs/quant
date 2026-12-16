@@ -1,0 +1,166 @@
+{
+  "input": {
+    "adaptive_low_attack": [
+      "5/32",
+      "5/32",
+      "5/32",
+      "5/32",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "adaptive_offmanifold_attack": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "5/32",
+      "5/32",
+      "-5/32",
+      "-5/32"
+    ],
+    "boundary_spike": [
+      "29/50",
+      "29/25",
+      "29/25",
+      "0"
+    ],
+    "boundary_unit_direction": [
+      "1/3",
+      "2/3",
+      "2/3",
+      "0"
+    ],
+    "clean_vector": [
+      "651/128",
+      "-651/128",
+      "651/128",
+      "-651/128",
+      "17/64",
+      "-17/64",
+      "17/64",
+      "-17/64"
+    ],
+    "dimension": 8,
+    "gaussian_null": [
+      "3/32",
+      "-1/16",
+      "1/16",
+      "-3/32",
+      "3/32",
+      "1/16",
+      "3/32",
+      "1/16"
+    ],
+    "gdn_gains": [
+      "2",
+      "2",
+      "2",
+      "2",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "hessian_eigenvalues": [
+      "16",
+      "16",
+      "16",
+      "16",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "patch_null": [
+      "3/32",
+      "3/32",
+      "-3/32",
+      "-3/32",
+      "1/16",
+      "1/16",
+      "1/16",
+      "1/16"
+    ],
+    "rtn_step": "1/8",
+    "spectrum_null": [
+      "1/16",
+      "-1/16",
+      "1/16",
+      "-1/16",
+      "3/32",
+      "-3/32",
+      "3/32",
+      "-3/32"
+    ],
+    "static_attack": [
+      "1/16",
+      "1/16",
+      "1/16",
+      "1/16",
+      "3/32",
+      "3/32",
+      "-3/32",
+      "-3/32"
+    ],
+    "target_direction": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "-1",
+      "-1"
+    ],
+    "tikhonov_a": "4",
+    "v_ctrl": [
+      "1/4",
+      "-1/8",
+      "3/8",
+      "1/8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "mutant_battery": {
+    "generated_cases": 72,
+    "required_kills": 72
+  },
+  "results": {
+    "adaptive_low_cost_ratio": "25/13",
+    "adaptive_low_lowfreq_fraction": "1",
+    "adaptive_low_output_energy": "1/16",
+    "adaptive_low_transfer": "16/25",
+    "adaptive_offmanifold_amplitude_cost_ratio": "25/9",
+    "adaptive_offmanifold_transfer": "64/25",
+    "bit_budget_average": "3",
+    "clean_distortion_pcwsc": "1/42409",
+    "clean_distortion_rtn": "13/212045",
+    "clipped_radius_sq": "1",
+    "damping_weight_high": "4/5",
+    "damping_weight_low": "1/5",
+    "gaussian_null_alignment": "0",
+    "hf_energy_static": "9/13",
+    "null_separation_pp": "98",
+    "patch_null_alignment": "0",
+    "pcwsc_step_high": "1/16",
+    "pcwsc_step_low": "1/4",
+    "precision_lambda": "20",
+    "precision_ratio_high_over_low": "4",
+    "rtn_radius_sq": "187/64",
+    "spectrum_null_alignment": "0",
+    "spike_amplitude": "87/50",
+    "spike_radius_sq": "7569/2500",
+    "static_separation_pp": "1200/13",
+    "static_target_alignment": "49/50",
+    "static_transfer_pcwsc": "4/13",
+    "static_transfer_rtn": "16/13",
+    "vctrl_fidelity_pcwsc": "1",
+    "vctrl_fidelity_rtn": "1"
+  },
+  "schema": "siliquant.pcwsc_spectral_firewall_vctrl.v1"
+}

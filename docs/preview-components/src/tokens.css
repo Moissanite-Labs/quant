@@ -1,5 +1,5 @@
 /* Siliquant preview components: design tokens.
-   Copied verbatim from docs/index.html :root and [data-theme="dark"]. No other colours.
+   Copied verbatim from docs/paper/index.html :root and [data-theme="dark"]. No other colours.
    Font comes from the site's own docs/assets/fonts (assets/ is the only asset source). */
 @font-face { font-family: 'Newsreader Display'; src: url('../../assets/fonts/newsreader-display-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
 :root {

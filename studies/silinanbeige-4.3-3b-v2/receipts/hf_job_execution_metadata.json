@@ -1,0 +1,77 @@
+{
+  "schema_version": "silinanbeige_v2_hf_execution_metadata_v1",
+  "artifact_repo": "ahrazzle/SiliNanbeige-4.3-3B-v2",
+  "artifact_url": "https://huggingface.co/ahrazzle/SiliNanbeige-4.3-3B-v2",
+  "live_commit_sha": "1cd45561ba6253f949e1565aa9c7ca723fa6244e",
+  "staging_commit_sha": "66761bbb201aa6274a6fec6251d63b5fb259d46c",
+  "collection_slug": "ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768",
+  "v1_parent_repo": "ahrazzle/Nanbeige4.3-3B-DualLoop-PCWSC-DRQ-4bit",
+  "v1_parent_revision": "71b4ecaa68c575f3c743703535d219310cadf8ef",
+  "model_safetensors_bytes": 3730423112,
+  "model_safetensors_sha256": "09d76f0773944f58ad15f2eb4335355a011903256398310d73d62cfffcacd7b3",
+  "final_passing_job_id": "6b1f339983f78225c4a399fd",
+  "final_passing_job_url": "https://huggingface.co/jobs/ahrazzle/6b1f339983f78225c4a399fd",
+  "hardware_flavor": "l4x1",
+  "hourly_rate_usd": 0.8,
+  "budget_cap_usd": 1.2,
+  "total_billed_running_secs": 4452,
+  "total_billed_usd": 0.9893,
+  "jobs": [
+    {
+      "name": "silinanbeige-4-3-3b-v2",
+      "id": "6b1f1fe6cc12545d65675cec",
+      "stage": "CANCELED",
+      "scheduling_secs": 0,
+      "running_secs": 0,
+      "usd": 0.0
+    },
+    {
+      "name": "silinanbeige-4-3-3b-v2",
+      "id": "6b1f1ff5cc12545d65675d10",
+      "stage": "ERROR",
+      "scheduling_secs": 5,
+      "running_secs": 92,
+      "usd": 0.0204
+    },
+    {
+      "name": "silinanbeige-4-3-3b-v2-r2",
+      "id": "6b1f209983f78225c4a368fb",
+      "stage": "ERROR",
+      "scheduling_secs": 5,
+      "running_secs": 1113,
+      "usd": 0.2473
+    },
+    {
+      "name": "silinanbeige-4-3-3b-v2-r3",
+      "id": "6b1f28fd83f78225c4a37ff6",
+      "stage": "ERROR",
+      "scheduling_secs": 5,
+      "running_secs": 1355,
+      "usd": 0.3011
+    },
+    {
+      "name": "diag-schmitt-bands-v2",
+      "id": "6b1f2ebfcc12545d656782e2",
+      "stage": "ERROR",
+      "scheduling_secs": 38,
+      "running_secs": 24,
+      "usd": 0.0053
+    },
+    {
+      "name": "diag-schmitt-bands-v3",
+      "id": "6b1f2f3a83f78225c4a38f04",
+      "stage": "COMPLETED",
+      "scheduling_secs": 140,
+      "running_secs": 152,
+      "usd": 0.0338
+    },
+    {
+      "name": "silinanbeige-4-3-3b-v2-r4",
+      "id": "6b1f339983f78225c4a399fd",
+      "stage": "COMPLETED",
+      "scheduling_secs": 1482,
+      "running_secs": 1716,
+      "usd": 0.3813
+    }
+  ]
+}

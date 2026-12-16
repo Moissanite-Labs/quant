@@ -1,0 +1,71 @@
+{
+  "candidate_delta_sha256": "46dbca20b828bbaa55b3f5066901951b46d5e5e3f8db65e10562b5b58f4a51cc",
+  "conservation_baselines": {
+    "loop_controllers_sha256_before": "e5809096f48bddeb500b9d39ae028cc80120d3d49ec2a32a8adcbdb27ed4271d",
+    "packed_weights_sha256_before": "d8e78f259a009d7474d7910e1f6a095325bcf1457b1b96fcdc063ca6aef9dd0c",
+    "router_sha256_before": "8413cbd0a19b9a46ca099b07f635844e555493c8058937d74e80ded0e6edd1c0"
+  },
+  "final_ship_verdict": "NO-GO",
+  "hf_publish_action": "HELD_FAIL_CLOSED",
+  "input_receipt_sha256": {
+    "stage0_v2_baseline.json": "2c0c616228e181eb6031b08fbbe932ae936e690e0309d1254ef92da005748b65",
+    "stage1_loop_rem_sweep.json": "44055a451d9ee2651d88b81a9e3a79fb931f5c02b5e2c33dea4b7a5a2042d3e7",
+    "stage2_arm_v2_baseline.json": "6407a266eb374734a5f83178e4edf9223b97e9c3cbb6f204df5c332f76092e63",
+    "stage2_arm_v2_loop_rem.json": "261bfa537face8d1323629d06690b03271128a902d28e7b775e40ca274e62520",
+    "stage2_arm_v2_schmitt_pac.json": "94cdc28339ce1dbbaf74fd44cd360f345719f641ec4b82cb82000a46ca4d50ce"
+  },
+  "parent_model_id": "ahrazzle/SilInkling-2-Mini-FormA",
+  "parent_model_revision": "5c3f5a3cbcacfecc98e491e77d762a510f211bb8",
+  "preregistration_sha256": "40167d01368e842eb993270e4b50f7fb4ddb458c8d55d76e1ef18330828ae869",
+  "release_gates": {
+    "gate_a_details": {
+      "beats_20p_acc": false,
+      "beats_20p_stalls": false,
+      "beats_compound_vs_spac": false,
+      "beats_dream": true,
+      "beats_parent_and_null": true,
+      "beats_trap8": false,
+      "clean_ok": true,
+      "kld_ok": true,
+      "null_orth_concise_correct": 9,
+      "null_orth_dream_red_pct": 0.1768,
+      "null_orth_trap8_correct": 3,
+      "null_orth_wt2_kld": 0.00137,
+      "rem_dream_red_pct": 1.7269,
+      "spac_default_on_safe": false,
+      "total_non_regression_ok": false,
+      "wt2_kld": 0.00154
+    },
+    "gate_a_keep_loop_rem": false,
+    "gate_b_details": {
+      "clean_ok": true,
+      "kld_ok": true,
+      "measurable_gain": false,
+      "sel_20p_correct": 18,
+      "sel_20p_stalled": 0,
+      "sel_20p_tokens": 12076,
+      "sel_clean_false_cutoffs": 0,
+      "sel_dwell_violations": 0,
+      "total_ok": false,
+      "v2_20p_correct": 20,
+      "v2_20p_stalled": 0,
+      "v2_20p_tokens": 14001
+    },
+    "gate_b_ship_go": false,
+    "schmitt_pac_default_on": true,
+    "selected_arm": "v2_plus_schmitt_pac_only",
+    "shipped_eps": 0.0,
+    "shipped_wt2_kld": 0.0
+  },
+  "sibling_model_id": "ahrazzle/SilInkling-2.0",
+  "sibling_model_revision": "72792978f55a44b7625a73a808d2f6435db8736a",
+  "stage": "fail_closed_release_gate_verdict",
+  "summary_reasons": [
+    "Quantized parent ahrazzle/SilInkling-2-Mini-FormA already scores 20/20 (4/4 clean, 16/16 trap) with 0/20 stalls.",
+    "Arm 2 (v2 + default-ON Schmitt-PAC at theta_high=0.50) regressed 20/20 -> 18/20 (-10 pp) via 2 premature trap cutoffs (p04 cut_idx=538, p12 cut_idx=798), despite 0/4 clean FPR and 0 dwell violations.",
+    "Arm 3 (v2 + 48-tensor BF16 loop-controller REM at eps=0.75) beat parent and matched H-orthogonal null in Stage 1 (WT2 KLD=0.001540, DreamRed=+1.727% [9.76x null], AdvAmp=-14.65% [5.25x null], trap8@256=2/8->3/8), but regressed 20/20 -> 19/20 (-5 pp) in full 2048-token Stage 2 via a newly induced stall on p12 (2048 tokens, +7.65% total tokens).",
+    "Schmitt-PAC shadow monitor on Arm 3 achieved 1/1 stall precision and 1/1 recall (shadow_latched=['p12'], 0/4 clean FPR, -85.7% flips vs single_high, -97.7% vs single_mid), confirming runtime utility strictly as an opt-in runaway-loop guard rather than an uncalibrated default.",
+    "Fail-closed release gates returned gate_a_keep_loop_rem=False and gate_b_ship_go=False; public checkpoint publication was withheld."
+  ],
+  "upstream_base_model_id": "thinkingmachines/Inkling-2-Mini"
+}

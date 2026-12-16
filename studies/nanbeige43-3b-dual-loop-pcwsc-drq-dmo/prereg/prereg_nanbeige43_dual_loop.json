@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "preregistered_utc": "2026-12-13T10:15:00Z",
+  "benchmark_id": "nanbeige43_3b_dual_loop_pcwsc_drq_dmo",
+  "novelty_tag": "N0",
+  "oracle_tier": "empirical_exact_fp64_dmo_and_heldout_eval",
+  "scope": "local_model_single_seed_fake_quant_bucket_receipts_only",
+  "public_model_publish_allowed": false,
+  "receipt_bucket_destination": "hf://buckets/ahrazzle/jobs-artifacts/striked_nanbeige43_receipts/",
+  "model": {
+    "repo_id": "Nanbeige/Nanbeige4.3-3B",
+    "license": "apache-2.0",
+    "gated": false,
+    "trust_remote_code": true,
+    "pinned_transformers_version": "4.51.1",
+    "transformers_pin_rationale": "Custom modeling_nanbeige.py imports transformers.modeling_attn_mask_utils.AttentionMaskConverter, which was removed in transformers 5.x; upstream config.json pins transformers_version=4.51.1.",
+    "architecture_preflight": {
+      "architectures": ["NanbeigeForCausalLM"],
+      "model_type": "nanbeige",
+      "num_physical_layers": 22,
+      "num_loops": 2,
+      "effective_virtual_layers": 44,
+      "skip_loop_final_norm": false,
+      "untied_kv_cache_layers": 44,
+      "hidden_size": 3072,
+      "intermediate_size": 10752,
+      "num_attention_heads": 48,
+      "num_key_value_heads": 8,
+      "head_dim": 128,
+      "vocab_size": 166144,
+      "tie_word_embeddings": false,
+      "rope_theta": 120000000.0,
+      "max_position_embeddings": 524288,
+      "total_unique_params": 4169800704,
+      "effective_unrolled_params": 7318809600,
+      "decoder_linear_matrices": 154,
+      "tokenizer_class": "LlamaTokenizer",
+      "chat_template_supports_enable_thinking_false": true
+    }
+  },
+  "script": {
+    "filename": "run_striked_nanbeige43.py",
+    "sha256": "4cfbcb3f81c6e3948d154e77bd627dd5e77dce08a2c1613d206c11f41fe33ffe",
+    "r4_parity_verified": ["python3 -I -B", "python3 -I -O -B", "python3 -I -B -W error"],
+    "bare_assert_count": 0
+  },
+  "compute_budget": {
+    "namespace": "ahrazzle",
+    "primary_flavor": "l4x1",
+    "hourly_rate_usd": 0.80,
+    "timeout": "40m",
+    "max_cost_usd": 0.533,
+    "hard_budget_cap_usd": 1.00,
+    "fallback_flavor": "a10g-small",
+    "fallback_max_cost_usd": 0.667,
+    "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+    "nvml_telemetry_required": [
+      "nvml_avg_power_w",
+      "energy_j_per_tok",
+      "energy_tok_per_j",
+      "energy_wh_run",
+      "nvml_methodology_disclaimer"
+    ]
+  },
+  "datasets_and_splits": {
+    "seed": 42,
+    "calibration_split": {
+      "dataset_id": "Salesforce/wikitext",
+      "parquet": "wikitext-2-raw-v1/train-00000-of-00001.parquet",
+      "n_chunks": 32,
+      "seq_len": 512,
+      "total_tokens": 16384,
+      "split_half_A_chunks": "0..15 (16 x 512 = 8192 tokens)",
+      "split_half_B_chunks": "16..31 (16 x 512 = 8192 tokens)"
+    },
+    "evaluation_split": {
+      "dataset_id": "Salesforce/wikitext",
+      "parquet": "wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "n_chunks": 32,
+      "seq_len": 512,
+      "total_tokens": 16384,
+      "n_predicted_tokens": 16352,
+      "strictly_disjoint_from_calibration": true
+    },
+    "stage_d3_error_tracking_subset": {
+      "source": "first 8 chunks of evaluation_split",
+      "n_chunks": 8,
+      "seq_len": 512,
+      "total_tokens": 4096
+    },
+    "exact_check_prompts": {
+      "count": 16,
+      "categories": [
+        "arithmetic_algebra (4)",
+        "logic_number (4)",
+        "factual_science (4)",
+        "code_algorithm (4)"
+      ],
+      "decoding": "greedy (do_sample=False, enable_thinking=False, max_new_tokens=32)"
+    }
+  },
+  "stages": {
+    "D0": {
+      "description": "Architecture & loop census (22L x 2 = 44), BF16 baseline (WT2 val PPL + 16 exact prompts), and exact DMO (arXiv:2612.14712) Jensen-gap decomposition L_Exp-CE(pi) = L_DMO(pi) + KL(pi || r) and gradient identity dL_DMO/dl_d = r_d verified in float64 across all 16,352 held-out tokens for pi_1 in {0.50, 0.20, 0.05, pi_1_star_calib}.",
+      "receipt": "striked_stageD0.json"
+    },
+    "D1": {
+      "description": "Activation Hessian covariance shift between Loop-1 H^(1) and Loop-2 H^(2) across all 88 (layer, site) input sites (22 layers x {qkv, o, gateup, down}) on calibration split vs matched-N split-half null (H1_A vs H1_B, 16v16 compared against H1_A vs H2_B, 16v16; plus full 32v32 and H2_A vs H2_B). Metrics: trace-normalized relative Frobenius distance, cosine similarity, and generalized condition ratio lambda_max((H_A + a*I)^{-1/2} H_B (H_A + a*I)^{-1/2}) with exact eigvalsh cross-check on layer 0 qkv.",
+      "ridge_a_rel": 0.15,
+      "receipt": "striked_stageD1.json"
+    },
+    "D2": {
+      "description": "Head-to-head 4-bit and 3-bit symmetric per-group (group_size=128, fp16-cast scales, grid [-qmax, +qmax]) fake-quantization showdown on held-out WT2 val PPL, exact full-vocab (166,144-way) WT2 KLD vs BF16, top-1 token agreement vs BF16, and 16-prompt accuracy.",
+      "hyperparameters": {
+        "group_size": 128,
+        "symmetric_grid": "[-qmax, +qmax] with qmax = 2^(b-1) - 1",
+        "pcwsc_a_rel": 0.15,
+        "drq_paper_ref": "arXiv:2610.11226 Algorithm 1 / Appendix C",
+        "drq_alpha": 0.30,
+        "drq_beta": 0.10,
+        "drq_rounds": 3,
+        "drq_max_cal_inc": 0.03,
+        "drq_top_k_per_row": 8,
+        "drq_pairs_per_row": 28,
+        "drq_ranked_row_fractions": [0.03125, 0.0625, 0.125, 0.25, 0.5, 1.0],
+        "drq_power_iters": 14
+      },
+      "arms": [
+        "Q0_bf16",
+        "Q1_rtn_4b",
+        "Q1_rtn_3b",
+        "Q2_pcwsc_p1_4b",
+        "Q2_pcwsc_p1_3b",
+        "Q3_pcwsc_joint_4b",
+        "Q4_pcwsc_drq_4b",
+        "Q3_pcwsc_joint_3b",
+        "Q4_pcwsc_drq_3b",
+        "Q5_ablation_control_3b (attention q/k/v/o BF16 + MLP Q4_pcwsc_drq_3b)"
+      ],
+      "receipt": "striked_stageD2.json"
+    },
+    "D3": {
+      "description": "Cross-loop hidden-state relative L2 error ||h_quant - h_bf16||_2 / ||h_bf16||_2, cosine similarity, per-physical-layer amplification factor (Loop 2 / Loop 1), and post-norm holonomy delta ratio across all 44 virtual layers for Q1_rtn_3b, Q3_pcwsc_joint_3b, and Q4_pcwsc_drq_3b.",
+      "receipt": "striked_stageD3.json"
+    }
+  },
+  "preregistered_kill_gates": {
+    "gate_D0_loop_and_dmo_exact": {
+      "criterion": "num_physical_layers == 22 AND num_loops == 2 AND max_jensen_identity_abs_err < 1e-12",
+      "falsification_action": "Halt and diagnose architecture or numerical error if false."
+    },
+    "gate_D1_hessian_shift_exceeds_null": {
+      "criterion": "mean_rel_frob_norm(H1_A vs H2_B) / mean_rel_frob_norm(H1_A vs H1_B) >= 1.5 AND mean_gen_cond_norm(H1_A vs H2_B) > mean_gen_cond_norm(H1_A vs H1_B) across all 88 sites",
+      "falsification_action": "If false, reject hypothesis that looped passes induce non-trivial activation Hessian shift above finite-sample split-half noise."
+    },
+    "gate_D2a_joint_beats_p1_3b": {
+      "criterion": "wt2_kld(Q3_pcwsc_joint_3b) < wt2_kld(Q2_pcwsc_p1_3b)",
+      "falsification_action": "If false, falsifies joint dual-loop Hessian advantage at 3-bit."
+    },
+    "gate_D2b_joint_beats_p1_3b_by_10pct": {
+      "criterion": "(wt2_kld(Q2_pcwsc_p1_3b) - wt2_kld(Q3_pcwsc_joint_3b)) / wt2_kld(Q2_pcwsc_p1_3b) >= 0.10",
+      "falsification_action": "Distinguishes substantial (>=10% KLD reduction) from marginal effect at 3-bit."
+    },
+    "gate_D2c_joint_beats_p1_4b": {
+      "criterion": "wt2_kld(Q3_pcwsc_joint_4b) < wt2_kld(Q2_pcwsc_p1_4b)",
+      "falsification_action": "If false, falsifies joint dual-loop Hessian advantage at 4-bit."
+    },
+    "gate_D2d_drq_beats_joint_3b": {
+      "criterion": "wt2_kld(Q4_pcwsc_drq_3b) < wt2_kld(Q3_pcwsc_joint_3b)",
+      "falsification_action": "If false, log DRQ Algorithm 1 as PARTIAL/FALSIFIED on top of Joint PC-WSC at 3-bit on Nanbeige4.3-3B."
+    },
+    "gate_D2e_drq_beats_joint_4b": {
+      "criterion": "wt2_kld(Q4_pcwsc_drq_4b) < wt2_kld(Q3_pcwsc_joint_4b)",
+      "falsification_action": "If false, log DRQ Algorithm 1 as PARTIAL/FALSIFIED on top of Joint PC-WSC at 4-bit on Nanbeige4.3-3B."
+    },
+    "gate_D2f_pcwsc_beats_rtn_both_widths": {
+      "criterion": "wt2_kld(Q3_pcwsc_joint_4b) < wt2_kld(Q1_rtn_4b) AND wt2_kld(Q3_pcwsc_joint_3b) < wt2_kld(Q1_rtn_3b)",
+      "falsification_action": "Sanity kill gate: Hessian-compensated quantization must beat naive RTN at both 4-bit and 3-bit."
+    },
+    "gate_D2g_attn_bf16_ablation_beats_all_3b": {
+      "criterion": "wt2_kld(Q5_ablation_control_3b) < wt2_kld(Q4_pcwsc_drq_3b)",
+      "falsification_action": "Measures fraction of 3-bit quantization KLD attributable to attention projections (which share weights across untied Loop-1/Loop-2 KV caches) vs MLP."
+    },
+    "gate_D3_error_tracking_complete": {
+      "criterion": "All three 3-bit arms (Q1_rtn_3b, Q3_pcwsc_joint_3b, Q4_pcwsc_drq_3b) have complete 44-virtual-layer relative L2 & holonomy profiles.",
+      "falsification_action": "Incomplete Stage D3 marks run PARTIAL."
+    },
+    "zero_weight_drift_verified": {
+      "criterion": "final_decoder_weights_sha256 == orig_decoder_weights_sha256",
+      "falsification_action": "Any SHA mismatch invalidates arm isolation."
+    }
+  }
+}
