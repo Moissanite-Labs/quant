@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.lake/
+birkhoff_schur_cohn_cert
+cert_o3
+cert_asan
+*.o

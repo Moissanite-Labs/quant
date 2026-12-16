@@ -1,0 +1,1360 @@
+{
+  "benchmark": "sleep_consolidation_nanbeige43_part2b",
+  "dataset_id": "Salesforce/wikitext",
+  "elapsed_secs": 1014.35,
+  "gates": {
+    "P1c_3b_pcwsc_drq": {
+      "base_3b_kld": 1.156981,
+      "beats_base": false,
+      "beats_torpor": false,
+      "best_wt_3b_key": "wt_a5e-2_g0.35",
+      "best_wt_3b_kld": 1.664064,
+      "delta_kld_wt_minus_base": 0.507083,
+      "delta_kld_wt_minus_torpor": 0.211848,
+      "torpor_freeze_3b_kld": 1.452216,
+      "verdict": "FALSIFIED"
+    },
+    "P1c_4b_pcwsc_drq": {
+      "base_4b_kld": 0.19454,
+      "beats_base": false,
+      "beats_torpor": false,
+      "delta_kld_wt_minus_base": 0.006597,
+      "delta_kld_wt_minus_torpor": 0.004625,
+      "torpor_freeze_4b_kld": 0.196512,
+      "verdict": "FALSIFIED",
+      "wt_safe_1_4b_kld": 0.201137
+    },
+    "torpor_freeze_anti_example": {
+      "best_wt_3b_rtn_kld": 2.239585,
+      "delta_kld_3b_wt_minus_null_unif": -2.29773,
+      "delta_kld_3b_wt_minus_torpor": -1.709561,
+      "null_unif_a1.5e-1_g0.50_3b_rtn_kld": 4.775808,
+      "torpor_3b_pass": true,
+      "torpor_4b_pass": false,
+      "torpor_freeze_3b_rtn_kld": 3.949146,
+      "torpor_freeze_4b_bf16_kld": 0.030472,
+      "torpor_freeze_4b_rtn_kld": 0.474819,
+      "verdict": "PARTIAL",
+      "wt_a1.5e-1_g0.50_3b_rtn_kld": 2.478078,
+      "wt_safe_1_4b_rtn_kld": 0.458336,
+      "wt_safe_1_bf16_kld": 0.05031
+    },
+    "uncapped_3b_vs_hard_shy": {
+      "all_configs_gibbs_free": true,
+      "base_3b_rtn_kld": 3.59069,
+      "beats_hard_shy_without_gibbs": false,
+      "beats_part2_capped": true,
+      "best_wt_3b_key": "wt_a5e-2_g0.35",
+      "best_wt_3b_rtn_kld": 2.239585,
+      "best_wt_3b_rtn_ppl": 120.905552,
+      "ref_hard_shy_3b_rtn_kld": 1.6794,
+      "ref_hard_shy_3b_rtn_ppl": 76.45,
+      "ref_part2_capped_3b_rtn_kld": 2.33749,
+      "verdict": "PARTIAL"
+    }
+  },
+  "group_size": 128,
+  "model_id": "Nanbeige/Nanbeige4.3-3B",
+  "nvml_telemetry": {
+    "driver_version": "620.73.04",
+    "energy_j_per_tok": 0.317236,
+    "energy_j_run": 62605.19,
+    "energy_tok_per_j": 3.152231,
+    "energy_wh_run": 17.39033,
+    "gpu_name": "NVIDIA L4",
+    "nvml_available": true,
+    "nvml_avg_power_w": 61.734,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_peak_power_w": 79.08,
+    "nvml_samples": 10065,
+    "nvml_wall_secs": 1014.12,
+    "peak_vram_nvml_gib": 20.494,
+    "peak_vram_torch_gib": 18.722,
+    "total_tokens_processed": 197346,
+    "vram_total_gib": 22.494
+  },
+  "pcwsc_drq_3b": {
+    "base": {
+      "prompts_16": {
+        "accuracy": 0.125,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 0,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "29",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "58",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "-744",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "2025",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "4",
+            "extracted": "4",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "25",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "2",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "the",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "canberra",
+            "extracted": "australia",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "mercury",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "ohm",
+            "extracted": "ohmicic",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "45",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "2",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "126",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 2,
+        "n_prompts": 16
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.336979,
+        "l0_qkv_eval_loop_cos": 0.014373,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.591426,
+        "wt2_kld_vs_bf16": 1.156981,
+        "wt2_nll": 4.071734,
+        "wt2_ppl": 58.658586
+      }
+    },
+    "best_wt_3b": {
+      "prompts_16": {
+        "accuracy": 0.125,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 1,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "336",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "1",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "000",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "100",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "10",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "13",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "1",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "sn",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "canberra",
+            "extracted": "sydney",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "planet",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohm",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "10",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "1",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "11111",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "84",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 2,
+        "n_prompts": 16
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.730544,
+        "l0_qkv_eval_loop_cos": 0.015103,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.517429,
+        "wt2_kld_vs_bf16": 1.664064,
+        "wt2_nll": 4.538013,
+        "wt2_ppl": 93.504793
+      }
+    },
+    "torpor_freeze_3b": {
+      "prompts_16": {
+        "accuracy": 0.125,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 2,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 0,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "1467",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "22",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "309",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "214",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "9.8",
+            "extracted": "9.11",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "41",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "29",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "2",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "w",
+            "extracted": "w",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "moon",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "ohm",
+            "extracted": "oh",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "252",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "2",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "101111",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "27",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 2,
+        "n_prompts": 16
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.186329,
+        "l0_qkv_eval_loop_cos": 0.01483,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.557424,
+        "wt2_kld_vs_bf16": 1.452216,
+        "wt2_nll": 4.425982,
+        "wt2_ppl": 83.59484
+      }
+    }
+  },
+  "pcwsc_drq_4b": {
+    "base": {
+      "dream_and_adv": {
+        "adv_pert_gain_l2_over_input": 322.248753,
+        "adv_pert_l2_over_l1_postnorm": 3.894298,
+        "adv_pert_l2_over_l1_prenorm": 0.266052,
+        "dream_amplification_norm": 0.596297,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "post_norm_holonomy_ratio": 4.866078,
+            "pre_norm_delta_ratio": 0.977957,
+            "pre_norm_l2_over_l1_ratio": 0.588762
+          },
+          "random_tokens": {
+            "post_norm_holonomy_ratio": 3.302746,
+            "pre_norm_delta_ratio": 0.735005,
+            "pre_norm_l2_over_l1_ratio": 0.605172
+          }
+        },
+        "dream_post_norm_holonomy_ratio": 4.097384,
+        "dream_pre_norm_delta_ratio": 0.875622
+      },
+      "prompts_16": {
+        "accuracy": 0.5,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 1,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "1153",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "-13",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "3096",
+            "extracted": "3096",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "200",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "8",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "8",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "3",
+            "extracted": "3",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "w",
+            "extracted": "w",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohms",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "65",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "7",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": true,
+            "expected": "101101",
+            "extracted": "101101",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "12",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 8,
+        "n_prompts": 16
+      },
+      "stage_d3": {
+        "final_layer_amplification_l2_over_l1": 1.161257,
+        "holonomy_loop_delta_ratio": 5.324245,
+        "loop1_final_layer_rel_l2": 0.154111,
+        "loop1_layer_rel_l2": [
+          0.076891,
+          0.095198,
+          0.108292,
+          0.120173,
+          0.130676,
+          0.138179,
+          0.14713,
+          0.153266,
+          0.158758,
+          0.158692,
+          0.163113,
+          0.175244,
+          0.179531,
+          0.17945,
+          0.18093,
+          0.188454,
+          0.198273,
+          0.187606,
+          0.187078,
+          0.158816,
+          0.153378,
+          0.154111
+        ],
+        "loop1_mean_rel_l2": 0.154238,
+        "loop2_final_layer_rel_l2": 0.178962,
+        "loop2_layer_rel_l2": [
+          0.212045,
+          0.109228,
+          0.116483,
+          0.12328,
+          0.130079,
+          0.136805,
+          0.144009,
+          0.151643,
+          0.16021,
+          0.160279,
+          0.163418,
+          0.175147,
+          0.178868,
+          0.174835,
+          0.176361,
+          0.178908,
+          0.189606,
+          0.188049,
+          0.193299,
+          0.187901,
+          0.178483,
+          0.178962
+        ],
+        "loop2_mean_rel_l2": 0.163995,
+        "mean_amplification_l2_over_l1": 1.06326,
+        "n_chunks": 8,
+        "per_physical_layer_amplification_l2_over_l1": [
+          2.757723,
+          1.14737,
+          1.075633,
+          1.025847,
+          0.995433,
+          0.990056,
+          0.978791,
+          0.989408,
+          1.009144,
+          1.010002,
+          1.001868,
+          0.999446,
+          0.996308,
+          0.974279,
+          0.974746,
+          0.949344,
+          0.956288,
+          1.00236,
+          1.033254,
+          1.183138,
+          1.163684,
+          1.161257
+        ],
+        "post_norm_amplification_l2_over_l1": 0.753337,
+        "post_norm_loop1_cosine": 0.983195,
+        "post_norm_loop1_rel_l2": 0.183972,
+        "post_norm_loop2_cosine": 0.990421,
+        "post_norm_loop2_rel_l2": 0.138593
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.324245,
+        "l0_qkv_eval_loop_cos": 0.014611,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.818249,
+        "wt2_kld_vs_bf16": 0.19454,
+        "wt2_nll": 3.458135,
+        "wt2_ppl": 31.757698
+      }
+    },
+    "torpor_freeze_4b": {
+      "prompts_16": {
+        "accuracy": 0.6875,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 4,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 2,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 4,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "1073",
+            "extracted": "1073",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "11",
+            "extracted": "11",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "3096",
+            "extracted": "3096",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "210",
+            "extracted": "210",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "6",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "15",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "2",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "w",
+            "extracted": "w",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "jupiter",
+            "extracted": "jupiter",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohms",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": true,
+            "expected": "55",
+            "extracted": "55",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "7",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": true,
+            "expected": "101101",
+            "extracted": "101101",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "18",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 11,
+        "n_prompts": 16
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.349575,
+        "l0_qkv_eval_loop_cos": 0.014594,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.819472,
+        "wt2_kld_vs_bf16": 0.196512,
+        "wt2_nll": 3.491759,
+        "wt2_ppl": 32.84367
+      }
+    },
+    "wt_safe_1": {
+      "dream_and_adv": {
+        "adv_pert_gain_l2_over_input": 255.081206,
+        "adv_pert_l2_over_l1_postnorm": 3.454233,
+        "adv_pert_l2_over_l1_prenorm": 0.320629,
+        "dream_amplification_norm": 0.563126,
+        "dream_by_mode": {
+          "gaussian_embeds": {
+            "post_norm_holonomy_ratio": 4.956505,
+            "pre_norm_delta_ratio": 0.953303,
+            "pre_norm_l2_over_l1_ratio": 0.524377
+          },
+          "random_tokens": {
+            "post_norm_holonomy_ratio": 3.625562,
+            "pre_norm_delta_ratio": 0.819069,
+            "pre_norm_l2_over_l1_ratio": 0.607298
+          }
+        },
+        "dream_post_norm_holonomy_ratio": 4.268493,
+        "dream_pre_norm_delta_ratio": 0.895516
+      },
+      "prompts_16": {
+        "accuracy": 0.5625,
+        "batch_size_used": 4,
+        "by_category": {
+          "arithmetic_algebra": {
+            "correct": 3,
+            "total": 4
+          },
+          "code_algorithm": {
+            "correct": 1,
+            "total": 4
+          },
+          "factual_science": {
+            "correct": 3,
+            "total": 4
+          },
+          "logic_number": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "1073",
+            "extracted": "1073",
+            "id": "arith_01"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "13",
+            "id": "arith_02"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "3096",
+            "extracted": "3096",
+            "id": "arith_03"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "210",
+            "extracted": "210",
+            "id": "arith_04"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "8",
+            "id": "logic_02"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "8",
+            "id": "logic_03"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "3",
+            "extracted": "3",
+            "id": "logic_04"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "w",
+            "extracted": "w",
+            "id": "fact_01"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "moon",
+            "id": "fact_03"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohm",
+            "id": "fact_04"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "65",
+            "id": "code_01"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "",
+            "id": "code_02"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": true,
+            "expected": "101101",
+            "extracted": "101101",
+            "id": "code_03"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "18",
+            "id": "code_04"
+          }
+        ],
+        "n_correct": 9,
+        "n_prompts": 16
+      },
+      "stage_d3": {
+        "final_layer_amplification_l2_over_l1": 1.050257,
+        "holonomy_loop_delta_ratio": 5.397941,
+        "loop1_final_layer_rel_l2": 0.166985,
+        "loop1_layer_rel_l2": [
+          0.077488,
+          0.102196,
+          0.114014,
+          0.124694,
+          0.13444,
+          0.140973,
+          0.148845,
+          0.153758,
+          0.157724,
+          0.156915,
+          0.160388,
+          0.171367,
+          0.175456,
+          0.175271,
+          0.1763,
+          0.183101,
+          0.191749,
+          0.181335,
+          0.180498,
+          0.153795,
+          0.149194,
+          0.166985
+        ],
+        "loop1_mean_rel_l2": 0.153477,
+        "loop2_final_layer_rel_l2": 0.175377,
+        "loop2_layer_rel_l2": [
+          0.204552,
+          0.101781,
+          0.109041,
+          0.115855,
+          0.12244,
+          0.129289,
+          0.136429,
+          0.144159,
+          0.152183,
+          0.152856,
+          0.155974,
+          0.16723,
+          0.170964,
+          0.1671,
+          0.168347,
+          0.170642,
+          0.180572,
+          0.179197,
+          0.183363,
+          0.177865,
+          0.168366,
+          0.175377
+        ],
+        "loop2_mean_rel_l2": 0.156072,
+        "mean_amplification_l2_over_l1": 1.016911,
+        "n_chunks": 8,
+        "per_physical_layer_amplification_l2_over_l1": [
+          2.639808,
+          0.995942,
+          0.956385,
+          0.929121,
+          0.910739,
+          0.917118,
+          0.916589,
+          0.937571,
+          0.964871,
+          0.974134,
+          0.972476,
+          0.975858,
+          0.974397,
+          0.953385,
+          0.954891,
+          0.931957,
+          0.941709,
+          0.98821,
+          1.015873,
+          1.156508,
+          1.128505,
+          1.050257
+        ],
+        "post_norm_amplification_l2_over_l1": 0.754193,
+        "post_norm_loop1_cosine": 0.98433,
+        "post_norm_loop1_rel_l2": 0.177295,
+        "post_norm_loop2_cosine": 0.991255,
+        "post_norm_loop2_rel_l2": 0.133715
+      },
+      "wt2_val": {
+        "holonomy_loop_delta_ratio": 5.397941,
+        "l0_qkv_eval_loop_cos": 0.014677,
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.817943,
+        "wt2_kld_vs_bf16": 0.201137,
+        "wt2_nll": 3.481617,
+        "wt2_ppl": 32.512242
+      }
+    }
+  },
+  "pcwsc_drq_quant_summary": {
+    "chol_and_inv_secs": 17.95,
+    "drq_gemm_secs": 374.53,
+    "n_arm_bit_pairs": 10,
+    "packed_disk_layers": 127,
+    "packed_ram_layers": 93,
+    "pcwsc_transposed_secs": 182.06,
+    "per_arm_drq_stats": {
+      "base": {
+        "3b": {
+          "mean_cal_mse_rel_delta": -0.028805,
+          "mean_drq_obj_rel_delta": -0.041263,
+          "mean_rayleigh_lmax_rel_delta": -0.165049,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2318880
+        },
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027298,
+          "mean_drq_obj_rel_delta": -0.039508,
+          "mean_rayleigh_lmax_rel_delta": -0.149163,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2220256
+        }
+      },
+      "best_wt_3b": {
+        "3b": {
+          "mean_cal_mse_rel_delta": -0.028362,
+          "mean_drq_obj_rel_delta": -0.040017,
+          "mean_rayleigh_lmax_rel_delta": -0.155689,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2294192
+        }
+      },
+      "braid_rem_then_wt": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027454,
+          "mean_drq_obj_rel_delta": -0.039298,
+          "mean_rayleigh_lmax_rel_delta": -0.145772,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2236784
+        }
+      },
+      "braid_wt_nullrand": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027432,
+          "mean_drq_obj_rel_delta": -0.039647,
+          "mean_rayleigh_lmax_rel_delta": -0.153387,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2248064
+        }
+      },
+      "braid_wt_then_rem": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027259,
+          "mean_drq_obj_rel_delta": -0.039066,
+          "mean_rayleigh_lmax_rel_delta": -0.148557,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2216624
+        }
+      },
+      "rem_only": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027524,
+          "mean_drq_obj_rel_delta": -0.039526,
+          "mean_rayleigh_lmax_rel_delta": -0.150003,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2251296
+        }
+      },
+      "torpor_freeze_3b": {
+        "3b": {
+          "mean_cal_mse_rel_delta": -0.028411,
+          "mean_drq_obj_rel_delta": -0.040418,
+          "mean_rayleigh_lmax_rel_delta": -0.161754,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2312960
+        }
+      },
+      "torpor_freeze_4b": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.027329,
+          "mean_drq_obj_rel_delta": -0.039712,
+          "mean_rayleigh_lmax_rel_delta": -0.155387,
+          "n_matrices_improved": 154,
+          "total_rows_updated": 2234960
+        }
+      },
+      "wt_safe_1": {
+        "4b": {
+          "mean_cal_mse_rel_delta": -0.02691,
+          "mean_drq_obj_rel_delta": -0.038634,
+          "mean_rayleigh_lmax_rel_delta": -0.14522,
+          "n_matrices_improved": 153,
+          "total_rows_updated": 2209056
+        }
+      }
+    },
+    "total_quant_secs": 667.42
+  },
+  "preregistration_sha256": "3e209837f179b0275282bdb4546073791541707b28f487e26640c0559ef3fd99",
+  "receipt_sha256": "338ab446ea219b53dd69424b4cbf8cc6b7273478fc542a40ccdda0bfa1a7683a",
+  "resumed_from_sealed_receipts": {
+    "stage_p0_parity_receipt_sha256": "f8c01233323022349e21ddd0227dd36d43b5b6d67736c55130a7cf97c9eca044",
+    "stage_p1c_uncapped_rtn_receipt_sha256": "5d6e1259a804f760cb2704c17aa4780dd6e21352d9818919c69a19bd90d58e87",
+    "stage_p2_rem_ladder_receipt_sha256": "228ce87ac24ed0d895d38bcb8c70025012446cc833e6dff7ec82e4779475b3ec"
+  },
+  "script_sha256": "631bad91b51a4af52b1d08248d5731347b2eb72b7a31c6a451af15d114a55c33",
+  "seed": 42,
+  "selected_best_wt_3b": {
+    "a_rel": 0.05,
+    "cfg_key": "wt_a5e-2_g0.35",
+    "gamma": 0.35,
+    "torpor_global_gamma_eff": 0.84584723
+  },
+  "stage": "P1c_pcwsc_drq_showdown_and_uncapped_summary",
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "4.51.1",
+  "ts_utc": "2026-12-13T16:56:49Z",
+  "uncapped_3b_rtn_summary": {
+    "wt_a1.5e-1_g0.35": {
+      "a_rel": 0.15,
+      "frob_ratio_vs_bf16": 0.731903,
+      "gamma": 0.35,
+      "gibbs_ringing_eliminated": true,
+      "global_max_abs": 1.421875,
+      "rtn_3b_kld": 3.037224,
+      "rtn_3b_ppl": 225.292494,
+      "rtn_3b_prompts": 0
+    },
+    "wt_a1.5e-1_g0.50": {
+      "a_rel": 0.15,
+      "frob_ratio_vs_bf16": 0.789756,
+      "gamma": 0.5,
+      "gibbs_ringing_eliminated": true,
+      "global_max_abs": 1.421875,
+      "rtn_3b_kld": 2.478078,
+      "rtn_3b_ppl": 141.592251,
+      "rtn_3b_prompts": 1
+    },
+    "wt_a5e-2_g0.35": {
+      "a_rel": 0.05,
+      "frob_ratio_vs_bf16": 0.845847,
+      "gamma": 0.35,
+      "gibbs_ringing_eliminated": true,
+      "global_max_abs": 1.421875,
+      "rtn_3b_kld": 2.239585,
+      "rtn_3b_ppl": 120.905552,
+      "rtn_3b_prompts": 1
+    },
+    "wt_a5e-2_g0.50": {
+      "a_rel": 0.05,
+      "frob_ratio_vs_bf16": 0.879363,
+      "gamma": 0.5,
+      "gibbs_ringing_eliminated": true,
+      "global_max_abs": 1.421875,
+      "rtn_3b_kld": 2.366805,
+      "rtn_3b_ppl": 141.107407,
+      "rtn_3b_prompts": 1
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "anchor_releases": {
+    "v3": {
+      "pass_at_1": "8/80",
+      "pass_at_4": "20/80",
+      "repo": "ahrazzle/SiliGoedel-V3",
+      "revision": "ef8dafdd2f8dc7b6ce12b1b98b99c26da94f708c",
+      "tactic_loop_rejected": 21,
+      "verified_attempts": "30/320"
+    },
+    "v3_1": {
+      "pass_at_1": "8/80",
+      "pass_at_4": "20/80",
+      "repo": "ahrazzle/SiliGoedel-V3.1",
+      "revision": "020dcc236658bccea66688d305d66fcbd333c849",
+      "tactic_loop_rejected": 15,
+      "verified_attempts": "30/320"
+    }
+  },
+  "candidate_release": "ahrazzle/SiliGoedel-V3.2",
+  "decision": "NO_GO",
+  "go_publish_hf": false,
+  "hardware_and_integrity_gates": {
+    "archive_gib": 7.9215,
+    "archive_under_8gib": true,
+    "archive_verify_ok": true,
+    "budget_cap_usd": 3.5,
+    "cloud_spend_usd": 2.934,
+    "cold_reload_delta_max_abs": 0.0,
+    "cold_reload_verified": true,
+    "max_lattice_rt_err": 0.0,
+    "total_axiom_violations": 0
+  },
+  "hf_model_published": false,
+  "nvml_a100_10hz_uncontrolled": {
+    "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+    "track2_lora": {
+      "duration_s": 785.6902,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.5409,
+      "energy_j_total": 257525.9015,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.39356,
+      "energy_wh_run": 71.534973,
+      "gpu_temp_c": 67.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 327.7703,
+      "nvml_hz": 9.99,
+      "nvml_samples": 7849,
+      "temp_mean_c": 60.71,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 7849,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 101352,
+      "unknown_bits": 0
+    },
+    "track2_lora_schmitt": {
+      "duration_s": 787.6384,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.5758,
+      "energy_j_total": 257924.4909,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.38823,
+      "energy_wh_run": 71.645692,
+      "gpu_temp_c": 67.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 327.4656,
+      "nvml_hz": 9.99,
+      "nvml_samples": 7870,
+      "temp_mean_c": 60.18,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 7870,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 100134,
+      "unknown_bits": 0
+    },
+    "v3_1_schmitt": {
+      "duration_s": 802.8948,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.8308,
+      "energy_j_total": 256424.5615,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.353254,
+      "energy_wh_run": 71.229045,
+      "gpu_temp_c": 64.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 319.3751,
+      "nvml_hz": 9.98,
+      "nvml_samples": 8014,
+      "temp_mean_c": 52.79,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 8014,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 90583,
+      "unknown_bits": 0
+    },
+    "v3_baseline": {
+      "duration_s": 805.6169,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.9064,
+      "energy_j_total": 264716.656,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.344066,
+      "energy_wh_run": 73.532404,
+      "gpu_temp_c": 71.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 328.5888,
+      "nvml_hz": 9.98,
+      "nvml_samples": 8039,
+      "temp_mean_c": 61.4,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 8039,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 91080,
+      "unknown_bits": 0
+    }
+  },
+  "private_staging_deleted": true,
+  "receipt_links": {
+    "a100_head_to_head_telemetry_sha256": "c28c679cf0fa5bcdc64f824ba2e39dac772267de15f1a063453d29a29f875df4",
+    "lean_eval_80_report_sha256": "fb3f68a16238dffafdf9388e6fbf8d5669cd940032e80b6c3cbc544c159f8126",
+    "track2_cloud_telemetry_sha256": "dc23b4da0b45b9805356d90080c91fdaa401f7e819467443d5ff3892b3f0b460"
+  },
+  "receipt_sha256": "73b8887eac6c816f596cc5a7323a7055e342d83349813ef0d8891065cc005d98",
+  "schema": "siligoedel_v32_stage1_verdict.v1",
+  "schmitt_independent_replication": {
+    "candidates_intervened": 12,
+    "config": {
+      "enabled": true,
+      "max_banned": 4,
+      "max_period": 64,
+      "min_match": 12,
+      "min_period": 3,
+      "penalty": 10.0,
+      "require_full_period": true,
+      "step_down": 1,
+      "step_up": 2,
+      "theta_high": 8,
+      "theta_low": 4,
+      "v_max": 32
+    },
+    "false_positive_disruptions_on_verified_proofs": 0,
+    "intervened_that_were_384_token_loops": 12,
+    "p6_bit_exact_preserved": true,
+    "pass1_and_pass4_preserved": true,
+    "relative_loop_reduction_pct": 42.86,
+    "tactic_loops_after": 8,
+    "tactic_loops_before": 14,
+    "tokens_saved": 1218
+  },
+  "surrogate_oracle_dissociation": {
+    "beats_bf16_teacher_both_corpora": true,
+    "causal_forensics": {
+      "t2_banned_secondary_decl": 22,
+      "t2_def_or_private_outputs": 253,
+      "t2_lean_typecheck_errors": 68,
+      "t2_statement_tampered": 186,
+      "v3_banned_secondary_decl": 11,
+      "v3_def_or_private_outputs": 191,
+      "v3_lean_typecheck_errors": 93,
+      "v3_statement_tampered": 154
+    },
+    "pass1_delta_vs_v31": -5,
+    "pass4_delta_vs_v31": -5,
+    "post_lora_numina_kld_factor": 2.3815,
+    "root_cause": "Unmasked token-level KL distillation over raw context_trimmed Pure-Init chunks trained the rank-16 LoRA sidecar to re-echo prompt namespace/def prefixes inside the 384-token assistant budget.",
+    "verified_attempts_delta_vs_v31": -7,
+    "zeroshot_numina_kld_factor": 5.0406
+  },
+  "track2_results": {
+    "Track2_PCWSC_LoRA": {
+      "mean_gen_tokens": 316.73,
+      "p6_passed": 3,
+      "pass_at_1_count": 3,
+      "pass_at_4_count": 15,
+      "tactic_loop_rejected": 14,
+      "truncated_rejected": 216,
+      "verified_attempts": 23
+    },
+    "Track2_PCWSC_LoRA_Schmitt": {
+      "mean_gen_tokens": 312.92,
+      "p6_passed": 3,
+      "pass_at_1_count": 3,
+      "pass_at_4_count": 15,
+      "tactic_loop_rejected": 8,
+      "truncated_rejected": 210,
+      "verified_attempts": 23
+    }
+  }
+}

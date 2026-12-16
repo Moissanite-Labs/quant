@@ -1,0 +1,35 @@
+{
+  "benchmark_id": "strike-e-qwen4-35b-moe",
+  "completed_jobs": [
+    {
+      "finished_at_utc": "2026-12-13T19:27:03.282000+00:00",
+      "flavor": "h200",
+      "gpu": "NVIDIA H200 141GB",
+      "job_id": "6b1ee4d983f78225c4a2e80d",
+      "role": "e012_primary_run",
+      "scope": "Stages E0, E1, E2 complete + Stage E3 partial (D0, D9e_only, chattering)",
+      "stage": "COMPLETED",
+      "started_at_utc": "2026-12-13T18:33:02.194000+00:00",
+      "wall_mins": 54.02,
+      "wall_secs": 3241.09
+    },
+    {
+      "finished_at_utc": "2026-12-13T19:59:44.736000+00:00",
+      "flavor": "h200",
+      "gpu": "NVIDIA H200 141GB",
+      "job_id": "6b1ef274cc12545d6566f704",
+      "role": "e3_completion_run",
+      "scope": "Stage E3 complete all 4 arms with full adaptive STE+EoT PGD + chattering + zero-drift SHA-256",
+      "stage": "COMPLETED",
+      "started_at_utc": "2026-12-13T19:31:05.526000+00:00",
+      "wall_mins": 28.65,
+      "wall_secs": 1719.21
+    }
+  ],
+  "cross_run_determinism_note": "Both H200 runs independently loaded identical weights (weights_sha256=c572649d3e3e90f2c15d5f868ffa8ffd83d8c953e4bc607c3fc96f46248659a4), reproduced bit-identical BF16 WT2 PPL=9.7696 and post-D9e calibration (theta_high=4.2325, theta_low=2.3279, tau_single=122.26), and restored weights with zero drift.",
+  "execution_platform": "Hugging Face Cloud Jobs (1x NVIDIA H200)",
+  "model_id": "Qwen/Qwen4-35B-A3B",
+  "schema_version": "1.0.0",
+  "total_completed_wall_mins": 82.67,
+  "total_completed_wall_secs": 4960.3
+}
