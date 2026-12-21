@@ -1,4 +1,4 @@
-# Siliquant HF v1 (`siliquant-hf-v1`): Bit-Packed `A_16` Lattice Model Publisher & `transformers` Loader
+# Quant HF v1 (`siliquant-hf-v1`): Bit-Packed `A_16` Lattice Model Publisher & `transformers` Loader
 
 Hugging Face `AutoModelForCausalLM` (`trust_remote_code=True`) publisher and loader, bit-packed `safetensors` codec, standalone CLI unpacker/verifier, and reference Ampere `sm_86` / Intel AVX-512 VNNI kernels for **`A_16` Extended Hamming `[16, 11, 4]`** lattice quantization (`siliquant-hf-v1`).
 

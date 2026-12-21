@@ -524,7 +524,7 @@
     },
     {
       "name": "es-siliquant-holosphere",
-      "title": "Backprop-Free Evolution Strategies on SiliQuant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))",
+      "title": "Backprop-Free Evolution Strategies on Quant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/es-siliquant-holosphere"
     },
     {
@@ -564,7 +564,7 @@
     },
     {
       "name": "expedition-heedle-spaceship-laya-audit108r",
-      "title": "Clean-Room Audit of Moissanite-Labs/heedle & Pure-Z/Q Scaling Bridge (Spaceship x Laya/VegaML x SiliQuant / AUDIT-097) (AUDIT-108R)",
+      "title": "Clean-Room Audit of Moissanite-Labs/heedle & Pure-Z/Q Scaling Bridge (Spaceship x Laya/VegaML x Quant / AUDIT-097) (AUDIT-108R)",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-heedle-spaceship-laya-audit108r"
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "name": "hadwiger-john-siliquant",
-      "title": "Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)",
+      "title": "Hadwiger-3D Convex-Covering Operators on Quant (E_8 and A_16 Block-H4)",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/hadwiger-john-siliquant"
     },
     {
@@ -649,7 +649,7 @@
     },
     {
       "name": "s74-siliquant-hf-v1-publisher",
-      "title": "Siliquant HF v1 (siliquant-hf-v1): Bit-Packed A_16 Lattice Model Publisher & transformers Loader",
+      "title": "Quant HF v1 (siliquant-hf-v1): Bit-Packed A_16 Lattice Model Publisher & transformers Loader",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/s74-siliquant-hf-v1-publisher"
     },
     {
