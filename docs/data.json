@@ -639,6 +639,11 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation"
     },
     {
+      "name": "int4-fp4-crest-crossover",
+      "title": "When does FP4 beat INT4?",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/int4-fp4-crest-crossover"
+    },
+    {
       "name": "kv-cache-kbias-had16-v720-showdown",
       "title": "KV-Cache Linear-RoPE k_bias Separation, Full-128D Hadamard and Paley vs. V720-64B Pareto Showdown, and Zero-Label QA Self-Distillation Falsification",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
