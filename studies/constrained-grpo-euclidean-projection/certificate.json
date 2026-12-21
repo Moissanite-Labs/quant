@@ -1,0 +1,10 @@
+{
+  "checks": 85349,
+  "clip_breaks_zero_sum_groups": 378,
+  "clip_wrong_positive": 0,
+  "groups": 6561,
+  "projected_wrong_positive": 0,
+  "scope": "synthetic 9^4 + binary budget grid",
+  "verdict": "PASS",
+  "wrong_positive_coordinates": 516
+}

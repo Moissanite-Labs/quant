@@ -1,0 +1,35 @@
+name: Verify MoE router flip
+
+on:
+  pull_request:
+    paths:
+      - studies/moe-router-flip-asymmetry/**
+      - .github/workflows/verify-moe-router-flip.yml
+  push:
+    branches: [main]
+    paths:
+      - studies/moe-router-flip-asymmetry/**
+      - .github/workflows/verify-moe-router-flip.yml
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check hashes and exact certificate in three modes
+        working-directory: studies/moe-router-flip-asymmetry
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags verify_moe_router_flip.py --json | cmp - MOE_ROUTER_FLIP_CERT.json
+          done
+          test -z "$(git status --porcelain)"

@@ -2,6 +2,8 @@
 
 Written on 2026-12-21 from the pull requests open that day, their reviews and the records on `main`. "Measured" means the record [full-row-feedback-smollm2-135m-2026-12-21](../experiments/full-row-feedback-smollm2-135m-2026-12-21/README.md): one small model, not preregistered. "Checked" means `open_pr_checks.out` in that folder. Everything else is a proposal that nobody has run.
 
+Some of the pull requests read here merged while this was written, #207 among them. What is said of them applies to the records as merged.
+
 ## Ranked
 
 ### 1. Feedback across the row, on weighted scales (#153). Measured

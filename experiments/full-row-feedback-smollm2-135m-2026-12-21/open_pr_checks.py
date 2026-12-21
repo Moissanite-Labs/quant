@@ -1,10 +1,8 @@
 """Small checks on open pull requests, quoted by notes/open-pr-suggestions-2026-12-21.md.
 
-  open_pr_checks.py results_summary.json     (the file of pull request 207)
+  open_pr_checks.py ../tangential-kronecker-l27-clipping-2026-12-20/results_summary.json
 
-Standard library only. To get the file:
-  git fetch origin pull/207/head
-  git show FETCH_HEAD:experiments/tangential-kronecker-l27-clipping-2026-12-20/results_summary.json
+That file is the results of pull request 207. Standard library only.
 """
 import hashlib, json, random, statistics, sys
 from fractions import Fraction as Fr

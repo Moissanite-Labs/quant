@@ -71,10 +71,10 @@ xargs -P4 -I{} sh -c 'set -- {}; python3 run.py --dir "$0" "$@" > "rows/$(echo "
 
 ```bash
 python3 -I -B summary.py | diff - results.out
-python3 -I -B open_pr_checks.py results_summary.json | diff - open_pr_checks.out
+python3 -I -B open_pr_checks.py ../tangential-kronecker-l27-clipping-2026-12-20/results_summary.json | diff - open_pr_checks.out
 ```
 
-The second takes a file of pull request #207. The program says how to get it.
+The second reads the results of pull request #207, from its record in this repository.
 
 ## Files
 

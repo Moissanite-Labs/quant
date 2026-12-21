@@ -94,9 +94,9 @@
     {
       "has_prereg": false,
       "has_readme": true,
-      "has_results": false,
-      "has_results_jsonl": false,
-      "has_results_out": false,
+      "has_results": true,
+      "has_results_jsonl": true,
+      "has_results_out": true,
       "name": "full-row-feedback-smollm2-135m-2026-12-21",
       "prereg_files": [],
       "title": "Error feedback across the whole row, in the Q4_0 layout",
@@ -360,6 +360,17 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/shape-formula-held-out-2026-11-17"
     },
     {
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": false,
+      "has_results_jsonl": false,
+      "has_results_out": false,
+      "name": "tangential-kronecker-l27-clipping-2026-12-20",
+      "prereg_files": [],
+      "title": "Tangential Fisher × full-Σₐ Kronecker clipping of the last down-projection at 2 bits",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/tangential-kronecker-l27-clipping-2026-12-20"
+    },
+    {
       "has_prereg": true,
       "has_readme": true,
       "has_results": false,
@@ -529,6 +540,11 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study"
     },
     {
+      "name": "constrained-grpo-euclidean-projection",
+      "title": "Euclidean projection for sign-constrained GRPO advantages",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/constrained-grpo-euclidean-projection"
+    },
+    {
       "name": "equal-byte-sq-e8k-runtime",
       "title": "Equal-Byte Gosset E_8 Runtime Specification & Bit-Exact C11 Oracle (144 B & 84 B Super-Blocks)",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime"
@@ -634,9 +650,24 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation"
     },
     {
+      "name": "int4-fp4-crest-crossover",
+      "title": "When does FP4 beat INT4?",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/int4-fp4-crest-crossover"
+    },
+    {
       "name": "kv-cache-kbias-had16-v720-showdown",
       "title": "KV-Cache Linear-RoPE k_bias Separation, Full-128D Hadamard and Paley vs. V720-64B Pareto Showdown, and Zero-Label QA Self-Distillation Falsification",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
+    },
+    {
+      "name": "moe-router-flip-asymmetry",
+      "title": "MoE router flips under asymmetric quantization",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/moe-router-flip-asymmetry"
+    },
+    {
+      "name": "prokv-fwht-exact",
+      "title": "Pre-RoPE offset removal and Sylvester–Hadamard mixing",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/prokv-fwht-exact"
     },
     {
       "name": "rtx3080-live-llm-a16-eval",
@@ -687,6 +718,11 @@
       "name": "track-s20b-gate8-live-eval",
       "title": "Track S20b Live Gate-8 Evaluation (studies/track-s20b-gate8-live-eval)",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/track-s20b-gate8-live-eval"
+    },
+    {
+      "name": "vandermonde-curvature-compensation",
+      "title": "Vandermonde curvature compensation",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/vandermonde-curvature-compensation"
     },
     {
       "name": "wave6_joint_braid",
