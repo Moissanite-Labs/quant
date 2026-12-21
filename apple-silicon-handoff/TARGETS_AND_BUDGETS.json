@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "handoff": "apple-silicon-m1-max-flagship",
+  "hardware": {
+    "m1_max_32gb": {
+      "total_gib": 32,
+      "safe_wired_budget_gib": 24,
+      "note": "safe wired Metal budget, planning assumption"
+    },
+    "m1_max_64gb": {
+      "total_gib": 64,
+      "safe_wired_budget_gib": 48,
+      "note": "safe wired Metal budget, planning assumption"
+    }
+  },
+  "conventions": {
+    "gib_bytes": 1073741824,
+    "mib_bytes": 1048576,
+    "peak_model": "weights + KV(ctx) + runtime_reserve(ctx)",
+    "reserve_gib": {"4k": 0.35, "32k": 0.75}
+  },
+  "targets": [
+    {
+      "id": "mistral-5-nano-n64",
+      "base_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "params_total": 95200000000,
+      "params_active": 6700000000,
+      "license": "Mistral 5 Ecosystem Open-Weight License",
+      "license_spdx": "other",
+      "base_size_gib": 58.98,
+      "base_dtype": "MXFP4",
+      "stock_runtime": "llama.cpp GGUF Metal",
+      "mlx_support": false,
+      "mlx_note": "no nemochonk module in mlx-lm",
+      "apple_silicon_only": true,
+      "targets": [
+        {
+          "tier": "N64",
+          "device": "m1_max_64gb",
+          "target_bpw": 4.0,
+          "target_weight_gib": 47.6,
+          "byte_matched_to": "ggml-org Q2_K",
+          "max_uniform_bpw_4k": 4.27,
+          "max_uniform_bpw_32k": 4.07,
+          "expected_peak_gib_4k": 45.96,
+          "expected_peak_gib_32k_q4_kv": 46.5,
+          "competitor_baselines": [
+            {"repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF", "format": "Q2_K", "size_gib": 41.19, "downloads": 465038},
+            {"repo": "botdevhq/Mistral-5-Nano-95B-MLX-64GB", "format": "MLX mixed mxfp4/mxfp8", "size_gib": 41.50, "downloads": 2428}
+          ],
+          "kill_gates": {
+            "kl_ratio_max": 0.80,
+            "kl_bootstrap_ub_max": 0.90,
+            "min_toks_per_sec_ratio": 0.95,
+            "max_peak_gib": 48,
+            "custom_loader_allowed": false
+          }
+        },
+        {
+          "tier": "N32",
+          "device": "m1_max_32gb",
+          "target_bpw": 2.0,
+          "target_weight_gib": 23.8,
+          "expected_peak_gib_4k": 22.73,
+          "expected_peak_gib_32k_q4_kv": 23.35,
+          "max_uniform_bpw_4k": 2.11,
+          "max_uniform_bpw_32k": 1.91,
+          "first_stock_32gb_fit": true,
+          "competitor_baselines": [
+            {"repo": "shinmegamiboson/Mistral-5-Nano-95B-LookAtMyQuant-24GB", "format": "custom binary", "size_gib": 23.91, "downloads": 126},
+            {"repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF", "format": "Q2_K", "size_gib": 41.19, "downloads": 465038}
+          ],
+          "kill_gates": {
+            "kl_ratio_max": 0.80,
+            "kl_bootstrap_ub_max": 0.90,
+            "min_toks_per_sec_ratio": 0.95,
+            "max_peak_gib": 24,
+            "custom_loader_allowed": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-e4b",
+      "base_repo": "google/gemma-4-E4B-it",
+      "params_total": 7996156490,
+      "license": "apache-2.0",
+      "base_size_gib": 16.02,
+      "base_dtype": "BF16",
+      "stock_runtime": "llama.cpp GGUF, mlx-lm (gemma4), transformers",
+      "skipped": false,
+      "note": "E2B is skipped; E4B is the small Gemma 4 target",
+      "targets": [
+        {
+          "tier": "E4B-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 25.31,
+          "max_uniform_bpw_32k": 24.14,
+          "recommended": "high-precision stock GGUF + MLX companion",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "E4B-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 51.09,
+          "max_uniform_bpw_32k": 49.92,
+          "recommended": "BF16 or Q8_0 with full headroom",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "base_repo": "thinkingmachines/Inkling-2-Mini",
+      "params_total": 26388646440,
+      "experts": 128,
+      "top_k": 8,
+      "license": "apache-2.0",
+      "base_size_gib": 20.19,
+      "base_dtype": "NVFP4 (already quantized)",
+      "stock_runtime": "llama.cpp GGUF, no inkling2 module in mlx-lm",
+      "targets": [
+        {
+          "tier": "INK-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 7.65,
+          "max_uniform_bpw_32k": 7.28,
+          "target_bpw_max": 7.7,
+          "recommended": "Q6_K",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "INK-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 15.46,
+          "max_uniform_bpw_32k": 15.09,
+          "target_bpw_max": 15.5,
+          "recommended": "Q8_0",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer-1.5",
+      "base_repo": "ahrazzle/Muse-Glimmer-1.5-30B-Dyadic-G64-4.49bpw-mlabs",
+      "params_total": 29776626688,
+      "license": "apache-2.0",
+      "stock_runtime": "llama.cpp GGUF (muse-glimmer.cpp upstream), no stock MLX module",
+      "note": "drop-in stock format only, replaces archived oversized custom build",
+      "targets": [
+        {
+          "tier": "GLIM-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 6.82,
+          "max_uniform_bpw_32k": 6.62,
+          "target_bpw_max": 6.8,
+          "recommended": "Q6_K",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "GLIM-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 13.74,
+          "max_uniform_bpw_32k": 13.54,
+          "target_bpw_max": 13.7,
+          "recommended": "Q8_0",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "base_repo": "Qwen/Qwen4-35B-A3B",
+      "params_total": 56823261843,
+      "params_name_claim": 35000000000,
+      "note": "live safetensors metadata says 56.82B total despite 35B-A3B name; 56.82B used for memory math",
+      "experts": 256,
+      "top_k": 8,
+      "license": "apache-2.0",
+      "stock_runtime": "llama.cpp GGUF, mlx-lm experimental qwen4_exp",
+      "targets": [
+        {
+          "tier": "Qwen-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 3.55,
+          "max_uniform_bpw_32k": 3.36,
+          "target_bpw_max": 3.6,
+          "recommended": "UD-IQ2_XXS class",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "Qwen-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 7.18,
+          "max_uniform_bpw_32k": 6.99,
+          "target_bpw_max": 7.2,
+          "recommended": "Q6_K",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "base_repo": "google/gemma-4-26B-A4B-it",
+      "params_total": 25805936206,
+      "experts": 128,
+      "license": "apache-2.0",
+      "stock_runtime": "llama.cpp GGUF, mlx-lm (gemma4), transformers",
+      "targets": [
+        {
+          "tier": "G26-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 7.74,
+          "max_uniform_bpw_32k": 7.07,
+          "target_bpw_max": 7.7,
+          "recommended": "Q6_K",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "G26-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 15.73,
+          "max_uniform_bpw_32k": 15.06,
+          "target_bpw_max": 15.5,
+          "recommended": "Q8_0",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-31b",
+      "base_repo": "google/gemma-4-31B-it",
+      "params_total": 31273088876,
+      "license": "apache-2.0",
+      "stock_runtime": "llama.cpp GGUF, mlx-lm (gemma4), transformers",
+      "targets": [
+        {
+          "tier": "G31-32gb",
+          "device": "m1_max_32gb",
+          "max_uniform_bpw_4k": 6.08,
+          "max_uniform_bpw_32k": 4.44,
+          "target_bpw_max": 6.1,
+          "recommended": "Q4_0",
+          "kill_gates": {"max_peak_gib": 24, "custom_loader_allowed": false}
+        },
+        {
+          "tier": "G31-64gb",
+          "device": "m1_max_64gb",
+          "max_uniform_bpw_4k": 12.67,
+          "max_uniform_bpw_32k": 11.04,
+          "target_bpw_max": 12.7,
+          "recommended": "Q8_0",
+          "kill_gates": {"max_peak_gib": 48, "custom_loader_allowed": false}
+        }
+      ]
+    }
+  ],
+  "release_rules": {
+    "source": "verify_hf_consumer_gate.py R1..R10 + 3-tier policy",
+    "tiers": ["flagship", "research-iteration", "archived-research"],
+    "naming_convention": "<OriginalBaseName>-<QuantTag>-mlabs under ahrazzle/",
+    "stock_only": true,
+    "custom_loader_allowed": false
+  }
+}
