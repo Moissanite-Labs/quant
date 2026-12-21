@@ -14,7 +14,7 @@ In the last four layers of a 28-layer SwiGLU model, does quantizing the gate and
 2. **At equal bits, 3/3 beats every mixed allocation, on both models.** The best equal-bit condition is gate 3 / value 3 (KL 0.0453 base, 0.0475 instruct); the worst is gate 4 / value 2 (0.2340 and 0.2099). The inverted pattern INV beats the surgical pattern SURG on both models (0.1918 vs 0.2181 base; 0.1586 vs 0.1895 instruct) — no flip between base and instruct.
 3. **The 0.65 clip floor was a grid wall, and freeing it separates four loss metrics that were byte-identical at the wall.** On the legacy 2-bit grid (0.65..1.00), FROB_MSE, RAW_E_GRAM and GAIN_EGAMMA_GRAM each pinned 70 of 70 blocks at 0.65 on both models, giving identical matrices. On the unconstrained grid (0.35..1.00) the mean alphas separate (base: ACT 0.5321, RAW 0.5736, GAIN 0.5821, FROB 0.5986; instruct: ACT 0.5214, RAW 0.5757, GAIN 0.5793, FROB 0.5986) and every pairwise block difference is nonzero. Against RTN_MAX the best KL falls from 0.6176 to 0.1269 (base, FROB_MSE) and from 0.6362 to 0.1254 (instruct, RAW_E_GRAM).
 4. **Below-FP32 perplexity at positive KL is logit-norm damping, not a free win.** The 3-bit ACT_EGAMMA_CAL clip beats the unchanged model's perplexity (28.9793 vs 29.9347 base; 30.5398 vs 31.2965 instruct) while its KL against the unchanged model is positive (0.0500 and 0.0469): the logit norm shrinks 5.45% and 6.39% and the entropy rises 7.25% and 8.47%. In the extended 2-bit grid the shrinkage goes too far and the perplexity rises back above FP32.
-5. **The bit-convexity barrier holds on both models.** Dropping one bit in the isolated conditions grows prose KL 5.53x to 8.50x per bit (the 2^-2b factor is 4x) while arithmetic sensitivity grows only 1.30x to 2.35x; the KL/arithmetic growth ratio is 2.35x to 5.70x, above the 2.125 threshold, on all four slices of both models.
+5. **The bit-convexity barrier is consistent with the published quadratic model.** Dropping one bit in the isolated conditions grows prose KL 5.53x to 8.50x, above the 2^-2b per-bit factor of 4x, on all four slices of both models. Under the equal-rate quadratic model of Proposition 1 in the [published paper](https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25), the per-bit error variance scales as 2^-2b: at equal sensitivities the uniform (3,3) allocation is the unique equal-budget minimum, the (2,4) and (4,2) splits are worse by the exact 17/8 = 2.125 convexity factor, and an asymmetric (4,2) split beats (3,3) only when the sensitivity ratio w_v / w_g exceeds 4. The measured equal-bit results agree: G3_V3 has the lowest KL of the 6-bit allocations and G4_V2 the highest on both models.
 
 ## What was run
 
@@ -52,6 +52,10 @@ Full sweep (needs torch, transformers, and both models in the local Hugging Face
 CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 python3 -I -B run.py --model B --out results_B.json
 CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 python3 -I -B run.py --model I --out results_I.json
 ```
+
+## Reference
+
+Proposition 1 (bit-allocation convexity barrier) as published: https://www.alphaxiv.org/abs/2612.value-brake-bit-allocation-qwen25. Companion repositories: [Moissanite-Labs/quant](https://github.com/Moissanite-Labs/quant) and [Moissanite-Labs/interp](https://github.com/Moissanite-Labs/interp).
 
 ## Limits
 
