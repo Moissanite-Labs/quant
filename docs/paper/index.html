@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>try{if(localStorage.getItem('siliquant-theme')!=='light')document.documentElement.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
-  <title>Siliquant working paper: A16 and E8 Lattice Quantization | Moissanite Labs</title>
-  <link rel="canonical" href="https://moissanite-labs.github.io/siliquant/paper/" />
-  <meta name="description" content="Siliquant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
+  <title>Quant working paper: A16 and E8 Lattice Quantization | Moissanite Labs</title>
+  <link rel="canonical" href="https://moissanite-labs.github.io/quant/paper/" />
+  <meta name="description" content="Quant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Siliquant: A16 and E8 Lattice Weight Quantization" />
-  <meta property="og:description" content="Siliquant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
-  <meta property="og:url" content="https://moissanite-labs.github.io/siliquant/paper/" />
+  <meta property="og:title" content="Quant: A16 and E8 Lattice Weight Quantization" />
+  <meta property="og:description" content="Quant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
+  <meta property="og:url" content="https://moissanite-labs.github.io/quant/paper/" />
   <meta property="og:site_name" content="Moissanite Labs" />
-  <meta property="og:image" content="https://moissanite-labs.github.io/siliquant/assets/og-a16-v3.png" />
+  <meta property="og:image" content="https://moissanite-labs.github.io/quant/assets/og-a16-v3.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Siliquant. Lattice quantization, from silicon to model. 400 tok/s, 5.6× faster than PyTorch BF16 (Qwen2.5-0.5B, batch 1, laptop RTX 3080). 16–40% lower KL than plain Q4_K_M (A16 at 4.5 bpw vs Q4_K_M at 4.8, no calibration). In-engine bit-flip detection, 0 extra bytes in the engine's packed layout. Beside it, one A16 block's 16 low bits with bit 5 flipped and the syndrome 1·0101 pointing to position 5." />
+  <meta property="og:image:alt" content="Quant. Lattice quantization, from silicon to model. 400 tok/s, 5.6× faster than PyTorch BF16 (Qwen2.5-0.5B, batch 1, laptop RTX 3080). 16–40% lower KL than plain Q4_K_M (A16 at 4.5 bpw vs Q4_K_M at 4.8, no calibration). In-engine bit-flip detection, 0 extra bytes in the engine's packed layout. Beside it, one A16 block's 16 low bits with bit 5 flipped and the syndrome 1·0101 pointing to position 5." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Siliquant: A16 and E8 Lattice Weight Quantization" />
-  <meta name="twitter:description" content="Siliquant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
-  <meta name="twitter:image" content="https://moissanite-labs.github.io/siliquant/assets/og-a16-v3.png" />
-  <meta name="twitter:image:alt" content="Siliquant. Lattice quantization, from silicon to model. 400 tok/s, 5.6× faster than PyTorch BF16 (Qwen2.5-0.5B, batch 1, laptop RTX 3080). 16–40% lower KL than plain Q4_K_M (A16 at 4.5 bpw vs Q4_K_M at 4.8, no calibration). In-engine bit-flip detection, 0 extra bytes in the engine's packed layout. Beside it, one A16 block's 16 low bits with bit 5 flipped and the syndrome 1·0101 pointing to position 5." />
+  <meta name="twitter:title" content="Quant: A16 and E8 Lattice Weight Quantization" />
+  <meta name="twitter:description" content="Quant working paper, 24 Nov 2026: A16 Hamming-lattice weight quantization at 4.5 bits, CUDA kernels on a laptop RTX 3080, parity checks in the weights." />
+  <meta name="twitter:image" content="https://moissanite-labs.github.io/quant/assets/og-a16-v3.png" />
+  <meta name="twitter:image:alt" content="Quant. Lattice quantization, from silicon to model. 400 tok/s, 5.6× faster than PyTorch BF16 (Qwen2.5-0.5B, batch 1, laptop RTX 3080). 16–40% lower KL than plain Q4_K_M (A16 at 4.5 bpw vs Q4_K_M at 4.8, no calibration). In-engine bit-flip detection, 0 extra bytes in the engine's packed layout. Beside it, one A16 block's 16 low bits with bit 5 flipped and the syndrome 1·0101 pointing to position 5." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2309090B' stroke-width='1.75'%3E%3Cpolygon points='12,2 20.5,6.8 20.5,17.2 12,22 3.5,17.2 3.5,6.8'/%3E%3Cpolygon points='12,6.2 17,9.1 17,14.9 12,17.8 7,14.9 7,9.1' stroke-opacity='0.55'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%2309090B' stroke='none'/%3E%3C/svg%3E" />
 
   <!-- Typography: system sans + tabular monospace (no external fonts) -->
@@ -79,7 +79,7 @@
     }
 
     [data-theme="dark"] {
-      /* Moissanite Labs family ground (Cut tokens) with the Siliquant silicon accent. */
+      /* Moissanite Labs family ground (Cut tokens) with the Quant silicon accent. */
       --bg-page: #0A0908;
       --bg-surface: #12100E;
       --bg-subtle: #1D1915;
@@ -1814,7 +1814,7 @@
     @font-face { font-family: 'Newsreader Fallback'; src: local('Georgia'), local('Times New Roman'), local('DejaVu Serif'); size-adjust: 96%; ascent-override: 92%; descent-override: 26%; line-gap-override: 0%; }
   </style>
   <style>
-    /* Moissanite Labs family strip: the same mark, type and links as the Siliquant home and siliconcordat.org. */
+    /* Moissanite Labs family strip: the same mark, type and links as the Quant home and siliconcordat.org. */
     .mlf { background: #0A0908; border-bottom: 1px solid #2A2520; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
     .mlf-in { max-width: 1240px; margin: 0 auto; padding: 0 20px; min-height: 44px; display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
     .mlf a { color: #C4BDB0; text-decoration: none; font-size: 0.8125rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
@@ -1831,10 +1831,10 @@
 <body>
   <div class="mlf" role="navigation" aria-label="Moissanite Labs family">
     <div class="mlf-in">
-      <a class="mlf-home" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg>Siliquant</a>
+      <a class="mlf-home" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg>Quant</a>
       <span class="mlf-sep mlf-hide">Working paper</span>
       <a href="../#program">Program</a>
-      <a href="https://moissanite-labs.github.io/silistack/">Silistack</a>
+      <a href="https://moissanite-labs.github.io/stack/">Stack</a>
       <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs<span class="mlf-hide">&nbsp;· Siliconcordat</span></a>
     </div>
   </div>
@@ -1843,14 +1843,14 @@
        ======================================================================= -->
   <header class="topbar" role="banner">
     <div class="topbar-inner">
-      <a href="#overview" class="brand" aria-label="Siliquant top">
+      <a href="#overview" class="brand" aria-label="Quant top">
         <!-- Minimal geometric E8 dual-D4 lattice emblem -->
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <polygon points="12,2 20.5,6.8 20.5,17.2 12,22 3.5,17.2 3.5,6.8" />
           <polygon points="12,6.2 17,9.1 17,14.9 12,17.8 7,14.9 7,9.1" stroke-opacity="0.55" />
           <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
         </svg>
-        <span>SILIQUANT</span>
+        <span>QUANT</span>
         <span class="brand-tag">Working Paper · 24 Nov 2026</span>
       </a>
 
@@ -1861,11 +1861,11 @@
           </svg>
           <span class="btn-label-hide">Hub</span>
         </a>
-        <a class="btn btn-accent" href="https://github.com/Moissanite-Labs/siliquant" target="_blank" rel="noopener noreferrer" aria-label="Moissanite-Labs/siliquant on GitHub">
+        <a class="btn btn-accent" href="https://github.com/Moissanite-Labs/quant" target="_blank" rel="noopener noreferrer" aria-label="Moissanite-Labs/quant on GitHub">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
-          <span class="btn-label-hide">Moissanite-Labs/siliquant</span>
+          <span class="btn-label-hide">Moissanite-Labs/quant</span>
         </a>
         <button type="button" class="btn" id="citeBtn" aria-label="Show BibTeX citation">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1916,47 +1916,47 @@
   <section id="overview" class="paper-section hero" aria-labelledby="heroTitle">
     <div class="hero-inner">
       <div class="eyebrow-row hero-meta">
-        <span>Siliquant</span>
+        <span>Quant</span>
         <span class="dot-sep" aria-hidden="true"></span>
         <span>Working Paper</span>
         <span class="dot-sep" aria-hidden="true"></span>
         <span>24 November 2026</span>
       </div>
       <h1 class="hero-title" id="heroTitle">Lattice quantization, from silicon to model</h1>
-      <p class="hero-sub">Siliquant rounds LLM weights onto the A<sub>16</sub> Hamming lattice, decodes them with hand-written CUDA kernels on a laptop RTX 3080, and checks them for flipped bits at no storage cost in the engine's packed layout. Ten models are released with their full records.</p>
+      <p class="hero-sub">Quant rounds LLM weights onto the A<sub>16</sub> Hamming lattice, decodes them with hand-written CUDA kernels on a laptop RTX 3080, and checks them for flipped bits at no storage cost in the engine's packed layout. Ten models are released with their full records.</p>
       <div class="hero-cta">
-        <a class="btn-primary" href="https://huggingface.co/collections/ahrazzle/siliquant-stratified-lattice-quantized-llms-6b060e6988afd65942cd7768" target="_blank" rel="noopener noreferrer">Models on Hugging Face <span aria-hidden="true">↗</span></a>
+        <a class="btn-primary" href="https://huggingface.co/collections/ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768" target="_blank" rel="noopener noreferrer">Models on Hugging Face <span aria-hidden="true">↗</span></a>
       </div>
       <ol class="kpi-strip" id="results-strip" aria-label="Headline results">
         <li class="kpi">
           <div class="kpi-pillar">Kernel</div>
           <p class="kpi-num"><span class="kpi-big">400 tok/s</span><span class="sr-only">, </span><span class="kpi-rest">5.6× faster than PyTorch BF16</span></p>
           <p class="kpi-scope">Qwen2.5-0.5B, batch 1, laptop RTX 3080, research engine</p>
-          <p class="kpi-ev"><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" target="_blank" rel="noopener noreferrer">Engine report (PR #88) ↗</a></p>
+          <p class="kpi-ev"><a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" target="_blank" rel="noopener noreferrer">Engine report (PR #88) ↗</a></p>
         </li>
         <li class="kpi">
           <div class="kpi-pillar">Quantization</div>
           <p class="kpi-num"><span class="kpi-big">16–40%</span><span class="sr-only">, </span><span class="kpi-rest">lower KL than plain <code>Q4_K_M</code></span></p>
           <p class="kpi-scope">A<sub>16</sub> at 4.5 bits vs <code>Q4_K_M</code> at 4.8, no calibration data, three 1–2B Instruct models. Not the released models.</p>
-          <p class="kpi-ev"><a href="#nov24-kl">§04b table 4.2</a> <span class="kpi-dot" aria-hidden="true">·</span> <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md" target="_blank" rel="noopener noreferrer">Experiment README ↗</a></p>
+          <p class="kpi-ev"><a href="#nov24-kl">§04b table 4.2</a> <span class="kpi-dot" aria-hidden="true">·</span> <a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md" target="_blank" rel="noopener noreferrer">Experiment README ↗</a></p>
         </li>
         <li class="kpi">
           <div class="kpi-pillar">Bit flips</div>
           <p class="kpi-num"><span class="kpi-lead">In-engine bit-flip detection, </span><span class="kpi-big">0 extra bytes</span></p>
           <p class="kpi-scope kpi-qual">in the engine's packed layout; detects flips in the lowest bit of each 4-bit weight code; costs 3.1% tok/s end to end</p>
-          <p class="kpi-ev"><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu" target="_blank" rel="noopener noreferrer">Engine kernel (.cu) ↗</a></p>
+          <p class="kpi-ev"><a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu" target="_blank" rel="noopener noreferrer">Engine kernel (.cu) ↗</a></p>
         </li>
         <li class="kpi">
           <div class="kpi-pillar">Release</div>
           <p class="kpi-num"><span class="kpi-big">10 models</span><span class="sr-only">, </span><span class="kpi-rest">4.5 bpw target</span></p>
           <p class="kpi-scope">360M to 3B base models, embeddings in BF16; five Apache-2.0, five Qwen Research; one Qwen2.5-3B at a 3.0 bpw target</p>
-          <p class="kpi-ev"><a href="https://huggingface.co/ahrazzle/models" target="_blank" rel="noopener noreferrer">All models ↗</a> <span class="kpi-dot" aria-hidden="true">·</span> <a href="#bench">Model table</a></p>
+          <p class="kpi-ev"><a href="https://huggingface.co/ahrazzle" target="_blank" rel="noopener noreferrer">All models ↗</a> <span class="kpi-dot" aria-hidden="true">·</span> <a href="#bench">Model table</a></p>
         </li>
       </ol>
       <p class="hero-links">
-        <a href="https://github.com/Moissanite-Labs/siliquant" target="_blank" rel="noopener noreferrer">Code and records ↗</a>
+        <a href="https://github.com/Moissanite-Labs/quant" target="_blank" rel="noopener noreferrer">Code and records ↗</a>
         <span class="dot-sep" aria-hidden="true"></span>
-        <a href="https://github.com/Moissanite-Labs/siliquant#run-the-kernel-harness" target="_blank" rel="noopener noreferrer">Kernel harness: how to run it ↗</a>
+        <a href="https://github.com/Moissanite-Labs/quant#run-the-kernel-harness" target="_blank" rel="noopener noreferrer">Kernel harness: how to run it ↗</a>
         <span class="dot-sep" aria-hidden="true"></span>
         <a href="#limits">Method &amp; limits</a>
         <span class="dot-sep" aria-hidden="true"></span>
@@ -1988,7 +1988,7 @@
           <li><a href="#integer-ball" class="toc-link"><span class="toc-num">04</span><span>Integer Ball &amp; Sweep</span></a></li>
           <li><a href="#nov24" class="toc-link"><span class="toc-num">04b</span><span>24 Nov: A<sub>16</sub> &amp; sm<sub>86</sub></span></a></li>
           <li><a href="#systems" class="toc-link"><span class="toc-num">05</span><span>Matrix, Codec &amp; Kernel</span></a></li>
-          <li><a href="#ecosystem" class="toc-link"><span class="toc-num">05b</span><span>Silikernels &amp; HoloSphere</span></a></li>
+          <li><a href="#ecosystem" class="toc-link"><span class="toc-num">05b</span><span>Kernels &amp; HoloSphere</span></a></li>
           <li><a href="#limits" class="toc-link"><span class="toc-num">06</span><span>Limits &amp; Known Issues</span></a></li>
         </ul>
       </div>
@@ -2037,7 +2037,7 @@
           <span class="sec-spec">Qwen2.5-1.5B release · layer 0 <code>k_proj</code> · row 0 · block 0</span>
         </div>
         <p class="prose">Sixteen real weights from the released Qwen2.5-1.5B, walked through the format: the base model's weights, the turn, the lattice, the bits on disk, and the check on the way back out. The weights, lattice points, codes and scale are read from the published files; the turned and decoded rows are computed from them with the release's own decoder.</p>
-        <div class="chain" id="chainFig" data-block='{"source":{"model":"ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw","base":"Qwen/Qwen2.5-1.5B@8faed761","tensor":"model.layers.0.self_attn.k_proj.*","row":0,"stored_block":0,"original_columns":[609,1424,553,1421,420,1046,1226,887,454,148,1450,30,1025,1048,1488,419],"rotation":"block_h4","group_size":128,"k_bits":4},"w":[0.003784,-0.002167,-0.076172,-0.036621,-0.048096,-0.016846,-0.025391,0.026611,0.029419,-0.048096,0.065918,0.040771,0.048096,-0.080078,-0.020752,0.040527],"turned_over_scale":[-27.9951,-8.3183,30.7864,14.2817,-3.9966,-5.2132,-4.1438,1.2945,5.4971,6.4142,-7.8283,3.2721,-0.7625,4.1822,-3.2225,11.8055],"scale":0.0043487548828125,"y":[-28,-9,31,14,-4,-5,-4,1,5,6,-8,3,-1,4,-3,12],"k":[-14,-5,15,7,-2,-3,-2,0,2,3,-4,1,-1,2,-2,6],"c":[0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0],"syndrome":{"p0":0,"s0":0,"s1":0,"s2":0,"s3":0},"deq":[0.003458,-0.001366,-0.076751,-0.036437,-0.047861,-0.015961,-0.023952,0.023993,0.023999,-0.048026,0.064047,0.040038,0.048085,-0.080188,-0.024114,0.040193],"abs_err":[0.000326,0.000801,0.000579,0.000184,0.000235,0.000885,0.001439,0.002619,0.00542,7e-05,0.001871,0.000733,1e-05,0.00011,0.003363,0.000335],"layer_syndrome_errors":0,"layer_bytes":{"qquot":196608,"qham11":33792,"scales_fp16_bits":6144,"qov_rowptr":1028,"qov_col":13020,"qov_val":6510,"colscale_fp32_bits":6144,"perm_in":6144},"layer_weights":393216,"layer_packed_bpw":5.4808}'>
+        <div class="chain" id="chainFig" data-block='{"source":{"model":"ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw-mlabs","base":"Qwen/Qwen2.5-1.5B@8faed761","tensor":"model.layers.0.self_attn.k_proj.*","row":0,"stored_block":0,"original_columns":[609,1424,553,1421,420,1046,1226,887,454,148,1450,30,1025,1048,1488,419],"rotation":"block_h4","group_size":128,"k_bits":4},"w":[0.003784,-0.002167,-0.076172,-0.036621,-0.048096,-0.016846,-0.025391,0.026611,0.029419,-0.048096,0.065918,0.040771,0.048096,-0.080078,-0.020752,0.040527],"turned_over_scale":[-27.9951,-8.3183,30.7864,14.2817,-3.9966,-5.2132,-4.1438,1.2945,5.4971,6.4142,-7.8283,3.2721,-0.7625,4.1822,-3.2225,11.8055],"scale":0.0043487548828125,"y":[-28,-9,31,14,-4,-5,-4,1,5,6,-8,3,-1,4,-3,12],"k":[-14,-5,15,7,-2,-3,-2,0,2,3,-4,1,-1,2,-2,6],"c":[0,1,1,0,0,1,0,1,1,0,0,1,1,0,1,0],"syndrome":{"p0":0,"s0":0,"s1":0,"s2":0,"s3":0},"deq":[0.003458,-0.001366,-0.076751,-0.036437,-0.047861,-0.015961,-0.023952,0.023993,0.023999,-0.048026,0.064047,0.040038,0.048085,-0.080188,-0.024114,0.040193],"abs_err":[0.000326,0.000801,0.000579,0.000184,0.000235,0.000885,0.001439,0.002619,0.00542,7e-05,0.001871,0.000733,1e-05,0.00011,0.003363,0.000335],"layer_syndrome_errors":0,"layer_bytes":{"qquot":196608,"qham11":33792,"scales_fp16_bits":6144,"qov_rowptr":1028,"qov_col":13020,"qov_val":6510,"colscale_fp32_bits":6144,"perm_in":6144},"layer_weights":393216,"layer_packed_bpw":5.4808}'>
           <ol class="chain-steps" aria-label="Steps">
             <li><button type="button" class="chain-step" data-step="1" aria-pressed="false"><span class="cs-n">1</span>Weights</button></li>
             <li><button type="button" class="chain-step" data-step="2" aria-pressed="false"><span class="cs-n">2</span>Turn</button></li>
@@ -2079,7 +2079,7 @@
             <li data-step="5"><b>Check and decode.</b> Five parity checks over the low bits all give 0. Decoding multiplies by the scale, turns back and restores the column order; the largest error in this block is 0.0054.</li>
             <li data-step="flip" class="flip-cap"><b>One flipped bit.</b> Low bit 5 now reads 0, so <i>y</i> becomes −6 and the 16 integers are no longer an A<sub>16</sub> point. The syndrome 1 · 0101 spells position 5 in binary: the check finds the flip, and the decoded values from this block can no longer be trusted.</li>
           </ol>
-          <p class="chain-note">The Hugging Face files store 11 of the 16 low bits and rebuild the other 5 on load, so they rely on SHA-256 checks; the flip shown here is what the live engine's per-block check sees, where all 16 low bits are stored. Sources: <a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw/blob/main/modeling_siliquant.py" target="_blank" rel="noopener noreferrer">release decoder</a>, <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B" target="_blank" rel="noopener noreferrer">base model</a>, <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu" target="_blank" rel="noopener noreferrer">engine check</a>.</p>
+          <p class="chain-note">The Hugging Face files store 11 of the 16 low bits and rebuild the other 5 on load, so they rely on SHA-256 checks; the flip shown here is what the live engine's per-block check sees, where all 16 low bits are stored. Sources: <a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw-mlabs/blob/main/modeling_siliquant.py" target="_blank" rel="noopener noreferrer">release decoder</a>, <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B" target="_blank" rel="noopener noreferrer">base model</a>, <a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu" target="_blank" rel="noopener noreferrer">engine check</a>.</p>
         </div>
       </section>
 
@@ -2109,7 +2109,7 @@
                 <rect class="kf-bar win" x="8" y="18" width="282" height="14" rx="2"/><rect class="kf-range" x="290" y="18" width="3" height="14"/><text class="kf-lab" x="14" y="29">pre-encoded A16 · 611–647</text>
                 <rect class="kf-bar" x="8" y="44" width="58" height="14" rx="2"/><text class="kf-lab dark" x="72" y="55">on-the-fly hampack · 3.7</text>
               </svg>
-              <figcaption id="kfigCap">Isolated matrix-vector kernels, <code>sm_86</code>, billions of weights a second (Gw/s), log scale. Source: <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-sm86-ptx-avx512-foundry/aletheion_sm86_ptx_foundry.cu" target="_blank" rel="noopener noreferrer">aletheion_sm86_ptx_foundry.cu</a> · <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry" target="_blank" rel="noopener noreferrer">kernel study</a></figcaption>
+              <figcaption id="kfigCap">Isolated matrix-vector kernels, <code>sm_86</code>, billions of weights a second (Gw/s), log scale. Source: <a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-sm86-ptx-avx512-foundry/aletheion_sm86_ptx_foundry.cu" target="_blank" rel="noopener noreferrer">aletheion_sm86_ptx_foundry.cu</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry" target="_blank" rel="noopener noreferrer">kernel study</a></figcaption>
               <p class="kf-repro"><span class="kf-repro-k">reproduce</span><code>nvcc -O3 -std=c++17 -arch=sm_86 --ptxas-options=-v studies/aletheion-sm86-ptx-avx512-foundry/aletheion_sm86_ptx_foundry.cu -o /tmp/sm86_foundry &amp;&amp; /tmp/sm86_foundry</code></p>
               <p class="kf-repro"><span class="kf-repro-k">verify receipts</span><code>python3 -I -B studies/aletheion-sm86-ptx-avx512-foundry/test_sm86_avx512_foundry_r5.py</code></p>
             </figure>
@@ -2120,7 +2120,7 @@
               Its linear layers are stored at 4.5 bits a weight; the embeddings and output head stay in BF16.
               In isolated matrix-vector kernels, pre-encoded A<sub>16</sub> weights stream at 611 to 647 billion weights a second, at the measured memory-bandwidth ceiling. Unranking the compact <code>hampack</code> file on the fly reaches only 3.7 billion, so serving uses the pre-encoded layout.
               The method and audit program come from Foundation-0's <a href="https://github.com/Foundation-0/cave-expedition">cave-expedition</a> and <a href="https://github.com/Foundation-0/aletheia">aletheia</a>; the CUDA kernels and the decode engine were written in this repository, and neither origin repository has GPU code to compare against.
-              Details: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/aletheion-qwen25-live-llm-engine">engine study (PR #88)</a> and <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry">kernel study</a>.</p>
+              Details: <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-qwen25-live-llm-engine">engine study (PR #88)</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry">kernel study</a>.</p>
             </details>
           </article>
           <article class="hl">
@@ -2146,7 +2146,7 @@
               <p>A<sub>16</sub> is built on the extended Hamming [16,11,4] code: in each block of 16 weights, the lowest bits of the 16 weight codes form a codeword. A single flipped low bit gives a unique fingerprint, so the check can find it; two flips in a block are detected but not located.
               The live engine checks every block as it decodes, on a consumer GPU with no ECC memory, at a cost of 3.1% of tokens a second on Qwen2.5-0.5B (0.4–0.7% in an isolated kernel). A kernel that also corrects the flipped bit exists but runs 26–44% slower and is not in the engine.
               Checked over all 65,536 possible 16-bit words. All 16 single-bit flips map to distinct fingerprints. Live full-model runs on an ASUS ZenBook with an RTX 3080 show 0 syndrome errors.
-              Details: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/aletheion-qwen25-live-llm-engine">engine study (PR #88)</a> and <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/rtx3080-siliquant-a16">A<sub>16</sub> kernel study</a>.</p>
+              Details: <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-qwen25-live-llm-engine">engine study (PR #88)</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-siliquant-a16">A<sub>16</sub> kernel study</a>.</p>
             </details>
           </article>
           <article class="hl">
@@ -2158,7 +2158,7 @@
               <summary>Details</summary>
               <p>In the merged Gemma 3 ball sweep (PR #57), the plain 128-weight ball cuts mean KL by <strong>50–64% versus <code>Q4_0</code></strong> at practically the same block rate in every comparison located: Gemma 3 270M / 1B / 4B plus the committed Qwen2.5 and SmolLM2 runs. At interpolated KL parity against <code>Q4_K_M</code>-imat, the calibrated ball needs <strong>9.1–18.8% less quantized-block storage</strong> on all three Gemma sizes and both texts (4B: 9.1–9.4%, against stock's normal 4.8151 bpw).
               Every headline row is receipt-backed: SHA-256 digests pinned to runner commits, strict JSONL parsing, and an append-only audit ratchet.
-              Details: <a href="#gemma-impact">§04 matched-KL table</a> and the <a href="https://github.com/Moissanite-Labs/siliquant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact" target="_blank" rel="noopener noreferrer">impact reports</a>.</p>
+              Details: <a href="#gemma-impact">§04 matched-KL table</a> and the <a href="https://github.com/Moissanite-Labs/quant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact" target="_blank" rel="noopener noreferrer">impact reports</a>.</p>
             </details>
           </article>
         </div>
@@ -2166,19 +2166,19 @@
         <div class="models" id="models">
           <div class="models-head">
             <h2 class="models-title">Released weights · 4.5 bpw target, 5.17–5.44 packed; one at 3.0 (3.91 packed)</h2>
-            <a href="https://huggingface.co/collections/ahrazzle/siliquant-stratified-lattice-quantized-llms-6b060e6988afd65942cd7768" target="_blank" rel="noopener noreferrer">Collection on Hugging Face ↗</a>
+            <a href="https://huggingface.co/collections/ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768" target="_blank" rel="noopener noreferrer">Collection on Hugging Face ↗</a>
           </div>
           <ul class="models-list">
-            <li><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-Siliquant-A16-BlockH4-AdaptZeroCal-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">SmolLM2-360M</span>-Siliquant-A16-BlockH4-AdaptZeroCal-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-0.5B-Siliquant-A16-BlockH4-QuadLPT-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-0.5B</span>-Siliquant-A16-BlockH4-QuadLPT-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-1.5B</span>-Siliquant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadSnake-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Siliquant-A16-BlockH4-QuadSnake-4.5bpw</span><span class="m-lic">Qwen Research</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadLPT-Sqrt-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Siliquant-A16-BlockH4-QuadLPT-Sqrt-4.5bpw</span><span class="m-lic">Qwen Research</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-ProjTypeUniform-ZeroCal-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Siliquant-A16-ProjTypeUniform-ZeroCal-4.5bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadLPT-p0375-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Siliquant-A16-BlockH4-QuadLPT-p0375-4.5bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadSnake-3.0bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Siliquant-A16-BlockH4-QuadSnake-3.0bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-1.5B</span>-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw</span><span class="m-lic">Apache-2.0 · Transformers load test pending</span></a></li>
-            <li><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw" target="_blank" rel="noopener noreferrer"><span><span class="m-base">SmolLM2-360M</span>-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw</span><span class="m-lic">Apache-2.0 · Transformers load test pending</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-A16-BlockH4-AdaptZeroCal-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">SmolLM2-360M</span>-Quant-A16-BlockH4-AdaptZeroCal-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-0.5B-A16-BlockH4-QuadLPT-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-0.5B</span>-Quant-A16-BlockH4-QuadLPT-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-1.5B</span>-Quant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw</span><span class="m-lic">Apache-2.0</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadSnake-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Quant-A16-BlockH4-QuadSnake-4.5bpw</span><span class="m-lic">Qwen Research</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadLPT-Sqrt-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Quant-A16-BlockH4-QuadLPT-Sqrt-4.5bpw</span><span class="m-lic">Qwen Research</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-ProjTypeUniform-ZeroCal-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Quant-A16-ProjTypeUniform-ZeroCal-4.5bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadLPT-p0375-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Quant-A16-BlockH4-QuadLPT-p0375-4.5bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadSnake-3.0bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-3B</span>-Quant-A16-BlockH4-QuadSnake-3.0bpw</span><span class="m-lic">Qwen Research · Transformers load test pending</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">Qwen2.5-1.5B</span>-Quant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw</span><span class="m-lic">Apache-2.0 · Transformers load test pending</span></a></li>
+            <li><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer"><span><span class="m-base">SmolLM2-360M</span>-Quant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw</span><span class="m-lic">Apache-2.0 · Transformers load test pending</span></a></li>
           </ul>
         </div>
           <div class="bench" id="bench">
@@ -2192,18 +2192,18 @@
                 <tr><td>Llama-3.2-1B-Instruct</td><td>4.5</td><td>KL 0.034</td><td>imatrix Q4_K_M 0.036</td><td>CPU, llama.cpp <code>eada89c</code></td><td><a href="#nov24-kl">§04b 4.2</a></td></tr>
                 <tr><td>SmolLM2-1.7B-Instruct</td><td>4.5</td><td>KL 0.048</td><td>imatrix Q4_K_M 0.038 (A<sub>16</sub> higher)</td><td>CPU, llama.cpp <code>eada89c</code></td><td><a href="#nov24-kl">§04b 4.2</a></td></tr>
                 <tr class="grp"><th scope="rowgroup" colspan="6">Engine build (uncalibrated A<sub>16</sub>, BF16 embeddings and head)</th></tr>
-                <tr><td>Qwen2.5-0.5B</td><td>4.5 linears</td><td>400&#8239;tok/s decode, 5.6× faster</td><td>PyTorch BF16, eager, batch 1</td><td>laptop RTX 3080</td><td><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" target="_blank" rel="noopener noreferrer">engine report</a></td></tr>
+                <tr><td>Qwen2.5-0.5B</td><td>4.5 linears</td><td>400&#8239;tok/s decode, 5.6× faster</td><td>PyTorch BF16, eager, batch 1</td><td>laptop RTX 3080</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md" target="_blank" rel="noopener noreferrer">engine report</a></td></tr>
                 <tr class="grp"><th scope="rowgroup" colspan="6">Released on Hugging Face · 4.5&#8239;bpw target, linears 5.17–5.44 packed; one at 3.0 (3.91 packed)</th></tr>
-                <tr><td>SmolLM2-360M <span class="m-meta">A16-BlockH4-AdaptZeroCal</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-Siliquant-A16-BlockH4-AdaptZeroCal-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-0.5B <span class="m-meta">A16-BlockH4-QuadLPT</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-0.5B-Siliquant-A16-BlockH4-QuadLPT-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-1.5B <span class="m-meta">A16-BlockH4-QuadLPT-SharedNorm</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadSnake</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.06 (+0.85%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadSnake-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadLPT-Sqrt</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.19 (+1.98%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadLPT-Sqrt-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-3B <span class="m-meta">A16-ProjTypeUniform-ZeroCal · Transformers load test pending</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.27 (+2.72%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-ProjTypeUniform-ZeroCal-4.5bpw" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadLPT-p0375 · Transformers load test pending</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.13 (+1.47%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadLPT-p0375-4.5bpw/blob/e1317c861723c1fd47b671eeac82ffbbd2fd874c/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadSnake-3.0bpw · Transformers load test pending</span></td><td>3.0</td><td>WikiText-2 PPL 10.97 → 12.14 (+10.67%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-Siliquant-A16-BlockH4-QuadSnake-3.0bpw/blob/e92c49c0b7d17df7cdfac5155b02c2a7504e1491/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>Qwen2.5-1.5B <span class="m-meta">A16-BlockH4-QuadSnake-DownZeroCost · Transformers load test pending</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw/blob/f910a11a788b81b1e7c7522dc8d14e5b47ff7bf8/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
-                <tr><td>SmolLM2-360M <span class="m-meta">A16-BlockH4-QuadSnake-DownZeroCost · Transformers load test pending</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-Siliquant-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw/blob/14b6f0a61d1037f6ae6abc41a86bc9e6c0aaa536/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>SmolLM2-360M <span class="m-meta">A16-BlockH4-AdaptZeroCal</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-A16-BlockH4-AdaptZeroCal-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-0.5B <span class="m-meta">A16-BlockH4-QuadLPT</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-0.5B-A16-BlockH4-QuadLPT-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-1.5B <span class="m-meta">A16-BlockH4-QuadLPT-SharedNorm</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadLPT-SharedNorm-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadSnake</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.06 (+0.85%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadSnake-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadLPT-Sqrt</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.19 (+1.98%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadLPT-Sqrt-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-3B <span class="m-meta">A16-ProjTypeUniform-ZeroCal · Transformers load test pending</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.27 (+2.72%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-ProjTypeUniform-ZeroCal-4.5bpw-mlabs" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadLPT-p0375 · Transformers load test pending</span></td><td>4.5</td><td>WikiText-2 PPL 10.97 → 11.13 (+1.47%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadLPT-p0375-4.5bpw-mlabs/blob/e1317c861723c1fd47b671eeac82ffbbd2fd874c/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-3B <span class="m-meta">A16-BlockH4-QuadSnake-3.0bpw · Transformers load test pending</span></td><td>3.0</td><td>WikiText-2 PPL 10.97 → 12.14 (+10.67%)</td><td>its own BF16</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-3B-A16-BlockH4-QuadSnake-3.0bpw-mlabs/blob/e92c49c0b7d17df7cdfac5155b02c2a7504e1491/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>Qwen2.5-1.5B <span class="m-meta">A16-BlockH4-QuadSnake-DownZeroCost · Transformers load test pending</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/Qwen2.5-1.5B-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw-mlabs/blob/f910a11a788b81b1e7c7522dc8d14e5b47ff7bf8/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
+                <tr><td>SmolLM2-360M <span class="m-meta">A16-BlockH4-QuadSnake-DownZeroCost · Transformers load test pending</span></td><td>4.5</td><td>—</td><td>—</td><td>—</td><td><a href="https://huggingface.co/ahrazzle/SmolLM2-360M-A16-BlockH4-QuadSnake-DownZeroCost-4.5bpw-mlabs/blob/14b6f0a61d1037f6ae6abc41a86bc9e6c0aaa536/README.md" target="_blank" rel="noopener noreferrer">model card ↗</a></td></tr>
               </tbody>
             </table>
             </div>
@@ -2216,11 +2216,11 @@
         </div>
 
         <p class="records">
-          <a href="https://github.com/Moissanite-Labs/siliquant" target="_blank" rel="noopener noreferrer">Code and records ↗</a>
+          <a href="https://github.com/Moissanite-Labs/quant" target="_blank" rel="noopener noreferrer">Code and records ↗</a>
           <span class="dot-sep" aria-hidden="true"></span>
-          <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies" target="_blank" rel="noopener noreferrer">Studies ↗</a>
+          <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies" target="_blank" rel="noopener noreferrer">Studies ↗</a>
           <span class="dot-sep" aria-hidden="true"></span>
-          <a href="https://github.com/Moissanite-Labs/siliquant#run-the-kernel-harness" target="_blank" rel="noopener noreferrer">Kernel harness ↗</a>
+          <a href="https://github.com/Moissanite-Labs/quant#run-the-kernel-harness" target="_blank" rel="noopener noreferrer">Kernel harness ↗</a>
           <span class="dot-sep" aria-hidden="true"></span>
           <a href="#nov24">Paper (§04b)</a>
           <span class="dot-sep" aria-hidden="true"></span>
@@ -2520,7 +2520,7 @@
         </div>
 
         <p class="prose">
-          KL divergence measured against the 8-bit reference (lower is better). Top-1 token agreement is reported only at <code>4.5 bpw</code> (<code>91.6%</code> E<sub>8</sub> vs <code>89.4%</code> Q4_0). Evaluated separately from the Gemma 3 16-bit ball sweep in Section 4. A separate <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/results.html#e4b-bridge">Q8_0 bridge run</a> re-measures the <code>4.5 bpw</code> E<sub>8</sub> arm at <code>0.074682 ± 0.002264</code> (centred <code>VE832:16</code>) and <code>0.077252 ± 0.002314</code> (uncentred <code>VE8Z32:16</code>), against the Q8_0 reference with no stock arm.
+          KL divergence measured against the 8-bit reference (lower is better). Top-1 token agreement is reported only at <code>4.5 bpw</code> (<code>91.6%</code> E<sub>8</sub> vs <code>89.4%</code> Q4_0). Evaluated separately from the Gemma 3 16-bit ball sweep in Section 4. A separate <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/results.html#e4b-bridge">Q8_0 bridge run</a> re-measures the <code>4.5 bpw</code> E<sub>8</sub> arm at <code>0.074682 ± 0.002264</code> (centred <code>VE832:16</code>) and <code>0.077252 ± 0.002314</code> (uncentred <code>VE8Z32:16</code>), against the Q8_0 reference with no stock arm.
         </p>
 
         <p class="prose">
@@ -2831,10 +2831,10 @@
         </h3>
 
         <p class="prose">
-          Mean KL to the 16-bit reference. At about <code>4.5 bpw</code>, the calibrated ball beats calibrated <code>Q4_K_M</code> (which falls back to <code>5.43–5.48 bpw</code> on these two models) only on WikiText for the <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/results.html#gemma">270M</a> model and on neither text for <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/results.html#gemma">1B</a>. At about <code>5 bpw</code>, it is lower on both texts for both models, against stock rates of about <code>5.43–5.48 bpw</code>.
+          Mean KL to the 16-bit reference. At about <code>4.5 bpw</code>, the calibrated ball beats calibrated <code>Q4_K_M</code> (which falls back to <code>5.43–5.48 bpw</code> on these two models) only on WikiText for the <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/results.html#gemma">270M</a> model and on neither text for <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/results.html#gemma">1B</a>. At about <code>5 bpw</code>, it is lower on both texts for both models, against stock rates of about <code>5.43–5.48 bpw</code>.
         </p>
         <p class="prose">
-          On <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/results.html#gemma">4B</a>, the calibrated ball at <code>4.5040 bpw</code> scores lower on both texts than calibrated <code>Q4_K_M</code> at its normal <code>4.8151 bpw</code>. The rates are unequal, and the <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/results.html#gemma">stock receipts</a> flag a change to <code>token_embd.weight</code> outside the counted blocks; the ball runner copies it unchanged from the reference.
+          On <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/results.html#gemma">4B</a>, the calibrated ball at <code>4.5040 bpw</code> scores lower on both texts than calibrated <code>Q4_K_M</code> at its normal <code>4.8151 bpw</code>. The rates are unequal, and the <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/results.html#gemma">stock receipts</a> flag a change to <code>token_embd.weight</code> outside the counted blocks; the ball runner copies it unchanged from the reference.
         </p>
         <p class="prose">
           Without calibration on 4B, the E8 ball (<code>EBG128</code>) scores <code>0.0943</code> on WikiText and <code>0.0400</code> on Python, lower than the Hadamard-turned ball (<code>HBG128</code>, <code>0.1007</code> and <code>0.0413</code>) at the same reported rate. Keeping ten <code>ffn_down</code> columns per layer (340 in total) costs a little more and lowers neither measured KL (<code>0.0717</code> WikiText, <code>0.0314</code> Python).
@@ -3015,18 +3015,18 @@
           </table>
           <div style="padding: 10px 12px; border-top: 1px solid var(--border-hairline); font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
             <div><strong>Basis:</strong> "matched bpw" is interpolated between measured ball points at the stock arm's mean KL, not a measured iso-quality run. Savings are quantized-block storage only, not whole-model memory or serving throughput. The 4B rows use the reported BF16 reference; the <code>token_embd.weight</code> stock-side difference flagged above stands. KL SE uses marginal quadrature and does not establish paired significance.</div>
-            <div><strong>Sources:</strong> impact tables for <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">270M</a>, <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">1B</a>, <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">4B</a>, <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/CROSS_MODEL_TRANSFER.md" target="_blank" rel="noopener noreferrer">cross-model transfer</a>, <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/RESULTS_RECEIPTS.md" target="_blank" rel="noopener noreferrer">SHA-256 receipts</a>, analysis code <a href="https://github.com/Moissanite-Labs/siliquant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/analyze.py" target="_blank" rel="noopener noreferrer">analyze.py</a> and <a href="https://github.com/Moissanite-Labs/siliquant/pull/57" target="_blank" rel="noopener noreferrer">PR #57</a>.</div>
+            <div><strong>Sources:</strong> impact tables for <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">270M</a>, <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">1B</a>, <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md" target="_blank" rel="noopener noreferrer">4B</a>, <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/CROSS_MODEL_TRANSFER.md" target="_blank" rel="noopener noreferrer">cross-model transfer</a>, <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/reports/impact/RESULTS_RECEIPTS.md" target="_blank" rel="noopener noreferrer">SHA-256 receipts</a>, analysis code <a href="https://github.com/Moissanite-Labs/quant/blob/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/experiments/model-output-gemma-ball-2026-11-23/analyze.py" target="_blank" rel="noopener noreferrer">analyze.py</a> and <a href="https://github.com/Moissanite-Labs/quant/pull/57" target="_blank" rel="noopener noreferrer">PR #57</a>.</div>
           </div>
         </div>
 
         <h4 class="sub-title" id="gemma-3-12b">Gemma 3 12B · BF16 reference</h4>
         <p class="prose"><span class="pill pill-neutral">Measured on an unmerged branch · not on main</span></p>
         <p class="prose">
-          In the <a href="https://github.com/Moissanite-Labs/siliquant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.out">12B sweep</a>, the calibrated <code>hZBG128:b560s16</code> ball at <code>4.5026 bpw</code> scores <code>24.0%</code> lower in mean KL on WikiText and <code>17.6%</code> lower on Python than calibrated <code>Q4_K_M</code> at <code>4.8076 bpw</code>. The rates are unequal and count quantised blocks only, not whole-model storage or serving throughput.
+          In the <a href="https://github.com/Moissanite-Labs/quant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.out">12B sweep</a>, the calibrated <code>hZBG128:b560s16</code> ball at <code>4.5026 bpw</code> scores <code>24.0%</code> lower in mean KL on WikiText and <code>17.6%</code> lower on Python than calibrated <code>Q4_K_M</code> at <code>4.8076 bpw</code>. The rates are unequal and count quantised blocks only, not whole-model storage or serving throughput.
         </p>
         <div class="callout">
           <span class="callout-tag">Provisional</span>
-          <div>Every stock arm in the <a href="https://github.com/Moissanite-Labs/siliquant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.jsonl">receipts</a> differs from the BF16 reference at <code>token_embd.weight</code>: the <a href="https://github.com/Moissanite-Labs/siliquant/blob/ca10cdacd9b1251b989d5fb66578bfe7e8f2554e/experiments/model-output-gemma-ball-2026-11-23/run.py#L731-L752">stock runner</a> requests F16 for that tensor, while the ball path copies it unchanged. The comparison is not tensor-matched; a tensor-matched stock rerun is pending.</div>
+          <div>Every stock arm in the <a href="https://github.com/Moissanite-Labs/quant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.jsonl">receipts</a> differs from the BF16 reference at <code>token_embd.weight</code>: the <a href="https://github.com/Moissanite-Labs/quant/blob/ca10cdacd9b1251b989d5fb66578bfe7e8f2554e/experiments/model-output-gemma-ball-2026-11-23/run.py#L731-L752">stock runner</a> requests F16 for that tensor, while the ball path copies it unchanged. The comparison is not tensor-matched; a tensor-matched stock rerun is pending.</div>
         </div>
 
         <!-- 4.3 Preregistration Ledger -->
@@ -3092,7 +3092,7 @@
           <strong>A<sub>16</sub></strong> and <strong>A<sub>32</sub></strong>, in one ball per 128 weights, and then puts A<sub>16</sub> × A<sub>16</sub>
           into the repository's packed file — the same 18 bytes for 32 weights, read back bit for bit. On top of that,
           preregistered live RTX 3080 (sm<sub>86</sub>) evaluations ran the A<sub>16</sub> block-Hadamard arms at 3B scale and
-          measured the first GPU kernels, with pure-<code>Init</code> Lean 4.36.0 theory alongside (PRs <a href="https://github.com/Moissanite-Labs/siliquant/pull/85">#85</a>–<a href="https://github.com/Moissanite-Labs/siliquant/pull/95">#95</a>).
+          measured the first GPU kernels, with pure-<code>Init</code> Lean 4.36.0 theory alongside (PRs <a href="https://github.com/Moissanite-Labs/quant/pull/85">#85</a>–<a href="https://github.com/Moissanite-Labs/quant/pull/95">#95</a>).
         </p>
 
         <div class="kpi-grid">
@@ -3388,7 +3388,7 @@
         </div>
 
         <p class="prose">
-          Siliquant shares its A<sub>16</sub> format and kernels with two companion repos in Moissanite Labs. Only results that were merged after review, or that sit on a public model card, are listed here.
+          Quant shares its A<sub>16</sub> format and kernels with two companion repos in Moissanite Labs. Only results that were merged after review, or that sit on a public model card, are listed here.
         </p>
 
         <div class="table-wrap">
@@ -3406,7 +3406,7 @@
                 <td><strong>silikernels</strong></td>
                 <td>27 of 27 SU(2) holonomy, SLERP/Hopf-S<sup>3</sup> and Cayley kernels compile for <code>sm_86</code> with 0 B register spill, 0 PTX <code>ld/st.local</code> and 0 SASS <code>LDL</code>/<code>STL</code></td>
                 <td>compile-time receipt from <code>nvcc 13.4</code>; review reproduced the ptxas counts on nvcc 13.0 and 13.2; no GPU run was part of the review</td>
-                <td><a href="https://github.com/Moissanite-Labs/silikernels/blob/d4a61afe17e592a7a74f3cc1017fc72b0709d65c/receipts/su2_holonomy_sm86_ptxas_receipt.json" target="_blank" rel="noopener noreferrer">ptxas/SASS receipt</a> · <a href="https://github.com/Moissanite-Labs/silikernels/pull/3" target="_blank" rel="noopener noreferrer">PR #3</a></td>
+                <td><a href="https://github.com/Moissanite-Labs/kernels/blob/d4a61afe17e592a7a74f3cc1017fc72b0709d65c/receipts/su2_holonomy_sm86_ptxas_receipt.json" target="_blank" rel="noopener noreferrer">ptxas/SASS receipt</a> · <a href="https://github.com/Moissanite-Labs/kernels/pull/3" target="_blank" rel="noopener noreferrer">PR #3</a></td>
               </tr>
               <tr>
                 <td><strong>HoloSphere</strong></td>
@@ -3424,7 +3424,7 @@
                 <td><strong>HoloSphere model</strong></td>
                 <td>Preregistered primary arm (HoloSphere-V2-SU2-Unlooped): 2.6484 bits per byte at T=2048, 10.00% lower than the RoPE-2D-nGPT baseline (3 seeds, p<sub>t</sub>=0.00076); hypothesis H14b recorded as confirmed</td>
                 <td>byte-level model of about 15M parameters, trained at T=512 and tested at 4× length on an offline corpus; one laptop RTX 3080; the released checkpoint is a separate exploratory arm</td>
-                <td><a href="https://huggingface.co/ahrazzle/holosphere-v2-cayleysu2-15m/blob/994afb8ce47c41d1cfbe015c7c4dbff580c10ca7/README.md" target="_blank" rel="noopener noreferrer">model card</a></td>
+                <td><a href="https://huggingface.co/ahrazzle/Holosphere-v2-CayleySU2-15M-mlabs/blob/994afb8ce47c41d1cfbe015c7c4dbff580c10ca7/README.md" target="_blank" rel="noopener noreferrer">model card</a></td>
               </tr>
               <tr>
                 <td><strong>HoloSphere</strong></td>
@@ -3436,7 +3436,7 @@
                 <td><strong>siliquant</strong></td>
                 <td>Two Lean 4.36.0 studies merged after review: 21 theorems on heavy-tail LPT starvation (PR #99) and 17 on joint (bpw, LoRA rank) bit allocation (PR #105)</td>
                 <td>formal and exact-arithmetic results, not measurements</td>
-                <td><a href="https://github.com/Moissanite-Labs/siliquant/pull/99" target="_blank" rel="noopener noreferrer">PR #99</a> · <a href="https://github.com/Moissanite-Labs/siliquant/pull/105" target="_blank" rel="noopener noreferrer">PR #105</a> · <a href="https://github.com/Moissanite-Labs/siliquant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s73b-heavy-tail-lpt-starvation-lean4" target="_blank" rel="noopener noreferrer">s73b study</a> · <a href="https://github.com/Moissanite-Labs/siliquant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s78-engram-lora-capacity-siliquant-mdl" target="_blank" rel="noopener noreferrer">s78 study</a></td>
+                <td><a href="https://github.com/Moissanite-Labs/quant/pull/99" target="_blank" rel="noopener noreferrer">PR #99</a> · <a href="https://github.com/Moissanite-Labs/quant/pull/105" target="_blank" rel="noopener noreferrer">PR #105</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s73b-heavy-tail-lpt-starvation-lean4" target="_blank" rel="noopener noreferrer">s73b study</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s78-engram-lora-capacity-siliquant-mdl" target="_blank" rel="noopener noreferrer">s78 study</a></td>
               </tr>
             </tbody>
           </table>
@@ -3522,9 +3522,9 @@
         </div>
 
         <footer class="paper-footer">
-          <div>Siliquant · Working Paper · 24 November 2026</div>
+          <div>Quant · Working Paper · 24 November 2026</div>
           <div style="display:flex; gap:14px; align-items:center;">
-            <a href="https://github.com/Moissanite-Labs/siliquant" target="_blank" rel="noopener noreferrer">github.com/Moissanite-Labs/siliquant ↗</a>
+            <a href="https://github.com/Moissanite-Labs/quant" target="_blank" rel="noopener noreferrer">github.com/Moissanite-Labs/quant ↗</a>
             <button type="button" class="btn" id="footerCiteBtn" style="font-size:0.72rem;">Copy BibTeX</button>
           </div>
         </footer>
@@ -3542,13 +3542,13 @@
         <button type="button" class="btn" id="closeModalBtn" aria-label="Close citation dialog" style="height:28px;">Esc</button>
       </div>
       <pre class="modal-code" id="bibtexText">@misc{moissanite2026siliquant,
-  title        = {Siliquant: A16 and E8 Lattice Weight Quantization},
+  title        = {Quant: A16 and E8 Lattice Weight Quantization},
   author       = {{Moissanite Labs}},
   year         = {2026},
   month        = nov,
   day          = {24},
   note         = {Working paper},
-  howpublished = {\url{https://github.com/Moissanite-Labs/siliquant}}
+  howpublished = {\url{https://github.com/Moissanite-Labs/quant}}
 }</pre>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
         <button type="button" class="btn btn-accent" id="copyBibtexBtn">Copy BibTeX</button>
@@ -3898,7 +3898,7 @@
         }
 
         addPoints(q4Pts, 'Q4_0 / scalar XR', 'var(--chart-q4)');
-        addPoints(e8Pts, 'Siliquant E8', 'var(--chart-e8)');
+        addPoints(e8Pts, 'Quant E8', 'var(--chart-e8)');
         addPoints([ctxPt], 'Q4_K_M (context)', 'var(--warn)');
       }
 

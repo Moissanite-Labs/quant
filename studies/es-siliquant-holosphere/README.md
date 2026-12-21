@@ -1,4 +1,4 @@
-# Backprop-Free Evolution Strategies on SiliQuant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))
+# Backprop-Free Evolution Strategies on Quant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))
 
 Formal Lean 4.36.0 operator kernel, exact pure-Z/Q oracle and zero-shared-code verifier, adversarial R5 test suite, and live RTX 3080 real-weight evaluation transferring backprop-free evolution strategies (`arXiv:2509.24372v3`) onto `SiliQuant` (`A_16 Block-H4`, `[16,11,4]` Extended Hamming SECDED, `+0 B` folded scales, `int8` `Q=64` Al-Kashi FixedRadix error feedback) and `HoloSphere-V4` (`15.11M`, rational Cayley-$SU(2)$ holonomy).
 
