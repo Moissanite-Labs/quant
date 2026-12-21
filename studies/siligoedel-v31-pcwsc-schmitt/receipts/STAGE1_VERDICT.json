@@ -1,0 +1,168 @@
+{
+  "a100_parity_eval": {
+    "v3_lora_numina": {
+      "nll": 1.059824,
+      "ppl": 2.8859,
+      "tokens": 16384
+    },
+    "v3_lora_pure_init": {
+      "nll": 1.043213,
+      "ppl": 2.8383,
+      "tokens": 122880
+    },
+    "v3_zeroshot_numina": {
+      "nll": 1.35271,
+      "ppl": 3.8679,
+      "tokens": 16384
+    },
+    "v3_zeroshot_pure_init": {
+      "nll": 1.217413,
+      "ppl": 3.3784,
+      "tokens": 122880
+    }
+  },
+  "archive": {
+    "bytes": 8505647488,
+    "cpu_payload_bytes": 1311129600,
+    "cpu_payload_gib": 1.2211,
+    "effective_bpw": 2.5299,
+    "file_sha256": "a993366057614ce8b18f8d6e96e9f73180bbed08ee0503041b0d927b66d73830",
+    "filename": "siligoedel_v3.slqw",
+    "gib": 7.9215,
+    "gpu_payload_bytes": 7194269696,
+    "gpu_payload_gib": 6.7002,
+    "iris_full_fmix32": "0x3d12f40c",
+    "iris_step_fmix32": "0xe8352ec3",
+    "manifest_bytes": 247907,
+    "manifest_crc32": 4096836921,
+    "max_lattice_rt_err": 0.0,
+    "num_tensors": 851,
+    "payload_bytes": 8505399296,
+    "payload_crc32": 2034414899,
+    "payload_offset": 248192,
+    "payload_sha256": "78370d8e8da1b346142eab41823341a1f2be2a01d946bc5d2d107e5c1527b11a",
+    "verify_ok": true
+  },
+  "bf16_teacher_eval": {
+    "nll": 1.035798,
+    "ppl": 2.8174,
+    "tokens": 16384
+  },
+  "final_quant_eval": {
+    "delta_nll": 0.023672,
+    "nll": 1.05947,
+    "ppl": 2.8848,
+    "tokens": 16384,
+    "top64_kl_div": 0.154938
+  },
+  "k1_lora_summary": {
+    "bytes": 101788256,
+    "enabled": true,
+    "filename": "lora_k1_recovery.safetensors",
+    "kept_by_val_gate": true,
+    "sha256": "e70887e499b18054b92047ee6cbd2d275602e61b3a70f0a24adbf13c8e709a83",
+    "train_wall_seconds": 278.03
+  },
+  "mean_sqnr_db_by_group": {
+    "dense_mlp_mat": 9.9841,
+    "embed_tokens": 31.5098,
+    "full_attn_kv_mat": 20.991,
+    "full_attn_qo_mat": 9.9928,
+    "gdn_gate_ab_mat": 31.5171,
+    "gdn_linear_attn_mat": 9.9911,
+    "lm_head": 20.9555,
+    "norms_and_small": 120.0
+  },
+  "nvml_a100_10hz_uncontrolled": {
+    "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+    "v3_1_schmitt": {
+      "duration_s": 802.8948,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.8308,
+      "energy_j_total": 256424.5615,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.353254,
+      "energy_wh_run": 71.229045,
+      "gpu_temp_c": 64.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 319.3751,
+      "nvml_hz": 9.98,
+      "nvml_samples": 8014,
+      "temp_mean_c": 52.79,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 8014,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 90583,
+      "unknown_bits": 0
+    },
+    "v3_baseline": {
+      "duration_s": 805.6169,
+      "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "energy_j_per_tok": 2.9064,
+      "energy_j_total": 264716.656,
+      "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+      "energy_tok_per_j": 0.344066,
+      "energy_wh_run": 73.532404,
+      "gpu_temp_c": 71.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 328.5888,
+      "nvml_hz": 9.98,
+      "nvml_samples": 8039,
+      "temp_mean_c": 61.4,
+      "thr_fail_cnt": 0,
+      "thr_ok_cnt": 8039,
+      "throttle_mask_hex": "0x0000000000000004",
+      "tokens": 91080,
+      "unknown_bits": 0
+    }
+  },
+  "parent_release": {
+    "repo": "ahrazzle/SiliGoedel-V3",
+    "rev": "ef8dafdd2f8dc7b6ce12b1b98b99c26da94f708c",
+    "weights_modified": false
+  },
+  "receipt_links": {
+    "a100_head_to_head_telemetry_sha256": "afa917e7e1b942c9c72de1de3db444006942889af28244f0525b23d28537a2dd",
+    "lean_eval_80_report_sha256": "7e9f5c6878afc60d0c1547083cadad0631e7d7fa1a31038d7f89768eb145d3b1"
+  },
+  "receipt_sha256": "9a3124d348500f444b36cc4a905b11dfe97475b760b3c920fbf7155770d0911a",
+  "release": "ahrazzle/SiliGoedel-V3.1",
+  "schema": "siligoedel_v3_1_stage1_verdict.v1",
+  "schmitt_loop_stabilizer": {
+    "candidates_intervened": 8,
+    "config": {
+      "enabled": true,
+      "max_banned": 4,
+      "max_period": 64,
+      "min_match": 12,
+      "min_period": 3,
+      "penalty": 10.0,
+      "require_full_period": true,
+      "step_down": 1,
+      "step_up": 2,
+      "theta_high": 8,
+      "theta_low": 4,
+      "v_max": 32
+    },
+    "false_positive_disruptions_on_verified_proofs": 0,
+    "tactic_loop_relative_reduction_pct": 28.57,
+    "total_axiom_violations": 0,
+    "total_interventions": 82,
+    "total_latches": 17,
+    "v3_1_pass_at_1": "8/80",
+    "v3_1_pass_at_4": "20/80",
+    "v3_1_tactic_loops_rejected": 15,
+    "v3_1_verified_attempts": "30/320",
+    "v3_baseline_pass_at_1": "8/80",
+    "v3_baseline_pass_at_4": "20/80",
+    "v3_baseline_tactic_loops_rejected": 21,
+    "v3_baseline_verified_attempts": "30/320"
+  },
+  "zeroshot_quant_eval": {
+    "delta_nll": 0.316479,
+    "nll": 1.352277,
+    "ppl": 3.8662,
+    "tokens": 16384,
+    "top64_kl_div": 0.387614
+  }
+}

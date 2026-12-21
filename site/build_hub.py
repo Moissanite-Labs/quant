@@ -3,7 +3,8 @@
 
 Reads experiment records in this repo and writes docs/data.json and
 docs/hub.html (rendered from site/hub_template.html). The curated
-results report remains the Pages homepage at docs/index.html.
+results report (the working paper) is served at docs/paper/index.html;
+the Pages homepage docs/index.html is the program landing page.
 
 Rules:
 - The builder never uses the network. Every number in the output is
@@ -16,7 +17,7 @@ Rules:
   are cross-checked against its results.out table.
 - The Gemma 3 matched-KL table is parsed from the PR #57 impact
   reports and cross-checked against the same table in
-  docs/index.html; any disagreement exits non-zero.
+  docs/paper/index.html; any disagreement exits non-zero.
 
 Usage:
     python3 site/build_hub.py [--root DIR] [--check]
@@ -34,11 +35,11 @@ import re
 import sys
 from html.parser import HTMLParser
 
-REPO = "Moissanite-Labs/siliquant"
+REPO = "Moissanite-Labs/quant"
 GITHUB = "https://github.com/" + REPO
 
 EM_DASH = "—"
-MINUS = "−"  # U+2212, used by docs/index.html in the saved-% cells
+MINUS = "−"  # U+2212, used by docs/paper/index.html in the saved-% cells
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -412,7 +413,12 @@ def clean_study_title(heading):
 
 
 def studies_index():
-    """Every studies/*/ folder with a README.md, titled by its first '# ' heading."""
+    """Index individual studies by their first heading.
+
+    A collection can keep its own index by putting <!-- study collection -->
+    on the first line of its README. Require child studies so a misplaced
+    marker cannot silently remove a standalone study from the hub.
+    """
     base = os.path.join(ROOT, "studies")
     out = []
     for name in sorted(os.listdir(base)):
@@ -420,8 +426,14 @@ def studies_index():
         readme_path = os.path.join(folder, "README.md")
         if not (os.path.isdir(folder) and os.path.exists(readme_path)):
             continue
+        lines = read_text(readme_path).splitlines()
+        if lines and lines[0] == "<!-- study collection -->":
+            if not any(os.path.isfile(os.path.join(folder, child, "README.md"))
+                       for child in os.listdir(folder)):
+                fail("studies/%s declares a collection without child studies" % name)
+            continue
         title = None
-        for line in read_text(readme_path).splitlines():
+        for line in lines:
             if line.startswith("# "):
                 title = clean_study_title(line[2:].strip())
                 break
@@ -480,7 +492,7 @@ class IndexGemmaTableParser(HTMLParser):
 
 def index_gemma_rows():
     """The six (model, text, matched, stock, saved) rows of the #gemma-impact table."""
-    path = os.path.join(ROOT, "docs/index.html")
+    path = os.path.join(ROOT, "docs/paper/index.html")
     if not os.path.exists(path):
         fail("missing %s" % path)
     parser = IndexGemmaTableParser()
@@ -495,34 +507,34 @@ def index_gemma_rows():
         model, text = [p.strip() for p in cells[0].split("·", 1)]
         rows.append((model, text, cells[1], cells[2], cells[3]))
     if len(rows) != 6:
-        fail("docs/index.html: expected 6 rows in the #gemma-impact table, found %d"
+        fail("docs/paper/index.html: expected 6 rows in the #gemma-impact table, found %d"
              % len(rows))
     return rows
 
 
 def cross_check_index(kl_rows):
-    """Fail unless the #gemma-impact table in docs/index.html equals the
+    """Fail unless the #gemma-impact table in docs/paper/index.html equals the
     parsed IMPACT_TABLES rows (bpw as 4-decimal strings, percent as
     2-decimal; the page uses U+2212 for the saved percent)."""
     page_rows = index_gemma_rows()
     for entry, (model, text, matched, stock, saved) in zip(kl_rows, page_rows):
         where = "%s %s" % (entry["model"], entry["text"])
         if model != entry["model"] or text != entry["text"]:
-            fail("docs/index.html #gemma-impact row order mismatch at %s: page has "
+            fail("docs/paper/index.html #gemma-impact row order mismatch at %s: page has "
                  "%s · %s" % (where, model, text))
         if matched != "%.4f" % entry["matched_bpw"]:
-            fail("docs/index.html #gemma-impact %s: matched bpw %r != parsed %s"
+            fail("docs/paper/index.html #gemma-impact %s: matched bpw %r != parsed %s"
                  % (where, matched, "%.4f" % entry["matched_bpw"]))
         if stock != "%.4f" % entry["stock_bpw"]:
-            fail("docs/index.html #gemma-impact %s: stock bpw %r != parsed %s"
+            fail("docs/paper/index.html #gemma-impact %s: stock bpw %r != parsed %s"
                  % (where, stock, "%.4f" % entry["stock_bpw"]))
         saved_clean = saved.replace("%", "").strip()
         if not saved_clean.startswith(MINUS):
-            fail("docs/index.html #gemma-impact %s: saved cell %r does not use U+2212"
+            fail("docs/paper/index.html #gemma-impact %s: saved cell %r does not use U+2212"
                  % (where, saved))
         digits = saved_clean[len(MINUS):]
         if digits != "%.2f" % entry["saved_pct"]:
-            fail("docs/index.html #gemma-impact %s: saved %% %r != parsed %s"
+            fail("docs/paper/index.html #gemma-impact %s: saved %% %r != parsed %s"
                  % (where, digits, "%.2f" % entry["saved_pct"]))
 
 

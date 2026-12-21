@@ -3,43 +3,68 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>siliquant status: real-weight results, open PRs, TPU v5e roofline</title>
+<title>quant status: real-weight results, open PRs, TPU v5e roofline</title>
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0908" />
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/fonts.css" />
 <style>
-  :root { --ink:#1E293B; --muted:#64748B; --teal:#0F766E; --amber:#B45309; --rose:#BE123C; --bg:#FAF8F5; --card:#FFFFFF; --line:#E2E8F0; }
+  :root { color-scheme:dark; --ink:#ECE6DB; --ink-2:#C4BDB0; --muted:#969083; --teal:#B8CADD; --amber:#E6D2A8; --rose:#E08A7A; --bg:#0A0908; --card:#12100E; --sub:#1D1915; --line:#2A2520; --line-2:#3D352C; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  h1, h2 { font-family:'Source Serif 4',Georgia,serif; font-weight:500; letter-spacing:-0.01em; }
+  td { color:var(--ink-2); }
   header { padding:28px 24px 8px; max-width:1100px; margin:0 auto; }
-  h1 { font-size:24px; margin:0 0 6px; }
-  h2 { font-size:18px; margin:0 0 10px; }
+  h1 { font-size:30px; line-height:1.15; margin:0 0 6px; }
+  h2 { font-size:21px; margin:0 0 10px; }
   .sub { color:var(--muted); margin:0; }
   main { max-width:1100px; margin:0 auto; padding:12px 24px 48px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:18px 0; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:20px; margin:18px 0; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--bg); }
-  .card .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  .card .v { font-size:20px; font-weight:700; margin-top:4px; }
+  .card { border:1px solid var(--line); border-radius:6px; padding:14px; background:var(--bg); }
+  .card .k { font:500 11px 'IBM Plex Mono',ui-monospace,monospace; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .card .v { font-family:'Source Serif 4',Georgia,serif; font-size:24px; font-weight:500; margin-top:6px; }
   .card .n { font-size:13px; color:var(--muted); margin-top:4px; }
   table { width:100%; border-collapse:collapse; font-size:13.5px; }
   th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:#F1F5F9; font-weight:600; }
+  th { background:var(--sub); color:var(--teal); font:500 12px 'IBM Plex Mono',ui-monospace,monospace; letter-spacing:.04em; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); background:#fff; }
-  .tag.open { color:var(--teal); border-color:#99F6E4; background:#F0FDFA; }
-  .tag.merged { color:#334155; background:#F1F5F9; }
-  .tag.warn { color:var(--amber); border-color:#FDE68A; background:#FFFBEB; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line-2); background:transparent; }
+  .tag.open { color:var(--teal); }
+  .tag.merged { color:var(--ink-2); background:var(--sub); }
+  .tag.warn { color:var(--amber); }
   .bar { height:14px; background:var(--teal); border-radius:4px; min-width:2px; }
-  .bar.alt { background:#94A3B8; }
+  .bar.alt { background:#5C554B; }
   .barrow { display:grid; grid-template-columns:200px 1fr 110px; gap:10px; align-items:center; margin:6px 0; font-size:13.5px; }
   .note { font-size:13px; color:var(--muted); }
   a { color:var(--teal); }
-  code { background:#F1F5F9; padding:1px 5px; border-radius:4px; font-size:13px; }
+  code { font-family:'IBM Plex Mono',ui-monospace,monospace; background:var(--sub); padding:1px 5px; border-radius:4px; font-size:13px; }
   @media (max-width:640px){ .barrow{ grid-template-columns:1fr; } }
+  @media (max-width:760px){ table { display:block; overflow-x:auto; } header, main { padding-left:16px; padding-right:16px; } section { padding:14px; } }
+  a { text-underline-offset:2px; }
+  a:focus-visible { outline:2px solid #E6D2A8; outline-offset:2px; }
+  .mlf { border-bottom:1px solid var(--line); }
+  .mlf-in { max-width:1100px; margin:0 auto; padding:0 24px; min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:0 18px; }
+  .mlf a { color:var(--ink-2); text-decoration:none; font-size:13px; font-weight:500; display:inline-flex; align-items:center; gap:8px; min-height:40px; }
+  .mlf a:hover { color:var(--ink); }
+  .mlf .mlf-home { color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:16px; margin-right:6px; }
+  .mlf .mlf-home img { width:22px; height:22px; }
+  .mlf .mlf-org { margin-left:auto; }
+  @media (max-width:480px){ .mlf-in { padding:0 16px; } .mlf .mlf-hide { display:none; } }
 </style>
 </head>
 <body>
+<nav class="mlf" aria-label="Moissanite Labs">
+  <div class="mlf-in">
+    <a class="mlf-home" href="../"><img src="../assets/mark.svg" alt="" />Quant</a>
+    <a href="../#program">Program</a>
+    <a class="mlf-hide" href="https://moissanite-labs.github.io/stack/">Stack</a>
+    <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs</a>
+  </div>
+</nav>
 <header>
-  <h1>siliquant: where the work stands</h1>
-  <p class="sub">Repository status as of Tuesday, November 24, 2026 (UTC). Source: <a href="https://github.com/Moissanite-Labs/siliquant">Moissanite-Labs/siliquant</a>. Main is at <code>0a40250</code>.</p>
+  <h1>quant: where the work stands</h1>
+  <p class="sub">Repository status as of Tuesday, November 24, 2026 (UTC). Source: <a href="https://github.com/Moissanite-Labs/quant">Moissanite-Labs/quant</a>. Main is at <code>0a40250</code>.</p>
 </header>
 <main>
 
@@ -128,10 +153,10 @@
   <table>
     <thead><tr><th>PR</th><th>Title</th><th>Author</th><th>Status</th><th>Head</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/85">#85</a>–<a href="https://github.com/Moissanite-Labs/siliquant/pull/95">#95</a></td><td>2026-11-24 batch: Hamming-lattice experiments + packed A16 file, RTX 3080 live studies s63–s72b, Lean 4.36.0 theory</td><td>43therean, ahrazzle, bayan</td><td><span class="tag merged">Merged 2026-11-24</span></td><td>Merge commits <code>8d7fb0f</code>…<code>0a40250</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/54">#54</a></td><td>Add auto-updating Siliquant research hub</td><td>ahrazzle</td><td><span class="tag open">Open</span> <span class="tag warn">Needs decision</span></td><td><code>f0e69fd</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/57">#57</a></td><td>Gemma ball sweep: impact analysis (270M, 1B, 4B), parser and audit trail</td><td>ahrazzle</td><td><span class="tag warn">Draft</span></td><td><code>3be6bfd</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/siliquant/pull/67">#67</a></td><td>Add Siliquant weight quantization brief</td><td>—</td><td><span class="tag open">Open</span></td><td><code>summary</code> branch</td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/85">#85</a>–<a href="https://github.com/Moissanite-Labs/quant/pull/95">#95</a></td><td>2026-11-24 batch: Hamming-lattice experiments + packed A16 file, RTX 3080 live studies s63–s72b, Lean 4.36.0 theory</td><td>43therean, ahrazzle, bayan</td><td><span class="tag merged">Merged 2026-11-24</span></td><td>Merge commits <code>8d7fb0f</code>…<code>0a40250</code></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/54">#54</a></td><td>Add auto-updating Quant research hub</td><td>ahrazzle</td><td><span class="tag open">Open</span> <span class="tag warn">Needs decision</span></td><td><code>f0e69fd</code></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/57">#57</a></td><td>Gemma ball sweep: impact analysis (270M, 1B, 4B), parser and audit trail</td><td>ahrazzle</td><td><span class="tag warn">Draft</span></td><td><code>3be6bfd</code></td></tr>
+      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/67">#67</a></td><td>Add Quant weight quantization brief</td><td>—</td><td><span class="tag open">Open</span></td><td><code>summary</code> branch</td></tr>
     </tbody>
   </table>
   <p class="note">All eleven PRs opened on 2026-11-24 (#85–#95) were reviewed and merged into main the same day; their CodeQL/Analyze checks were green and the repository's own checks (plan-before-data, claim ledger, number trace) exit 0 on the merged head <code>0a40250</code>. The three remaining open PRs are unchanged: #54 carries a needs-decision label, #57 is a draft, #67 awaits a decision.</p>

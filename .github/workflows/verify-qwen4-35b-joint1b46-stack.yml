@@ -1,0 +1,45 @@
+name: verify-qwen4-35b-joint1b46-stack
+
+on:
+  push:
+    paths:
+      - "studies/qwen4_35b_joint1b46_stack/**"
+      - ".github/workflows/verify-qwen4-35b-joint1b46-stack.yml"
+  pull_request:
+    paths:
+      - "studies/qwen4_35b_joint1b46_stack/**"
+      - ".github/workflows/verify-qwen4-35b-joint1b46-stack.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-offline-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify SHA256SUMS
+        working-directory: studies/qwen4_35b_joint1b46_stack
+        run: sha256sum -c SHA256SUMS
+
+      - name: Verify R4 3-mode parity (verify_all.py)
+        working-directory: studies/qwen4_35b_joint1b46_stack
+        run: |
+          python3 -I -B verify_all.py
+          python3 -I -O -B verify_all.py
+          python3 -I -B -W error verify_all.py
+
+      - name: Verify R4 3-mode parity (24 strict mutations)
+        working-directory: studies/qwen4_35b_joint1b46_stack
+        run: |
+          python3 -I -B test_mutations.py
+          python3 -I -O -B test_mutations.py
+          python3 -I -B -W error test_mutations.py

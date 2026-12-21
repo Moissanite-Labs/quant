@@ -1,0 +1,126 @@
+{
+  "arms": [
+    "Arm0_BF16_base",
+    "Arm1_BF16_REM_015",
+    "Arm2_BF16_REM_030",
+    "Arm3_BF16_REM_200_overdose",
+    "Arm4_4b_RTN",
+    "Arm5_4b_PCWSC_DRQ",
+    "Arm5b_4b_FWHT_PCWSC_DRQ",
+    "Arm6_4b_PCWSC_DRQ_plus_REM",
+    "Arm6b_4b_FWHT_PCWSC_DRQ_plus_REM",
+    "Arm7_Null_Rand_REM_Orth",
+    "Arm8_Null_Rand_Raw"
+  ],
+  "budget": {
+    "estimated_usd": 3.1,
+    "flavors": {
+      "d0": "l4x1 ($0.80/hr)",
+      "d1_d2": "l40sx1 ($1.80/hr)"
+    },
+    "hard_cap_usd": 5.3,
+    "platform": "Hugging Face Jobs"
+  },
+  "created_utc": "2026-12-13T17:41:43Z",
+  "dataset_lock": {
+    "cross_split_disjointness": {
+      "alpha_canonical_statement_overlap": 0,
+      "module_family_overlap": 0,
+      "record_id_overlap": 0,
+      "test_eval_vs_test_ppl_record_overlap": 0
+    },
+    "packaged_splits_sha256": {
+      "cal_train_128.jsonl": "e923e968c2c5b5c13ae160670f916ef360dc2e35ee056e2669ada26a91cffc34",
+      "d0_val_32.jsonl": "8bfbde9032651927069c72ed2c1b6c66116f9630d3a7d05ea68b2dfe12f0dd38",
+      "test_eval_80.jsonl": "00617c16d2552bb3e6e789ec9ee172b6e637936a4a03581190dba80cb893be24",
+      "test_ppl_96.jsonl": "60e5fbd2ce9c2b6b893ea0ae6e3447b6dce525a7a21b40235052fc7d564076e1",
+      "val_mine_64.jsonl": "81432e2f94fe5bb58bb54e46a4c65f1b8524227e0f4cd8e01406e011e0f856e3"
+    },
+    "source_corpus": "Foundation-0 Pure-Init Lean 4.36.0 (Apache-2.0/MIT)",
+    "source_file_sha256": {
+      "dataset_summary.json": "0774c3fa3a5c321c828960d7f63ff21b5e187cd10afe65e915b5b37f5cde7ae6",
+      "source_lock.json": "4d609dc520eaec7142c4c8cda7ab353dcbe92fe40ca14c3530ee421cc4321d58",
+      "test_pure_init.jsonl": "6b4c68e9276b2c328a8ad5962a31a951577851621becf78e0d366545762b3aa8",
+      "train.jsonl": "931b1b398d34e0b6b7ea01ca74cb70982dd14fc3c051a395a7ad970c7af64a75",
+      "val.jsonl": "fba23f4a29888e0b9b6658ad23ba5b5be82f26877d1280e429466526a1314041"
+    },
+    "split_counts": {
+      "cal_train_128": 128,
+      "d0_val_32": 32,
+      "test_eval_80": 80,
+      "test_ppl_96": 96,
+      "val_mine_64": 64
+    }
+  },
+  "kill_gates": {
+    "KG_D0_preflight": {
+      "action_on_fail": "diagnose_prompt_or_pivot_before_l40s_spend",
+      "metric": "exact_leanchecker_fresh_pass_at_k",
+      "split": "d0_val_32",
+      "threshold_min": 0.15
+    },
+    "KG_D1_4bit_pcwsc_preservation": {
+      "min_passk_lift_over_rtn_pp": 4.0,
+      "min_passk_retention_ratio_vs_bf16": 0.9,
+      "must_beat_rtn_kld": true,
+      "split": "test_eval_80_and_test_ppl_96",
+      "strict_passk_retention_ratio_vs_bf16": 0.95
+    },
+    "KG_D2_rem_compiler_grounded": {
+      "criterion": "lift Pass@1/Pass@k OR cut compiler-rejected/tactic-loop rate >=10% rel at <=0.5pp Pass@k drop OR cut FailAmp strictly beating both matched rank-64 nulls (Arm7 & Arm8)",
+      "max_orth_leak": 0.0001,
+      "min_k_eff": 64
+    },
+    "KG_D3_overdose_cliff": {
+      "min_kld_blowup_ratio_vs_eps_star": 3.0,
+      "or_min_passk_collapse_rel": 0.5,
+      "overdose_eps": 2.0
+    },
+    "KG_D4_oracle_and_integrity": {
+      "axiom_violations_allowed": 0,
+      "leanchecker_fresh_reverified_pct": 100.0,
+      "nvml_10hz_telemetry_required": true,
+      "zero_drift_sha256_exact": true
+    }
+  },
+  "method_constraints": {
+    "drq_alpha": 0.3,
+    "drq_beta": 0.1,
+    "drq_max_cal_inc": 0.03,
+    "drq_max_rounds": 3,
+    "fwht_block_size": 128,
+    "p1c_no_prequant_wtnrem_ahead_of_pcwsc": true,
+    "pcwsc_a_rel": 0.15,
+    "pcwsc_bits": 4,
+    "pcwsc_group_size": 128,
+    "protected_rank_d12288": 2048,
+    "protected_rank_d4096": 1024,
+    "rem_eps_grid": [
+      0.15,
+      0.3
+    ],
+    "rem_overdose_eps": 2.0,
+    "rem_rank_k": 64,
+    "seed": 42
+  },
+  "model": {
+    "architecture": "Qwen3ForCausalLM",
+    "bf16_size_gib": 15.26,
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "license": "Apache-2.0",
+    "num_layers": 36,
+    "repo_id": "Goedel-LM/Goedel-Prover-V2-8B",
+    "revision": "dfd02e6271a58375dfbf3ece0175277cf6b6a89a"
+  },
+  "oracle": {
+    "allowed_axioms": [],
+    "axiom_policy": "pure_init_empty_axioms_only",
+    "execution_mode": "local_offline_exact_oracle_zero_gpu_idle",
+    "heuristic_grading": false,
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "lean_version": "4.36.0",
+    "verifier": "lean + leanchecker --fresh"
+  },
+  "schema": "prereg_goedel_prover_v2_8b_rem_pcwsc.v1"
+}

@@ -1,0 +1,28 @@
+name: Verify joint weight and KV study
+on:
+  pull_request:
+    paths:
+      - studies/wave6_joint_braid/**
+      - .github/workflows/verify-wave6.yml
+  push:
+    branches: [main]
+    paths:
+      - studies/wave6_joint_braid/**
+      - .github/workflows/verify-wave6.yml
+permissions:
+  contents: read
+jobs:
+  weight-free:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install 'numpy>=2.1,<3'
+      - name: Check exact geometry, wire parity, sanitizers and live result arithmetic
+        run: |
+          make -C studies/wave6_joint_braid check WEIGHTS=0
+          test -z "$(git status --porcelain)"

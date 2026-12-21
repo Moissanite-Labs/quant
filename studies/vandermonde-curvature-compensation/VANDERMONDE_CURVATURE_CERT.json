@@ -1,0 +1,34 @@
+{
+  "CERT_SHA256": "cd1817518d3b6058e8e7cdbe0de79db39a5dad19185db87ca76034474a335df4",
+  "payload": {
+    "arithmetic": "exact Z/Q via fractions.Fraction, zero floats",
+    "failures": 0,
+    "schema": "vandermonde_curvature_transfer.v1",
+    "sections": {
+      "damped_hessian_transfer": {
+        "damping_a": "3/20",
+        "regime_count": 13
+      },
+      "harrison_gridiron_witness": {
+        "harrison_L1": "19/8",
+        "harrison_L2": "11/8",
+        "harrison_linear": "0/1",
+        "harrison_max_drift": "51/5000000",
+        "harrison_mte_exact": "51/8000000000",
+        "rescue_linear": "0/1",
+        "rescue_quadratic": "0/1",
+        "rescue_span": "1/1"
+      },
+      "honest_boundaries": {
+        "delta_star": "1/999",
+        "max_weight": "1001/1",
+        "null_dominance": "1/1"
+      },
+      "vandermonde_moment_law": {
+        "m2_law": "for distinct slopes, quad = -det2/(a2-a1), obstructed iff det2 != 0",
+        "m3_law": "det M != 0 implies exact simultaneous zero linear and quadratic"
+      }
+    },
+    "total_checks": 45
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "archive_built_in_cloud": {
+    "bpw": 2.5299,
+    "cpu_payload_gib": 1.2211,
+    "d4_matrices_quantized": 368,
+    "drq_accepted_rounds": 130,
+    "drq_total_flips": 265764,
+    "e8_matrices_quantized": 33,
+    "file_sha256_prefix": "94599102f5677d64",
+    "gib": 7.9215,
+    "gpu_payload_gib": 6.7002,
+    "pack_wall_seconds": 1467.23,
+    "pcwsc_a": 0.15,
+    "resident_vram_bf16_gib": 47.74,
+    "verify_ok": true
+  },
+  "bf16_teacher_streamed": {
+    "chunks": 416,
+    "numina_eval_nll": 1.035945,
+    "numina_eval_ppl": 2.8178,
+    "pure_init_test_ppl_nll": 0.934498,
+    "pure_init_test_ppl": 2.5459,
+    "wall_seconds": 228.7
+  },
+  "comparison_vs_published_v3": {
+    "v3_lora_numina_kld": 0.154938,
+    "v3_lora_numina_nll": 1.05947,
+    "v3_zeroshot_numina_kld": 0.387614,
+    "v3_zeroshot_numina_nll": 1.352277,
+    "zeroshot_kld_reduction_factor": 5.04056
+  },
+  "failure_diagnosis": {
+    "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.24 GiB.",
+    "gpu_capacity_gib": 79.25,
+    "oom_stage": "Arm_T2_LoRA s1/4 b2/2 (40 longest prompts at eval_bs=40)",
+    "pytorch_allocated_gib": 73.4,
+    "pytorch_reserved_unallocated_gib": 3.68,
+    "root_cause": "keep_d4_packed=False retained 47.74 GiB of dequantized BF16 weights on A100-80GB for LoRA training speed; unfreed training/teacher buffers plus eval_bs=40 long-prompt prefill and KV cache exceeded 79.25 GiB.",
+    "s1_b1_completed": {
+      "batch_size": 40,
+      "gen_tokens": 12259,
+      "throughput_tok_s": 144.2,
+      "wall_seconds": 85.0
+    },
+    "script_fix_applied": "run_job_b_track2_pcwsc_drq_build.py now frees AdamW/teacher top-64 buffers after LoRA training and caps decode eval_bs to 16 whenever keep_d4_packed=False."
+  },
+  "hardware": "NVIDIA A100-SXM4-80GB",
+  "multicorpus_k1_lora": {
+    "epochs_completed_before_time_cap": 2,
+    "ep1_val_kl": 0.0605,
+    "ep1_val_nll": 1.0516,
+    "ep1_val_ppl": 2.862,
+    "ep1_wall_seconds": 349.3,
+    "ep2_val_kl": 0.0588,
+    "ep2_val_nll": 1.0453,
+    "ep2_val_ppl": 2.844,
+    "ep2_wall_seconds": 605.7,
+    "post_lora_numina_delta_nll_vs_teacher": -0.028148,
+    "post_lora_numina_kld": 0.064928,
+    "post_lora_numina_nll": 1.007797,
+    "post_lora_pure_init_delta_nll_vs_teacher": -0.015618,
+    "post_lora_pure_init_kld": 0.058114,
+    "post_lora_pure_init_nll": 0.91888
+  },
+  "schema": "siligoedel_v31_track2_partial_log.v1",
+  "shipped_in_v3_1": false,
+  "status": "PARTIAL_CLOUD_OOM_PRE_EVAL",
+  "zeroshot_pcwsc_drq": {
+    "numina_delta_nll_vs_teacher": 0.029954,
+    "numina_kld": 0.076899,
+    "numina_nll": 1.065899,
+    "pure_init_delta_nll_vs_teacher": 0.01522,
+    "pure_init_kld": 0.07031,
+    "pure_init_nll": 0.949718
+  }
+}

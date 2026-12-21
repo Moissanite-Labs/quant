@@ -1,0 +1,114 @@
+{
+  "budget_hard_cap_usd": 5.3,
+  "budget_margin_remaining_usd": 0.0552,
+  "budget_stop_note": "Execution halted cleanly at $5.2448 under the preregistered $5.30 hard cap after sealing all 7 core BF16, BF16+REM dose-sweep, 4-bit RTN, 4-bit PC-WSC+DRQ, and 4-bit FWHT+PC-WSC+DRQ arms (2,240 test proofs + 160 D0 proofs = 2,400 exact Lean 4.36.0 proofs), plus 3-GPU verification of both matched BF16 rank-64 REM nulls. Combined 4-bit+REM arms (Arm6/Arm6b/Arm7/Arm8) and final teardown NVML/zero-drift hash were not reached prior to budget stop.",
+  "budget_stopped_arms": [
+    "Arm6_4b_PCWSC_DRQ_plus_REM",
+    "Arm6b_4b_FWHT_PCWSC_DRQ_plus_REM",
+    "Arm7_Null_Rand_REM_Orth",
+    "Arm8_Null_Rand_Raw"
+  ],
+  "executed_arms": [
+    "Arm0_BF16_base",
+    "Arm1_BF16_REM_015",
+    "Arm2_BF16_REM_030",
+    "Arm3_BF16_REM_200_overdose",
+    "Arm4_4b_RTN",
+    "Arm5_4b_PCWSC_DRQ",
+    "Arm5b_4b_FWHT_PCWSC_DRQ"
+  ],
+  "jobs": [
+    {
+      "estimated_usd": 0.0033,
+      "flavor": "l4x1",
+      "job_id": "6b1ed91fcc12545d6566df17",
+      "notes": "Initial container dependency mismatch before Brotli/transformers pin",
+      "rate_usd_per_hr": 0.8,
+      "running_secs": 15,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D0",
+      "status": "ERROR"
+    },
+    {
+      "estimated_usd": 0.4946,
+      "flavor": "a10g-large",
+      "job_id": "6b1ee117cc12545d6566e5d0",
+      "notes": "Completed mode_direct (k=4, 128 proofs) and mode_think (k=1, 32 proofs) on d0_val_32; sealed d0_candidates.jsonl",
+      "rate_usd_per_hr": 1.5,
+      "running_secs": 1187,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D0",
+      "status": "SEALED_BEFORE_TIMEOUT"
+    },
+    {
+      "estimated_usd": 0.0085,
+      "flavor": "l40sx1",
+      "job_id": "6b1ee7a6cc12545d6566ea36",
+      "notes": "Early launcher quoting error before model load",
+      "rate_usd_per_hr": 1.8,
+      "running_secs": 17,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D1_D2",
+      "status": "ERROR"
+    },
+    {
+      "estimated_usd": 2.6292,
+      "flavor": "h200",
+      "job_id": "6b1ef2d2cc12545d6566f7ac",
+      "notes": "Sealed Arm0..Arm4 + H200 REM subspace + BF16 matched nulls; canceled prior to timeout after Arm4 seal",
+      "rate_usd_per_hr": 5.0,
+      "running_secs": 1893,
+      "runtime_source": "conservative_wall_clock_started_at_to_cancel_stdout",
+      "stage": "D1_D2",
+      "status": "CANCELED_AFTER_SEALING_ARM0_TO_ARM4"
+    },
+    {
+      "estimated_usd": 1.6944,
+      "flavor": "a100-large",
+      "job_id": "6b1efaf7cc12545d65670694",
+      "notes": "Resumed Arm0..Arm4; sealed Arm5 (4-bit PC-WSC+DRQ) and Arm5b (4-bit FWHT+PC-WSC+DRQ) + A100 REM/null replication",
+      "rate_usd_per_hr": 2.5,
+      "running_secs": 2440,
+      "runtime_source": "conservative_wall_clock_started_at_to_cancel_stdout",
+      "stage": "D1_D2",
+      "status": "CANCELED_AFTER_SEALING_ARM5_AND_ARM5B"
+    },
+    {
+      "estimated_usd": 0.2373,
+      "flavor": "l4x1",
+      "job_id": "6b1f06c5cc12545d65671f4d",
+      "notes": "Replicated REM subspace & BF16 nulls on L4; OOM by 192 MiB at Step 5 drq_refine_sym4 before CPU offload fix",
+      "rate_usd_per_hr": 0.8,
+      "running_secs": 1068,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D1_D2",
+      "status": "ERROR_OOM_STEP5"
+    },
+    {
+      "estimated_usd": 0.0082,
+      "flavor": "l4x1",
+      "job_id": "6b1f0e5583f78225c4a338b8",
+      "notes": "CLI argument delimiter error before container launch",
+      "rate_usd_per_hr": 0.8,
+      "running_secs": 37,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D1_D2",
+      "status": "ERROR"
+    },
+    {
+      "estimated_usd": 0.1693,
+      "flavor": "l4x1",
+      "job_id": "6b1f1034cc12545d65673665",
+      "notes": "Final budgeted Arm6 attempt on L4; timed out during Hessian calibration within 15m wall cap; halted under $5.30 hard cap",
+      "rate_usd_per_hr": 0.8,
+      "running_secs": 762,
+      "runtime_source": "hf_jobs_inspect_running_secs",
+      "stage": "D1_D2",
+      "status": "ERROR_TIMEOUT_15M"
+    }
+  ],
+  "platform": "Hugging Face Jobs",
+  "receipt_sha256": "cdd42c72f76f78e0d4e13d10778d986e3f85c4cd38cfeeba9c966bb9109edbbe",
+  "schema": "goedel_v2_8b_hf_job_execution_metadata.v1",
+  "total_estimated_usd": 5.2448
+}
