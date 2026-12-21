@@ -20,8 +20,8 @@ The format asks for one scale per 32 weights. It does not ask the feedback to st
    | 3 | 0.47986 | 0.36830 | -23.2% | 0.51459 | 0.35831 | -30.4% |
    | 2 | 3.13082 | 1.88295 | -39.9% | 2.85201 | 1.69056 | -40.7% |
 
-   Every paired 95% interval of these changes is below zero. At 2 bits the model is still not usable: perplexity 90.975 against 12.625 on Alice.
-2. **256 columns get much of it.** At 4 bits and ridge 0.05, KL is 0.09380 and 0.09588, against 0.10442 and 0.10489 for 32 columns and 0.09036 and 0.08911 for the full row. The step from 256 to the full row is not clear of zero on Alice.
+   Every paired 95% interval of these changes is below zero. At 4 bits the change was -8.2% to -15.0% over the three ridges tried with 4,096 tokens. At 2 bits the model is still not usable: perplexity 90.975 against 12.625 on Alice.
+2. **256 columns get much of it.** At 4 bits and ridge 0.05, KL is 0.09380 and 0.09588, against 0.10442 and 0.10489 for 32 columns and 0.09036 and 0.08911 for the full row. On Alice the interval for the step from 256 to the full row reaches zero.
 3. **The fitted scales matter more than the span.** Full-row feedback on scales set from the signed peak scores 0.17072 and 0.17970, about twice the KL of the same feedback on weighted scales, and worse than weighted scales with no feedback (0.11313 and 0.11256).
 4. **The ridge does not follow 4^-b here.** Of the values tried, 0.15 is the best at 3 and at 2 bits on both texts. At 4 bits, 0.015 to 0.15 are close and the two texts disagree on the order. I had expected a larger ridge to win at 2 bits. At 0.5 and 1.5 it loses.
 5. **Fewer calibration tokens shrink the gain on one text.** With 512 tokens in place of 4,096 the 4-bit change is -5.1% on Alice and -14.7% on Pride.
@@ -46,7 +46,7 @@ The format asks for one scale per 32 weights. It does not ask the feedback to st
 - **The 32-column arm is not #153's encoder.** It has the same scales and the same feedback span. It does not have #153's choice among three candidates for each block, or its refinement pass. The comparison here isolates the span and does not score #153.
 - SmolLM2-135M is small, and nothing here was run on a wide model. Full-row feedback needs a K x K Gram matrix for each input, where #153 keeps only the diagonal blocks. For wide projections 256 columns may be the better trade.
 - One calibration text and one order of columns.
-- The pilot ran before the script had its final form. Every row in `results.jsonl` comes from `run.py` as committed.
+- The pilot ran before the script had its final form. Every row in `results.jsonl` comes from `run.py` as committed, and the KL of every window is identical to the first run of the same arm.
 
 ## Next
 

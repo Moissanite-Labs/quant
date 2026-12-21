@@ -1,0 +1,144 @@
+1. Every arm: mean KL in nats to the FP32 model, and perplexity
+
+arm                                              KL Alice  PPL Alice   KL Pride  PPL Pride
+32 a=0.15 4b n=512 seq=0 grid=h                   0.10933     14.192    0.10838     20.789
+fp a=0 4b n=512 seq=0 grid=h                      0.00000     12.625    0.00000     18.953
+full a=0.05 4b n=512 seq=0 grid=h                 0.10331     14.101    0.09650     20.653
+full a=0.15 4b n=512 seq=0 grid=h                 0.10378     14.043    0.09243     20.574
+full a=0.5 4b n=512 seq=0 grid=h                  0.10405     14.003    0.09800     20.436
+rtn a=0.15 4b n=512 seq=0 grid=h                  0.23847     16.461    0.23162     23.146
+256 a=0.05 4b n=4096 seq=0 grid=h                 0.09380     14.090    0.09588     20.663
+32 a=0.015 4b n=4096 seq=0 grid=h                 0.10244     14.199    0.10326     20.920
+32 a=0.05 4b n=4096 seq=0 grid=h                  0.10442     14.159    0.10489     20.922
+32 a=0.15 4b n=4096 seq=0 grid=h                  0.10255     14.188    0.10211     20.872
+diag a=0.15 4b n=4096 seq=0 grid=h                0.11313     14.425    0.11256     21.040
+full a=0.05 4b n=4096 seq=0 grid=c                0.12987     14.347    0.11970     20.968
+full a=0.005 4b n=4096 seq=0 grid=h               0.09306     13.917    0.09546     20.486
+full a=0.015 4b n=4096 seq=0 grid=h               0.08818     13.809    0.09483     20.427
+full a=0.05 4b n=4096 seq=0 grid=h                0.09036     13.841    0.08911     20.316
+full a=0.15 4b n=4096 seq=0 grid=h                0.08955     13.746    0.09166     20.172
+full a=0.5 4b n=4096 seq=0 grid=h                 0.10246     13.997    0.09655     20.476
+full a=0.05 4b n=4096 seq=1 grid=h                0.08950     13.655    0.09441     20.268
+full a=0.05 4b n=4096 seq=0 grid=m                0.16643     14.878    0.17007     22.238
+full a=0.15 4b n=4096 seq=0 grid=m                0.17072     15.066    0.17970     22.514
+32 a=0.15 3b n=4096 seq=0 grid=h                  0.47986     21.656    0.51459     31.665
+full a=0.015 3b n=4096 seq=0 grid=h               0.38730     19.434    0.38090     26.893
+full a=0.05 3b n=4096 seq=0 grid=h                0.38080     19.323    0.37491     27.337
+full a=0.15 3b n=4096 seq=0 grid=h                0.36830     19.058    0.35831     26.645
+full a=0.5 3b n=4096 seq=0 grid=h                 0.38800     19.268    0.36781     26.588
+32 a=0.15 2b n=4096 seq=0 grid=h                  3.13082    312.339    2.85201    317.992
+full a=0.015 2b n=4096 seq=0 grid=h               2.20111    121.343    1.79448    107.463
+full a=0.05 2b n=4096 seq=0 grid=h                1.98636     96.643    1.81617    109.502
+full a=0.15 2b n=4096 seq=0 grid=h                1.88295     90.975    1.69056    103.112
+full a=0.5 2b n=4096 seq=0 grid=h                 2.11908    112.321    1.79216    107.987
+full a=1.5 2b n=4096 seq=0 grid=h                 2.47882    162.563    2.08057    143.170
+
+2. Paired comparisons: change of KL, 95% bootstrap interval over 16 windows, windows won
+
+A. Span of the feedback, ridge and everything else equal
+  full a=0.15 4b n=4096 seq=0 grid=h
+    against 32 a=0.15 4b n=4096 seq=0 grid=h
+      Alice   -12.7% [ -15.8,   -9.6] 15/16
+      Pride   -10.2% [ -14.1,   -6.6] 14/16
+  full a=0.05 4b n=4096 seq=0 grid=h
+    against 32 a=0.05 4b n=4096 seq=0 grid=h
+      Alice   -13.5% [ -16.6,  -10.2] 15/16
+      Pride   -15.0% [ -18.5,  -11.6] 15/16
+  full a=0.015 4b n=4096 seq=0 grid=h
+    against 32 a=0.015 4b n=4096 seq=0 grid=h
+      Alice   -13.9% [ -17.1,  -10.4] 15/16
+      Pride    -8.2% [ -11.2,   -5.1] 13/16
+  full a=0.15 4b n=512 seq=0 grid=h
+    against 32 a=0.15 4b n=512 seq=0 grid=h
+      Alice    -5.1% [  -9.0,   -1.1] 11/16
+      Pride   -14.7% [ -19.1,   -9.9] 14/16
+  256 a=0.05 4b n=4096 seq=0 grid=h
+    against 32 a=0.05 4b n=4096 seq=0 grid=h
+      Alice   -10.2% [ -13.3,   -7.0] 14/16
+      Pride    -8.6% [ -11.4,   -5.9] 15/16
+  full a=0.05 4b n=4096 seq=0 grid=h
+    against 256 a=0.05 4b n=4096 seq=0 grid=h
+      Alice    -3.7% [  -7.4,   +0.0] 13/16
+      Pride    -7.1% [ -10.8,   -2.7] 12/16
+  full a=0.15 3b n=4096 seq=0 grid=h
+    against 32 a=0.15 3b n=4096 seq=0 grid=h
+      Alice   -23.2% [ -26.5,  -20.3] 16/16
+      Pride   -30.4% [ -34.2,  -26.0] 16/16
+  full a=0.15 2b n=4096 seq=0 grid=h
+    against 32 a=0.15 2b n=4096 seq=0 grid=h
+      Alice   -39.9% [ -43.1,  -36.7] 16/16
+      Pride   -40.7% [ -44.8,  -35.3] 16/16
+
+B. How the scales are fitted, under full-row feedback
+  full a=0.05 4b n=4096 seq=0 grid=h
+    against full a=0.05 4b n=4096 seq=0 grid=m
+      Alice   -45.7% [ -47.7,  -43.5] 16/16
+      Pride   -47.6% [ -50.2,  -44.9] 16/16
+  full a=0.15 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=4096 seq=0 grid=m
+      Alice   -47.5% [ -49.7,  -45.2] 16/16
+      Pride   -49.0% [ -52.0,  -45.8] 16/16
+  full a=0.05 4b n=4096 seq=0 grid=c
+    against full a=0.05 4b n=4096 seq=0 grid=h
+      Alice   +43.7% [ +38.1,  +49.3]  0/16
+      Pride   +34.3% [ +28.9,  +40.4]  0/16
+
+C. Ridge, against 0.15 at the same bits
+  full a=0.005 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=4096 seq=0 grid=h
+      Alice    +3.9% [  +0.9,   +7.0]  2/16
+      Pride    +4.1% [  +0.3,   +8.7]  5/16
+  full a=0.015 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=4096 seq=0 grid=h
+      Alice    -1.5% [  -4.9,   +2.0] 10/16
+      Pride    +3.5% [  +0.3,   +6.7]  6/16
+  full a=0.05 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=4096 seq=0 grid=h
+      Alice    +0.9% [  -0.8,   +2.7]  8/16
+      Pride    -2.8% [  -5.0,   -0.7] 12/16
+  full a=0.5 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=4096 seq=0 grid=h
+      Alice   +14.4% [ +10.3,  +19.1]  0/16
+      Pride    +5.3% [  +1.1,   +9.8]  5/16
+  full a=0.015 3b n=4096 seq=0 grid=h
+    against full a=0.15 3b n=4096 seq=0 grid=h
+      Alice    +5.2% [  +1.4,   +8.9]  4/16
+      Pride    +6.3% [  +1.0,  +13.0]  5/16
+  full a=0.05 3b n=4096 seq=0 grid=h
+    against full a=0.15 3b n=4096 seq=0 grid=h
+      Alice    +3.4% [  +1.1,   +5.9]  5/16
+      Pride    +4.6% [  +1.9,   +7.6]  1/16
+  full a=0.5 3b n=4096 seq=0 grid=h
+    against full a=0.15 3b n=4096 seq=0 grid=h
+      Alice    +5.3% [  +1.9,   +8.6]  3/16
+      Pride    +2.7% [  +0.1,   +5.3]  4/16
+  full a=0.015 2b n=4096 seq=0 grid=h
+    against full a=0.15 2b n=4096 seq=0 grid=h
+      Alice   +16.9% [  +7.5,  +32.8]  1/16
+      Pride    +6.1% [  +2.8,   +9.5]  3/16
+  full a=0.05 2b n=4096 seq=0 grid=h
+    against full a=0.15 2b n=4096 seq=0 grid=h
+      Alice    +5.5% [  +2.0,   +9.1]  3/16
+      Pride    +7.4% [  +3.5,  +12.1]  2/16
+  full a=0.5 2b n=4096 seq=0 grid=h
+    against full a=0.15 2b n=4096 seq=0 grid=h
+      Alice   +12.5% [  +9.2,  +15.7]  0/16
+      Pride    +6.0% [  +1.2,  +10.6]  3/16
+  full a=1.5 2b n=4096 seq=0 grid=h
+    against full a=0.15 2b n=4096 seq=0 grid=h
+      Alice   +31.6% [ +19.7,  +47.0]  1/16
+      Pride   +23.1% [ +15.1,  +30.2]  3/16
+
+D. Calibration: more tokens, and inputs from the rounded model
+  full a=0.15 4b n=4096 seq=0 grid=h
+    against full a=0.15 4b n=512 seq=0 grid=h
+      Alice   -13.7% [ -16.1,  -11.1] 16/16
+      Pride    -0.8% [  -4.9,   +3.6]  9/16
+  32 a=0.15 4b n=4096 seq=0 grid=h
+    against 32 a=0.15 4b n=512 seq=0 grid=h
+      Alice    -6.2% [  -9.2,   -3.3] 13/16
+      Pride    -5.8% [  -8.5,   -2.9] 13/16
+  full a=0.05 4b n=4096 seq=1 grid=h
+    against full a=0.05 4b n=4096 seq=0 grid=h
+      Alice    -1.0% [  -4.6,   +2.8]  9/16
+      Pride    +5.9% [  +1.2,  +11.7]  4/16
