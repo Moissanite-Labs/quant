@@ -1,0 +1,75 @@
+name: Verify SiliGoedel-V3.3 Selective-GDN & Spherical Rescue Study
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/siligoedel_v33_selective_gdn_spherical/**"
+      - ".github/workflows/verify-siligoedel-v33-selective-gdn.yml"
+  pull_request:
+    paths:
+      - "studies/siligoedel_v33_selective_gdn_spherical/**"
+      - ".github/workflows/verify-siligoedel-v33-selective-gdn.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-siligoedel-v33-selective-gdn:
+    name: 3-Mode Isolated Python Parity, SHA256SUMS & 20-Mutation Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA256SUMS manifest
+        run: |
+          set -euo pipefail
+          cd studies/siligoedel_v33_selective_gdn_spherical
+          sha256sum -c SHA256SUMS
+
+      - name: Run 3-mode isolated CPU verification parity (verify_all.py)
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          out_b="$(mktemp)"
+          out_ob="$(mktemp)"
+          out_we="$(mktemp)"
+          trap 'rm -f "$out_b" "$out_ob" "$out_we"' EXIT
+          python3 -I -B studies/siligoedel_v33_selective_gdn_spherical/verify_all.py > "$out_b"
+          python3 -I -O -B studies/siligoedel_v33_selective_gdn_spherical/verify_all.py > "$out_ob"
+          python3 -I -B -W error studies/siligoedel_v33_selective_gdn_spherical/verify_all.py > "$out_we"
+          cmp -s "$out_b" "$out_ob"
+          cmp -s "$out_b" "$out_we"
+          cat "$out_b"
+
+      - name: Run 3-mode isolated 20-mutation suite (test_mutations.py)
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          out_b="$(mktemp)"
+          out_ob="$(mktemp)"
+          out_we="$(mktemp)"
+          trap 'rm -f "$out_b" "$out_ob" "$out_we"' EXIT
+          python3 -I -B studies/siligoedel_v33_selective_gdn_spherical/test_mutations.py > "$out_b"
+          python3 -I -O -B studies/siligoedel_v33_selective_gdn_spherical/test_mutations.py > "$out_ob"
+          python3 -I -B -W error studies/siligoedel_v33_selective_gdn_spherical/test_mutations.py > "$out_we"
+          cmp -s "$out_b" "$out_ob"
+          cmp -s "$out_b" "$out_we"
+          cat "$out_b"
+
+      - name: Verify zero dirty or untracked files remain
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain --untracked-files=all)"

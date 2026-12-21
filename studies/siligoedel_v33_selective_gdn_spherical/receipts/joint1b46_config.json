@@ -1,0 +1,42 @@
+{
+  "base_model": "PrincetonPLI/Goedel-Prover-V3",
+  "base_model_revision": "a3c768ef80fa584bee63777bc68eecaf6c0858ca",
+  "block_size": 16,
+  "compression_ratio_400_linear_vs_bf16": 1.8481,
+  "compression_ratio_total_checkpoint_vs_bf16": 1.7095,
+  "effective_bpw_400_linear": 8.65776,
+  "format": "joint1b-46-nvfp4-selective-v1",
+  "micro_format": {
+    "gate_mask": "bit-packed uint8 (1 bit/block, LSB-first: 1=raw 4/6 bypass, 0=MC-FWHT-16 4/6)",
+    "gs_mc_46": "FP32 per-matrix global scale amax/(6*256) for MC-FWHT-16 4/6 branch",
+    "gs_raw_46": "FP32 per-matrix global scale amax/(6*256) for raw 4/6 branch",
+    "mu": "IEEE-754 FP16 block arithmetic mean (0.0 on raw bypass blocks)",
+    "qweight": "2x signed E2M1 nibbles packed per uint8 (low=even, high=odd)",
+    "scales": "UE4M3FN unsigned block scale per 16-element block (uint8, 0x00..0x7E)"
+  },
+  "quant_method": "siliquant_joint1b46",
+  "quant_scope": "mlp_only",
+  "quantized_subset_nominal_bpw": 5.5625,
+  "schema_version": "siliquant_joint1b46_selective_gdn_v1",
+  "scope": {
+    "preserved_bf16_linear_matrices": 208,
+    "preserved_bf16_linear_modules": [
+      "all 48 Gated-DeltaNet (GDN) layers: in_proj_qkv, in_proj_z, out_proj (144 matrices)",
+      "all 16 Full-Attention layers: q_proj, k_proj, v_proj, o_proj (64 matrices)"
+    ],
+    "preserved_bf16_linear_params": 7214202880,
+    "preserved_uncompressed_auxiliary": [
+      "model.language_model.embed_tokens.weight (BF16)",
+      "lm_head.weight (BF16)",
+      "96 linear_attn.in_proj_{a,b}.weight (BF16)",
+      "353 RMSNorms, conv1d weights, A_log, dt_bias (FP32)"
+    ],
+    "quantized_matrices": 192,
+    "quantized_modules": "All 64 layers dense MLP projections (gate_proj, up_proj, down_proj)",
+    "quantized_params": 17112760320
+  },
+  "sleep_lora_sha256": "33737298579c25ab65e9cb0f1960a0788278adee88149ac685189fc837319e54",
+  "sleep_lora_source": "ahrazzle/SiliGoedel-V3.2",
+  "sleep_lora_source_revision": "06726556b10be7b54156deba9d700dd6eeca2134",
+  "vit_tensors_stripped": 333
+}

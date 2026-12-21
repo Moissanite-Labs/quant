@@ -1,0 +1,126 @@
+{
+  "cold_reload_summary": {
+    "live_lean436_axiom_violations": 0,
+    "live_lean436_batch_slice": "length_sorted_batch3_26_of_80",
+    "live_lean436_exact_set_match": true,
+    "live_lean436_pass_at_1": "15/26",
+    "wt2_abs_diff": 0.0,
+    "wt2_nan_inf": 0,
+    "wt2_ppl": 8.511642,
+    "wt2_ref_ppl": 8.511642
+  },
+  "commit_oid": "edbd28674afc989c4fbfbe2ce431a409fb6cf1bc",
+  "config_parsed": true,
+  "estimated_h200_usd": 0.4801,
+  "flagship_repo": "ahrazzle/SiliGoedel-V3.2",
+  "flagship_rev": "06726556b10be7b54156deba9d700dd6eeca2134",
+  "hub_api_verification": {
+    "all_lfs_sha256_exact": true,
+    "config_parsed": true,
+    "private": false,
+    "shards": [
+      {
+        "bytes": 2542796896,
+        "filename": "model-00001-of-00008.safetensors",
+        "lfs_sha256": "360f3532a196bdc85d21615de007e5ac9f74c2e2a8522358c390cf56b2f673d9",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4497533376,
+        "filename": "model-00002-of-00008.safetensors",
+        "lfs_sha256": "a8c5aee62d6c034fe99f1d55e35581b2ab6b3df419b34b93e0219260744f1cb2",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4489554808,
+        "filename": "model-00003-of-00008.safetensors",
+        "lfs_sha256": "20f917ba242531d33c6825fa4f9ca01c1c090a839cb69ead1fc92f4831d6307c",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4496151504,
+        "filename": "model-00004-of-00008.safetensors",
+        "lfs_sha256": "975542f60ceccf08051170a3f44b9a972d96ea3b170efe0f3abbefdbf38e09d9",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4487916656,
+        "filename": "model-00005-of-00008.safetensors",
+        "lfs_sha256": "d1d7bd0d6337c02e7f4bee77f5b3b23ad2c22007d426d3e54609bbe5aebd49e8",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4466495040,
+        "filename": "model-00006-of-00008.safetensors",
+        "lfs_sha256": "00026d2dd780d3548a8137ec09c93fcd51208843dcdf1e6ed6685b140d9728a9",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 4446670320,
+        "filename": "model-00007-of-00008.safetensors",
+        "lfs_sha256": "2f93e1b6582c4ff4dba6e94738e3c04019e0db81b523427b41e7f8d13c7e73fc",
+        "matches_local_sha256": true
+      },
+      {
+        "bytes": 2043599960,
+        "filename": "model-00008-of-00008.safetensors",
+        "lfs_sha256": "c4cd54bd512fa90144e11082a19824684185e4b2df567673e70c88b21a7b1abd",
+        "matches_local_sha256": true
+      }
+    ],
+    "verified_safetensors_shards": 8,
+    "verified_total_files": 26
+  },
+  "hub_url": "https://huggingface.co/ahrazzle/SiliGoedel-V3.3-SelectiveGDN-Joint1b46-NVFP4",
+  "hygiene_gates": {
+    "passed": true,
+    "python_files_audited": 3,
+    "text_files_audited": 18,
+    "zero_bare_asserts": true,
+    "zero_host_paths": true,
+    "zero_internal_ids": true,
+    "zero_secrets": true
+  },
+  "key_file_sha256": {
+    "README.md": "97a92690cb4dce1a4ec2bb7b43c97db74aab5efac2418d180e5a469dc9b5a5e6",
+    "SHA256SUMS": "64761350cb28c251ec2a6a75e9e915a8ea595a218ab26aa0495e610d17a86851",
+    "cold_reload_receipt.json": "d49675d5c02f3d44198323dcc66d813e26fb40cf3119f9db3f0b97bde0bf01b8",
+    "config.json": "76d65e3b266832cd16dd35b98baa4f8013db1c1dcda239634262b25d4e8d5e32",
+    "honex24b_tubeguard_config.json": "4f0063fefd668b240cac7e5167105246c342bbfa09974a37119eb2c6352327e1",
+    "honex_24b_ctrl.py": "f81af379b0899f30b842c0ab222e19bd49a9ee4ff08e6c737c2e16bf3b9116fe",
+    "joint1b46_config.json": "56f081d362a8c48faedc7c28e27c25cd47b25d69acc0aaa7a8718469844b3d72",
+    "quant_joint1b46_core.py": "05dd13b993e284138e854db8b047ab8bd5f657c425c6bcd9080cf2a8d0691771",
+    "siligoedel_selective_gdn_loader.py": "825aea835aac63361d0dc5007d11e7db9a773c318d7285190cf494f9b4f55434"
+  },
+  "nvml_combined_summary": {
+    "energy_j_per_tok": 1.13953,
+    "energy_j_total": 43338.621,
+    "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+    "energy_tok_per_j": 0.8776,
+    "energy_wh_run": 12.03851,
+    "nvml_avg_power_w": 270.849,
+    "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+    "nvml_wall_seconds": 160.01,
+    "total_tokens_processed": 38032
+  },
+  "packed_footprint_summary": {
+    "bf16_400_linear_bytes": 48653926400,
+    "bf16_total_checkpoint_bytes": 53797287936,
+    "compression_ratio_400_linear_vs_bf16": 1.8481,
+    "compression_ratio_total_checkpoint_vs_bf16": 1.7095,
+    "effective_bpw_400_linear": 8.65776,
+    "max_shard_gb": 4.4975,
+    "packed_400_linear_bytes": 26327123456,
+    "shard_count": 8,
+    "total_checkpoint_tensor_bytes": 31470484992,
+    "verified_bf16_token_mixing_matrices": 208
+  },
+  "public": true,
+  "repo_id": "ahrazzle/SiliGoedel-V3.3-SelectiveGDN-Joint1b46-NVFP4",
+  "schema_version": "siligoedel-v33-selective-gdn-publish-receipt-v1",
+  "timestamp_utc": "2026-12-14T21:12:59Z",
+  "total_job_wall_s": 345.69,
+  "upload_time_s": 86.93,
+  "upstream_base_repo": "PrincetonPLI/Goedel-Prover-V3",
+  "upstream_base_rev": "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+}
