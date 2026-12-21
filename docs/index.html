@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siliquant · Inference optimization at Moissanite Labs</title>
+<title>Quant · Inference optimization at Moissanite Labs</title>
 <script>
 /* Links to sections of the working paper used to point at this address. Send them to the paper, which now lives at paper/. */
 (function () {
@@ -12,9 +12,9 @@
   if (h && paper.indexOf(" " + h + " ") !== -1) location.replace("paper/#" + h);
 })();
 </script>
-<meta name="description" content="Siliquant is the inference optimization work of Moissanite Labs: weights in a few bits each, hand-written GPU and CPU kernels, engines for small GPUs, and a public record behind every number.">
+<meta name="description" content="Quant is the inference optimization work of Moissanite Labs: weights in a few bits each, hand-written GPU and CPU kernels, engines for small GPUs, and a public record behind every number.">
 <meta name="theme-color" content="#0a0908">
-<link rel="canonical" href="https://moissanite-labs.github.io/siliquant/">
+<link rel="canonical" href="https://moissanite-labs.github.io/quant/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,45 +23,45 @@
 <link rel="stylesheet" href="assets/siliquant.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moissanite Labs">
-<meta property="og:title" content="Siliquant: inference optimization at Moissanite Labs">
+<meta property="og:title" content="Quant: inference optimization at Moissanite Labs">
 <meta property="og:description" content="Weights in a few bits each, hand-written GPU and CPU kernels, engines for small GPUs, and a public record behind every number.">
-<meta property="og:url" content="https://moissanite-labs.github.io/siliquant/">
-<meta property="og:image" content="https://moissanite-labs.github.io/siliquant/assets/og-siliquant.png">
+<meta property="og:url" content="https://moissanite-labs.github.io/quant/">
+<meta property="og:image" content="https://moissanite-labs.github.io/quant/assets/og-siliquant.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Siliquant, set in serif type on a near-black card under the Moissanite Labs hexagon mark, with the line: Making language models run on less memory, time and energy, with a public record behind every number.">
+<meta property="og:image:alt" content="Quant, set in serif type on a near-black card under the Moissanite Labs hexagon mark, with the line: Making language models run on less memory, time and energy, with a public record behind every number.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Siliquant: inference optimization at Moissanite Labs">
+<meta name="twitter:title" content="Quant: inference optimization at Moissanite Labs">
 <meta name="twitter:description" content="Weights in a few bits each, hand-written GPU and CPU kernels, engines for small GPUs, and a public record behind every number.">
-<meta name="twitter:image" content="https://moissanite-labs.github.io/siliquant/assets/og-siliquant.png">
+<meta name="twitter:image" content="https://moissanite-labs.github.io/quant/assets/og-siliquant.png">
 </head>
 <body class="sq">
 <a class="skip" href="#main">Skip to content</a>
 <header class="family-header">
   <div class="wrap">
-    <a class="fam-home" href="./" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg><span>Siliquant</span><small>Moissanite Labs</small></a>
+    <a class="fam-home" href="./" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg><span>Quant</span><small>Moissanite Labs</small></a>
     <div class="nav-wide">
-      <nav aria-label="Siliquant and the Moissanite Labs family">
+      <nav aria-label="Quant and the Moissanite Labs family">
         <ul class="fam">
           <li><a href="#program">Program</a></li>
           <li><a href="paper/">Paper</a></li>
           <li><a href="hub.html">Hub</a></li>
-          <li><a href="https://moissanite-labs.github.io/silistack/">Silistack</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
           <li><a href="https://siliconcordat.org/">Siliconcordat</a></li>
         </ul>
       </nav>
-      <ul class="fam fam-gh"><li><a href="https://github.com/Moissanite-Labs/siliquant">GitHub<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></li></ul>
+      <ul class="fam fam-gh"><li><a href="https://github.com/Moissanite-Labs/quant">GitHub<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (external site)</span></a></li></ul>
     </div>
     <details class="menu">
       <summary>Menu</summary>
-      <nav class="menu-panel" aria-label="Siliquant and the Moissanite Labs family (menu)">
-        <a href="./" aria-current="page">Siliquant <span class="meta">home</span></a>
+      <nav class="menu-panel" aria-label="Quant and the Moissanite Labs family (menu)">
+        <a href="./" aria-current="page">Quant <span class="meta">home</span></a>
         <a href="#program">Program <span class="meta">repositories</span></a>
         <a href="paper/">Working paper <span class="meta">data</span></a>
         <a href="hub.html">Research hub <span class="meta">tables</span></a>
-        <a href="https://moissanite-labs.github.io/silistack/">Silistack <span class="meta">stack map</span></a>
+        <a href="https://moissanite-labs.github.io/stack/">Stack <span class="meta">stack map</span></a>
         <a href="https://siliconcordat.org/">Siliconcordat <span class="meta">the lab</span></a>
-        <a href="https://github.com/Moissanite-Labs/siliquant">GitHub <span class="meta">↗</span></a>
+        <a href="https://github.com/Moissanite-Labs/quant">GitHub <span class="meta">↗</span></a>
       </nav>
     </details>
   </div>
@@ -73,9 +73,9 @@
     <div class="wrap sq-hero-grid">
       <div class="sq-hero-text">
         <p class="meta sq-kicker"><span class="el-si">Si</span> Moissanite Labs · Inference optimization</p>
-        <h1 id="sq-title">Siliquant</h1>
+        <h1 id="sq-title">Quant</h1>
         <p class="lede">Making language models run on less memory, time and energy, with a public record behind every number.</p>
-        <p class="sq-sub">Siliquant began as research on storing each model weight in a few bits. This site gathers the lab's inference work across its repositories: the number formats, the GPU and CPU code that reads them, the engines that run whole models, and the records that say what each result does and does not show.</p>
+        <p class="sq-sub">Quant began as research on storing each model weight in a few bits. This site gathers the lab's inference work across its repositories: the number formats, the GPU and CPU code that reads them, the engines that run whole models, and the records that say what each result does and does not show.</p>
         <div class="btns">
           <a class="btn btn--primary" href="paper/">Read the working paper <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="#program">See the program <span class="arr" aria-hidden="true">↓</span></a>
@@ -93,7 +93,7 @@
           <li class="is-here"><span class="lv">02</span><span class="ln">Weights</span><span class="chips"><a href="#r-siliquant">siliquant</a></span></li>
           <li><span class="lv">01</span><span class="ln">Tokens</span><span class="chips"><a href="#r-silitok">silitok</a></span></li>
         </ol>
-        <figcaption id="stack-cap" class="meta">The inference stack, as <a href="https://github.com/Moissanite-Labs/silistack">silistack</a> layers it</figcaption>
+        <figcaption id="stack-cap" class="meta">The inference stack, as <a href="https://github.com/Moissanite-Labs/stack">silistack</a> layers it</figcaption>
       </figure>
     </div>
   </section>
@@ -111,28 +111,28 @@
           <p class="num">400 tok/s</p>
           <p class="what">5.6 times PyTorch BF16 on the same laptop</p>
           <p class="scope">Qwen2.5-0.5B, the whole model, one token at a time, on a laptop RTX 3080. A re-run on a second GPU of that class is still pending.</p>
-          <p class="src"><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md">Engine report</a> · <a href="https://github.com/Moissanite-Labs/siliquant#run-the-kernel-harness">how to run it</a></p>
+          <p class="src"><a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/ALETHEION_LIVE_LLM_ENGINE_REPORT.md">Engine report</a> · <a href="https://github.com/Moissanite-Labs/quant#run-the-kernel-harness">how to run it</a></p>
         </div>
         <div class="fact">
           <p class="meta">Quality at equal size</p>
           <p class="num">16 to 40%</p>
           <p class="what">less drift than llama.cpp's Q4_K_M, at fewer bits</p>
           <p class="scope">The A16 lattice at 4.5 bits a weight against Q4_K_M at 4.8, neither using calibration data, on three models of 1 to 2 billion weights. Drift is the KL divergence of next-token predictions from the original model.</p>
-          <p class="src"><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md">Experiment record</a> · <a href="paper/#nov24-kl">paper table</a></p>
+          <p class="src"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/hamming-lattices-real-weights-2026-11-24/README.md">Experiment record</a> · <a href="paper/#nov24-kl">paper table</a></p>
         </div>
         <div class="fact">
           <p class="meta">Checks for free</p>
           <p class="num">0 bytes</p>
           <p class="what">added to catch flipped bits while decoding</p>
           <p class="scope">The A16 code has parity built in, so the engine can check the lowest bit of each 4-bit weight code as it runs. It costs about 3% of speed and found 0 errors in the run. It detects flips but does not repair them.</p>
-          <p class="src"><a href="https://github.com/Moissanite-Labs/siliquant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu">Engine kernel</a></p>
+          <p class="src"><a href="https://github.com/Moissanite-Labs/quant/blob/main/studies/aletheion-qwen25-live-llm-engine/qwen25_sm86_a16_engine.cu">Engine kernel</a></p>
         </div>
         <div class="fact">
           <p class="meta">Two bits</p>
           <p class="num">87.7</p>
           <p class="what">test perplexity at 2.25 bits a weight, down from 179.6</p>
           <p class="scope">SmolLM2 with a lattice code at two bits, against the lab's earlier two-bit format. Lower is better. The study set itself a target of 55 and did not reach it.</p>
-          <p class="src"><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/smollm2_e8_2bpw">Study</a></p>
+          <p class="src"><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/smollm2_e8_2bpw">Study</a></p>
         </div>
       </div>
     </div>
@@ -150,62 +150,62 @@
         <div class="layer">
           <h3 class="layer-name"><span class="lv">01</span> Tokens</h3>
           <div class="rows">
-            <div class="row" id="r-silitok"><p class="name"><a href="https://github.com/Moissanite-Labs/silitok">silitok</a></p><p>Tokenizer and chat-template contracts, and the token-weighted loss used in evaluation. <span class="st st--muted">Archived. A move into silistack is in an open pull request.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/silitok">repo</a></p></div>
+            <div class="row" id="r-silitok"><p class="name"><a href="https://github.com/Moissanite-Labs/tok">silitok</a></p><p>Tokenizer and chat-template contracts, and the token-weighted loss used in evaluation. <span class="st st--muted">Archived. A move into silistack is in an open pull request.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/tok">repo</a></p></div>
           </div>
         </div>
         <div class="layer is-here">
           <h3 class="layer-name"><span class="lv">02</span> Weights</h3>
           <div class="rows">
-            <div class="row" id="r-siliquant"><p class="name"><a href="https://github.com/Moissanite-Labs/siliquant">siliquant</a></p><p>Ways to round weights onto lattices, the proved limits of each, packed file formats, and 78 study and experiment folders. <span class="st st--ok">This repository. Results on main, with plans and outputs.</span></p><p class="links"><a href="paper/">paper</a><a href="https://github.com/Moissanite-Labs/siliquant">repo</a></p></div>
+            <div class="row" id="r-siliquant"><p class="name"><a href="https://github.com/Moissanite-Labs/quant">siliquant</a></p><p>Ways to round weights onto lattices, the proved limits of each, packed file formats, and 78 study and experiment folders. <span class="st st--ok">This repository. Results on main, with plans and outputs.</span></p><p class="links"><a href="paper/">paper</a><a href="https://github.com/Moissanite-Labs/quant">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">03</span> Kernels</h3>
           <div class="rows">
-            <div class="row" id="r-silikernels"><p class="name"><a href="https://github.com/Moissanite-Labs/silikernels">silikernels</a></p><p>GPU kernels for Ampere (sm_86) and AVX-512 CPU kernels that decode the lattice formats, and the full Qwen2.5-0.5B engine. <span class="st st--ok">Receipts on main. One uncontrolled laptop.</span></p><p class="links"><a href="https://moissanite-labs.github.io/silikernels/">site</a><a href="https://github.com/Moissanite-Labs/silikernels">repo</a></p></div>
+            <div class="row" id="r-silikernels"><p class="name"><a href="https://github.com/Moissanite-Labs/kernels">silikernels</a></p><p>GPU kernels for Ampere (sm_86) and AVX-512 CPU kernels that decode the lattice formats, and the full Qwen2.5-0.5B engine. <span class="st st--ok">Receipts on main. One uncontrolled laptop.</span></p><p class="links"><a href="https://moissanite-labs.github.io/silikernels/">site</a><a href="https://github.com/Moissanite-Labs/kernels">repo</a></p></div>
             <div class="row" id="r-holoemit"><p class="name"><a href="https://github.com/Moissanite-Labs/holoemit">holoemit</a></p><p>A small compiler written in Lean that emits GPU and CPU code, with proofs about its register use and its error-checking code. <span class="st st--ok">24 theorems on main.</span> <span class="st st--muted">Its Pages site is not live yet.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/holoemit">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">04</span> Dynamics</h3>
           <div class="rows">
-            <div class="row" id="r-sililoop"><p class="name"><a href="https://github.com/Moissanite-Labs/sililoop">sililoop</a></p><p>Running a model's upper layers in a loop with no extra KV cache, stopping early when the answer settles, and caching experts. <span class="st st--warn">Figures in the README, tests on main.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/sililoop">repo</a></p></div>
+            <div class="row" id="r-sililoop"><p class="name"><a href="https://github.com/Moissanite-Labs/loop">sililoop</a></p><p>Running a model's upper layers in a loop with no extra KV cache, stopping early when the answer settles, and caching experts. <span class="st st--warn">Figures in the README, tests on main.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/loop">repo</a></p></div>
             <div class="row" id="r-holosphere"><p class="name"><a href="https://github.com/Moissanite-Labs/holosphere">holosphere</a></p><p>A transformer whose states live on the 3-sphere, with its own GPU kernels and Lean proofs. <span class="st st--warn">Mixed: its latest verdict passes 4 of 5 gate groups, missing its speed and memory targets.</span></p><p class="links"><a href="https://moissanite-labs.github.io/holosphere/">site</a><a href="https://github.com/Moissanite-Labs/holosphere">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">05</span> Adaptation</h3>
           <div class="rows">
-            <div class="row" id="r-silitrain"><p class="name"><a href="https://github.com/Moissanite-Labs/silitrain">silitrain</a></p><p>Training and calibration without backpropagation, for quantized and looped models. <span class="st st--warn">Training, not inference. Figures in the README only.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/silitrain">repo</a></p></div>
+            <div class="row" id="r-silitrain"><p class="name"><a href="https://github.com/Moissanite-Labs/train">silitrain</a></p><p>Training and calibration without backpropagation, for quantized and looped models. <span class="st st--warn">Training, not inference. Figures in the README only.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/train">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">06</span> Telemetry</h3>
           <div class="rows">
-            <div class="row" id="r-silisense"><p class="name"><a href="https://github.com/Moissanite-Labs/silisense">silisense</a></p><p>Power, clock and bit-error telemetry for the kernels, and a tuner that trades energy against delay. <span class="st st--warn">Energy figures are marked uncontrolled.</span></p><p class="links"><a href="https://moissanite-labs.github.io/silisense/">site</a><a href="https://github.com/Moissanite-Labs/silisense">repo</a></p></div>
+            <div class="row" id="r-silisense"><p class="name"><a href="https://github.com/Moissanite-Labs/sense">silisense</a></p><p>Power, clock and bit-error telemetry for the kernels, and a tuner that trades energy against delay. <span class="st st--warn">Energy figures are marked uncontrolled.</span></p><p class="links"><a href="https://moissanite-labs.github.io/silisense/">site</a><a href="https://github.com/Moissanite-Labs/sense">repo</a></p></div>
             <div class="row" id="r-ml-os"><p class="name"><a href="https://github.com/Moissanite-Labs/ml-os">ml-os</a></p><p>The workstation layer: GPU leases and the run stamps the engine report cites. <span class="st st--muted">Design and tooling, with no results of its own.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/ml-os">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">07</span> Runtimes</h3>
           <div class="rows">
-            <div class="row" id="r-siligemma"><p class="name"><a href="https://github.com/Moissanite-Labs/siligemma">siligemma</a></p><p>Gemma 4 on an Ampere laptop GPU, with a KV cache compressed 5.2 times. <span class="st st--ok">Verdict files on main.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/siligemma">repo</a></p></div>
-            <div class="row" id="r-silqing"><p class="name"><a href="https://github.com/Moissanite-Labs/silqing">silqing</a></p><p>A mixture-of-experts engine for Inkling-2-Mini, split across GPU and CPU. Its footprint study cut size by 31% and records a failed two-bit arm. <span class="st st--ok">Study on main.</span> <span class="st st--muted">Speed marked uncontrolled.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/silqing">repo</a></p></div>
-            <div class="row" id="r-sili-vertical"><p class="name"><a href="https://github.com/Moissanite-Labs/sili-vertical">sili-vertical</a></p><p>A mixture-of-experts runtime sized for 8 GB GPUs, with its own archive format and loader. <span class="st st--warn">Figures in the README, but no results file on main yet.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/sili-vertical">repo</a></p></div>
+            <div class="row" id="r-siligemma"><p class="name"><a href="https://github.com/Moissanite-Labs/gemma">siligemma</a></p><p>Gemma 4 on an Ampere laptop GPU, with a KV cache compressed 5.2 times. <span class="st st--ok">Verdict files on main.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/gemma">repo</a></p></div>
+            <div class="row" id="r-silqing"><p class="name"><a href="https://github.com/Moissanite-Labs/qing">silqing</a></p><p>A mixture-of-experts engine for Inkling-2-Mini, split across GPU and CPU. Its footprint study cut size by 31% and records a failed two-bit arm. <span class="st st--ok">Study on main.</span> <span class="st st--muted">Speed marked uncontrolled.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/qing">repo</a></p></div>
+            <div class="row" id="r-sili-vertical"><p class="name"><a href="https://github.com/Moissanite-Labs/vertical">sili-vertical</a></p><p>A mixture-of-experts runtime sized for 8 GB GPUs, with its own archive format and loader. <span class="st st--warn">Figures in the README, but no results file on main yet.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/vertical">repo</a></p></div>
           </div>
         </div>
         <div class="layer">
           <h3 class="layer-name"><span class="lv">08</span> Map</h3>
           <div class="rows">
-            <div class="row" id="r-silistack"><p class="name"><a href="https://github.com/Moissanite-Labs/silistack">silistack</a></p><p>The manifest that pins every repository above to a commit, its dependency graph, and a plan to clone the stack. It has its own guided site. <span class="st st--ok">Manifest on main.</span></p><p class="links"><a href="https://moissanite-labs.github.io/silistack/">site</a><a href="https://github.com/Moissanite-Labs/silistack">repo</a></p></div>
+            <div class="row" id="r-silistack"><p class="name"><a href="https://github.com/Moissanite-Labs/stack">silistack</a></p><p>The manifest that pins every repository above to a commit, its dependency graph, and a plan to clone the stack. It has its own guided site. <span class="st st--ok">Manifest on main.</span></p><p class="links"><a href="https://moissanite-labs.github.io/stack/">site</a><a href="https://github.com/Moissanite-Labs/stack">repo</a></p></div>
           </div>
         </div>
         <div class="layer layer--beside">
           <h3 class="layer-name"><span class="lv">+</span> Beside the stack</h3>
           <div class="rows">
             <div class="row"><p class="name"><a href="https://github.com/Moissanite-Labs/hone">hone</a></p><p>A compact refinement model meant for local devices. <span class="st st--muted">Lean theorems on main. Its neural experiments are pre-registered and not yet run.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/hone">repo</a></p></div>
-            <div class="row"><p class="name"><a href="https://github.com/Moissanite-Labs/transverse-interp">transverse-interp</a></p><p>Interpretability research that reports its wins and its falsified hypotheses side by side. <span class="st st--muted">Not inference. Listed because it studies the same models.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/transverse-interp">repo</a></p></div>
-            <div class="row"><p class="name"><a href="https://github.com/Moissanite-Labs/weft">weft</a></p><p>Changing a trained model only inside bounds a program checks. Silistack lists its interfaces as an input to the telemetry layer. <span class="st st--muted">Early research.</span></p><p class="links"><a href="https://w3ft.org/">site</a><a href="https://github.com/Moissanite-Labs/weft">repo</a></p></div>
+            <div class="row"><p class="name"><a href="https://github.com/Moissanite-Labs/interp">transverse-interp</a></p><p>Interpretability research that reports its wins and its falsified hypotheses side by side. <span class="st st--muted">Not inference. Listed because it studies the same models.</span></p><p class="links"><a href="https://github.com/Moissanite-Labs/interp">repo</a></p></div>
+            <div class="row"><p class="name"><a href="https://github.com/Moissanite-Labs/weft">weft</a></p><p>Changing a trained model only inside bounds a program checks. Stack lists its interfaces as an input to the telemetry layer. <span class="st st--muted">Early research.</span></p><p class="links"><a href="https://w3ft.org/">site</a><a href="https://github.com/Moissanite-Labs/weft">repo</a></p></div>
           </div>
         </div>
       </div>
@@ -220,14 +220,14 @@
         <p>The paper is dated 24 November 2026. These studies came after it. Dates are the last commit to each folder.</p>
       </div>
       <ol class="recs">
-        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/smollm2_e8_2bpw">Two-bit weights for SmolLM2</a></h3><p>A lattice code at 2.25 and 2.5 bits a weight beats the earlier two-bit format on all 32 test windows, and decodes at 124 tokens a second on 8 CPU threads of a shared machine.</p></div></li>
-        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/equal-byte-sq-e8k-runtime">E8 in llama.cpp's byte budget</a></h3><p>A lattice format that fits the same 144 and 84 bytes per 256 weights as llama.cpp's Q4_K and Q2_K blocks, with a C11 reference decoder that matches bit for bit.</p></div></li>
-        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/heteroscedastic-ga-cw3840-ablation">Scale, then rotate</a></h3><p>Fixes the order of scaling and rotation in the Gemma ball quantizer, with exact checks and a run on Gemma 3 12B on an H200 GPU.</p></div></li>
-        <li><time datetime="2026-12-05">5 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/feistel-had163-rho-star">Prune experts or rotate them</a></h3><p>When to drop experts in a mixture-of-experts layer and when to rotate and round them instead, at 2 to 4 bits. Lean proofs and a C11 kernel, measured on synthetic layers.</p></div></li>
-        <li><time datetime="2026-12-01">1 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/kv-cache-kbias-had16-v720-showdown">A KV cache at about three bits</a></h3><p>Qwen2.5-1.5B passes 40 of 40 passkey checks with its KV cache at 2.56 and 3.06 bits. One gate, for a small attention sink, failed and is recorded as falsified.</p></div></li>
-        <li><time datetime="2026-11-30">30 Nov</time><div><h3><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies/bf16-tbe-bf16x-codec-study">Lossless BF16 compression</a></h3><p>Two codecs, 0 bit mismatches on 530 tensors. On an RTX 3080 the one built for fast decoding ran at 0.68 times the speed of plain BF16, and the record says why.</p></div></li>
+        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/smollm2_e8_2bpw">Two-bit weights for SmolLM2</a></h3><p>A lattice code at 2.25 and 2.5 bits a weight beats the earlier two-bit format on all 32 test windows, and decodes at 124 tokens a second on 8 CPU threads of a shared machine.</p></div></li>
+        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime">E8 in llama.cpp's byte budget</a></h3><p>A lattice format that fits the same 144 and 84 bytes per 256 weights as llama.cpp's Q4_K and Q2_K blocks, with a C11 reference decoder that matches bit for bit.</p></div></li>
+        <li><time datetime="2026-12-11">11 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation">Scale, then rotate</a></h3><p>Fixes the order of scaling and rotation in the Gemma ball quantizer, with exact checks and a run on Gemma 3 12B on an H200 GPU.</p></div></li>
+        <li><time datetime="2026-12-05">5 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/feistel-had163-rho-star">Prune experts or rotate them</a></h3><p>When to drop experts in a mixture-of-experts layer and when to rotate and round them instead, at 2 to 4 bits. Lean proofs and a C11 kernel, measured on synthetic layers.</p></div></li>
+        <li><time datetime="2026-12-01">1 Dec</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown">A KV cache at about three bits</a></h3><p>Qwen2.5-1.5B passes 40 of 40 passkey checks with its KV cache at 2.56 and 3.06 bits. One gate, for a small attention sink, failed and is recorded as falsified.</p></div></li>
+        <li><time datetime="2026-11-30">30 Nov</time><div><h3><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study">Lossless BF16 compression</a></h3><p>Two codecs, 0 bit mismatches on 530 tensors. On an RTX 3080 the one built for fast decoding ran at 0.68 times the speed of plain BF16, and the record says why.</p></div></li>
       </ol>
-      <p class="more"><a href="https://github.com/Moissanite-Labs/siliquant/tree/main/studies">All studies</a> · <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/experiments/README.md">Experiment index</a> · <a href="hub.html">Research hub</a> · <a href="status/">Status page</a></p>
+      <p class="more"><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies">All studies</a> · <a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/README.md">Experiment index</a> · <a href="hub.html">Research hub</a> · <a href="status/">Status page</a></p>
     </div>
   </section>
 
@@ -269,20 +269,20 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h2>Siliquant</h2>
+        <h2>Quant</h2>
         <ul>
           <li><a href="#program">Program</a></li>
           <li><a href="paper/">Working paper</a></li>
           <li><a href="hub.html">Research hub</a></li>
-          <li><a href="https://github.com/Moissanite-Labs/siliquant">Repository</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/quant">Repository</a></li>
         </ul>
       </div>
       <div>
         <h2>Moissanite Labs</h2>
         <ul>
           <li><a href="https://siliconcordat.org/">The Siliconcordat</a></li>
-          <li><a href="https://moissanite-labs.github.io/silistack/">Silistack</a></li>
-          <li><a href="https://moissanite-labs.github.io/silikernels/">Silikernels</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+          <li><a href="https://moissanite-labs.github.io/kernels/">Kernels</a></li>
           <li><a href="https://moissanite-labs.github.io/holosphere/">HoloSphere</a></li>
         </ul>
       </div>

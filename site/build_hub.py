@@ -35,7 +35,7 @@ import re
 import sys
 from html.parser import HTMLParser
 
-REPO = "Moissanite-Labs/siliquant"
+REPO = "Moissanite-Labs/quant"
 GITHUB = "https://github.com/" + REPO
 
 EM_DASH = "—"
