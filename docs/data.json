@@ -649,6 +649,11 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
     },
     {
+      "name": "kv-ropebias-had16-s220-s222",
+      "title": "Exact 0-bpw Linear-RoPE k_bias Separation & Sloane Had.16.3 2-Bit / 2.56-Bit KV-Cache (S220–S222)",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-ropebias-had16-s220-s222"
+    },
+    {
       "name": "moe-router-flip-asymmetry",
       "title": "MoE router flips under asymmetric quantization",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/moe-router-flip-asymmetry"
