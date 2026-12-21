@@ -1,0 +1,9 @@
+name = "hadamard-dc-separation-pcwsc"
+version = "0.1.0"
+defaultTargets = ["HadamardDCSeparationCert", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "HadamardDCSeparationCert"
+
+[[lean_lib]]
+name = "VerifyAxioms"
