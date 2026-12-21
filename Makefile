@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 PYTHON ?= python3
 
-.PHONY: help test test-3mode clean
+.PHONY: help test test-3mode test-exact-guards clean
 
 help:
 	@echo "SiliQuant V2 targets:"
@@ -23,6 +23,11 @@ test-3mode:
 	cmp -s "$$out_b" "$$out_we"; \
 	cat "$$out_b"; \
 	echo "R4_3X_ISOLATED_PARITY_PASS=1"
+
+test test-3mode: test-exact-guards
+
+test-exact-guards:
+	CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 $(PYTHON) -I -B tests/test_exact_guards.py
 
 clean:
 	CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 $(PYTHON) -I -B -c 'import pathlib, shutil; r = pathlib.Path("."); [shutil.rmtree(p, ignore_errors=True) for p in list(r.glob("*.egg-info")) + [r / "build", r / "dist", r / ".pytest_cache"] if p.exists()]; [shutil.rmtree(p, ignore_errors=True) for p in r.rglob("__pycache__") if ".git" not in p.parts]; [p.unlink(missing_ok=True) for ext in ("*.pyc", "*.pyo") for p in r.rglob(ext) if ".git" not in p.parts]'
