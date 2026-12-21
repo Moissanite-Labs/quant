@@ -35,6 +35,23 @@ make test-3mode   # 3x -I bit-identical CPU verification (-I -B, -I -O -B, -I -B
 make clean
 ```
 
+## Packed SQ4_E8Y inference
+
+[SiliQwen 3.5 9B](https://huggingface.co/ahrazzle/SiliQwen-3.5-9B-E8Y-PCWSC-4.5bpw) and [SiliGemma 4 E4B](https://huggingface.co/ahrazzle/SiliGemma-4-E4B-E8Y-PCWSC-C2-4.5bpw) store 256 quantised weights in 144 bytes. Each row of a projection uses the same inverse column scales and Hadamard transform, so we can apply both to the input once and multiply directly against those bytes. The C11 and Triton kernels keep the projections packed through prefill and decode.
+
+```bash
+python3 -m pip install -e '.[e8y]'
+make e8y                 # optional CPU library, built beside the Python module
+```
+
+```python
+from siliquant.siliquant_e8y_runtime import load_siliquant_e8y_model
+
+model, info = load_siliquant_e8y_model(model_dir, device="cuda")  # or "cpu"
+```
+
+Use a local checkpoint directory for `model_dir`. The packed kernels round the output to the input dtype. Use `backend="reference"` to reproduce the release loader’s BF16 weight rounding in bounded tiles. See [the derivation, CPU measurements and CUDA checks](docs/sq4_e8y.md) for the numerical difference and the standalone checkpoint bundle.
+
 ## What is here
 
 | Folder | What it holds |
