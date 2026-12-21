@@ -92,6 +92,17 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/fold-path-codebooks-2026-11-17"
     },
     {
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": true,
+      "has_results_jsonl": true,
+      "has_results_out": true,
+      "name": "full-row-feedback-smollm2-135m-2026-12-21",
+      "prereg_files": [],
+      "title": "Error feedback across the whole row, in the Q4_0 layout",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/full-row-feedback-smollm2-135m-2026-12-21"
+    },
+    {
       "has_prereg": true,
       "has_readme": true,
       "has_results": true,

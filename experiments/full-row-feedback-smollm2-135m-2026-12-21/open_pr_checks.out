@@ -1,0 +1,19 @@
+1. Row weights in tr(E S E' diag(w)), made-up blocks of 24 x 16
+   one clip shared by all rows: the weights change the choice in 141 of 200 blocks
+   one clip for each row:       the weights change the choice in 0 of 200 blocks
+
+2. Pull request 207: the gain beside the spread of its shuffled controls (KL in nats)
+   file sha256 f59869ef6660bb680f9430bf3aae4160601a71401ce6e959bf4e773db835b24c
+   B  gain over ACT_DIAG 0.0069   gain over best control 0.0061   controls 0.1226 0.1487 0.1225   their sd 0.0151
+   I  gain over ACT_DIAG 0.0072   gain over best control 0.0144   controls 0.1363 0.1489 0.1326   their sd 0.0085
+
+3. Pull request 205: when does gate 4 / value 2 beat 3 / 3?
+   w_v/w_g = 1/5  (4,2) beats    (3,3);  (2,4) loses to (3,3)
+   w_v/w_g = 1/4  (4,2) ties     (3,3);  (2,4) loses to (3,3)
+   w_v/w_g = 1    (4,2) loses to (3,3);  (2,4) loses to (3,3)
+   w_v/w_g = 4    (4,2) loses to (3,3);  (2,4) ties     (3,3)
+   w_v/w_g = 5    (4,2) loses to (3,3);  (2,4) beats    (3,3)
+
+4. Sizes
+   188: token mixing holds 29.7% of the 400 linears' weights; at 8.25 bits the whole is 6.36 bpw (2.52x), against 8.66
+   208: 95.2e9 weights at 4.0 bpw are 44.33 GiB; 41.19 GiB is 3.72 bpw
