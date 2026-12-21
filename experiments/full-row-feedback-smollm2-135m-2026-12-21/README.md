@@ -46,7 +46,7 @@ The format asks for one scale per 32 weights. It does not ask the feedback to st
 - **The 32-column arm is not #153's encoder.** It has the same scales and the same feedback span. It does not have #153's choice among three candidates for each block, or its refinement pass. The comparison here isolates the span and does not score #153.
 - SmolLM2-135M is small, and nothing here was run on a wide model. Full-row feedback needs a K x K Gram matrix for each input, where #153 keeps only the diagonal blocks. For wide projections 256 columns may be the better trade.
 - One calibration text and one order of columns.
-- The pilot ran before the script had its final form. Every row in `results.jsonl` comes from `run.py` as committed, and the KL of every window is identical to the first run of the same arm.
+- The pilot ran before the script had its final form. Every row in `results.jsonl` comes from `run.py` as committed, and the KL of every window is identical to the first run of the same arm. The `variant` label, which the hub's checker asks for, was added to `run.py` and to the rows afterwards.
 
 ## Next
 

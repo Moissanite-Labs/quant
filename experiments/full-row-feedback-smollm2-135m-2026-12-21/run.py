@@ -98,7 +98,7 @@ def ref(f,t):
 def lp(h): return F.log_softmax(h@E.T,-1)
 def main():
     span,ridge,bits,ntok,seq,grid=sys.argv[3:9]; ridge=float(ridge);bits=int(bits);ntok=int(ntok);seq=int(seq)
-    torch.set_num_threads(1); W=dict(T); r=dict(span=span,ridge=ridge,bits=bits,ntok=ntok,seq=seq,grid=grid)
+    torch.set_num_threads(1); W=dict(T); r=dict(variant=' '.join(sys.argv[3:9]),span=span,ridge=ridge,bits=bits,ntok=ntok,seq=seq,grid=grid)
     if span!='fp':
         x=E[ids('84')[:ntok].view(-1,L)]
         for i in range(NL):
