@@ -7,3 +7,4 @@ build/
 dist/
 *.egg-info/
 .pytest_cache/
+/siliquant/libsq4e8y.so

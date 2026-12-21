@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siliquant Research Hub | Quantization Results</title>
-  <meta name="description" content="Siliquant research hub: measured quantization results on real models and merged studies. Every number traces to a record in the repo." />
+  <title>Quant Research Hub | Quantization Results</title>
+  <meta name="description" content="Quant research hub: measured quantization results on real models and merged studies. Every number traces to a record in the repo." />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0a0908" />
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
@@ -66,26 +66,26 @@
 <body>
   <nav class="mlf" aria-label="Moissanite Labs">
     <div class="mlf-in">
-      <a class="mlf-home" href="./"><img src="assets/mark.svg" alt="" />Siliquant</a>
+      <a class="mlf-home" href="./"><img src="assets/mark.svg" alt="" />Quant</a>
       <a href="./#program">Program</a>
-      <a class="mlf-hide" href="https://moissanite-labs.github.io/silistack/">Silistack</a>
+      <a class="mlf-hide" href="https://moissanite-labs.github.io/stack/">Stack</a>
       <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs</a>
     </div>
   </nav>
   <header>
     <div class="wrap">
       <div class="badges">
-        <span class="badge">Siliquant</span>
+        <span class="badge">Quant</span>
         <span class="badge">Research Hub</span>
         <span class="badge paper">Working Paper, Not Peer Reviewed</span>
       </div>
-      <h1>Siliquant: Quantization That Keeps Model Output Close</h1>
+      <h1>Quant: Quantization That Keeps Model Output Close</h1>
       <p>Mean KL against the 16-bit model, at 4.5 bits a weight unless noted. Every number below traces to a record in this repo. Nothing here is a shipped quantizer.</p>
       <nav class="nav">
-        <a href="./">Siliquant home</a>
+        <a href="./">Quant home</a>
         <a href="paper/">Results report</a>
         <a href="status/">Status</a>
-        <a href="https://github.com/Moissanite-Labs/siliquant">Repo</a>
+        <a href="https://github.com/Moissanite-Labs/quant">Repo</a>
         <a href="data.json">data.json</a>
         <a href="siliquant-one-pager.pdf">One Pager (PDF)</a>
       </nav>
@@ -100,7 +100,7 @@
       <p>Lower mean KL is closer to the 16-bit model. KL is measured on wikitext-2 test text, 10,200 positions, unless a row says otherwise.</p>
 
       <h3>Gemma E8</h3>
-      <p>E8 at 4.5 bits on gemma-4-E4B-it, from <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">model-output-gemma-e4b-2026-11-15</a>. The reference is an 8-bit file, not the weights as trained.</p>
+      <p>E8 at 4.5 bits on gemma-4-E4B-it, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">model-output-gemma-e4b-2026-11-15</a>. The reference is an 8-bit file, not the weights as trained.</p>
       <div class="table-wrap">
         <table class="data">
           <tr><th>Arm</th><th>Mean KL</th><th>Q4_K_M</th><th>Scalar, same bits</th></tr>
@@ -109,7 +109,7 @@
       </div>
 
       <h3>Integer Ball on Three Models</h3>
-      <p>The half-strength matrix arm hZBG128:b560s16 at 4.5 bits, with the importance matrix on both sides for Qwen2.5 and SmolLM2, and the wikitext matrix on both sides for Llama-3.2. Sources: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/imatrix-baseline-2026-11-17">imatrix-baseline-2026-11-17</a> and <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</p>
+      <p>The half-strength matrix arm hZBG128:b560s16 at 4.5 bits, with the importance matrix on both sides for Qwen2.5 and SmolLM2, and the wikitext matrix on both sides for Llama-3.2. Sources: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">imatrix-baseline-2026-11-17</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</p>
       <div class="table-wrap">
         <table class="data">
           <tr><th>Model</th><th>Mean KL, ball</th><th>Mean KL, Q4_K_M</th><th>Bits a weight</th></tr>
@@ -118,7 +118,7 @@
       </div>
 
       <h3>Packed Ball File</h3>
-      <p>The same arm stored as a file and read back bit for bit, from <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>. The file saves disk space only. No engine reads it.</p>
+      <p>The same arm stored as a file and read back bit for bit, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>. The file saves disk space only. No engine reads it.</p>
       <div class="table-wrap">
         <table class="data">
           <tr><th>Model</th><th>Mean KL, from the file</th><th>Bits a weight</th></tr>
@@ -127,7 +127,7 @@
       </div>
 
       <h3>Hadamard-Turned E8</h3>
-      <p><span class="badge">On main · measured</span> Turned E8 at 4.5 bits, one ball per 128 weights, no calibration. The numbers come from the merged record at <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">e8-hadamard-real-weights-2026-11-22</a>, landed through <a href="https://github.com/Moissanite-Labs/siliquant/pull/41">PR #41</a>. Each KL is read from results.jsonl and checked against the results.out table. No E8 arm has a file or a decoder, and nothing here is timed.</p>
+      <p><span class="badge">On main · measured</span> Turned E8 at 4.5 bits, one ball per 128 weights, no calibration. The numbers come from the merged record at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">e8-hadamard-real-weights-2026-11-22</a>, landed through <a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a>. Each KL is read from results.jsonl and checked against the results.out table. No E8 arm has a file or a decoder, and nothing here is timed.</p>
       <div class="table-wrap">
         <table class="data">
           <tr><th>Model</th><th>Mean KL, turned E8</th><th>Mean KL, Q4_K_M, no matrix</th></tr>
@@ -145,7 +145,7 @@
           {{GEMMA_KL_ROWS}}
         </table>
       </div>
-      <p class="foot">Matched bpw is interpolated between measured ball points, not a measured iso-quality run. Savings are quantized-block storage only, not whole-model memory or serving throughput. Sources: the impact reports under <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact">reports/impact</a> and <a href="https://github.com/Moissanite-Labs/siliquant/pull/57">PR #57</a>.</p>
+      <p class="foot">Matched bpw is interpolated between measured ball points, not a measured iso-quality run. Savings are quantized-block storage only, not whole-model memory or serving throughput. Sources: the impact reports under <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact">reports/impact</a> and <a href="https://github.com/Moissanite-Labs/quant/pull/57">PR #57</a>.</p>
     </section>
 
     <section>
@@ -173,28 +173,28 @@
     <section>
       <h2>Preregistrations and Merged Work</h2>
       <h3>Gemma Ball Preregistration</h3>
-      <p><a href="https://github.com/Moissanite-Labs/siliquant/pull/47">PR #47</a> landed the preregistration for the integer ball on Gemma, smallest models first, before any Gemma weight passed through the ball. It is now at <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-gemma-ball-2026-11-23">experiments/model-output-gemma-ball-2026-11-23</a>. Results from that sweep are on main; the preregistered primary Gemma 4 E4B BF16 sweep is still outstanding.</p>
+      <p><a href="https://github.com/Moissanite-Labs/quant/pull/47">PR #47</a> landed the preregistration for the integer ball on Gemma, smallest models first, before any Gemma weight passed through the ball. It is now at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23">experiments/model-output-gemma-ball-2026-11-23</a>. Results from that sweep are on main; the preregistered primary Gemma 4 E4B BF16 sweep is still outstanding.</p>
       <h3>Hadamard-Turned E8</h3>
-      <p><a href="https://github.com/Moissanite-Labs/siliquant/pull/41">PR #41</a> is merged and its turned E8 record is on main. Still open: a packed format and decoder for the turned lattice, the Voronoi arms on Llama-3.2, and Gemma-2B.</p>
+      <p><a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a> is merged and its turned E8 record is on main. Still open: a packed format and decoder for the turned lattice, the Voronoi arms on Llama-3.2, and Gemma-2B.</p>
     </section>
 
     <section>
       <h2>Limits</h2>
       <ul>
-        <li><strong>Decode is slow.</strong> A packed ball file decodes at 20 to 25 million weights a second on one core, about a minute for a model. The file is decoded to floats first, so nothing is saved when the model runs. No run-time saving yet. Source: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>.</li>
+        <li><strong>Decode is slow.</strong> A packed ball file decodes at 20 to 25 million weights a second on one core, about a minute for a model. The file is decoded to floats first, so nothing is saved when the model runs. No run-time saving yet. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>.</li>
         <li><strong>The Gemma 4 E4B bridge has a limit.</strong> Its two E8 Voronoi arms were scored against Q8_0, not BF16, with no stock comparison arm. The preregistered BF16 sweep is still outstanding. The E8 headline above uses an 8-bit reference, not the weights as trained.</li>
         <li><strong>The zero codeword is model-dependent.</strong> On Qwen2.5 a codeword at zero helps E8; on SmolLM2 it does not. The two models disagree about the centre.</li>
-        <li><strong>The headline line fails on the third model.</strong> With no matrix on either side, the ball arm is behind Q4_K_M on Llama-3.2: 0.0478 against 0.0432 on wikitext. With a matrix it is far ahead, and with ten loud columns left whole it is ahead with no data at all. Source: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</li>
-        <li><strong>Accuracy is a bound, not a win.</strong> On the MMLU subset the ball arms sit within 0.70 points of the 16-bit model, and the run can only resolve a loss of 1.1 to 1.7 points. Source: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/mmlu-subset-2026-11-18">mmlu-subset-2026-11-18</a>.</li>
+        <li><strong>The headline line fails on the third model.</strong> With no matrix on either side, the ball arm is behind Q4_K_M on Llama-3.2: 0.0478 against 0.0432 on wikitext. With a matrix it is far ahead, and with ten loud columns left whole it is ahead with no data at all. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</li>
+        <li><strong>Accuracy is a bound, not a win.</strong> On the MMLU subset the ball arms sit within 0.70 points of the 16-bit model, and the run can only resolve a loss of 1.1 to 1.7 points. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">mmlu-subset-2026-11-18</a>.</li>
       </ul>
     </section>
 
     <section>
       <h2>Sources</h2>
       <ul>
-        <li>Repo: <a href="https://github.com/Moissanite-Labs/siliquant">Moissanite-Labs/siliquant</a></li>
-        <li>All experiment records: <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments">experiments/</a>, indexed above</li>
-        <li>Machine-readable data for this page: <a href="data.json">data.json</a>, generated by <a href="https://github.com/Moissanite-Labs/siliquant/blob/main/site/build_hub.py">site/build_hub.py</a></li>
+        <li>Repo: <a href="https://github.com/Moissanite-Labs/quant">Moissanite-Labs/quant</a></li>
+        <li>All experiment records: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">experiments/</a>, indexed above</li>
+        <li>Machine-readable data for this page: <a href="data.json">data.json</a>, generated by <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/build_hub.py">site/build_hub.py</a></li>
         <li>One pager: <a href="siliquant-one-pager.pdf">siliquant-one-pager.pdf</a></li>
       </ul>
       <p class="foot">This page is generated from files in this repo only; the builder never uses the network. CI (.github/workflows/site-hub-check.yml) fails when this page or data.json no longer matches the sources.</p>

@@ -1,0 +1,43 @@
+name: SQ4_E8Y inference
+
+on:
+  pull_request:
+    paths:
+      - 'siliquant/*e8y*'
+      - 'tests/*e8y*'
+      - 'harness/bench_sq4_e8y.py'
+      - 'Makefile'
+      - 'pyproject.toml'
+      - '.github/workflows/verify-sq4-e8y.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      WEIGHTS: "0"
+      TRITON_DEFAULT_FP_FUSION: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: make sanitize-e8y
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[e8y]'
+      - run: make test-e8y
+      - run: python -I -B tests/test_sq4_e8y_models.py
+      - name: Check CUDA code generation and packed arithmetic offline
+        run: |
+          python -m pip install triton==3.9.0
+          python -I -B tests/compile_sq4_e8y_triton.py
+          TRITON_INTERPRET=1 python -I -B tests/compile_sq4_e8y_triton.py
