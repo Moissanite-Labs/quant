@@ -1,0 +1,315 @@
+{
+  "cold_load_secs": 5.1,
+  "decode_peak_vram_gib": 15.0461,
+  "exact_prompts_12": {
+    "accuracy": 1.0,
+    "correct": 12,
+    "rows": [
+      {
+        "expected": "888",
+        "hit": true,
+        "id": "p01_arith_mul",
+        "output": "888"
+      },
+      {
+        "expected": "1746",
+        "hit": true,
+        "id": "p02_arith_add",
+        "output": "1746"
+      },
+      {
+        "expected": "553",
+        "hit": true,
+        "id": "p03_arith_sub",
+        "output": "553"
+      },
+      {
+        "expected": "12",
+        "hit": true,
+        "id": "p04_arith_div",
+        "output": "12"
+      },
+      {
+        "expected": "31",
+        "hit": true,
+        "id": "p05_prime",
+        "output": "31"
+      },
+      {
+        "expected": "Tokyo",
+        "hit": true,
+        "id": "p06_cap_jp",
+        "output": "Tokyo"
+      },
+      {
+        "expected": "Au",
+        "hit": true,
+        "id": "p07_elem_au",
+        "output": "Au"
+      },
+      {
+        "expected": "Earth",
+        "hit": true,
+        "id": "p08_planet",
+        "output": "Earth"
+      },
+      {
+        "expected": "180",
+        "hit": true,
+        "id": "p09_geom",
+        "output": "180"
+      },
+      {
+        "expected": "1024",
+        "hit": true,
+        "id": "p10_bin",
+        "output": "1024"
+      },
+      {
+        "expected": "Yes",
+        "hit": true,
+        "id": "p11_logic",
+        "output": "Yes"
+      },
+      {
+        "expected": "FF",
+        "hit": true,
+        "id": "p12_hex",
+        "output": "FF"
+      }
+    ],
+    "total": 12
+  },
+  "highres_ocr_12": {
+    "accuracy": 1.0,
+    "correct": 12,
+    "rows": [
+      {
+        "expected": "QX7492",
+        "hit": true,
+        "name": "ocr_serial_12px",
+        "output": "QX7492"
+      },
+      {
+        "expected": "M8R35K",
+        "hit": true,
+        "name": "ocr_serial_13px",
+        "output": "M8R35K"
+      },
+      {
+        "expected": "B6N94T",
+        "hit": true,
+        "name": "ocr_serial_15px",
+        "output": "B6N94T"
+      },
+      {
+        "expected": "95",
+        "hit": true,
+        "name": "table_invoice_13px",
+        "output": "95"
+      },
+      {
+        "expected": "41.9",
+        "hit": true,
+        "name": "table_lab_12px",
+        "output": "41.9"
+      },
+      {
+        "expected": "174",
+        "hit": true,
+        "name": "table_inventory_13px",
+        "output": "174"
+      },
+      {
+        "expected": "Delta",
+        "hit": true,
+        "name": "chart_bar_max_12px",
+        "output": "Delta"
+      },
+      {
+        "expected": "59",
+        "hit": true,
+        "name": "chart_hbar_value_13px",
+        "output": "59"
+      },
+      {
+        "expected": "7",
+        "hit": true,
+        "name": "chart_dot_count_13px",
+        "output": "7"
+      },
+      {
+        "expected": "14.6",
+        "hit": true,
+        "name": "dense_text_bridge_12px",
+        "output": "14.6"
+      },
+      {
+        "expected": "1024",
+        "hit": true,
+        "name": "dense_text_weather_13px",
+        "output": "1024"
+      },
+      {
+        "expected": "472",
+        "hit": true,
+        "name": "dense_text_resistor_11px",
+        "output": "472"
+      }
+    ],
+    "total": 12
+  },
+  "load_and_infer_smoke": {
+    "image_exact_serial": true,
+    "image_returncode": 0,
+    "text_exact_888": true,
+    "text_returncode": 0
+  },
+  "nvml_cold_verify_full": {
+    "driver_version": "580.196.11",
+    "energy_j_per_tok": 3.983897,
+    "energy_j_total": 31154.076,
+    "energy_tok_per_j": 0.251,
+    "energy_wh_run": 8.65391,
+    "gpu_name": "NVIDIA H200",
+    "gpu_temp_c_avg": 44.42,
+    "gpu_temp_c_peak": 51.0,
+    "methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_available": true,
+    "nvml_avg_power_w": 183.596,
+    "nvml_peak_power_w": 232.977,
+    "nvml_samples": 1670,
+    "peak_vram_nvml_gib": 25.158,
+    "peak_vram_torch_gib": 15.057,
+    "sample_hz_eff": 9.84,
+    "throttle_mask": "0x0",
+    "tokens_measured": 7820,
+    "unknown_bits": "0x0",
+    "vram_total_gib": 140.401,
+    "wall_secs": 169.69
+  },
+  "nvml_decode_window": {
+    "driver_version": "580.196.11",
+    "energy_j_per_tok": 12.347302,
+    "energy_j_total": 3728.885,
+    "energy_tok_per_j": 0.081,
+    "energy_wh_run": 1.0358,
+    "gpu_name": "NVIDIA H200",
+    "gpu_temp_c_avg": 43.62,
+    "gpu_temp_c_peak": 46.0,
+    "methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_available": true,
+    "nvml_avg_power_w": 151.8,
+    "nvml_peak_power_w": 189.159,
+    "nvml_samples": 246,
+    "peak_vram_nvml_gib": 17.412,
+    "peak_vram_torch_gib": 15.046,
+    "sample_hz_eff": 10.01,
+    "throttle_mask": "0x0",
+    "tokens_measured": 302,
+    "unknown_bits": "0x0",
+    "vram_total_gib": 140.401,
+    "wall_secs": 24.56
+  },
+  "nvml_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+  "peak_vram_torch_gib": 22.8402,
+  "reserved_vram_gib": 14.5957,
+  "resident_vram_gib": 14.5902,
+  "structure": {
+    "bf16_dense_mlp_linears": 90,
+    "bf16_routers": 30,
+    "fwht_int4_expert_layers": 30,
+    "fwht_int5_linears": 305,
+    "lm_head_embed_max_diff": 0.0,
+    "lm_head_tied_to_embed_tokens": true,
+    "meta_tensors": 0,
+    "total_experts": 3840
+  },
+  "throughput_pytorch_fallback": {
+    "decode_tok_per_s": 3.34,
+    "per_prompt": [
+      {
+        "idx": 0,
+        "new_tokens": 64,
+        "prompt_tokens": 38,
+        "secs": 19.681,
+        "tok_per_s": 3.25
+      },
+      {
+        "idx": 1,
+        "new_tokens": 64,
+        "prompt_tokens": 35,
+        "secs": 19.888,
+        "tok_per_s": 3.22
+      },
+      {
+        "idx": 2,
+        "new_tokens": 64,
+        "prompt_tokens": 37,
+        "secs": 17.922,
+        "tok_per_s": 3.57
+      }
+    ],
+    "total_new_tokens": 192,
+    "total_secs": 57.491
+  },
+  "throughput_triton_w4a16_w5a16": {
+    "decode_tok_per_s": 8.23,
+    "per_prompt": [
+      {
+        "idx": 0,
+        "new_tokens": 64,
+        "prompt_tokens": 38,
+        "secs": 7.633,
+        "tok_per_s": 8.38
+      },
+      {
+        "idx": 1,
+        "new_tokens": 64,
+        "prompt_tokens": 35,
+        "secs": 7.804,
+        "tok_per_s": 8.2
+      },
+      {
+        "idx": 2,
+        "new_tokens": 64,
+        "prompt_tokens": 37,
+        "secs": 7.884,
+        "tok_per_s": 8.12
+      }
+    ],
+    "total_new_tokens": 192,
+    "total_secs": 23.321
+  },
+  "timestamp_utc": "2026-12-14T00:46:46Z",
+  "triton_speedup_ratio": 2.464,
+  "triton_vs_pytorch_parity": {
+    "attn_o_full_cos": 1.0,
+    "attn_o_full_k": 8192,
+    "attn_o_full_max_abs": 0.003906,
+    "attn_q0_k2816_cos": 1.0,
+    "attn_q0_k2816_max_abs": 0.0,
+    "full_30l_cached_step_cos": 0.99619,
+    "full_30l_cached_step_max_abs": 2.70312,
+    "full_30l_cached_step_router_diff_layers": 2,
+    "full_30l_cached_step_top1_match": true,
+    "moe_l0_cos": 1.0,
+    "moe_l0_max_abs": 0.0,
+    "vision_dn0_k4304_cos": 1.0,
+    "vision_dn0_k4304_max_abs": 0.0
+  },
+  "wt2_disjoint_test": {
+    "clean_full_replacement_mean": 0.03906,
+    "clean_router_jaccard_mean": 0.93287,
+    "clean_router_replacement_mean": 0.03828,
+    "clean_sliding_replacement_mean": 0.03812,
+    "n_passages": 16,
+    "n_predicted_tokens": 3498,
+    "wt2_kld_max": 0.107442,
+    "wt2_kld_mean": 0.064847,
+    "wt2_kld_p95": 0.229318,
+    "wt2_nll": 4.075794,
+    "wt2_ppl": 58.8972,
+    "wt2_top1_match": 0.90823
+  }
+}
