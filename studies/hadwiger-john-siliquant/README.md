@@ -1,4 +1,4 @@
-# Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)
+# Hadwiger-3D Convex-Covering Operators on Quant (E_8 and A_16 Block-H4)
 
 Formal Lean 4.36.0 operator kernel, exact pure-Z/Q oracle and verifier, and 52-arm live RTX 3080 real-weight evaluation transferring convex-covering operators from Hadwiger's three-dimensional covering conjecture (`arXiv:2611.32334v2`) onto `SiliQuant` spherical lattice balls (`d=8 E_8` and `d=16 A_16 Block-H4`).
 

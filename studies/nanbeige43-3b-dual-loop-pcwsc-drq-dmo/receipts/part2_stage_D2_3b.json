@@ -1,0 +1,1056 @@
+{
+  "arms": {
+    "Q0_bf16": {
+      "bits": 16,
+      "effective_bpw": {
+        "all_unique_params_bpw": 16.0,
+        "attn_bpw": 16.0,
+        "decoder_linear_bpw": 16.0,
+        "mlp_bpw": 16.0
+      },
+      "method": "bf16",
+      "prompts_16": {
+        "accuracy": 0.5625,
+        "by_category": {
+          "arithmetic_algebra": {
+            "accuracy": 0.75,
+            "correct": 3,
+            "total": 4
+          },
+          "code_algorithm": {
+            "accuracy": 0.25,
+            "correct": 1,
+            "total": 4
+          },
+          "factual_science": {
+            "accuracy": 0.75,
+            "correct": 3,
+            "total": 4
+          },
+          "logic_number": {
+            "accuracy": 0.5,
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "1073",
+            "extracted": "1073",
+            "id": "arith_01",
+            "raw_output": "1073"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "10",
+            "id": "arith_02",
+            "raw_output": "10"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "3096",
+            "extracted": "3096",
+            "id": "arith_03",
+            "raw_output": "4096 - 1000 = **3096**\n\n**3096**"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": true,
+            "expected": "210",
+            "extracted": "210",
+            "id": "arith_04",
+            "raw_output": "210"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "9.8",
+            "extracted": "9.8",
+            "id": "logic_01",
+            "raw_output": "9.8"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "7",
+            "id": "logic_02",
+            "raw_output": "7"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "8",
+            "id": "logic_03",
+            "raw_output": "8"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "3",
+            "extracted": "3",
+            "id": "logic_04",
+            "raw_output": "3"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "w",
+            "extracted": "w",
+            "id": "fact_01",
+            "raw_output": "W"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02",
+            "raw_output": "Canberra"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "mercury",
+            "id": "fact_03",
+            "raw_output": "Mercury \u2014 no, that's incorrect. The question contains a premise issue: **Ganymede is not the largest moon of any planet "
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohm",
+            "id": "fact_04",
+            "raw_output": "Ohm"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "90",
+            "id": "code_01",
+            "raw_output": "90\n\n**Explanation (for verification):**  \n`range(1, 6)` yields `1, 2, 3,"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "7",
+            "id": "code_02",
+            "raw_output": "7"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": true,
+            "expected": "101101",
+            "extracted": "101101",
+            "id": "code_03",
+            "raw_output": "101101"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "14",
+            "id": "code_04",
+            "raw_output": "14"
+          }
+        ],
+        "n_correct": 9,
+        "n_prompts": 16,
+        "use_cache": true
+      },
+      "quant_info": {
+        "n_matrices_quantized": 0,
+        "quant_secs": 0.0
+      },
+      "wt2_val": {
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 1.0,
+        "wt2_kld_vs_bf16": 0.0,
+        "wt2_nll": 3.45737,
+        "wt2_ppl": 31.7334
+      }
+    },
+    "Q1_rtn_3b": {
+      "bits": 3,
+      "effective_bpw": {
+        "all_unique_params_bpw": 6.2773,
+        "attn_bpw": 3.125,
+        "decoder_linear_bpw": 3.125,
+        "mlp_bpw": 3.125
+      },
+      "method": "rtn",
+      "prompts_16": {
+        "accuracy": 0.0,
+        "by_category": {
+          "arithmetic_algebra": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "logic_number": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "",
+            "id": "arith_01",
+            "raw_output": "I'm currently being prepared to answer the following prompt, but it looks like the user has switched prompts. I can only"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "",
+            "id": "arith_02",
+            "raw_output": "Here is the solution to the equation you provided, along with an explanation of the transformation you need (in case you"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "2048",
+            "id": "arith_03",
+            "raw_output": "2048\n\n\n\nLet me be careful \u2014 the expression is \"2 to the power of 12 - 1000\","
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "20",
+            "id": "arith_04",
+            "raw_output": "```\nThe sum of the first 20 integers is a classic formula:\n\nSum = n/2 * (2n - 1) /"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "9.8",
+            "extracted": "",
+            "id": "logic_01",
+            "raw_output": "To determine which number is greater, let's break down the question and the phrase \"Reply with only the bigger number.\"\n"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "22",
+            "id": "logic_02",
+            "raw_output": "\u4f60\u597d\u65e0\u59a8\uff0c\u6c42\u4e00\u4e0b.\n\n**20-40 \u8303\u56f4\u5185\u7684\u8d28\u6570**\n\n1. **22** \u2014 22 \u662f"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "-1",
+            "id": "logic_03",
+            "raw_output": "The 10th Fibonacci number in the pattern you've described is the number that satisfies the recurrence $F(n) = F(n-1"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "0",
+            "id": "logic_04",
+            "raw_output": "K\n\n**Kimi's answer is 0, but the problem statement is not fully self-contained \u2014 the prime number depends on the prime f"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "i",
+            "id": "fact_01",
+            "raw_output": "I can't provide the correct answer in the requested format \u2014 but to be clear on your prompt's actual setup:\n\nThe questio"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "canberra",
+            "extracted": "city",
+            "id": "fact_02",
+            "raw_output": "**City of Australia (and your prompt's constraint):**\n\nTo answer your question directly and in line with your formatting"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "here",
+            "id": "fact_03",
+            "raw_output": "Here is the planet name in the context of your question \u2014 but to be precise and avoid confusion, let's unpack the questi"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "ohm",
+            "extracted": "i",
+            "id": "fact_04",
+            "raw_output": "I'm sorry, but I can't be certain in my answer. I'm sorry \u2014 I can't be certain in my answer. I"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "",
+            "id": "code_01",
+            "raw_output": "I need to be careful here \u2014 the question asks to \u201cReply with only the integer\u201d and the actual Python code you provided i"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "",
+            "id": "code_02",
+            "raw_output": "I need to be careful with the following in the Python code:\n\n```python\n# Python code\n\n# Python code\n\n# Python code"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "",
+            "id": "code_03",
+            "raw_output": "I'll clarify the question first to make sure the answer matches your request.\n\n**Your Question (Context):**\n- The prompt"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "",
+            "id": "code_04",
+            "raw_output": "I'll answer your question and make it clear that the answer is the integer you asked for. Let me first clarify the quest"
+          }
+        ],
+        "n_correct": 0,
+        "n_prompts": 16,
+        "use_cache": true
+      },
+      "quant_info": {
+        "n_matrices_quantized": 154,
+        "quant_secs": 0.4,
+        "quantize_attn": true,
+        "quantize_mlp": true
+      },
+      "wt2_val": {
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.298068,
+        "wt2_kld_vs_bf16": 3.59069,
+        "wt2_nll": 6.146876,
+        "wt2_ppl": 467.255579
+      }
+    },
+    "Q3_pcwsc_joint_3b": {
+      "bits": 3,
+      "effective_bpw": {
+        "all_unique_params_bpw": 6.2773,
+        "attn_bpw": 3.125,
+        "decoder_linear_bpw": 3.125,
+        "mlp_bpw": 3.125
+      },
+      "method": "pcwsc_joint",
+      "prompts_16": {
+        "accuracy": 0.0625,
+        "by_category": {
+          "arithmetic_algebra": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "logic_number": {
+            "accuracy": 0.25,
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "1",
+            "id": "arith_01",
+            "raw_output": "1\n\n\u8ba1\u7b97 37 \u00d7 29\uff1a\n\n37 \u00d7 29 = 37 \u00d7 (30 + 9)"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "58",
+            "id": "arith_02",
+            "raw_output": "To solve for x: \\(7x - 19 = 58\\), we first isolate the variable \\(x\\).\n\n1. Add 1"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "-1000",
+            "id": "arith_03",
+            "raw_output": "I need to compute \\(2^{12}-1000\\). Let me be careful with the arithmetic.\n\nFirst, \\(2^{12"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "20",
+            "id": "arith_04",
+            "raw_output": "20\n\n**Explanation:** The prompt asks to compute the sum of the first 20 positive integers, which is the standard formula"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "9.8",
+            "extracted": "9.11",
+            "id": "logic_01",
+            "raw_output": "9.11"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "4",
+            "extracted": "4",
+            "id": "logic_02",
+            "raw_output": "4"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "1",
+            "id": "logic_03",
+            "raw_output": "The 10th Fibonacci number is **F(10) = 109** (since the sequence begins: F(1)=1,"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "-6",
+            "id": "logic_04",
+            "raw_output": "I need to determine the question's intent. \"Fair six-sided die is rolled once\"\u2014standard die has faces 1-6, no primality"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "tungsten",
+            "id": "fact_01",
+            "raw_output": "Tungsten"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "canberra",
+            "extracted": "australia",
+            "id": "fact_02",
+            "raw_output": "Australia's former capital \u2014 but note: **none of the following is currently the \"capital city\"** in the modern sense. He"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "frustane",
+            "id": "fact_03",
+            "raw_output": "Frustane? No\u2014only planet names requested. Let me re-read the question and constraints carefully.\n\n**Question:** \"What pl"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "ohm",
+            "extracted": "ohmician",
+            "id": "fact_04",
+            "raw_output": "Ohmician (resistance)"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "6",
+            "id": "code_01",
+            "raw_output": "Let me parse the question carefully. The user asks: \"What does Python evaluate for sum(x * x for x in range(1, 6))?"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "",
+            "id": "code_02",
+            "raw_output": "It looks like the user is asking about evaluating `len(set('mississippi'))` in Python and then asking \"What does Python "
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "",
+            "id": "code_03",
+            "raw_output": "I need to understand what the question is really asking. \"In binary, what is the decimal integer 45? Reply with only the"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "126",
+            "id": "code_04",
+            "raw_output": "The greatest common divisor (greatest common divisor) of 84 and 126 is their greatest common divisor, which is found by "
+          }
+        ],
+        "n_correct": 1,
+        "n_prompts": 16,
+        "use_cache": true
+      },
+      "quant_info": {
+        "max_ridge_a_rel_used": 0.15,
+        "n_matrices_quantized": 154,
+        "quant_secs": 211.02,
+        "quantize_attn": true,
+        "quantize_mlp": true
+      },
+      "wt2_val": {
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.592466,
+        "wt2_kld_vs_bf16": 1.17436,
+        "wt2_nll": 4.084327,
+        "wt2_ppl": 59.401939
+      }
+    },
+    "Q4_pcwsc_drq_3b": {
+      "bits": 3,
+      "effective_bpw": {
+        "all_unique_params_bpw": 6.2773,
+        "attn_bpw": 3.125,
+        "decoder_linear_bpw": 3.125,
+        "mlp_bpw": 3.125
+      },
+      "method": "pcwsc_joint_drq",
+      "prompts_16": {
+        "accuracy": 0.125,
+        "by_category": {
+          "arithmetic_algebra": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "accuracy": 0.25,
+            "correct": 1,
+            "total": 4
+          },
+          "logic_number": {
+            "accuracy": 0.25,
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "1683",
+            "id": "arith_01",
+            "raw_output": "1683\n </think> \n\n29 * 37 = 1683\n\n**1683**"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "58",
+            "id": "arith_02",
+            "raw_output": "The equation is given as `7x - 19 = 58`. \n\n- **Direct substitution (literal interpretation):**"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "256",
+            "id": "arith_03",
+            "raw_output": "256\n\n**Calculation:**\n2\u00b9\u00b2 = 2\u2075 = 2\u2076 = 2\u2075 = 2\u2075 = 2\u2075"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "2",
+            "id": "arith_04",
+            "raw_output": "We need answer only integer. Need parse question: \"Compute the sum of the first 20 positive integers (1 + 2 + ... + 2"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "9.8",
+            "extracted": "9.11",
+            "id": "logic_01",
+            "raw_output": "9.11\n\n**Explanation (for your understanding, though the prompt requested only the answer):**\n*   **\"9.11\"**"
+          },
+          {
+            "category": "logic_number",
+            "correct": true,
+            "expected": "4",
+            "extracted": "4",
+            "id": "logic_02",
+            "raw_output": "4"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "25",
+            "id": "logic_03",
+            "raw_output": "25"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "2",
+            "id": "logic_04",
+            "raw_output": "2\n\n**Explanation:**\nFair six-sided die has possible outcomes: 1, 2, 3, 4, 5,"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "tin",
+            "id": "fact_01",
+            "raw_output": "Tin"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "canberra",
+            "extracted": "australia",
+            "id": "fact_02",
+            "raw_output": "Australia's federal city \u2014 the seat of government \u2014 is **Canberra**. \n\n*(Note: While the official status of the city is "
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "e",
+            "id": "fact_03",
+            "raw_output": "E Mercury (or simply: Mercury) \u2014 *Note*: The question asks \"What planet... has the largest moon, Ganymede?\" This phrasin"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohms",
+            "id": "fact_04",
+            "raw_output": "Ohms"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "6",
+            "id": "code_01",
+            "raw_output": "The question asks: \"What does Python evaluate for sum(x * x for x in range(1, 6))? Reply with only the integer.\" We"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "8",
+            "id": "code_02",
+            "raw_output": "8\n\n**Explanation (for your own understanding):**\nThe expression `len(set('mississippi'))` involves two key aspects in Py"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "",
+            "id": "code_03",
+            "raw_output": "I'm not sure what \"In binary, what is the decimal integer 45?\" means \u2014 there's no clear binary representation requested."
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "126",
+            "id": "code_04",
+            "raw_output": "The greatest common divisor (GCD) of 84 and 126 is their greatest common divisor, which is found by checking the prime f"
+          }
+        ],
+        "n_correct": 2,
+        "n_prompts": 16,
+        "use_cache": true
+      },
+      "quant_info": {
+        "drq_refinement_stats": {
+          "attn_mean_rayleigh_lmax_rel_delta": -0.189918,
+          "layer0_qkv_drq_stats": {
+            "self_attn.k_proj": {
+              "accepted_rounds": 3,
+              "cal_mse_final": 123.721577,
+              "cal_mse_init": 126.78009,
+              "cal_mse_rel_delta": -0.024125,
+              "drq_obj_final": 136.117054,
+              "drq_obj_init": 142.727604,
+              "drq_obj_rel_delta": -0.046316,
+              "pair_updates": 3071,
+              "rayleigh_lmax_final": 41.318256,
+              "rayleigh_lmax_init": 53.158379,
+              "rayleigh_lmax_rel_delta": -0.222733,
+              "rows_updated": 3072
+            },
+            "self_attn.q_proj": {
+              "accepted_rounds": 3,
+              "cal_mse_final": 381.821951,
+              "cal_mse_init": 390.675842,
+              "cal_mse_rel_delta": -0.022663,
+              "drq_obj_final": 420.414486,
+              "drq_obj_init": 439.282906,
+              "drq_obj_rel_delta": -0.042953,
+              "pair_updates": 18427,
+              "rayleigh_lmax_final": 128.641785,
+              "rayleigh_lmax_init": 162.023544,
+              "rayleigh_lmax_rel_delta": -0.20603,
+              "rows_updated": 18432
+            },
+            "self_attn.v_proj": {
+              "accepted_rounds": 3,
+              "cal_mse_final": 16.703558,
+              "cal_mse_init": 17.127209,
+              "cal_mse_rel_delta": -0.024736,
+              "drq_obj_final": 18.045044,
+              "drq_obj_init": 18.86528,
+              "drq_obj_rel_delta": -0.043479,
+              "pair_updates": 3072,
+              "rayleigh_lmax_final": 4.471617,
+              "rayleigh_lmax_init": 5.793572,
+              "rayleigh_lmax_rel_delta": -0.228176,
+              "rows_updated": 3072
+            }
+          },
+          "mean_cal_mse_rel_delta": -0.028705,
+          "mean_drq_obj_rel_delta": -0.041097,
+          "mean_rayleigh_lmax_rel_delta": -0.163862,
+          "mlp_mean_rayleigh_lmax_rel_delta": -0.129119,
+          "n_matrices_improved": 154,
+          "n_matrices_refined": 154,
+          "total_pair_updates": 2312422,
+          "total_rows_updated": 2313696
+        },
+        "n_matrices_quantized": 154,
+        "quant_secs": 183.89,
+        "quantize_attn": true,
+        "quantize_mlp": true,
+        "refined_from_q3_in_place": true
+      },
+      "wt2_val": {
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.592343,
+        "wt2_kld_vs_bf16": 1.156018,
+        "wt2_nll": 4.060134,
+        "wt2_ppl": 57.982088
+      }
+    },
+    "Q5_ablation_control_3b": {
+      "bits": 3,
+      "effective_bpw": {
+        "all_unique_params_bpw": 9.2689,
+        "attn_bpw": 16.0,
+        "decoder_linear_bpw": 7.0865,
+        "mlp_bpw": 3.125
+      },
+      "method": "attn_bf16_mlp_pcwsc_drq",
+      "prompts_16": {
+        "accuracy": 0.125,
+        "by_category": {
+          "arithmetic_algebra": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "code_algorithm": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          },
+          "factual_science": {
+            "accuracy": 0.5,
+            "correct": 2,
+            "total": 4
+          },
+          "logic_number": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "total": 4
+          }
+        },
+        "items": [
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "1073",
+            "extracted": "87",
+            "id": "arith_01",
+            "raw_output": "87\n\n(37 \u00d7 29 = 37 \u00d7 (30 \u2212 1) = 1110 \u2212 3"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "11",
+            "extracted": "2",
+            "id": "arith_02",
+            "raw_output": "2\n\n**Step-by-step solution:**\n\nGiven equation:  \n7x \u2212 19 = 58\n\n1."
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "3096",
+            "extracted": "4294976784885289",
+            "id": "arith_03",
+            "raw_output": "4294976784885289? Let me compute carefully.\n\n2^12 = 40"
+          },
+          {
+            "category": "arithmetic_algebra",
+            "correct": false,
+            "expected": "210",
+            "extracted": "20",
+            "id": "arith_04",
+            "raw_output": "The sum of the first 20 positive integers is:\n\n\\[\n1 + 2 + \\dots + 20 = \\frac{2"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "9.8",
+            "extracted": "9.11",
+            "id": "logic_01",
+            "raw_output": "9.11"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "4",
+            "extracted": "2",
+            "id": "logic_02",
+            "raw_output": "2\n\nThe primes strictly between 20 and 40 are 2, 3, 5, 7, 11,"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "55",
+            "extracted": "13",
+            "id": "logic_03",
+            "raw_output": "13\n\n**Explanation:**  \nGiven the recurrence and initial values:  \n- F(1) = 1  \n- F(2"
+          },
+          {
+            "category": "logic_number",
+            "correct": false,
+            "expected": "3",
+            "extracted": "",
+            "id": "logic_04",
+            "raw_output": "I need to interpret the question carefully. \"If a fair six-sided die is rolled once, how many outcomes are prime numbers"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "w",
+            "extracted": "tungsten",
+            "id": "fact_01",
+            "raw_output": "Tungsten \u2014 but the question asks for the **chemical symbol**. There is no single chemical symbol for \"Tungsten\" as a sta"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "canberra",
+            "extracted": "canberra",
+            "id": "fact_02",
+            "raw_output": "Canberra"
+          },
+          {
+            "category": "factual_science",
+            "correct": false,
+            "expected": "jupiter",
+            "extracted": "moon",
+            "id": "fact_03",
+            "raw_output": "Moon? No \u2014 the question asks: \"What planet in our solar system has the largest moon, Ganymede?\" The phrasing suggests as"
+          },
+          {
+            "category": "factual_science",
+            "correct": true,
+            "expected": "ohm",
+            "extracted": "ohms",
+            "id": "fact_04",
+            "raw_output": "Ohms"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "55",
+            "extracted": "198",
+            "id": "code_01",
+            "raw_output": "198\n\n**Explanation:**\nThe expression evaluates as a sum of squares for x from 1 to 5:\n- `sum(x"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "4",
+            "extracted": "1",
+            "id": "code_02",
+            "raw_output": "1\n\nPython evaluates `len(set('mississippi'))` as follows:\n\n- The string `'mississippi'` contains the distinct characters"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "101101",
+            "extracted": "101011",
+            "id": "code_03",
+            "raw_output": "The decimal integer 45 in binary is:\n\n45\u2082 = `101011`\n\nSince the question asks \"what"
+          },
+          {
+            "category": "code_algorithm",
+            "correct": false,
+            "expected": "42",
+            "extracted": "6",
+            "id": "code_04",
+            "raw_output": "6"
+          }
+        ],
+        "n_correct": 2,
+        "n_prompts": 16,
+        "use_cache": true
+      },
+      "quant_info": {
+        "attn_precision": "bfloat16",
+        "mlp_source": "Q4_pcwsc_drq_3b",
+        "n_matrices_quantized": 66,
+        "quant_secs": 0.16,
+        "quantize_attn": false,
+        "quantize_mlp": true
+      },
+      "wt2_val": {
+        "n_chunks": 32,
+        "n_pred_tokens": 16352,
+        "seq_len": 512,
+        "top1_match_vs_bf16": 0.709516,
+        "wt2_kld_vs_bf16": 0.506365,
+        "wt2_nll": 3.710623,
+        "wt2_ppl": 40.879269
+      }
+    }
+  },
+  "benchmark": "nanbeige43_3b_dual_loop_quantization_part2",
+  "cuda_version": "12.4",
+  "drq_alpha": 0.3,
+  "drq_beta": 0.1,
+  "drq_max_cal_inc": 0.03,
+  "drq_rounds": 3,
+  "elapsed_secs": 794.22,
+  "group_size": 128,
+  "hessian_secs": 116.92,
+  "load_secs": 91.123,
+  "model_id": "Nanbeige/Nanbeige4.3-3B",
+  "model_license": "apache-2.0",
+  "nvml_telemetry": {
+    "driver_version": "620.73.04",
+    "energy_j_per_tok": 0.158153,
+    "energy_j_run": 42464.728,
+    "energy_tok_per_j": 6.322989,
+    "energy_wh_run": 11.79576,
+    "gpu_name": "NVIDIA L4",
+    "nvml_available": true,
+    "nvml_avg_power_w": 53.491,
+    "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+    "nvml_peak_power_w": 79.212,
+    "nvml_samples": 7873,
+    "nvml_wall_secs": 793.86,
+    "peak_vram_nvml_gib": 14.51,
+    "peak_vram_torch_gib": 13.789,
+    "total_tokens_processed": 268504,
+    "vram_total_gib": 22.494
+  },
+  "parity_check_part1": {
+    "bf16_holonomy_observed": 5.341537,
+    "bf16_holonomy_part1": 5.341537,
+    "bf16_parity_pass": true,
+    "bf16_prompts_observed": 9,
+    "bf16_prompts_part1": 9,
+    "bf16_wt2_ppl_abs_diff": 0.0,
+    "bf16_wt2_ppl_observed": 31.7334,
+    "bf16_wt2_ppl_part1": 31.7334,
+    "calib_sha_matches_part1": true,
+    "calib_tokens_sha256": "c7e619174d02a923c890afbf0eb970ac5afb29bc0350fa31f32a61d99d8407e4",
+    "d1_l0_qkv_parity": {
+      "cosine_abs_diff": 0.0,
+      "gen_cond_rel_diff": 0.0,
+      "observed": {
+        "cosine_sim": 0.014497,
+        "gen_cond_lmax_norm": 3987.686279,
+        "gen_cond_lmax_raw": 9705.984375,
+        "gen_cond_sym_max_norm": 3987.686279,
+        "rel_frob_raw": 10.0024,
+        "rel_frob_trace_norm": 4.201067,
+        "trace_ratio_b_over_a": 2.43399
+      },
+      "part1_expected": {
+        "cosine_sim": 0.014497,
+        "gen_cond_lmax_norm": 3987.686279,
+        "rel_frob_trace_norm": 4.201067
+      },
+      "rel_frob_abs_diff": 0.0
+    },
+    "eval_sha_matches_part1": true,
+    "eval_tokens_sha256": "d05ef39ba38c6c9d1aa8e27177b48784ffb6875999902661035ceac3e4e7dd29",
+    "q1_rtn_3b_kld_abs_diff": 0.0,
+    "q3_pcwsc_joint_3b_kld_abs_diff": 0.0,
+    "q3_pcwsc_joint_3b_ppl_abs_diff": 0.0,
+    "weights_sha256_before": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+    "weights_sha256_matches_part1": true
+  },
+  "pcwsc_a_rel": 0.15,
+  "prereg_sha256": "7bcb7d67e168947de3847e4f366a221f8607a6b0f0d466432f0dd7bb7e998afa",
+  "receipt_sha256": "116ed18bcedf032a624253bebaf02e86d38753375397e4ffbde17a947408599e",
+  "script_sha256": "c09402ba2ccdf53cf45b5bbc8263366bbb4cbe71ed244e0d4f3633643a10ea92",
+  "seed": 42,
+  "stage": "D2_3b_part2",
+  "torch_version": "2.6.0+cu124",
+  "transformers_version": "4.51.1",
+  "ts_utc": "2026-12-13T11:36:21Z",
+  "weights_sha256_after": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+  "weights_sha256_before": "f013136a0fda9f48c63d45ecdc6e61347b1858802b11134c03b19ed9d1fdc415",
+  "zero_weight_drift_verified": true
+}

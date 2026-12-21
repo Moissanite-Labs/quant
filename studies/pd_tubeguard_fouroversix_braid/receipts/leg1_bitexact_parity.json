@@ -1,0 +1,114 @@
+{
+  "fwht16_involution_max_err": 0.0,
+  "n_arms": 12,
+  "n_blocks": 256,
+  "per_arm": {
+    "adaptive_crest_mcfwht16": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "braid_adaptive_crest_x_4_6": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "braid_adaptive_crest_x_4_6_fp16mu": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "braid_fwht16_unc_x_4_6": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "braid_joint_1bit_mse_x_4_6": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "braid_mcfwht16_x_4_6": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "exact_1bit_loss_mcfwht16": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "fouroversix_4_6": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "fwht16_uncentered": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "mcfwht16_nvfp4": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "plain_nvfp4": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    },
+    "random_null_1bit_s0": {
+      "bypass_mismatches": 0,
+      "dq_hex_mismatches": 0,
+      "nibble_mismatches": 0,
+      "scale_mismatches": 0,
+      "select4_mismatches": 0
+    }
+  },
+  "permutation_blindness_check": {
+    "crest_blind": true,
+    "crest_bypass_pair": [
+      0,
+      0
+    ],
+    "crest_total_sse": 3.1850749947189883,
+    "exact_1bit_bypass_pair": [
+      0,
+      1
+    ],
+    "exact_1bit_total_sse": 0.5315456896870501,
+    "exact_separates": true,
+    "exact_strictly_better": true,
+    "joint_46_bypass_pair": [
+      0,
+      1
+    ],
+    "joint_46_total_sse": 0.28113025956838555,
+    "verified": true
+  },
+  "status": "PASS",
+  "total_mismatches": 0
+}

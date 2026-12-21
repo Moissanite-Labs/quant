@@ -1,0 +1,38 @@
+name: verify-s220-s222-kv-study
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "studies/kv-ropebias-had16-s220-s222/**"
+      - ".github/workflows/verify-s220-s222-kv-study.yml"
+  pull_request:
+    paths:
+      - "studies/kv-ropebias-had16-s220-s222/**"
+      - ".github/workflows/verify-s220-s222-kv-study.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 3x -I isolated offline verification of S220, S221, and S222
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B studies/kv-ropebias-had16-s220-s222/verify_s220_s222_offline.py --json > /tmp/s220_1.json
+          python3 -I -O -B studies/kv-ropebias-had16-s220-s222/verify_s220_s222_offline.py --json > /tmp/s220_2.json
+          python3 -I -B -W error studies/kv-ropebias-had16-s220-s222/verify_s220_s222_offline.py --json > /tmp/s220_3.json
+          cmp -s /tmp/s220_1.json /tmp/s220_2.json
+          cmp -s /tmp/s220_1.json /tmp/s220_3.json
+          python3 -I -B studies/kv-ropebias-had16-s220-s222/verify_s220_s222_offline.py

@@ -1,0 +1,5 @@
+name = "BirkhoffSchurCohnCert"
+defaultTargets = ["BirkhoffSchurCohnCert"]
+
+[[lean_lib]]
+name = "BirkhoffSchurCohnCert"

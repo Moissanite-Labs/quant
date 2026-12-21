@@ -1,0 +1,37 @@
+{
+  "arm": "Arm1_BF16_REM_015",
+  "contrast_margin_nll": -0.890868,
+  "fail_adv": {
+    "adv_amp_postnorm": 14.598405,
+    "adv_amp_prenorm": 262.474991,
+    "fail_amp_gain": 1456.772004,
+    "fail_eval_nll": 0.510819,
+    "fail_eval_pred_tokens": 16326,
+    "fail_eval_sequences": 54
+  },
+  "generation": {
+    "candidates_file": "candidates_Arm1_BF16_REM_015.jsonl",
+    "candidates_sha256": "8d65cd07beae132db53e663b911935cd69844e5426c6e3c8336a385ffe76e0c1",
+    "gen_wall_secs": 240.85,
+    "k_eval": 4,
+    "mean_gen_tokens": 272.24,
+    "n_theorems": 80,
+    "total_completions": 320,
+    "total_gen_tokens": 87116,
+    "total_prompt_tokens": 346580,
+    "truncated_count": 158,
+    "truncated_rate": 0.4938
+  },
+  "ppl_kld": {
+    "n_pred_tokens": 49056,
+    "n_sequences": 96,
+    "test_proof_kld_vs_bf16": 0.000625,
+    "test_proof_nll": 1.401687,
+    "test_proof_ppl": 4.062047,
+    "top1_match_vs_bf16": 0.993762
+  },
+  "quant_bits": 16,
+  "receipt_sha256": "650ac4abfec56290a884029d7994d54476ae6566095b65c4b8c6c250f88eedf0",
+  "rem_eps": 0.15,
+  "rem_frame": "v_rem"
+}

@@ -1,0 +1,143 @@
+{
+  "compute_spend_usd": {
+    "notes": "HF Jobs bills active running GPU seconds only (scheduling_secs are unbilled). Canceled jobs use observed started_at-to-last-log running seconds as an explicit lower bound.",
+    "prior_cancelled_attempt_cost_usd": 0.264,
+    "stage1_plus_stage2_productive_cost_usd": 0.573556,
+    "stage1_running_cost_usd": 0.291556,
+    "stage2_running_cost_usd": 0.282,
+    "total_all_jobs_running_cost_usd": 0.837556
+  },
+  "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+  "execution_architecture": "Two-stage cryptographically resumed execution under the same locked pre-execution preregistration SHA-256: Stage 1 sealed P0, P2, and P1c-rtn; Stage 2 verified the Stage-1 sealed receipts and weights/dataset SHAs before completing ONE-PASS PC-WSC+DRQ, P1c-pcwsc, P3 bidirectional braid, and bit-exact zero-drift restoration.",
+  "flavor": "l4x1",
+  "hourly_rate_usd": 0.8,
+  "platform": "Hugging Face Jobs",
+  "prior_cancelled_attempt": {
+    "created_at_utc": "2026-12-13T15:26:15.947000+00:00",
+    "durations": {
+      "running_secs": 1188,
+      "running_secs_source": "last_stdout_log_minus_started_at_lower_bound",
+      "scheduling_secs": 5
+    },
+    "job_id": "6b1eb917cc12545d6566c6ae",
+    "job_name": "nanbeige43-sleep-part2b-v1",
+    "last_stdout_elapsed_secs": 1170.0,
+    "last_stdout_log_utc": "2026-12-13T15:46:09Z",
+    "started_at_utc": "2026-12-13T15:26:20.837000+00:00",
+    "status": {
+      "reason": "Cancelled prior to v2 RAM-first Z-cache optimization; no receipts from v1 are used",
+      "stage": "CANCELED"
+    }
+  },
+  "provenance_hashes": {
+    "file_sha256": {
+      "preregistration.json": "8158b48ab4e8580f3fca5c386faf0b20a7a6248da1017afc3077d3caa357415b",
+      "python/run_sleep_part2b.py": "631bad91b51a4af52b1d08248d5731347b2eb72b7a31c6a451af15d114a55c33",
+      "receipts/hf_job_stage1_stdout.log": "019c41825d946ae50838182b19ac22bfd02bac05c0ac139c59f48ef242a16525",
+      "receipts/hf_job_stage2_stdout.log": "0485c6e1713350e32803d9f02b90b2fbb904cb3ba15ca339925eab80dba7a875",
+      "receipts/stage_p0_parity.json": "785d07ad073d73358d1e1a52067468b96ceda1d2b7f6eab00b6dbe8df980c045",
+      "receipts/stage_p1c_pcwsc_uncapped.json": "f3376fe21435ca6ef3cda4fd0f2f35f077bf29b8b7d7c256680dff421a82c154",
+      "receipts/stage_p1c_uncapped_rtn.json": "81e7b1849b6e6d6407cb39da7c54d34d93716d67e79abc98814c291ad7e41f25",
+      "receipts/stage_p2_rem_ladder.json": "1530f4520b50c3325089718c38cdcb97d514071024b5005ac7755f80cd037eac",
+      "receipts/stage_p3_braid.json": "fca71a3b184f8283225606ea4ef8176c56f3cafd54744ce88fc84459b611256d"
+    },
+    "locked_preregistration_sha256": "3e209837f179b0275282bdb4546073791541707b28f487e26640c0559ef3fd99",
+    "receipt_self_sha256": {
+      "stage_p0_parity.json": "f8c01233323022349e21ddd0227dd36d43b5b6d67736c55130a7cf97c9eca044",
+      "stage_p1c_pcwsc_uncapped.json": "338ab446ea219b53dd69424b4cbf8cc6b7273478fc542a40ccdda0bfa1a7683a",
+      "stage_p1c_uncapped_rtn.json": "5d6e1259a804f760cb2704c17aa4780dd6e21352d9818919c69a19bd90d58e87",
+      "stage_p2_rem_ladder.json": "228ce87ac24ed0d895d38bcb8c70025012446cc833e6dff7ec82e4779475b3ec",
+      "stage_p3_braid.json": "6c046b5f260983c3b6933e663af4ff975e880b3ded843f485d85389ba2e8b3a1"
+    },
+    "stage1_script_sha256": "3b837909f6c6a2ac83cab88698cd47b4dc09c90779a29249dfc4f44667f8a87a",
+    "stage2_script_sha256": "631bad91b51a4af52b1d08248d5731347b2eb72b7a31c6a451af15d114a55c33"
+  },
+  "schema": "hf_job_execution_metadata_v2_resumed",
+  "stage1_job": {
+    "created_at_utc": "2026-12-13T15:57:01.724000+00:00",
+    "durations": {
+      "running_secs": 1312,
+      "running_secs_source": "last_stdout_log_minus_started_at_lower_bound",
+      "scheduling_secs": 5
+    },
+    "job_id": "6b1ec04dcc12545d6566cc8c",
+    "job_name": "nanbeige43-sleep-part2b-v2",
+    "last_stdout_elapsed_secs": 1296.6,
+    "last_stdout_log_utc": "2026-12-13T16:18:59Z",
+    "nvml_at_p1c_rtn_flush": {
+      "driver_version": "620.73.04",
+      "energy_j_per_tok": 0.080661,
+      "energy_j_run": 57493.625,
+      "energy_tok_per_j": 12.397496,
+      "energy_wh_run": 15.97045,
+      "gpu_name": "NVIDIA L4",
+      "nvml_available": true,
+      "nvml_avg_power_w": 61.438,
+      "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+      "nvml_peak_power_w": 77.464,
+      "nvml_samples": 9276,
+      "nvml_wall_secs": 935.8,
+      "peak_vram_nvml_gib": 20.474,
+      "peak_vram_torch_gib": 18.722,
+      "total_tokens_processed": 712777,
+      "vram_total_gib": 22.494
+    },
+    "sealed_receipts_produced": [
+      "stage_p0_parity.json",
+      "stage_p2_rem_ladder.json",
+      "stage_p1c_uncapped_rtn.json"
+    ],
+    "started_at_utc": "2026-12-13T15:57:06.735000+00:00",
+    "status": {
+      "reason": "User-cancelled cleanly after sealing P0/P2/P1c-rtn and confirming combined P0..P3 runtime would exceed 25m container cap",
+      "stage": "CANCELED"
+    }
+  },
+  "stage2_job": {
+    "created_at_utc": "2026-12-13T16:21:56.358000+00:00",
+    "durations": {
+      "running_secs": 1269,
+      "running_secs_source": "hf_jobs_api_durations",
+      "scheduling_secs": 1058,
+      "total_secs": 2328
+    },
+    "finished_at_utc": "2026-12-13T17:00:44.401000+00:00",
+    "job_id": "6b1ec62483f78225c4a2cb98",
+    "job_name": "nanbeige43-sleep-part2b-stage2",
+    "last_stdout_elapsed_secs": 1242.2,
+    "nvml_at_completion": {
+      "driver_version": "620.73.04",
+      "energy_j_per_tok": 0.168469,
+      "energy_j_run": 78427.434,
+      "energy_tok_per_j": 5.935818,
+      "energy_wh_run": 21.7854,
+      "gpu_name": "NVIDIA L4",
+      "nvml_available": true,
+      "nvml_avg_power_w": 63.174,
+      "nvml_methodology_disclaimer": "Board-level GPU power sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time); excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead.",
+      "nvml_peak_power_w": 79.08,
+      "nvml_samples": 12320,
+      "nvml_wall_secs": 1241.45,
+      "peak_vram_nvml_gib": 20.494,
+      "peak_vram_torch_gib": 18.722,
+      "total_tokens_processed": 465531,
+      "vram_total_gib": 22.494
+    },
+    "sealed_receipts_produced": [
+      "stage_p1c_pcwsc_uncapped.json",
+      "stage_p3_braid.json"
+    ],
+    "started_at_utc": "2026-12-13T16:39:35.334000+00:00",
+    "status": {
+      "stage": "COMPLETED"
+    }
+  },
+  "timeout_mins_per_job": 25,
+  "transformers_version": "4.51.1",
+  "zero_cost_cli_syntax_error_attempt": {
+    "compute_spend_usd": 0.0,
+    "job_id": "6b1ec03383f78225c4a2c5af",
+    "note": "Exited immediately with shell code 126 prior to container script execution",
+    "running_secs": 0
+  }
+}

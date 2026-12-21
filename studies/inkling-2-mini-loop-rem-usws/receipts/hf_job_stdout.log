@@ -1,0 +1,94 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+/mnt/inkling2_loop_rem_usws/run_b1_inkling2_loop_rem_usws.py: OK
+[   1.12s] Running CPU selftest before GPU model load...
+[   1.39s] CPU selftest PASSED | 7/2032 err=0.00e+00 | orth_leak=5.59e-08
+{
+  "rem_orth_leak": 5.594946017595248e-08,
+  "rem_ut_drift": 1.3818409172472457e-07,
+  "status": "PASSED",
+  "usws_7_2032_abs_err": 0.0
+}
+[   3.98s] GPU: NVIDIA H200 (140.401 GiB) | driver=595.112.13 | torch=2.6.0+cu124
+[   3.98s] Loading processor & model thinkingmachines/Inkling-2-Mini @ 5703cc202c34...
+processor_config.json:   0%|          | 0.00/461 [00:00<?, ?B/s][A
+processor_config.json: 100%|██████████| 461/461 [00:00<00:00, 2.07MB/s]
+chat_template.jinja:   0%|          | 0.00/6.87k [00:00<?, ?B/s][A
+chat_template.jinja: 100%|██████████| 6.87k/6.87k [00:00<00:00, 27.4MB/s]
+config.json:   0%|          | 0.00/2.72k [00:00<?, ?B/s][A
+config.json: 100%|██████████| 2.72k/2.72k [00:00<00:00, 18.4MB/s]
+tokenizer_config.json:   0%|          | 0.00/13.2k [00:00<?, ?B/s][A
+tokenizer_config.json: 100%|██████████| 13.2k/13.2k [00:00<00:00, 53.2MB/s]
+tokenizer.json: reconstructing file: 100%|██████████| 26.2MB / 26.2MB            [A
+tokenizer.json: reconstructing file: 100%|██████████| 26.2MB / 26.2MB, 2.53MB/s
+special_tokens_map.json:   0%|          | 0.00/529 [00:00<?, ?B/s][A
+special_tokens_map.json: 100%|██████████| 529/529 [00:00<00:00, 3.11MB/s]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+model.safetensors.index.json:   0%|          | 0.00/109k [00:00<?, ?B/s][A
+model.safetensors.index.json: 100%|██████████| 109k/109k [00:00<00:00, 1.96MB/s]
+model-00001-of-00001.safetensors: reconstructing file: 100%|██████████| 19.5GB / 19.5GB, 1.07GB/s
+Loading weights: 100%|██████████| 1115/1115 [00:10<00:00, 103.30it/s]
+generation_config.json:   0%|          | 0.00/98.0 [00:00<?, ?B/s][A
+generation_config.json: 100%|██████████| 98.0/98.0 [00:00<00:00, 694kB/s]
+[  35.12s] Model loaded in 31.13s | VRAM allocated=48.601 GiB
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[  36.19s] Parity [decode_2tok] PASSED | cos=0.999869 kl=0.002334 mean_abs=0.11110 max_abs=0.6154 | eager=816.0ms vs hybrid=229.0ms
+[  37.09s] Parity [prefill_32tok] PASSED | cos=0.999442 kl=0.001557 mean_abs=0.15723 max_abs=0.7925 | eager=620.9ms vs hybrid=279.9ms
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[  41.67s] Left-padded batched generate check: use_batched_gen=True | kl_p0=0.000000 kl_p1=0.000000 | match0=True match1=True
+[  75.52s] Control-plane SHA before=a83199f06a57b97d | Experts SHA before=9361347062f679ac
+wikitext-2-raw-v1/train-00000-of-00001.p(…): reconstructing file: 100%|██████████| 6.36MB / 6.36MB            [A
+wikitext-2-raw-v1/train-00000-of-00001.p(…): reconstructing file: 100%|██████████| 6.36MB / 6.36MB,  613kB/s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2616954 > 1048576). Running this sequence through the model will result in indexing errors
+wikitext-2-raw-v1/validation-00000-of-00(…): reconstructing file: 100%|██████████|  657kB /  657kB, 64.0kB/s
+[  87.17s] === STAGE B1-0: Baseline Eval + 1-Pass Hessians & V_REM ===
+[  93.39s] Baseline WT2 PPL=7.9074 | Concise PPL=981.4491
+[  97.17s] Baseline DreamAmp=6.196161 | AdvAmp=6.322672 | 3-pass drift 1->2=0.70618 2->3=0.6212
+[ 111.02s]   gen[none] batch(12): 700 tok in 13.8s (50.6 agg tok/s) | ok_so_far=8/12
+[ 111.02s] Baseline concise gen: acc=8/12 | mean_tok=58.33 | wall=111.02s
+[ 159.25s]   gen[high] batch(8): 2048 tok in 48.2s (42.5 agg tok/s) | ok_so_far=1/8
+[ 159.25s] Baseline loop-trap gen: acc=1/8 | stalls=5/8 | mean_tok=256.0 | rep4=0.01566
+[ 159.25s] Stage B1-0/Cal: 1-pass Hessian + 48-step router capture across 192 targets...
+[ 350.61s] Cal Hessians + 48-step cal routing done in 191.36s
+[ 352.40s] Capturing held-out 48-step WT2 eval routing...
+[ 354.06s] Capturing disjoint dream + loop-trap activations for H-orthogonal V_REM...
+[ 377.56s] 192-target REM extracted in 23.5s | max_orth_leak=5.00e-08 | cal_leak REM=0.00389 vs raw=0.02358 | prot_tr=0.9081
+[ 377.58s] Flushed stage_b1_0_baseline.json sha256=3f8dce25b333ac6b
+[ 377.58s] === STAGE B1-1: 48-Step Looped-MoE USWS 7/2032 Audit ===
+[ 392.32s] Flushed stage_b1_1_usws.json sha256=2d3315faf47e27df | max_7_2032_err=0.00e+00 | Fiedler<rand: 48/48 steps (24/24 phys layers)
+[ 392.58s] === STAGE B1-2: BF16 Control-Plane REM Ladder + Nulls + Ablations ===
+[ 416.64s]   gen[none] batch(12): 700 tok in 13.8s (50.7 agg tok/s) | ok_so_far=9/12
+[ 416.64s] [rem_full_eps_0p1] WT2_KLD=0.00426 Concise_KLD=0.01684 DreamRed=-0.0187 AdvRed=-0.1201 p23_drift=0.6203
+[ 439.87s]   gen[none] batch(12): 706 tok in 13.8s (51.3 agg tok/s) | ok_so_far=9/12
+[ 439.87s] [rem_full_eps_0p2] WT2_KLD=0.00539 Concise_KLD=0.02010 DreamRed=-0.0311 AdvRed=-0.0090 p23_drift=0.6209
+[ 463.18s]   gen[none] batch(12): 708 tok in 13.8s (51.4 agg tok/s) | ok_so_far=9/12
+[ 463.18s] [rem_full_eps_0p3] WT2_KLD=0.00727 Concise_KLD=0.02303 DreamRed=-0.0282 AdvRed=-0.1538 p23_drift=0.6198
+[ 487.13s]   gen[none] batch(12): 719 tok in 13.8s (52.2 agg tok/s) | ok_so_far=8/12
+[ 487.13s] [rem_full_eps_0p5] WT2_KLD=0.01225 Concise_KLD=0.03852 DreamRed=-0.0160 AdvRed=-0.0031 p23_drift=0.6192
+[ 510.37s]   gen[none] batch(12): 689 tok in 13.8s (50.1 agg tok/s) | ok_so_far=9/12
+[ 510.37s] [rem_full_eps_1p5] WT2_KLD=0.05649 Concise_KLD=0.13850 DreamRed=+0.1017 AdvRed=-0.0359 p23_drift=0.6166
+[ 533.53s]   gen[none] batch(12): 688 tok in 13.8s (50.0 agg tok/s) | ok_so_far=9/12
+[ 533.53s] [rem_full_eps_2p0] WT2_KLD=0.09081 Concise_KLD=0.19888 DreamRed=+0.1735 AdvRed=+0.1317 p23_drift=0.6151
+[ 533.54s] Selected eps*=0.5 (rem_full_eps_0p5)
+[ 533.54s] Running high-effort loop-trap gen on rem_full_eps_0p5...
+[ 580.17s]   gen[high] batch(8): 2029 tok in 46.4s (43.7 agg tok/s) | ok_so_far=2/8
+[ 580.17s] Running high-effort loop-trap gen on overdose rem_full_eps_1p5...
+[ 628.19s]   gen[high] batch(8): 1979 tok in 47.4s (41.7 agg tok/s) | ok_so_far=2/8
+[ 652.35s]   gen[none] batch(12): 700 tok in 13.8s (50.7 agg tok/s) | ok_so_far=9/12
+[ 699.85s]   gen[high] batch(8): 2001 tok in 47.5s (42.1 agg tok/s) | ok_so_far=2/8
+[ 699.85s] [null_rand_rem_orth_eps_star] WT2_KLD=0.00772 Concise_KLD=0.03569 DreamRed=-0.0012 AdvRed=+0.0534 p23_drift=0.6187
+[ 724.18s]   gen[none] batch(12): 678 tok in 13.8s (49.1 agg tok/s) | ok_so_far=9/12
+[ 771.42s]   gen[high] batch(8): 2022 tok in 47.2s (42.8 agg tok/s) | ok_so_far=2/8
+[ 771.42s] [null_rand_raw_eps_star] WT2_KLD=0.01670 Concise_KLD=0.14622 DreamRed=-0.0009 AdvRed=-0.1296 p23_drift=0.6191
+[ 781.45s] [null_rand_rem_orth_0p3] WT2_KLD=0.00547 Concise_KLD=0.02046 DreamRed=-0.0019 AdvRed=-0.2540 p23_drift=0.6201
+[ 791.11s] [null_rand_raw_0p3] WT2_KLD=0.00924 Concise_KLD=0.06469 DreamRed=+0.0008 AdvRed=-0.0222 p23_drift=0.6191
+[ 800.89s] [null_rand_raw_1p5] WT2_KLD=0.10010 Concise_KLD=0.54660 DreamRed=+0.0203 AdvRed=-0.0475 p23_drift=0.6113
+[ 824.53s]   gen[none] batch(12): 696 tok in 13.8s (50.5 agg tok/s) | ok_so_far=9/12
+[ 871.95s]   gen[high] batch(8): 2028 tok in 47.4s (42.8 agg tok/s) | ok_so_far=3/8
+[ 871.95s] [rem_loop_controllers_only_eps_star] WT2_KLD=0.00131 Concise_KLD=0.00815 DreamRed=+0.0087 AdvRed=-0.0075 p23_drift=0.6212
+[ 895.95s]   gen[none] batch(12): 719 tok in 13.8s (52.1 agg tok/s) | ok_so_far=7/12
+[ 943.33s]   gen[high] batch(8): 2013 tok in 47.4s (42.5 agg tok/s) | ok_so_far=2/8
+[ 943.33s] [rem_attn_plus_controllers_no_router_eps_star] WT2_KLD=0.01062 Concise_KLD=0.03649 DreamRed=+0.0079 AdvRed=-0.0814 p23_drift=0.6192
+[ 943.35s] Flushed stage_b1_2_rem_ladder.json sha256=a0be04feb01f8310
+[ 943.35s] === STAGE B1-3: Zero-Drift Restore Check + NVML Telemetry ===
+[ 953.15s] COMPLETE in 953.15s | zero_drift=(True,True) | NVML avg=276.052W energy=72.7812Wh

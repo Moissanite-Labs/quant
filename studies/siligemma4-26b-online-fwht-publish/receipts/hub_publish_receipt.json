@@ -1,0 +1,26 @@
+{
+  "all_lfs_sha256_match": true,
+  "api_url": "https://huggingface.co/api/models/ahrazzle/SiliGemma-4-26B-A4B-FWHT-PCWSC-DRQ-4bit",
+  "collection_slug": "ahrazzle/best-in-class-standard-stack-6b060e6988afd65942cd7768",
+  "collection_verified": true,
+  "commit_sha": "24474243fd1eb2ddd12a63d9ebb200091600a528",
+  "config_model_type": "gemma4",
+  "disabled": false,
+  "gated": false,
+  "library_name": "transformers",
+  "num_files_verified": 18,
+  "pipeline_tag": "image-text-to-text",
+  "private": false,
+  "public_raw_downloads_verified": [
+    "README.md",
+    "SHA256SUMS",
+    "config.json",
+    "evaluation_receipt.json"
+  ],
+  "repo_id": "ahrazzle/SiliGemma-4-26B-A4B-FWHT-PCWSC-DRQ-4bit",
+  "repo_url": "https://huggingface.co/ahrazzle/SiliGemma-4-26B-A4B-FWHT-PCWSC-DRQ-4bit",
+  "schema_version": "1.0",
+  "sha256sums_sha256": "256a24e3ea3c99a44c1f660bf188da346417ac4c9a3f1b5d4fbd49690312e893",
+  "timestamp_utc": "2026-12-14T00:51:23Z",
+  "total_repo_bytes": 15698639414
+}
