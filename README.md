@@ -1,4 +1,4 @@
-# siliquant
+# Quant
 
 Research on rounding model weights to a few bits each (quantisation), and on the mathematics around it. It sits beside [weft](https://github.com/Moissanite-Labs/weft), the software of ML Weft, and [weft-loom](https://github.com/Moissanite-Labs/weft-loom), its research records.
 
@@ -11,13 +11,13 @@ The models live on Hugging Face under
 collections: Best in Class (Custom Stack) for the rewritten engine,
 Best in Class (Standard Stack) for plug-and-play use, Specialist
 Micro-Models, Frontier Architecture POCs, Previous Iterations, and
-Archival Data. December releases include SiliQwen-4-35B-A3B-8GB-B2-Pro
-and SiliGoedel-V3, both running on a single 8 GiB GPU, six
-sili-vertical v2 packs, and the caelis-v1 relational prototype.
+Archival Data. December releases include Qwen4-35B-A3B-SLQW4PLE-8GB-B2-Pro
+and Goedel-Prover-V3-D4-E8-8GB-v3, both running on a single 8 GiB GPU, six
+Vertical v2 packs, and the Caelis-v1-CayleyMenger relational prototype.
 [notes/releases-2026-12.md](notes/releases-2026-12.md) records what
 shipped, with the measured numbers and their limits.
 
-## SiliQuant V2 Package (`siliquant.codecs`)
+## Quant V2 Package (`siliquant.codecs`)
 
 The `siliquant` Python package (`dependencies = []`, zero PyTorch required for pure-CPU verification) packages the V2 quantization codecs, algebraic gauges, minimax rotations, Pareto BPW optimizer, and binary wire contracts:
 
