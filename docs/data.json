@@ -11,7 +11,7 @@
         "PREREG.md"
       ],
       "title": "A ball over more than 8 weights, under the rule that clips nothing",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/ball-dimension-no-clip-rule-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/ball-dimension-no-clip-rule-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -24,7 +24,7 @@
         "PREREG.md"
       ],
       "title": "Bits split by kind of matrix, fitted on one text and scored on another",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/bit-split-held-out-qwen25-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/bit-split-held-out-qwen25-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -37,7 +37,7 @@
         "PREREG.md"
       ],
       "title": "The clip of `ffn_down` on each layer of Qwen2.5 alone",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/clip-by-layer-qwen25-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-qwen25-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -50,7 +50,7 @@
         "PREREG.md"
       ],
       "title": "The clip of `ffn_down` on each layer of SmolLM2 alone",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/clip-by-layer-smollm2-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-smollm2-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -63,7 +63,7 @@
         "PREREG.md"
       ],
       "title": "Why E8 gains more than its cell is worth under the largest-entry rule",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/e8-gain-largest-entry-rule-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-gain-largest-entry-rule-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -76,7 +76,7 @@
         "PREREG.md"
       ],
       "title": "E8 turned by a Hadamard matrix, on real weights",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22"
     },
     {
       "has_prereg": true,
@@ -89,7 +89,7 @@
         "PREREG.md"
       ],
       "title": "The fold as a path of codebooks over 3 weights",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/fold-path-codebooks-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/fold-path-codebooks-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -102,7 +102,7 @@
         "PREREG.md"
       ],
       "title": "Lattices from extended Hamming codes, on real weights, and two baselines scored like the ball arms",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24"
     },
     {
       "has_prereg": true,
@@ -115,7 +115,7 @@
         "PREREG.md"
       ],
       "title": "llama.cpp's files made with an importance matrix, beside the ball arms",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/imatrix-baseline-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -128,7 +128,7 @@
         "PREREG.md"
       ],
       "title": "What the gain of an importance matrix is made of",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/imatrix-gain-parts-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-gain-parts-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -141,7 +141,7 @@
         "PREREG.md"
       ],
       "title": "The codebooks proposed in PR #6 against scalar rounding and E8 at equal bits per weight",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/incentre-vortex-codebooks-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/incentre-vortex-codebooks-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -157,7 +157,7 @@
         "PREREG.md"
       ],
       "title": "What in E8's error costs SmolLM2 more than its size",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/lattice-split-smollm2-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-split-smollm2-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -170,7 +170,7 @@
         "PREREG.md"
       ],
       "title": "Lattice rounding against scalar rounding at equal bits per weight",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/lattice-vs-scalar-rounding-2026-11-15"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-vs-scalar-rounding-2026-11-15"
     },
     {
       "has_prereg": true,
@@ -183,7 +183,7 @@
         "PREREG.md"
       ],
       "title": "The loud columns of `ffn_down`",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/loud-columns-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/loud-columns-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -196,7 +196,7 @@
         "PREREG.md"
       ],
       "title": "A subset of MMLU, for the arms of issue #14",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/mmlu-subset-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -212,7 +212,7 @@
         "PREREG_ANALYSIS.md"
       ],
       "title": "Gemma impact analysis",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-gemma-ball-2026-11-23"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23"
     },
     {
       "has_prereg": true,
@@ -225,7 +225,7 @@
         "PREREG.md"
       ],
       "title": "Rounding a real model: what its output follows",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-gemma-e4b-2026-11-15"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15"
     },
     {
       "has_prereg": true,
@@ -239,7 +239,7 @@
         "PREREG.md"
       ],
       "title": "The E8 result on a second model and text, and one ball per group on a model's output",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-qwen25-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-qwen25-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -252,7 +252,7 @@
         "PREREG.md"
       ],
       "title": "The ball arms and the zero codeword on a third model",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/model-output-smollm2-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-smollm2-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -267,7 +267,7 @@
         "PREREG.md"
       ],
       "title": "Where the bits and the damage go on a real model's output",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/output-budget-gemma-e4b-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/output-budget-gemma-e4b-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -280,7 +280,7 @@
         "PREREG.md"
       ],
       "title": "A packed file for the integer ball arm, and the model read back from it",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/packed-ball-format-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -293,7 +293,7 @@
         "PREREG.md"
       ],
       "title": "The packed file with A_16 in place of the integers",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/packed-hamming-2026-11-24"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-hamming-2026-11-24"
     },
     {
       "has_prereg": true,
@@ -306,7 +306,7 @@
         "PREREG.md"
       ],
       "title": "The arm with kept columns, as a file",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/packed-kept-columns-2026-11-19"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-kept-columns-2026-11-19"
     },
     {
       "has_prereg": true,
@@ -319,7 +319,7 @@
         "PREREG.md"
       ],
       "title": "Codebooks cut from a lattice by a ball or a cross-polytope, under the rule that clips nothing",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/region-shapes-no-clip-rule-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/region-shapes-no-clip-rule-2026-11-17"
     },
     {
       "has_prereg": true,
@@ -332,7 +332,7 @@
         "PREREG.md"
       ],
       "title": "The headline comparisons on a second text",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/second-text-python-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/second-text-python-2026-11-18"
     },
     {
       "has_prereg": true,
@@ -346,7 +346,18 @@
         "PREREG.md"
       ],
       "title": "The formula of issue #10, on matrices no codebook had been run on",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/shape-formula-held-out-2026-11-17"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/shape-formula-held-out-2026-11-17"
+    },
+    {
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": false,
+      "has_results_jsonl": false,
+      "has_results_out": false,
+      "name": "tangential-kronecker-l27-clipping-2026-12-20",
+      "prereg_files": [],
+      "title": "Tangential Fisher × full-Σₐ Kronecker clipping of the last down-projection at 2 bits",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/tangential-kronecker-l27-clipping-2026-12-20"
     },
     {
       "has_prereg": true,
@@ -359,7 +370,7 @@
         "PREREG.md"
       ],
       "title": "A third model: Llama-3.2-1B-Instruct",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/third-model-llama32-2026-11-18"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18"
     }
   ],
   "gemma_matched_kl": [
@@ -423,7 +434,7 @@
     "pr": 41,
     "record": "experiments/e8-hadamard-real-weights-2026-11-22",
     "status": "merged main record, landed through PR #41",
-    "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22"
+    "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22"
   },
   "headline_gemma_e8": {
     "bits_per_weight": 4.5,
@@ -495,192 +506,217 @@
     {
       "name": "aletheion-sm86-ptx-avx512-foundry",
       "title": "Bare-Metal Ampere sm_86 PTX/SASS & Intel AVX-512 A_16 / Block-H2 Kernel Foundry",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry"
     },
     {
       "name": "audit115r-e8had-simd-ballpack",
       "title": "Exact E_8_Had Zero-Table WHT_8 Isometry, Adjoint Fused-GEMV & 4-Stage Cycle Breakdown (AUDIT-115R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/audit115r-e8had-simd-ballpack"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/audit115r-e8had-simd-ballpack"
     },
     {
       "name": "audit116r-e8-leaf-stage1-attack",
       "title": "Attacking the 68%–75% Stage-1 Inner E_8 Leaf Unranking Bottleneck (AUDIT-116R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/audit116r-e8-leaf-stage1-attack"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/audit116r-e8-leaf-stage1-attack"
     },
     {
       "name": "beehive-e8-bw16-posttrain-kn",
       "title": "Beehive E8 + H64, Exact RM(1,4) -> E8 -> BW16 Parity, PostTrain-KN, and bent_4 NVFP4/INT4 Study",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/beehive-e8-bw16-posttrain-kn"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/beehive-e8-bw16-posttrain-kn"
     },
     {
       "name": "bf16-tbe-bf16x-codec-study",
       "title": "Bit-Exact BF16 Compression Study: GeoRefine TBE vs 12-Bit bf16x",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/bf16-tbe-bf16x-codec-study"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study"
+    },
+    {
+      "name": "constrained-grpo-euclidean-projection",
+      "title": "Euclidean projection for sign-constrained GRPO advantages",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/constrained-grpo-euclidean-projection"
     },
     {
       "name": "equal-byte-sq-e8k-runtime",
       "title": "Equal-Byte Gosset E_8 Runtime Specification & Bit-Exact C11 Oracle (144 B & 84 B Super-Blocks)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/equal-byte-sq-e8k-runtime"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime"
     },
     {
       "name": "es-siliquant-holosphere",
-      "title": "Backprop-Free Evolution Strategies on SiliQuant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/es-siliquant-holosphere"
+      "title": "Backprop-Free Evolution Strategies on Quant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/es-siliquant-holosphere"
     },
     {
       "name": "expedition-atomic-mova-uno-roofline",
       "title": "Exact Pure-Q SSD-Streaming Roofline, DSpark-vs-Uno Budget Crossover, and Sparse MoVA Water-Filling Study",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-atomic-mova-uno-roofline"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-atomic-mova-uno-roofline"
     },
     {
       "name": "expedition-ballpack-tree-unrank-audit112r",
       "title": "Zero-Division Binary-Tree Shell-Convolution Rank/Unrank Study (AUDIT-112R + Track S15b)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-ballpack-tree-unrank-audit112r"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-ballpack-tree-unrank-audit112r"
     },
     {
       "name": "expedition-conformal-coxeter-audit121ar",
       "title": "Study (AUDIT-121AR): Exact-Q Conformal / Log-Radial Coxeter-Shell Packing vs. Flat Euclidean Lattice Balls in R^8",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-conformal-coxeter-audit121ar"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-conformal-coxeter-audit121ar"
     },
     {
       "name": "expedition-e8had-anisotropy-audit119br",
       "title": "Study (AUDIT-119BR): Exact-Q Coordinate-Axis Outlier Anisotropy, Low-Bitrate Shell-Gap/Steiner Crossover, Block-H2 == WHT_8 Identity & Gate-8 Pre-Registration for E_8^{\\mathrm{Had}}",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-e8had-anisotropy-audit119br"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-e8had-anisotropy-audit119br"
     },
     {
       "name": "expedition-fisher-kintsugi-memt",
       "title": "Exact Pure-Q Fisher Water-Filling, Task-Break Logit-Margin Bifurcation, P99 Order-Statistic Bounds, and Latent-Memory Airlock Study",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-fisher-kintsugi-memt"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-fisher-kintsugi-memt"
     },
     {
       "name": "expedition-gated-mlp-z2-audit106r",
       "title": "Pure-Q Rational Gated-MLP Z_2 Gauge Equivariance Witness (SiLU-like Gate, RMS-like Norm, Muon & Learnable Multipliers), Symmetry-Breaking Controls & weft-loom#44 / AUDIT-059 Exact Verification (AUDIT-106R2)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-gated-mlp-z2-audit106r"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-gated-mlp-z2-audit106r"
     },
     {
       "name": "expedition-generalised-si-weighing-rotations",
       "title": "Sparse Circulant Weighing-Matrix Outlier Rotations & generalised.si Exact Bridge (AUDIT-101R2)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-generalised-si-weighing-rotations"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-generalised-si-weighing-rotations"
     },
     {
       "name": "expedition-heedle-spaceship-laya-audit108r",
-      "title": "Clean-Room Audit of Moissanite-Labs/heedle & Pure-Z/Q Scaling Bridge (Spaceship x Laya/VegaML x SiliQuant / AUDIT-097) (AUDIT-108R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-heedle-spaceship-laya-audit108r"
+      "title": "Clean-Room Audit of Moissanite-Labs/heedle & Pure-Z/Q Scaling Bridge (Spaceship x Laya/VegaML x Quant / AUDIT-097) (AUDIT-108R)",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-heedle-spaceship-laya-audit108r"
     },
     {
       "name": "expedition-inkling-loom-tomography",
       "title": "Expedition Study: loom-fun/unsloth-Inkling-2-Mini-loom Quantized Speculative Decoding, Lockfile Binding & Compiler-IR Tomography (AUDIT-074R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-inkling-loom-tomography"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-inkling-loom-tomography"
     },
     {
       "name": "expedition-lattice-spectral-symbiosis",
       "title": "Expedition Lattice–Spectral Symbiosis Studies (AUDIT-028 & AUDIT-031)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-lattice-spectral-symbiosis"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-lattice-spectral-symbiosis"
     },
     {
       "name": "expedition-laya-vegaml-audit107r",
       "title": "laya & vegaml Exact Pure-Q Conformal, Wilson, Epistemic Lattice & siliquant×vega-U Port Recovery Study (AUDIT-107R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-laya-vegaml-audit107r"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-laya-vegaml-audit107r"
     },
     {
       "name": "expedition-magnitude-autotune-bridge",
       "title": "Expedition Study: magnitudedev/magnitude Autotuning, Quantization, & Trust-Boundary Bridge (AUDIT-068R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-magnitude-autotune-bridge"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-magnitude-autotune-bridge"
     },
     {
       "name": "expedition-neuron-homology-unlock",
       "title": "Expedition Neuron Homology & Layer-10 Exploratory Bridge Study (AUDIT-059)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-neuron-homology-unlock"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-neuron-homology-unlock"
     },
     {
       "name": "expedition-siliquant-bridges-audit103r2",
       "title": "Branchless Integer E_8 Decoder, TPU v5e Part-E Roofline & Exact Operator Bridges (AUDIT-103R2)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-siliquant-bridges-audit103r2"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-siliquant-bridges-audit103r2"
     },
     {
       "name": "expedition-wsp-self-rewriting-audit097r",
       "title": "Weight-Edit Minimization, Self-Rewriting Governance & siliquant Quantization-Survival Study (AUDIT-097R)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/expedition-wsp-self-rewriting-audit097r"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-wsp-self-rewriting-audit097r"
     },
     {
       "name": "feistel-had163-rho-star",
       "title": "Zero-Extra-Bit Feistel-Had.16.3-BF16 Trellis and MoE Prune-vs-Feistel Crossover (rho*)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/feistel-had163-rho-star"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/feistel-had163-rho-star"
     },
     {
       "name": "hadwiger-john-siliquant",
-      "title": "Hadwiger-3D Convex-Covering Operators on SiliQuant (E_8 and A_16 Block-H4)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hadwiger-john-siliquant"
+      "title": "Hadwiger-3D Convex-Covering Operators on Quant (E_8 and A_16 Block-H4)",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/hadwiger-john-siliquant"
     },
     {
       "name": "hamming-construction-a-lattices",
       "title": "Extended Hamming Construction-A Lattices (A_8, A_{16}, A_{32}), Exact Syndrome Decoding & Sharp f64 Exact-Decode Threshold",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/hamming-construction-a-lattices"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/hamming-construction-a-lattices"
     },
     {
       "name": "heteroscedastic-ga-cw3840-ablation",
       "title": "Heteroscedastic [H_8, D] != 0 Commutator Fix, Top-2% G&A KV Allocator, and CW(3840, 100) Regime Study",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/heteroscedastic-ga-cw3840-ablation"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation"
+    },
+    {
+      "name": "int4-fp4-crest-crossover",
+      "title": "When does FP4 beat INT4?",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/int4-fp4-crest-crossover"
     },
     {
       "name": "kv-cache-kbias-had16-v720-showdown",
       "title": "KV-Cache Linear-RoPE k_bias Separation, Full-128D Hadamard and Paley vs. V720-64B Pareto Showdown, and Zero-Label QA Self-Distillation Falsification",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown"
+    },
+    {
+      "name": "moe-router-flip-asymmetry",
+      "title": "MoE router flips under asymmetric quantization",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/moe-router-flip-asymmetry"
+    },
+    {
+      "name": "prokv-fwht-exact",
+      "title": "Pre-RoPE offset removal and Sylvester–Hadamard mixing",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/prokv-fwht-exact"
     },
     {
       "name": "rtx3080-live-llm-a16-eval",
       "title": "Live Real-Weight Open LLM (Qwen2.5-0.5B & SmolLM2-360M) RTX 3080 sm_86 A_16 / Block-H2 / H_16 / E8_Had Evaluation & End-to-End CUDA Transcode Serving",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/rtx3080-live-llm-a16-eval"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-live-llm-a16-eval"
     },
     {
       "name": "rtx3080-s73-lowbit-and-sharednorm-quad-snake",
       "title": "RTX 3080 Live-Weight Study: PTX-Ready Shared-RMSNorm quad_snake, Exact Load-Power p-Curve, and the 3.0 bpw Two-Level Stratified BlockH4 Frontier",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/rtx3080-s73-lowbit-and-sharednorm-quad-snake"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s73-lowbit-and-sharednorm-quad-snake"
     },
     {
       "name": "rtx3080-siliquant-a16",
       "title": "RTX 3080 sm_86 A_16 / Block-H2 / 18B & 72B Wire-Format CUDA & Anisotropic Calibration Study",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/rtx3080-siliquant-a16"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-siliquant-a16"
     },
     {
       "name": "s73b-heavy-tail-lpt-starvation-lean4",
       "title": "Heavy-Tail Greedy-LPT Starvation, Load-Power Compression Phase Theory & Low-Bitrate Pareto Dominance (Lean 4.36.0 Formal Companion)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s73b-heavy-tail-lpt-starvation-lean4"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/s73b-heavy-tail-lpt-starvation-lean4"
     },
     {
       "name": "s74-siliquant-hf-v1-publisher",
-      "title": "Siliquant HF v1 (siliquant-hf-v1): Bit-Packed A_16 Lattice Model Publisher & transformers Loader",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s74-siliquant-hf-v1-publisher"
+      "title": "Quant HF v1 (siliquant-hf-v1): Bit-Packed A_16 Lattice Model Publisher & transformers Loader",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/s74-siliquant-hf-v1-publisher"
     },
     {
       "name": "s78-engram-lora-capacity-siliquant-mdl",
       "title": "Engram LoRA Bit-Capacity, Two-Part MDL, and Joint (bpw, rank) Bit-Allocation Law (Lean 4.36.0 Formal Companion)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s78-engram-lora-capacity-siliquant-mdl"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/s78-engram-lora-capacity-siliquant-mdl"
     },
     {
       "name": "s79-2dsd-multipole-dense-sparse-laws",
       "title": "Exact Operator & Roofline Laws for 2DSD, Dense-and-Sparse CSR vs. siliquant, and Fast-Multipole Attention (Lean 4.36.0 Formal Companion)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws"
     },
     {
       "name": "smollm2_e8_2bpw",
       "title": "Two-bit shifted E8 on a 30-layer transformer",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/smollm2_e8_2bpw"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/smollm2_e8_2bpw"
     },
     {
       "name": "ternary-a16-carving-lockout",
       "title": "Ternary A_16 Extended-Hamming Sign-Flip Switch vs. Clip-at-Zero Lockout (Lean 4.36.0 & Exact Pure-Z/Q Verification)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/ternary-a16-carving-lockout"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/ternary-a16-carving-lockout"
     },
     {
       "name": "track-s20b-gate8-live-eval",
       "title": "Track S20b Live Gate-8 Evaluation (studies/track-s20b-gate8-live-eval)",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/track-s20b-gate8-live-eval"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/track-s20b-gate8-live-eval"
+    },
+    {
+      "name": "vandermonde-curvature-compensation",
+      "title": "Vandermonde curvature compensation",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/vandermonde-curvature-compensation"
     },
     {
       "name": "wave6_joint_braid",
       "title": "Joint weight and KV quantisation on SmolLM2-135M",
-      "url": "https://github.com/Moissanite-Labs/siliquant/tree/main/studies/wave6_joint_braid"
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/wave6_joint_braid"
     }
   ]
 }

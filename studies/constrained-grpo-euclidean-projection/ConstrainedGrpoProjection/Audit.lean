@@ -1,0 +1,104 @@
+import ConstrainedGrpoProjection.WaterFilling
+import ConstrainedGrpoProjection.Obstructions
+
+open Projection
+
+#print axioms diffStep
+#print axioms diffCancel
+#print axioms diffPos
+#print axioms diffNeg
+#print axioms reprDiff
+#print axioms addC
+#print axioms addZ
+#print axioms zAdd
+#print axioms negNeg
+#print axioms diffFlip
+#print axioms diffAdd
+#print axioms addA
+#print axioms negAdd
+#print axioms subSelf
+#print axioms mulC
+#print axioms mulZ
+#print axioms mulOne
+#print axioms mulNeg
+#print axioms negMul
+#print axioms diffMul
+#print axioms addMul
+#print axioms mulAdd
+#print axioms mulA
+#print axioms subDef
+#print axioms swap
+#print axioms four
+#print axioms cancel
+#print axioms restore
+#print axioms gap
+#print axioms leGap
+#print axioms reflLe
+#print axioms transLe
+#print axioms shift
+#print axioms unshift
+#print axioms addLe
+#print axioms anti
+#print axioms splitSign
+#print axioms subLe
+#print axioms ofSubLe
+#print axioms splitLe
+#print axioms weak
+#print axioms noLt
+#print axioms nnMul
+#print axioms mulLe
+#print axioms posMul
+#print axioms mulLt
+#print axioms unscale
+#print axioms square
+#print axioms squareZero
+
+#print axioms getTab
+#print axioms tabGet
+#print axioms tabEq
+#print axioms vecExt
+#print axioms sumLe
+#print axioms sumEq
+#print axioms sumZero
+#print axioms sumNN
+#print axioms termLe
+#print axioms sumAdd
+#print axioms sumMul
+#print axioms sumDiff
+#print axioms expandScalar
+#print axioms norm_expansion
+
+#print axioms dot_kkt_nonneg
+#print axioms kkt_bound
+#print axioms kkt_global_minimizer
+#print axioms kkt_unique_minimizer
+#print axioms all_wrong_collapses_zero
+#print axioms zero_feasible
+#print axioms scale_feasible
+#print axioms scale_kkt
+#print axioms rational_projection
+
+#print axioms selected_sum
+#print axioms centred
+#print axioms cutLe
+#print axioms mean_drop
+#print axioms never_unbind
+#print axioms maskCases
+#print axioms countNN
+#print axioms countPos
+#print axioms strictSum
+#print axioms survives
+#print axioms dropped
+#print axioms stepCut
+#print axioms advance
+#print axioms fewer
+#print axioms stable_kkt
+#print axioms finish
+#print axioms water_filling
+#print axioms empty_run
+
+#print axioms brevity_flip
+#print axioms clip_breaks_centring
+#print axioms recenter_wrong_positive
+#print axioms costly_correct
+#print axioms binary_hinge_safe
