@@ -529,6 +529,11 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study"
     },
     {
+      "name": "constrained-grpo-euclidean-projection",
+      "title": "Euclidean projection for sign-constrained GRPO advantages",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/constrained-grpo-euclidean-projection"
+    },
+    {
       "name": "equal-byte-sq-e8k-runtime",
       "title": "Equal-Byte Gosset E_8 Runtime Specification & Bit-Exact C11 Oracle (144 B & 84 B Super-Blocks)",
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime"
