@@ -1,6 +1,6 @@
 # Preview components
 
-This folder holds the source for the Siliquant link card and the X post images. Its parts (headline, metrics strip, Hamming square, syndrome, background) can also be built into the site later.
+This folder holds the source for the Quant link card and the X post images. Its parts (headline, metrics strip, Hamming square, syndrome, background) can also be built into the site later.
 
 These are source files for images. `docs/paper/index.html` does not load them. GitHub Pages will serve this folder as static files, which does no harm.
 

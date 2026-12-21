@@ -1,4 +1,4 @@
-# Clean-Room Audit of `Moissanite-Labs/heedle` & Pure-$\mathbb{Z}/\mathbb{Q}$ Scaling Bridge (`Spaceship` $\times$ `Laya/VegaML` $\times$ `SiliQuant` / `AUDIT-097`) (`AUDIT-108R`)
+# Clean-Room Audit of `Moissanite-Labs/heedle` & Pure-$\mathbb{Z}/\mathbb{Q}$ Scaling Bridge (`Spaceship` $\times$ `Laya/VegaML` $\times$ `Quant` / `AUDIT-097`) (`AUDIT-108R`)
 
 > **Status:** Independently `VERIFIED` across 2 model families (`AUDIT-108R`, `honest_novelty_tier: N1` engineering/audit over `N0` classical and upstream primitives; human review required before merge).  
 > **Discipline:** 100% pure Python 3 stdlib (`int` / `fractions.Fraction`), zero IEEE-754 floats, zero `math.sqrt`, zero bare `assert`s, zero external writes, LF-only.

@@ -1,0 +1,99 @@
+{
+  "checks_passed": 2619,
+  "checks_total": 2619,
+  "clean_room": "int_and_Fraction_only",
+  "depth_amplification": {
+    "asym_cumulative_match": [
+      "1/2",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/1"
+    ],
+    "asym_roll_train_l1_mean": [
+      "6551/1600",
+      "19309/1600",
+      "32109/1600",
+      "44909/1600",
+      "57709/1600",
+      "70509/1600",
+      "83309/1600",
+      "96109/1600"
+    ],
+    "divergence_monotone_nondecreasing": true,
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "match_drops_overall": true,
+    "match_monotone_nonincreasing": true
+  },
+  "error_ratio_q1_vs_q2": "141061/43",
+  "inputs": 100,
+  "lean_seams": "none_exact_rational_only_no_lean",
+  "metrics_L6": {
+    "asym_match": "0/1",
+    "asym_roll_train_l1": "70509/1600",
+    "sym_q1_match": "1/1",
+    "sym_q1_roll_train_l1": "0/1",
+    "sym_q2_match": "1/1",
+    "sym_q2_roll_train_l1": "0/1",
+    "true_err_q1": "141061/3200",
+    "true_err_q2": "43/3200"
+  },
+  "reversal_verified": true,
+  "theorem1_residual_identity": {
+    "identity": "Q2(x)=Q1(x)+Qstep2(x-Q1(x))=direct Qstep2(x)",
+    "max_e1_inf": "1/8",
+    "max_e2_inf": "1/32",
+    "positive_gap_count": 100,
+    "step1": "1/4",
+    "step2": "1/16",
+    "sym_q1_mismatch_inf": "0/1",
+    "sym_q2_mismatch_inf": "0/1",
+    "tested_vectors": 300
+  },
+  "theorem2_margin_cliff": {
+    "ensemble_flip_count": 50,
+    "expert_gap_l1": "8/1",
+    "iff_name": "top_k_preservation_iff_margin_gt_gap",
+    "min_discontinuity_l1": "8/1",
+    "preservation_rule": "inf_norm(zp-z)<margin/2 implies TopK equal",
+    "preserved_cases": 486,
+    "witness_margin": "1/1",
+    "witness_perturbation_diff": "3/2"
+  },
+  "theorem3_constructive_family": {
+    "advantage_sign_flip_count": 100,
+    "asym_below_65pct": true,
+    "asym_q2q1_match": "0/1",
+    "asym_roll_train_l1": "70509/1600",
+    "dim": 4,
+    "error_ratio_q1_vs_q2": "141061/43",
+    "experts": 4,
+    "flips_any_count": 100,
+    "inputs": 100,
+    "layers": 6,
+    "mean_importance_ratio": "0/1",
+    "name": "asymmetric_strictly_worse_than_unrecovered",
+    "ratio_above_3": true,
+    "reversal_verified": true,
+    "sym_q1_match": "1/1",
+    "sym_q1_roll_train_l1": "0/1",
+    "sym_q2_match": "1/1",
+    "sym_q2_roll_train_l1": "0/1",
+    "top_k": 1,
+    "true_err_q1_mean_l1": "141061/3200",
+    "true_err_q2_mean_l1": "43/3200"
+  },
+  "verdict": "PASS"
+}
