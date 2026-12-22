@@ -1,206 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quant Research Hub | Quantization Results</title>
-  <meta name="description" content="Quant research hub: measured quantization results on real models and merged studies. Every number traces to a record in the repo." />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a0908" />
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/fonts.css" />
-  <style>
-    :root { color-scheme: dark; --ground: #0A0908; --surface: #12100E; --subtle: #1D1915; --line: #2A2520; --line-2: #3D352C; --ink: #ECE6DB; --ink-2: #C4BDB0; --ink-3: #969083; --si: #B8CADD; --fire: #E6D2A8; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--ground);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .mlf { border-bottom: 1px solid var(--line); }
-    .mlf-in { max-width: 960px; margin: 0 auto; padding: 0 16px; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; }
-    .mlf a { color: var(--ink-2); text-decoration: none; font-size: 0.8125rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-    .mlf a:hover { color: var(--ink); }
-    .mlf .mlf-home { color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; margin-right: 6px; }
-    .mlf .mlf-home img { width: 22px; height: 22px; }
-    .mlf .mlf-org { margin-left: auto; }
-    a:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px; }
-    header { border-bottom: 1px solid var(--line); }
-    .wrap { max-width: 960px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
-    header .wrap { padding-top: 28px; padding-bottom: 24px; }
-    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
-    h1 { font-size: 1.9rem; line-height: 1.15; margin: 14px 0 8px; }
-    h2 { font-size: 1.35rem; margin: 0 0 6px; }
-    h3 { font-size: 1.08rem; margin: 22px 0 4px; }
-    p { margin: 6px 0; font-size: 0.92rem; color: var(--ink-2); }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.6875rem "IBM Plex Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
-    .badge { padding: 3px 8px; border-radius: 3px; border: 1px solid var(--line-2); color: var(--si); }
-    .badge.paper { color: var(--fire); }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 0.82rem; }
-    .nav a { padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); color: var(--ink); text-decoration: none; }
-    .nav a:hover { border-color: var(--si); }
-    main .wrap { padding-top: 4px; padding-bottom: 48px; }
-    section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin-top: 18px; }
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table.data { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px; font-variant-numeric: tabular-nums; }
-    table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-    table.data td { color: var(--ink-2); }
-    table.data th { background: var(--subtle); color: var(--si); font: 500 0.72rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.04em; white-space: nowrap; }
-    table.data tr:hover td { background: var(--subtle); }
-    a { color: var(--si); text-underline-offset: 2px; }
-    ul { margin: 6px 0; padding-left: 20px; font-size: 0.9rem; color: var(--ink-2); }
-    li { margin: 6px 0; }
-    strong { color: var(--ink); font-weight: 600; }
-    .foot { font-size: 0.76rem; color: var(--ink-3); margin-top: 12px; }
-    @media (max-width: 480px) {
-      section { padding: 14px; }
-      h1 { font-size: 1.5rem; }
-      table.data { min-width: 440px; font-size: 0.78rem; }
-      .mlf .mlf-hide { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant · Research hub</title>
+<meta name="description" content="Every Quant study and experiment with its outcome, and the main results on real models. Every number is read from a record in the repository.">
+<meta name="theme-color" content="#0a0908">
+<link rel="canonical" href="https://moissanite-labs.github.io/quant/hub.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/family.css">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moissanite Labs">
+<meta property="og:title" content="Quant · Research hub">
+<meta property="og:description" content="Every Quant study and experiment with its outcome, and the main results on real models. Every number is read from a record in the repository.">
+<meta property="og:url" content="https://moissanite-labs.github.io/quant/hub.html">
+<meta property="og:image" content="https://moissanite-labs.github.io/quant/assets/og-quant.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-  <nav class="mlf" aria-label="Moissanite Labs">
-    <div class="mlf-in">
-      <a class="mlf-home" href="./"><img src="assets/mark.svg" alt="" />Quant</a>
-      <a href="./#program">Program</a>
-      <a class="mlf-hide" href="https://moissanite-labs.github.io/stack/">Stack</a>
-      <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs</a>
-    </div>
-  </nav>
-  <header>
-    <div class="wrap">
-      <div class="badges">
-        <span class="badge">Quant</span>
-        <span class="badge">Research Hub</span>
-        <span class="badge paper">Working Paper, Not Peer Reviewed</span>
-      </div>
-      <h1>Quant: Quantization That Keeps Model Output Close</h1>
-      <p>Mean KL against the 16-bit model, at 4.5 bits a weight unless noted. Every number below traces to a record in this repo. Nothing here is a shipped quantizer.</p>
-      <nav class="nav">
-        <a href="./">Quant home</a>
-        <a href="paper/">Results report</a>
-        <a href="status/">Status</a>
-        <a href="https://github.com/Moissanite-Labs/quant">Repo</a>
-        <a href="data.json">data.json</a>
-        <a href="siliquant-one-pager.pdf">One Pager (PDF)</a>
+<body class="sq">
+<a class="skip" href="#main">Skip to content</a>
+<header class="family-header">
+  <div class="wrap">
+    <a class="fam-home" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg><span>Quant</span><small>Moissanite Labs</small></a>
+    <div class="nav-wide">
+      <nav aria-label="Quant">
+        <ul class="fam">
+          <li><a href="./#measured">Results</a></li>
+          <li><a href="./#program">Program</a></li>
+          <li><a href="./hub.html" aria-current="page">Hub</a></li>
+          <li><a href="./status/">Status</a></li>
+          <li><a href="./paper/">Paper</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+        </ul>
       </nav>
+      <ul class="fam fam-gh"><li><a href="https://github.com/Moissanite-Labs/quant">GitHub</a></li></ul>
     </div>
-  </header>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Quant (menu)">
+        <a href="./#measured">Results <span class="meta">numbers</span></a>
+        <a href="./#program">Program <span class="meta">repositories</span></a>
+        <a href="./hub.html" aria-current="page">Hub <span class="meta">every study</span></a>
+        <a href="./status/">Status <span class="meta">this month</span></a>
+        <a href="./paper/">Paper <span class="meta">24 November</span></a>
+        <a href="https://moissanite-labs.github.io/stack/">Stack <span class="meta">stack map</span></a>
+        <a href="https://siliconcordat.org/">Siliconcordat <span class="meta">the lab</span></a>
+        <a href="https://github.com/Moissanite-Labs/quant">GitHub <span class="meta">code</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
 
-  <main>
+<main id="main">
+  <div class="page-head">
     <div class="wrap">
-
-    <section>
-      <h2>Latest Results</h2>
-      <p>Lower mean KL is closer to the 16-bit model. KL is measured on wikitext-2 test text, 10,200 positions, unless a row says otherwise.</p>
-
-      <h3>Gemma E8</h3>
-      <p>E8 at 4.5 bits on gemma-4-E4B-it, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">model-output-gemma-e4b-2026-11-15</a>. The reference is an 8-bit file, not the weights as trained.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Arm</th><th>Mean KL</th><th>Q4_K_M</th><th>Scalar, same bits</th></tr>
-          {{GEMMA_ROWS}}
-        </table>
-      </div>
-
-      <h3>Integer Ball on Three Models</h3>
-      <p>The half-strength matrix arm hZBG128:b560s16 at 4.5 bits, with the importance matrix on both sides for Qwen2.5 and SmolLM2, and the wikitext matrix on both sides for Llama-3.2. Sources: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">imatrix-baseline-2026-11-17</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, ball</th><th>Mean KL, Q4_K_M</th><th>Bits a weight</th></tr>
-          {{BALL_ROWS}}
-        </table>
-      </div>
-
-      <h3>Packed Ball File</h3>
-      <p>The same arm stored as a file and read back bit for bit, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>. The file saves disk space only. No engine reads it.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, from the file</th><th>Bits a weight</th></tr>
-          {{PACKED_ROWS}}
-        </table>
-      </div>
-
-      <h3>Hadamard-Turned E8</h3>
-      <p><span class="badge">On main · measured</span> Turned E8 at 4.5 bits, one ball per 128 weights, no calibration. The numbers come from the merged record at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">e8-hadamard-real-weights-2026-11-22</a>, landed through <a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a>. Each KL is read from results.jsonl and checked against the results.out table. No E8 arm has a file or a decoder, and nothing here is timed.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, turned E8</th><th>Mean KL, Q4_K_M, no matrix</th></tr>
-          {{HADAMARD_ROWS}}
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Gemma 3 matched-KL savings (PR #57)</h2>
-      <p>Calibrated integer ball <code>hZBG128</code> against <code>Q4_K_M</code>-imat, bracketing-interpolated to each stock arm's own mean KL. Gemma 3 270M / 1B / 4B, both texts. The same six rows are in the results report at <a href="paper/#gemma-impact">§04 matched-KL table</a>; the builder fails if the two disagree.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model · text</th><th>Ball matched bpw</th><th>Stock bpw (Q4_K_M-imat)</th><th>Block storage saved</th><th>Basis</th><th>Source</th></tr>
-          {{GEMMA_KL_ROWS}}
-        </table>
-      </div>
-      <p class="foot">Matched bpw is interpolated between measured ball points, not a measured iso-quality run. Savings are quantized-block storage only, not whole-model memory or serving throughput. Sources: the impact reports under <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact">reports/impact</a> and <a href="https://github.com/Moissanite-Labs/quant/pull/57">PR #57</a>.</p>
-    </section>
-
-    <section>
-      <h2>Experiments Index</h2>
-      <p>{{EXPERIMENT_COUNT}} folders under experiments/. Each link opens its folder on GitHub.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Folder</th><th>Title</th><th>README</th><th>Prereg</th><th>Results</th><th>results.out</th></tr>
-          {{EXPERIMENT_ROWS}}
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Studies on main</h2>
-      <p>{{STUDIES_COUNT}} folders under studies/ with a README. Each link opens its folder on GitHub.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Folder</th><th>Title</th></tr>
-          {{STUDIES_ROWS}}
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Preregistrations and Merged Work</h2>
-      <h3>Gemma Ball Preregistration</h3>
-      <p><a href="https://github.com/Moissanite-Labs/quant/pull/47">PR #47</a> landed the preregistration for the integer ball on Gemma, smallest models first, before any Gemma weight passed through the ball. It is now at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23">experiments/model-output-gemma-ball-2026-11-23</a>. Results from that sweep are on main; the preregistered primary Gemma 4 E4B BF16 sweep is still outstanding.</p>
-      <h3>Hadamard-Turned E8</h3>
-      <p><a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a> is merged and its turned E8 record is on main. Still open: a packed format and decoder for the turned lattice, the Voronoi arms on Llama-3.2, and Gemma-2B.</p>
-    </section>
-
-    <section>
-      <h2>Limits</h2>
-      <ul>
-        <li><strong>Decode is slow.</strong> A packed ball file decodes at 20 to 25 million weights a second on one core, about a minute for a model. The file is decoded to floats first, so nothing is saved when the model runs. No run-time saving yet. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>.</li>
-        <li><strong>The Gemma 4 E4B bridge has a limit.</strong> Its two E8 Voronoi arms were scored against Q8_0, not BF16, with no stock comparison arm. The preregistered BF16 sweep is still outstanding. The E8 headline above uses an 8-bit reference, not the weights as trained.</li>
-        <li><strong>The zero codeword is model-dependent.</strong> On Qwen2.5 a codeword at zero helps E8; on SmolLM2 it does not. The two models disagree about the centre.</li>
-        <li><strong>The headline line fails on the third model.</strong> With no matrix on either side, the ball arm is behind Q4_K_M on Llama-3.2: 0.0478 against 0.0432 on wikitext. With a matrix it is far ahead, and with ten loud columns left whole it is ahead with no data at all. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</li>
-        <li><strong>Accuracy is a bound, not a win.</strong> On the MMLU subset the ball arms sit within 0.70 points of the 16-bit model, and the run can only resolve a loss of 1.1 to 1.7 points. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">mmlu-subset-2026-11-18</a>.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
-      <ul>
-        <li>Repo: <a href="https://github.com/Moissanite-Labs/quant">Moissanite-Labs/quant</a></li>
-        <li>All experiment records: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">experiments/</a>, indexed above</li>
-        <li>Machine-readable data for this page: <a href="data.json">data.json</a>, generated by <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/build_hub.py">site/build_hub.py</a></li>
-        <li>One pager: <a href="siliquant-one-pager.pdf">siliquant-one-pager.pdf</a></li>
-      </ul>
-      <p class="foot">This page is generated from files in this repo only; the builder never uses the network. CI (.github/workflows/site-hub-check.yml) fails when this page or data.json no longer matches the sources.</p>
-    </section>
-
+      <h1>Every study, and what came of it</h1>
+      <p class="lede">{{STUDIES_COUNT}} studies and {{EXPERIMENT_COUNT}} experiments, with the main results on real models. This is a working record. It has not been peer reviewed, and nothing here is a finished product.</p>
+      <ul class="jump"><li><a href="#results">Main results</a></li><li><a href="#studies">Studies</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#limits">Limits</a></li><li><a href="data.json">Data as JSON</a></li></ul>
     </div>
-  </main>
+  </div>
+
+  <section class="band band--ice" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="results-title">Main results</h2>
+        <p>Mean KL divergence from the 16-bit model on 10,200 positions of WikiText-2, at 4.5 bits a weight. Lower is closer to the original. Q4_K_M is llama.cpp's format at about 4.8 bits.</p>
+      </div>
+      <div class="topics">
+        <div>
+          <h3>Integer ball, with calibration</h3>
+          <p>Integer levels cut to a ball over 128 weights. Both columns use the same importance matrix, the ball at half strength. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">two-model record</a> and the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Llama 3.2 record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Ball</th><th scope="col" class="r">Q4_K_M</th></tr></thead><tbody>
+{{BALL_ROWS}}</tbody></table></div>
+        </div>
+        <div>
+          <h3>Turned E8, without calibration</h3>
+          <p>The E8 lattice turned by a Hadamard matrix, one ball for each 128 weights. It has no packed file or decoder yet, and it was not timed. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">merged record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Turned E8</th><th scope="col" class="r">Q4_K_M</th></tr></thead><tbody>
+{{HADAMARD_ROWS}}</tbody></table></div>
+        </div>
+        <div>
+          <h3>Packed ball file</h3>
+          <p>The uncalibrated ball stored as a file and read back bit for bit. It saves disk space only, because no engine reads it. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed format record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Mean KL</th><th scope="col" class="r">Bits a weight</th></tr></thead><tbody>
+{{PACKED_ROWS}}</tbody></table></div>
+        </div>
+        <div>
+          <h3>E8 on Gemma 4 E4B</h3>
+          <p>Measured against an 8-bit file and not the weights as trained. E8 beats scalar rounding at the same size, and Q4_K_M is ahead of both with more bits. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">Gemma record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Format</th><th scope="col" class="r">Mean KL</th></tr></thead><tbody>
+{{GEMMA_ROWS}}</tbody></table></div>
+        </div>
+      </div>
+      <div style="margin-top:56px" id="gemma-3">
+        <h3 style="font-size:1.5rem">Same quality in fewer bits on Gemma 3</h3>
+        <p style="max-width:44rem;margin-top:10px">How many bits the calibrated ball needs to match the KL of calibrated Q4_K_M. The matching point is interpolated between measured ones, and the saving counts the quantized blocks only, not the whole model or its memory in use. The <a href="paper/#gemma-impact">working paper</a> carries the same six rows, and the build fails if the two disagree.</p>
+        <div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Model and text</th><th scope="col" class="r">Ball, bits</th><th scope="col" class="r">Q4_K_M, bits</th><th scope="col" class="r">Saved</th><th scope="col">Basis</th><th scope="col">Source</th></tr></thead><tbody>
+{{GEMMA_KL_ROWS}}</tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="studies" aria-labelledby="studies-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="studies-title">Studies</h2>
+        <p>Each study is a folder with its write-up, code and outputs. The label says how its main result came out, and the date is its last substantive change.</p>
+      </div>
+      <dl class="oc-key">
+{{STUDIES_OUTCOMES}}</dl>
+      <div style="margin-top:44px">
+{{STUDIES_TOPICS}}</div>
+    </div>
+  </section>
+
+  <section class="band" id="experiments" aria-labelledby="experiments-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="experiments-title">Experiments</h2>
+        <p>Runs on real weights and models, newest first. A plan on file means the predictions were written down in the folder as a preregistration.</p>
+      </div>
+      <div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Experiment</th><th scope="col">Date</th><th scope="col">Plan on file</th></tr></thead><tbody>
+{{EXPERIMENT_ROWS}}</tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band" id="limits" aria-labelledby="limits-title">
+    <div class="wrap two">
+      <div class="head">
+        <h2 id="limits-title">Limits</h2>
+        <p>What the main results do not show.</p>
+      </div>
+      <ul class="plain">
+        <li>Decoding is slow. A packed ball file decodes at 20 to 25 million weights a second on one core, which is about a minute for a model. It is decoded to floats first, so nothing is saved while the model runs. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">Record</a></li>
+        <li>Without calibration on either side, the integer ball loses to Q4_K_M on Llama 3.2, at 0.0478 against 0.0432. With ten loud columns left whole it is ahead with no data at all. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Record</a></li>
+        <li>On the MMLU subset the ball formats are within 0.70 points of the 16-bit model. The run can only resolve a loss of 1.1 to 1.7 points, so this is a bound and not a win. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">Record</a></li>
+        <li>On Gemma 4 E4B the preregistered run against the original 16-bit weights has not been done. The two E8 formats were scored against an 8-bit file.</li>
+        <li>A codeword at zero helps E8 on Qwen2.5 and does not on SmolLM2.</li>
+        <li>The turned E8 lattice still needs a packed format and a decoder.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="sources" aria-labelledby="sources-title">
+    <div class="wrap two">
+      <div class="head"><h2 id="sources-title">How this page is made</h2></div>
+      <div>
+        <p>A script reads the records in <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">experiments</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies">studies</a> and writes this page and <a href="data.json">data.json</a>. It never uses the network, and it stops if a number disagrees with its source. The titles and summaries of the studies are written by hand in <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/summaries.json">summaries.json</a>.</p>
+        <p>Code: <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/build_hub.py">build_hub.py</a>. A check on every pull request fails when the page is out of date.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Quant</h2>
+        <ul>
+          <li><a href="./hub.html">Research hub</a></li>
+          <li><a href="./status/">Status</a></li>
+          <li><a href="./paper/">Working paper</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/quant">Repository</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Moissanite Labs</h2>
+        <ul>
+          <li><a href="https://siliconcordat.org/">The Siliconcordat</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+          <li><a href="https://moissanite-labs.github.io/kernels/">Kernels</a></li>
+          <li><a href="https://moissanite-labs.github.io/holosphere/">HoloSphere</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://siliconcordat.com/weft/">Weft</a></li>
+          <li><a href="https://github.com/Moissanite-Labs">GitHub organisation</a></li>
+          <li><a href="https://huggingface.co/ahrazzle/models">Hugging Face models</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>Apache License 2.0. Most of the code and text in this repository was written by AI agents under the owner's direction, and checked by a second agent before merging.</p>
+      <p>Part of <a href="https://siliconcordat.org/">Moissanite Labs</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

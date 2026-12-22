@@ -9,6 +9,7 @@ which runs against the real repo. Run with:
     python3 -I -B -W error site/test_build_hub.py
 """
 
+import json
 import os
 import re
 import shutil
@@ -29,7 +30,7 @@ def run_builder(*args):
 
 def copy_repo_parts(dst):
     os.makedirs(os.path.join(dst, "site"))
-    for name in ("build_hub.py", "hub_template.html"):
+    for name in ("build_hub.py", "hub_template.html", "summaries.json"):
         shutil.copy2(os.path.join(REPO_ROOT, "site", name),
                      os.path.join(dst, "site", name))
     os.makedirs(os.path.join(dst, "docs", "paper"))
@@ -205,6 +206,51 @@ class BuildHubTests(unittest.TestCase):
 
     def test_12_build_refuses_lossless_and_speed_titles(self):
         self.assert_build_refuses("Lossless packing at 1000+ tok/s", "lossless")
+
+    def edit_summaries(self, change):
+        path = os.path.join(self.tmp, "site", "summaries.json")
+        doc = json.loads(read_text(path))
+        change(doc["studies"])
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh)
+
+    def test_13_every_study_folder_with_a_writeup_is_listed(self):
+        for name, writeup in (("zz-study-md", "STUDY.md"),
+                              ("zz-report-md", "SOME_REPORT.md")):
+            folder = os.path.join(self.tmp, "studies", name)
+            os.makedirs(folder)
+            with open(os.path.join(folder, writeup), "w", encoding="utf-8") as fh:
+                fh.write("# Planted\n")
+        built = self.build()
+        self.assertEqual(built.returncode, 0, built.stderr)
+        listed = [s["name"] for s in
+                  json.loads(read_text(self.docs_path("data.json")))["studies"]]
+        self.assertEqual(sorted(listed),
+                         sorted(os.listdir(os.path.join(self.tmp, "studies"))))
+        self.assertIn("Not yet summarised", read_text(self.docs_path("hub.html")))
+
+    def test_14_build_refuses_a_summary_without_its_folder(self):
+        self.edit_summaries(lambda s: s.update(
+            {"zz-gone": dict(next(iter(s.values())))}))
+        result = self.build()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("zz-gone", result.stderr)
+
+    def test_15_build_refuses_an_unknown_outcome(self):
+        name = "smollm2_e8_2bpw"
+        self.edit_summaries(lambda s: s[name].update(outcome="great"))
+        result = self.build()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(name, result.stderr)
+
+    def test_16_calibrated_ball_is_compared_with_calibrated_q4km(self):
+        built = self.build()
+        self.assertEqual(built.returncode, 0, built.stderr)
+        arms = json.loads(read_text(self.docs_path("data.json")))["headline_integer_ball"]
+        self.assertEqual([a["q4km_kl_mean"] for a in arms],
+                         [0.028205, 0.037827, 0.035923])
+        for arm in arms:
+            self.assertTrue(arm["q4km_variant"].endswith("-imat.gguf"))
 
 
 if __name__ == "__main__":

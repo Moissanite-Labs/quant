@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Siliquant research hub.
+"""Build the Quant research hub.
 
 Reads experiment records in this repo and writes docs/data.json and
 docs/hub.html (rendered from site/hub_template.html). The curated
@@ -18,6 +18,10 @@ Rules:
 - The Gemma 3 matched-KL table is parsed from the PR #57 impact
   reports and cross-checked against the same table in
   docs/paper/index.html; any disagreement exits non-zero.
+- Every folder under studies/ is indexed, whichever file holds its
+  write-up. Its plain title, summary, date, topic and outcome come from
+  site/summaries.json. A folder with no entry there is still listed,
+  under its own heading, so a new study never waits for this file.
 
 Usage:
     python3 site/build_hub.py [--root DIR] [--check]
@@ -68,11 +72,13 @@ def guard_public_text(data, fresh_json, fresh_html):
     Names the offending folder when the term comes from a README title."""
     for kind in ("studies", "experiments"):
         for entry in data.get(kind, []):
-            hits = banned_terms_in(entry.get("title", ""))
+            text = entry.get("title", "") + " " + entry.get("summary", "")
+            hits = banned_terms_in(text)
             if hits:
-                fail("%s/%s/README.md title %r contains banned public term(s) %s; "
-                     "retitle the README before rebuilding the hub"
-                     % (kind, entry["name"], entry["title"], ", ".join(hits)))
+                fail("%s/%s: %r contains banned public term(s) %s; retitle the "
+                     "write-up or edit its entry in site/summaries.json before "
+                     "rebuilding the hub"
+                     % (kind, entry["name"], text.strip(), ", ".join(hits)))
     for name, text in (("docs/data.json", fresh_json), ("docs/hub.html", fresh_html)):
         hits = banned_terms_in(text)
         if hits:
@@ -156,7 +162,8 @@ def parse_results_out_tables(path):
             parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 5 and parts[0] and parts[0] != "variant":
                 try:
-                    out[(model, parts[0])] = float(parts[3])
+                    # Later tables reuse some labels; the summary comes first.
+                    out.setdefault((model, parts[0]), float(parts[3]))
                 except ValueError:
                     pass
     return out
@@ -184,23 +191,28 @@ def headline_ball():
         arms.append({"model": model, "variant": "hZBG128:b560s16",
                      "kl_mean": row["kl_mean"],
                      "bits_per_weight": row.get("bits_per_weight")})
-    # Q4_K_M baselines from the per-model output records.
-    qwen = parse_jsonl(os.path.join(
-        ROOT, "experiments/model-output-qwen25-2026-11-17/results.jsonl"))
-    smol = parse_jsonl(os.path.join(
-        ROOT, "experiments/model-output-smollm2-2026-11-17/results.jsonl"))
-    arms[0]["q4km_kl_mean"] = first_numeric(qwen, "file:qwen15-Q4_K_M.gguf")["kl_mean"]
-    arms[1]["q4km_kl_mean"] = first_numeric(smol, "file:smollm2-Q4_K_M.gguf")["kl_mean"]
+    # The ball arm reads the importance matrix, so its baseline is the Q4_K_M
+    # file made with the same matrix, not the one made without.
+    for arm, variant in ((arms[0], "file:qwen15-Q4_K_M-imat.gguf"),
+                         (arms[1], "file:smollm2-Q4_K_M-imat.gguf")):
+        q4km = first_numeric(rows, variant)
+        expected = tables.get((arm["model"], "Q4_K_M with the matrix"))
+        if expected is None or abs(q4km["kl_mean"] - expected) > 1e-6:
+            fail("imatrix-baseline %s KL %r disagrees with results.out %r"
+                 % (variant, q4km["kl_mean"], expected))
+        arm["q4km_variant"] = variant
+        arm["q4km_kl_mean"] = q4km["kl_mean"]
     # Llama-3.2: third-model wikitext record, which names its model per row.
     llama = parse_jsonl(os.path.join(
         ROOT, "experiments/third-model-llama32-2026-11-18/results-wikitext.jsonl"))
     ball = first_numeric(llama, "hZBG128:b560s16")
-    q4km = first_numeric(llama, "file:llama32-Q4_K_M.gguf")
+    q4km = first_numeric(llama, "file:llama32-Q4_K_M-imat.gguf")
     if "Llama" not in str(ball.get("model", "")):
         fail("third-model hZBG128 row does not name a Llama model")
     arms.append({"model": "Llama-3.2-1B-Instruct", "variant": "hZBG128:b560s16",
                  "kl_mean": ball["kl_mean"],
                  "bits_per_weight": ball.get("bits_per_weight"),
+                 "q4km_variant": q4km["variant"],
                  "q4km_kl_mean": q4km["kl_mean"]})
     return arms
 
@@ -242,7 +254,34 @@ def headline_packed_file():
              "kl_mean": pz[1]["kl_mean"], "bits_per_weight": pz[1].get("bits_per_weight")}]
 
 
-def experiments_index():
+def load_summaries():
+    """The curated title, summary, date, topic and outcome for each folder.
+
+    Fails on an entry whose folder is gone, on a missing field, and on a
+    topic or outcome that the file does not define."""
+    path = os.path.join(ROOT, "site/summaries.json")
+    try:
+        doc = json.loads(read_text(path))
+    except json.JSONDecodeError as exc:
+        fail("site/summaries.json is not valid JSON: %s" % exc)
+    topics = [t[0] for t in doc["topics"]]
+    outcomes = [o[0] for o in doc["outcomes"]]
+    for name, entry in doc["studies"].items():
+        if not any(os.path.isdir(os.path.join(ROOT, kind, name))
+                   for kind in ("studies", "experiments")):
+            fail("site/summaries.json: %s is not a folder under studies/ or "
+                 "experiments/" % name)
+        if sorted(entry) != ["date", "outcome", "summary", "title", "topic"]:
+            fail("site/summaries.json: %s must have date, outcome, summary, "
+                 "title and topic, and nothing else" % name)
+        if entry["topic"] not in topics or entry["outcome"] not in outcomes:
+            fail("site/summaries.json: %s has an unknown topic or outcome" % name)
+        if not re.fullmatch(r"20\d\d-[01]\d-[0-3]\d", entry["date"]):
+            fail("site/summaries.json: %s has a bad date %r" % (name, entry["date"]))
+    return doc
+
+
+def experiments_index(summaries):
     """Every experiments/*/ folder with title and record presence."""
     base = os.path.join(ROOT, "experiments")
     index = []
@@ -252,7 +291,7 @@ def experiments_index():
             continue
         readme_path = os.path.join(folder, "README.md")
         has_readme = os.path.exists(readme_path)
-        title = (read_text(readme_path).splitlines()[0].lstrip("# ").strip()
+        title = (clean_study_title(read_text(readme_path).splitlines()[0].lstrip("# "))
                  if has_readme else name + " (no README)")
         has_results = (os.path.exists(os.path.join(folder, "results.jsonl"))
                        or os.path.exists(os.path.join(folder, "results.json")))
@@ -266,6 +305,7 @@ def experiments_index():
                  "has_results": has_results,
                  "has_results_out": os.path.exists(os.path.join(folder, "results.out")),
                  "has_results_jsonl": os.path.exists(os.path.join(folder, "results.jsonl"))}
+        entry.update(summaries["studies"].get(name, {}))
         # Any results.jsonl present must parse.
         if entry["has_results_jsonl"]:
             parse_jsonl(os.path.join(folder, "results.jsonl"))
@@ -409,40 +449,53 @@ def clean_study_title(heading):
     text = re.sub(r"\\mathbb\{([^{}]*)\}", r"\1", text)
     text = text.replace("\\times", "x")
     text = re.sub(r"\\mathfrak\{([^{}]*)\}", r"\1", text)
+    text = text.replace(EM_DASH, "-")
     return " ".join(text.split())
 
 
-def studies_index():
-    """Index individual studies by their first heading.
+def study_writeup(folder):
+    """The file that holds a study's write-up, or None: README.md, then
+    STUDY.md, then the first file named like FOO_REPORT.md."""
+    for name in ("README.md", "STUDY.md"):
+        if os.path.exists(os.path.join(folder, name)):
+            return name
+    reports = sorted(f for f in os.listdir(folder) if f.endswith("REPORT.md"))
+    return reports[0] if reports else None
+
+
+def studies_index(summaries):
+    """Index every study folder that has a write-up.
 
     A collection can keep its own index by putting <!-- study collection -->
     on the first line of its README. Require child studies so a misplaced
-    marker cannot silently remove a standalone study from the hub.
+    marker cannot silently remove a standalone study from the hub. A
+    collection with an entry in site/summaries.json is listed as one study.
     """
     base = os.path.join(ROOT, "studies")
     out = []
     for name in sorted(os.listdir(base)):
         folder = os.path.join(base, name)
-        readme_path = os.path.join(folder, "README.md")
-        if not (os.path.isdir(folder) and os.path.exists(readme_path)):
+        writeup = study_writeup(folder) if os.path.isdir(folder) else None
+        if writeup is None:
             continue
-        lines = read_text(readme_path).splitlines()
+        curated = summaries["studies"].get(name)
+        lines = read_text(os.path.join(folder, writeup)).splitlines()
         if lines and lines[0] == "<!-- study collection -->":
             if not any(os.path.isfile(os.path.join(folder, child, "README.md"))
                        for child in os.listdir(folder)):
                 fail("studies/%s declares a collection without child studies" % name)
-            continue
-        title = None
-        for line in lines:
-            if line.startswith("# "):
-                title = clean_study_title(line[2:].strip())
-                break
-        if not title:
-            title = name
-        out.append({"name": name, "title": title,
-                    "url": GITHUB + "/tree/main/studies/" + name})
+            if curated is None:
+                continue
+        entry = {"name": name, "writeup": writeup,
+                 "url": GITHUB + "/tree/main/studies/" + name}
+        if curated is None:
+            heading = next((ln[2:].strip() for ln in lines if ln.startswith("# ")), "")
+            entry["title"] = clean_study_title(heading) or name
+        else:
+            entry.update(curated)
+        out.append(entry)
     if not out:
-        fail("no study folders with a README found under studies/")
+        fail("no study folders with a write-up found under studies/")
     return out
 
 
@@ -539,19 +592,32 @@ def cross_check_index(kl_rows):
 
 
 def build_data():
+    summaries = load_summaries()
     data = {"generated_from": "site/build_hub.py",
+            "topics": [{"id": t, "name": n} for t, n in summaries["topics"]],
+            "outcomes": [{"id": o, "name": n, "meaning": m}
+                         for o, n, m in summaries["outcomes"]],
             "headline_gemma_e8": headline_gemma_e8(),
             "headline_integer_ball": headline_ball(),
             "headline_packed_file": headline_packed_file(),
             "headline_hadamard": headline_hadamard(),
-            "experiments": experiments_index(),
+            "experiments": experiments_index(summaries),
             "gemma_matched_kl": gemma_matched_kl(),
-            "studies": studies_index()}
+            "studies": studies_index(summaries)}
     data["hadamard_source"] = {
         "record": "experiments/e8-hadamard-real-weights-2026-11-22",
         "url": GITHUB + "/tree/main/experiments/e8-hadamard-real-weights-2026-11-22",
         "pr": 41, "status": "merged main record, landed through PR #41"}
     return data
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December")
+
+
+def plain_date(iso):
+    year, month, day = iso.split("-")
+    return "%d %s %s" % (int(day), MONTHS[int(month) - 1], year)
 
 
 def render(data):
@@ -560,64 +626,104 @@ def render(data):
     def esc(value):
         return html.escape(str(value), quote=True)
 
-    def row(cells, header=False):
-        tag = "th" if header else "td"
-        return "<tr>" + "".join("<%s>%s</%s>" % (tag, c, tag) for c in cells) + "</tr>"
+    def row(head, cells):
+        """One table row. cells are (column label, html); numbers go right."""
+        out = '<tr><th scope="row">%s</th>' % head
+        for label, cell in cells:
+            number = re.fullmatch(r"[\d.%s%%]+" % MINUS, cell)
+            out += '<td%s data-l="%s">%s</td>' % (
+                ' class="n r"' if number else "", esc(label), cell)
+        return out + "</tr>\n"
+
+    def kl(value):
+        return esc("%.4f" % value)
 
     gemma = data["headline_gemma_e8"]
-    gemma_rows = row(["Gemma E8, VE832:16, 4.5 bits", esc("%.6g" % gemma["kl_mean"]),
-                      esc("%.6g" % gemma["q4km_kl_mean"]), esc("%.6g" % gemma["scalar_kl_mean"])])
+    gemma_rows = (row("E8, 4.5 bits", [("Mean KL", kl(gemma["kl_mean"]))])
+                  + row("Scalar rounding, 4.5 bits", [("Mean KL", kl(gemma["scalar_kl_mean"]))])
+                  + row("Q4_K_M, 4.8 bits", [("Mean KL", kl(gemma["q4km_kl_mean"]))]))
     ball_rows = "".join(
-        row([esc(a["model"]), esc("%.6g" % a["kl_mean"]),
-             esc("%.6g" % a["q4km_kl_mean"]), esc("%.3f" % a["bits_per_weight"])])
+        row(esc(a["model"]), [("Ball", kl(a["kl_mean"])),
+                              ("Q4_K_M", kl(a["q4km_kl_mean"]))])
         for a in data["headline_integer_ball"])
     packed_rows = "".join(
-        row([esc(a["model"]), esc("%.6g" % a["kl_mean"]), esc("%.3f" % a["bits_per_weight"])])
+        row(esc(a["model"]), [("Mean KL", kl(a["kl_mean"])),
+                              ("Bits a weight", esc("%.3f" % a["bits_per_weight"]))])
         for a in data["headline_packed_file"])
     had_rows = "".join(
-        row([esc(a["model"]), esc("%.6g" % a["kl_mean"]), esc("%.6g" % a["q4km_kl_mean"])])
+        row(esc(a["model"]), [("Turned E8", kl(a["kl_mean"])),
+                              ("Q4_K_M", kl(a["q4km_kl_mean"]))])
         for a in data["headline_hadamard"])
-    exp_rows = "".join(
-        row(['<a href="%s">%s</a>' % (e["url"], esc(e["name"])),
-             esc(e["title"]),
-             "yes" if e["has_readme"] else "no",
-             "yes" if e["has_prereg"] else "no",
-             "yes" if e["has_results"] else "no",
-             "yes" if e["has_results_out"] else "no"])
-        for e in data["experiments"])
     kl_rows = "".join(
-        row([esc("%s · %s" % (r["model"], r["text"])),
-             esc("%.4f" % r["matched_bpw"]),
-             esc("%.4f" % r["stock_bpw"]),
-             esc("%s%.2f%%" % (MINUS, r["saved_pct"])),
-             esc(r["basis"]),
-             '<a href="%s">%s</a>' % (GITHUB + "/blob/main/" + r["source"],
-                                      esc("IMPACT_TABLES.md"))])
+        row(esc("%s, %s" % (r["model"], r["text"])),
+            [("Ball, bits", esc("%.4f" % r["matched_bpw"])),
+             ("Q4_K_M, bits", esc("%.4f" % r["stock_bpw"])),
+             ("Saved", esc("%s%.2f%%" % (MINUS, r["saved_pct"]))),
+             ("Basis", esc(r["basis"])),
+             ("Source", '<a href="%s">Report</a>'
+              % (GITHUB + "/blob/main/" + r["source"]))])
         for r in data["gemma_matched_kl"])
-    study_rows = "".join(
-        row(['<a href="%s">%s</a>' % (s["url"], esc(s["name"])), esc(s["title"])])
-        for s in data["studies"])
 
-    rendered = (template
-                .replace("{{GEMMA_ROWS}}", gemma_rows)
-                .replace("{{BALL_ROWS}}", ball_rows)
-                .replace("{{PACKED_ROWS}}", packed_rows)
-                .replace("{{HADAMARD_ROWS}}", had_rows)
-                .replace("{{EXPERIMENT_ROWS}}", exp_rows)
-                .replace("{{EXPERIMENT_COUNT}}", esc(len(data["experiments"])))
-                .replace("{{GEMMA_KL_ROWS}}", kl_rows)
-                .replace("{{STUDIES_ROWS}}", study_rows)
-                .replace("{{STUDIES_COUNT}}", esc(len(data["studies"]))))
+    def exp_date(entry):
+        found = re.search(r"-(20\d\d-\d\d-\d\d)$", entry["name"])
+        return found.group(1) if found else ""
+
+    exp_rows = "".join(
+        row('<a href="%s">%s</a>' % (e["url"], esc(e["title"])),
+            [("Date", esc(plain_date(exp_date(e))) if exp_date(e) else "not dated"),
+             ("Plan on file", "Yes" if e["has_prereg"] else "No")])
+        for e in sorted(data["experiments"], key=lambda e: (exp_date(e), e["name"]),
+                        reverse=True))
+
+    names = {o["id"]: o["name"] for o in data["outcomes"]}
+
+    def study(entry):
+        out = '<li><h4><a href="%s">%s</a></h4>' % (entry["url"], esc(entry["title"]))
+        if "summary" in entry:
+            out += ('<p>%s</p><div class="foot"><span class="oc oc--%s">%s</span>'
+                    '<time datetime="%s">%s</time></div>'
+                    % (esc(entry["summary"]), entry["outcome"],
+                       esc(names[entry["outcome"]]), entry["date"],
+                       esc(plain_date(entry["date"]))))
+        return out + "</li>\n"
+
+    groups = [(t["id"], t["name"], [s for s in data["studies"] if s.get("topic") == t["id"]])
+              for t in data["topics"]]
+    groups.insert(0, ("new", "Not yet summarised",
+                      [s for s in data["studies"] if "topic" not in s]))
+    topic_html = ""
+    for slug, name, members in groups:
+        if not members:
+            continue
+        members = sorted(members, key=lambda s: s["name"])
+        members.sort(key=lambda s: s.get("date", ""), reverse=True)
+        topic_html += (
+            '<details class="topic" id="topic-%s"%s><summary><h3>%s</h3><span>%d</span>'
+            '</summary><ul class="studies">\n%s</ul></details>\n'
+            % (slug, "" if topic_html else " open", esc(name), len(members),
+               "".join(study(s) for s in members)))
+    outcome_html = "".join(
+        '<div><dt><span class="oc oc--%s">%s: %d</span></dt><dd>%s</dd></div>\n'
+        % (o["id"], esc(o["name"]),
+           sum(1 for s in data["studies"] if s.get("outcome") == o["id"]),
+           esc(o["meaning"]))
+        for o in data["outcomes"])
+
+    fields = {"GEMMA_ROWS": gemma_rows, "BALL_ROWS": ball_rows,
+              "PACKED_ROWS": packed_rows, "HADAMARD_ROWS": had_rows,
+              "GEMMA_KL_ROWS": kl_rows, "EXPERIMENT_ROWS": exp_rows,
+              "EXPERIMENT_COUNT": esc(len(data["experiments"])),
+              "STUDIES_TOPICS": topic_html, "STUDIES_OUTCOMES": outcome_html,
+              "STUDIES_COUNT": esc(len(data["studies"]))}
+    rendered = template
+    for name, value in fields.items():
+        if "{{%s}}" % name not in template:
+            fail("template placeholder {{%s}} is missing" % name)
+        rendered = rendered.replace("{{%s}}" % name, value)
     if EM_DASH in rendered or "stated plainly" in rendered.lower():
         fail("rendered hub contains an em dash or the banned phrase")
     if "{{" in rendered:
         fail("rendered hub still contains a {{ placeholder")
-    for token in ("{{GEMMA_ROWS}}", "{{BALL_ROWS}}", "{{PACKED_ROWS}}",
-                  "{{HADAMARD_ROWS}}",
-                  "{{EXPERIMENT_ROWS}}", "{{EXPERIMENT_COUNT}}",
-                  "{{GEMMA_KL_ROWS}}", "{{STUDIES_ROWS}}", "{{STUDIES_COUNT}}"):
-        if token in rendered:
-            fail("template placeholder %s was not replaced" % token)
     return rendered
 
 
@@ -627,7 +733,7 @@ def dump_data(data):
 
 def main():
     global ROOT
-    ap = argparse.ArgumentParser(description="Build the Siliquant research hub.")
+    ap = argparse.ArgumentParser(description="Build the Quant research hub.")
     ap.add_argument("--root", default=None,
                     help="repo root to read and write under (default: this script's repo)")
     ap.add_argument("--check", action="store_true",

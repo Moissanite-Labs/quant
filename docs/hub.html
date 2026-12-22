@@ -1,206 +1,346 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quant Research Hub | Quantization Results</title>
-  <meta name="description" content="Quant research hub: measured quantization results on real models and merged studies. Every number traces to a record in the repo." />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a0908" />
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/fonts.css" />
-  <style>
-    :root { color-scheme: dark; --ground: #0A0908; --surface: #12100E; --subtle: #1D1915; --line: #2A2520; --line-2: #3D352C; --ink: #ECE6DB; --ink-2: #C4BDB0; --ink-3: #969083; --si: #B8CADD; --fire: #E6D2A8; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--ground);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .mlf { border-bottom: 1px solid var(--line); }
-    .mlf-in { max-width: 960px; margin: 0 auto; padding: 0 16px; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; }
-    .mlf a { color: var(--ink-2); text-decoration: none; font-size: 0.8125rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-    .mlf a:hover { color: var(--ink); }
-    .mlf .mlf-home { color: var(--ink); font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; margin-right: 6px; }
-    .mlf .mlf-home img { width: 22px; height: 22px; }
-    .mlf .mlf-org { margin-left: auto; }
-    a:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px; }
-    header { border-bottom: 1px solid var(--line); }
-    .wrap { max-width: 960px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
-    header .wrap { padding-top: 28px; padding-bottom: 24px; }
-    h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
-    h1 { font-size: 1.9rem; line-height: 1.15; margin: 14px 0 8px; }
-    h2 { font-size: 1.35rem; margin: 0 0 6px; }
-    h3 { font-size: 1.08rem; margin: 22px 0 4px; }
-    p { margin: 6px 0; font-size: 0.92rem; color: var(--ink-2); }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.6875rem "IBM Plex Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; }
-    .badge { padding: 3px 8px; border-radius: 3px; border: 1px solid var(--line-2); color: var(--si); }
-    .badge.paper { color: var(--fire); }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 0.82rem; }
-    .nav a { padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); color: var(--ink); text-decoration: none; }
-    .nav a:hover { border-color: var(--si); }
-    main .wrap { padding-top: 4px; padding-bottom: 48px; }
-    section { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin-top: 18px; }
-    .table-wrap { overflow-x: auto; margin-top: 10px; }
-    table.data { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px; font-variant-numeric: tabular-nums; }
-    table.data th, table.data td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-    table.data td { color: var(--ink-2); }
-    table.data th { background: var(--subtle); color: var(--si); font: 500 0.72rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.04em; white-space: nowrap; }
-    table.data tr:hover td { background: var(--subtle); }
-    a { color: var(--si); text-underline-offset: 2px; }
-    ul { margin: 6px 0; padding-left: 20px; font-size: 0.9rem; color: var(--ink-2); }
-    li { margin: 6px 0; }
-    strong { color: var(--ink); font-weight: 600; }
-    .foot { font-size: 0.76rem; color: var(--ink-3); margin-top: 12px; }
-    @media (max-width: 480px) {
-      section { padding: 14px; }
-      h1 { font-size: 1.5rem; }
-      table.data { min-width: 440px; font-size: 0.78rem; }
-      .mlf .mlf-hide { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant · Research hub</title>
+<meta name="description" content="Every Quant study and experiment with its outcome, and the main results on real models. Every number is read from a record in the repository.">
+<meta name="theme-color" content="#0a0908">
+<link rel="canonical" href="https://moissanite-labs.github.io/quant/hub.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/family.css">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moissanite Labs">
+<meta property="og:title" content="Quant · Research hub">
+<meta property="og:description" content="Every Quant study and experiment with its outcome, and the main results on real models. Every number is read from a record in the repository.">
+<meta property="og:url" content="https://moissanite-labs.github.io/quant/hub.html">
+<meta property="og:image" content="https://moissanite-labs.github.io/quant/assets/og-quant.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-  <nav class="mlf" aria-label="Moissanite Labs">
-    <div class="mlf-in">
-      <a class="mlf-home" href="./"><img src="assets/mark.svg" alt="" />Quant</a>
-      <a href="./#program">Program</a>
-      <a class="mlf-hide" href="https://moissanite-labs.github.io/stack/">Stack</a>
-      <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs</a>
-    </div>
-  </nav>
-  <header>
-    <div class="wrap">
-      <div class="badges">
-        <span class="badge">Quant</span>
-        <span class="badge">Research Hub</span>
-        <span class="badge paper">Working Paper, Not Peer Reviewed</span>
-      </div>
-      <h1>Quant: Quantization That Keeps Model Output Close</h1>
-      <p>Mean KL against the 16-bit model, at 4.5 bits a weight unless noted. Every number below traces to a record in this repo. Nothing here is a shipped quantizer.</p>
-      <nav class="nav">
-        <a href="./">Quant home</a>
-        <a href="paper/">Results report</a>
-        <a href="status/">Status</a>
-        <a href="https://github.com/Moissanite-Labs/quant">Repo</a>
-        <a href="data.json">data.json</a>
-        <a href="siliquant-one-pager.pdf">One Pager (PDF)</a>
+<body class="sq">
+<a class="skip" href="#main">Skip to content</a>
+<header class="family-header">
+  <div class="wrap">
+    <a class="fam-home" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg><span>Quant</span><small>Moissanite Labs</small></a>
+    <div class="nav-wide">
+      <nav aria-label="Quant">
+        <ul class="fam">
+          <li><a href="./#measured">Results</a></li>
+          <li><a href="./#program">Program</a></li>
+          <li><a href="./hub.html" aria-current="page">Hub</a></li>
+          <li><a href="./status/">Status</a></li>
+          <li><a href="./paper/">Paper</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+        </ul>
       </nav>
+      <ul class="fam fam-gh"><li><a href="https://github.com/Moissanite-Labs/quant">GitHub</a></li></ul>
     </div>
-  </header>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Quant (menu)">
+        <a href="./#measured">Results <span class="meta">numbers</span></a>
+        <a href="./#program">Program <span class="meta">repositories</span></a>
+        <a href="./hub.html" aria-current="page">Hub <span class="meta">every study</span></a>
+        <a href="./status/">Status <span class="meta">this month</span></a>
+        <a href="./paper/">Paper <span class="meta">24 November</span></a>
+        <a href="https://moissanite-labs.github.io/stack/">Stack <span class="meta">stack map</span></a>
+        <a href="https://siliconcordat.org/">Siliconcordat <span class="meta">the lab</span></a>
+        <a href="https://github.com/Moissanite-Labs/quant">GitHub <span class="meta">code</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
 
-  <main>
+<main id="main">
+  <div class="page-head">
     <div class="wrap">
-
-    <section>
-      <h2>Latest Results</h2>
-      <p>Lower mean KL is closer to the 16-bit model. KL is measured on wikitext-2 test text, 10,200 positions, unless a row says otherwise.</p>
-
-      <h3>Gemma E8</h3>
-      <p>E8 at 4.5 bits on gemma-4-E4B-it, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">model-output-gemma-e4b-2026-11-15</a>. The reference is an 8-bit file, not the weights as trained.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Arm</th><th>Mean KL</th><th>Q4_K_M</th><th>Scalar, same bits</th></tr>
-          <tr><td>Gemma E8, VE832:16, 4.5 bits</td><td>0.074728</td><td>0.068869</td><td>0.117297</td></tr>
-        </table>
-      </div>
-
-      <h3>Integer Ball on Three Models</h3>
-      <p>The half-strength matrix arm hZBG128:b560s16 at 4.5 bits, with the importance matrix on both sides for Qwen2.5 and SmolLM2, and the wikitext matrix on both sides for Llama-3.2. Sources: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">imatrix-baseline-2026-11-17</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, ball</th><th>Mean KL, Q4_K_M</th><th>Bits a weight</th></tr>
-          <tr><td>Qwen2.5-1.5B-Instruct</td><td>0.020898</td><td>0.033348</td><td>4.506</td></tr><tr><td>SmolLM2-1.7B-Instruct</td><td>0.028205</td><td>0.083761</td><td>4.505</td></tr><tr><td>Llama-3.2-1B-Instruct</td><td>0.024224</td><td>0.043179</td><td>4.505</td></tr>
-        </table>
-      </div>
-
-      <h3>Packed Ball File</h3>
-      <p>The same arm stored as a file and read back bit for bit, from <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>. The file saves disk space only. No engine reads it.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, from the file</th><th>Bits a weight</th></tr>
-          <tr><td>Qwen2.5-1.5B-Instruct</td><td>0.024517</td><td>4.500</td></tr><tr><td>SmolLM2-1.7B-Instruct</td><td>0.058855</td><td>4.500</td></tr>
-        </table>
-      </div>
-
-      <h3>Hadamard-Turned E8</h3>
-      <p><span class="badge">On main · measured</span> Turned E8 at 4.5 bits, one ball per 128 weights, no calibration. The numbers come from the merged record at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">e8-hadamard-real-weights-2026-11-22</a>, landed through <a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a>. Each KL is read from results.jsonl and checked against the results.out table. No E8 arm has a file or a decoder, and nothing here is timed.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model</th><th>Mean KL, turned E8</th><th>Mean KL, Q4_K_M, no matrix</th></tr>
-          <tr><td>Qwen2.5-1.5B-Instruct</td><td>0.018875</td><td>0.033348</td></tr><tr><td>SmolLM2-1.7B-Instruct</td><td>0.051522</td><td>0.083761</td></tr><tr><td>Llama-3.2-1B-Instruct</td><td>0.036038</td><td>0.043179</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Gemma 3 matched-KL savings (PR #57)</h2>
-      <p>Calibrated integer ball <code>hZBG128</code> against <code>Q4_K_M</code>-imat, bracketing-interpolated to each stock arm's own mean KL. Gemma 3 270M / 1B / 4B, both texts. The same six rows are in the results report at <a href="paper/#gemma-impact">§04 matched-KL table</a>; the builder fails if the two disagree.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Model · text</th><th>Ball matched bpw</th><th>Stock bpw (Q4_K_M-imat)</th><th>Block storage saved</th><th>Basis</th><th>Source</th></tr>
-          <tr><td>270M · WikiText</td><td>4.4137</td><td>5.4338</td><td>−18.77%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr><tr><td>270M · Python</td><td>4.6562</td><td>5.4338</td><td>−14.31%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr><tr><td>1B · WikiText</td><td>4.6547</td><td>5.4818</td><td>−15.09%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr><tr><td>1B · Python</td><td>4.6610</td><td>5.4818</td><td>−14.97%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr><tr><td>4B · WikiText</td><td>4.3644</td><td>4.8151</td><td>−9.36%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr><tr><td>4B · Python</td><td>4.3790</td><td>4.8151</td><td>−9.06%</td><td>interpolated</td><td><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md">IMPACT_TABLES.md</a></td></tr>
-        </table>
-      </div>
-      <p class="foot">Matched bpw is interpolated between measured ball points, not a measured iso-quality run. Savings are quantized-block storage only, not whole-model memory or serving throughput. Sources: the impact reports under <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact">reports/impact</a> and <a href="https://github.com/Moissanite-Labs/quant/pull/57">PR #57</a>.</p>
-    </section>
-
-    <section>
-      <h2>Experiments Index</h2>
-      <p>28 folders under experiments/. Each link opens its folder on GitHub.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Folder</th><th>Title</th><th>README</th><th>Prereg</th><th>Results</th><th>results.out</th></tr>
-          <tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/ball-dimension-no-clip-rule-2026-11-17">ball-dimension-no-clip-rule-2026-11-17</a></td><td>A ball over more than 8 weights, under the rule that clips nothing</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/bit-split-held-out-qwen25-2026-11-18">bit-split-held-out-qwen25-2026-11-18</a></td><td>Bits split by kind of matrix, fitted on one text and scored on another</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-qwen25-2026-11-18">clip-by-layer-qwen25-2026-11-18</a></td><td>The clip of `ffn_down` on each layer of Qwen2.5 alone</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-smollm2-2026-11-18">clip-by-layer-smollm2-2026-11-18</a></td><td>The clip of `ffn_down` on each layer of SmolLM2 alone</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-gain-largest-entry-rule-2026-11-17">e8-gain-largest-entry-rule-2026-11-17</a></td><td>Why E8 gains more than its cell is worth under the largest-entry rule</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">e8-hadamard-real-weights-2026-11-22</a></td><td>E8 turned by a Hadamard matrix, on real weights</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/fold-path-codebooks-2026-11-17">fold-path-codebooks-2026-11-17</a></td><td>The fold as a path of codebooks over 3 weights</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24">hamming-lattices-real-weights-2026-11-24</a></td><td>Lattices from extended Hamming codes, on real weights, and two baselines scored like the ball arms</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">imatrix-baseline-2026-11-17</a></td><td>llama.cpp&#x27;s files made with an importance matrix, beside the ball arms</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-gain-parts-2026-11-18">imatrix-gain-parts-2026-11-18</a></td><td>What the gain of an importance matrix is made of</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/incentre-vortex-codebooks-2026-11-17">incentre-vortex-codebooks-2026-11-17</a></td><td>The codebooks proposed in PR #6 against scalar rounding and E8 at equal bits per weight</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-split-smollm2-2026-11-17">lattice-split-smollm2-2026-11-17</a></td><td>What in E8&#x27;s error costs SmolLM2 more than its size</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-vs-scalar-rounding-2026-11-15">lattice-vs-scalar-rounding-2026-11-15</a></td><td>Lattice rounding against scalar rounding at equal bits per weight</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/loud-columns-2026-11-18">loud-columns-2026-11-18</a></td><td>The loud columns of `ffn_down`</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">mmlu-subset-2026-11-18</a></td><td>A subset of MMLU, for the arms of issue #14</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23">model-output-gemma-ball-2026-11-23</a></td><td>Gemma impact analysis</td><td>yes</td><td>yes</td><td>no</td><td>no</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">model-output-gemma-e4b-2026-11-15</a></td><td>Rounding a real model: what its output follows</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-qwen25-2026-11-17">model-output-qwen25-2026-11-17</a></td><td>The E8 result on a second model and text, and one ball per group on a model&#x27;s output</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-smollm2-2026-11-17">model-output-smollm2-2026-11-17</a></td><td>The ball arms and the zero codeword on a third model</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/output-budget-gemma-e4b-2026-11-17">output-budget-gemma-e4b-2026-11-17</a></td><td>Where the bits and the damage go on a real model&#x27;s output</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a></td><td>A packed file for the integer ball arm, and the model read back from it</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-hamming-2026-11-24">packed-hamming-2026-11-24</a></td><td>The packed file with A_16 in place of the integers</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-kept-columns-2026-11-19">packed-kept-columns-2026-11-19</a></td><td>The arm with kept columns, as a file</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/region-shapes-no-clip-rule-2026-11-17">region-shapes-no-clip-rule-2026-11-17</a></td><td>Codebooks cut from a lattice by a ball or a cross-polytope, under the rule that clips nothing</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/second-text-python-2026-11-18">second-text-python-2026-11-18</a></td><td>The headline comparisons on a second text</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/shape-formula-held-out-2026-11-17">shape-formula-held-out-2026-11-17</a></td><td>The formula of issue #10, on matrices no codebook had been run on</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/tangential-kronecker-l27-clipping-2026-12-20">tangential-kronecker-l27-clipping-2026-12-20</a></td><td>Tangential Fisher × full-Σₐ Kronecker clipping of the last down-projection at 2 bits</td><td>yes</td><td>no</td><td>no</td><td>no</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a></td><td>A third model: Llama-3.2-1B-Instruct</td><td>yes</td><td>yes</td><td>no</td><td>yes</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Studies on main</h2>
-      <p>46 folders under studies/ with a README. Each link opens its folder on GitHub.</p>
-      <div class="table-wrap">
-        <table class="data">
-          <tr><th>Folder</th><th>Title</th></tr>
-          <tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry">aletheion-sm86-ptx-avx512-foundry</a></td><td>Bare-Metal Ampere sm_86 PTX/SASS &amp; Intel AVX-512 A_16 / Block-H2 Kernel Foundry</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/audit115r-e8had-simd-ballpack">audit115r-e8had-simd-ballpack</a></td><td>Exact E_8_Had Zero-Table WHT_8 Isometry, Adjoint Fused-GEMV &amp; 4-Stage Cycle Breakdown (AUDIT-115R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/audit116r-e8-leaf-stage1-attack">audit116r-e8-leaf-stage1-attack</a></td><td>Attacking the 68%–75% Stage-1 Inner E_8 Leaf Unranking Bottleneck (AUDIT-116R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/beehive-e8-bw16-posttrain-kn">beehive-e8-bw16-posttrain-kn</a></td><td>Beehive E8 + H64, Exact RM(1,4) -&gt; E8 -&gt; BW16 Parity, PostTrain-KN, and bent_4 NVFP4/INT4 Study</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study">bf16-tbe-bf16x-codec-study</a></td><td>Bit-Exact BF16 Compression Study: GeoRefine TBE vs 12-Bit bf16x</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/constrained-grpo-euclidean-projection">constrained-grpo-euclidean-projection</a></td><td>Euclidean projection for sign-constrained GRPO advantages</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime">equal-byte-sq-e8k-runtime</a></td><td>Equal-Byte Gosset E_8 Runtime Specification &amp; Bit-Exact C11 Oracle (144 B &amp; 84 B Super-Blocks)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/es-siliquant-holosphere">es-siliquant-holosphere</a></td><td>Backprop-Free Evolution Strategies on Quant (A_16 Block-H4) and HoloSphere-V4 (Cayley-SU(2))</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-atomic-mova-uno-roofline">expedition-atomic-mova-uno-roofline</a></td><td>Exact Pure-Q SSD-Streaming Roofline, DSpark-vs-Uno Budget Crossover, and Sparse MoVA Water-Filling Study</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-ballpack-tree-unrank-audit112r">expedition-ballpack-tree-unrank-audit112r</a></td><td>Zero-Division Binary-Tree Shell-Convolution Rank/Unrank Study (AUDIT-112R + Track S15b)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-conformal-coxeter-audit121ar">expedition-conformal-coxeter-audit121ar</a></td><td>Study (AUDIT-121AR): Exact-Q Conformal / Log-Radial Coxeter-Shell Packing vs. Flat Euclidean Lattice Balls in R^8</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-e8had-anisotropy-audit119br">expedition-e8had-anisotropy-audit119br</a></td><td>Study (AUDIT-119BR): Exact-Q Coordinate-Axis Outlier Anisotropy, Low-Bitrate Shell-Gap/Steiner Crossover, Block-H2 == WHT_8 Identity &amp; Gate-8 Pre-Registration for E_8^{\mathrm{Had}}</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-fisher-kintsugi-memt">expedition-fisher-kintsugi-memt</a></td><td>Exact Pure-Q Fisher Water-Filling, Task-Break Logit-Margin Bifurcation, P99 Order-Statistic Bounds, and Latent-Memory Airlock Study</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-gated-mlp-z2-audit106r">expedition-gated-mlp-z2-audit106r</a></td><td>Pure-Q Rational Gated-MLP Z_2 Gauge Equivariance Witness (SiLU-like Gate, RMS-like Norm, Muon &amp; Learnable Multipliers), Symmetry-Breaking Controls &amp; weft-loom#44 / AUDIT-059 Exact Verification (AUDIT-106R2)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-generalised-si-weighing-rotations">expedition-generalised-si-weighing-rotations</a></td><td>Sparse Circulant Weighing-Matrix Outlier Rotations &amp; generalised.si Exact Bridge (AUDIT-101R2)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-heedle-spaceship-laya-audit108r">expedition-heedle-spaceship-laya-audit108r</a></td><td>Clean-Room Audit of Moissanite-Labs/heedle &amp; Pure-Z/Q Scaling Bridge (Spaceship x Laya/VegaML x Quant / AUDIT-097) (AUDIT-108R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-inkling-loom-tomography">expedition-inkling-loom-tomography</a></td><td>Expedition Study: loom-fun/unsloth-Inkling-2-Mini-loom Quantized Speculative Decoding, Lockfile Binding &amp; Compiler-IR Tomography (AUDIT-074R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-lattice-spectral-symbiosis">expedition-lattice-spectral-symbiosis</a></td><td>Expedition Lattice–Spectral Symbiosis Studies (AUDIT-028 &amp; AUDIT-031)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-laya-vegaml-audit107r">expedition-laya-vegaml-audit107r</a></td><td>laya &amp; vegaml Exact Pure-Q Conformal, Wilson, Epistemic Lattice &amp; siliquant×vega-U Port Recovery Study (AUDIT-107R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-magnitude-autotune-bridge">expedition-magnitude-autotune-bridge</a></td><td>Expedition Study: magnitudedev/magnitude Autotuning, Quantization, &amp; Trust-Boundary Bridge (AUDIT-068R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-neuron-homology-unlock">expedition-neuron-homology-unlock</a></td><td>Expedition Neuron Homology &amp; Layer-10 Exploratory Bridge Study (AUDIT-059)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-siliquant-bridges-audit103r2">expedition-siliquant-bridges-audit103r2</a></td><td>Branchless Integer E_8 Decoder, TPU v5e Part-E Roofline &amp; Exact Operator Bridges (AUDIT-103R2)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-wsp-self-rewriting-audit097r">expedition-wsp-self-rewriting-audit097r</a></td><td>Weight-Edit Minimization, Self-Rewriting Governance &amp; siliquant Quantization-Survival Study (AUDIT-097R)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/feistel-had163-rho-star">feistel-had163-rho-star</a></td><td>Zero-Extra-Bit Feistel-Had.16.3-BF16 Trellis and MoE Prune-vs-Feistel Crossover (rho*)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hadamard-dc-separation-pcwsc">hadamard-dc-separation-pcwsc</a></td><td>Hadamard DC Separation, Chiral Had.16.3^T Lift, and Orthogonal PC-WSC+DRQ Coupling</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hadwiger-john-siliquant">hadwiger-john-siliquant</a></td><td>Hadwiger-3D Convex-Covering Operators on Quant (E_8 and A_16 Block-H4)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hamming-construction-a-lattices">hamming-construction-a-lattices</a></td><td>Extended Hamming Construction-A Lattices (A_8, A_{16}, A_{32}), Exact Syndrome Decoding &amp; Sharp f64 Exact-Decode Threshold</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation">heteroscedastic-ga-cw3840-ablation</a></td><td>Heteroscedastic [H_8, D] != 0 Commutator Fix, Top-2% G&amp;A KV Allocator, and CW(3840, 100) Regime Study</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/int4-fp4-crest-crossover">int4-fp4-crest-crossover</a></td><td>When does FP4 beat INT4?</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown">kv-cache-kbias-had16-v720-showdown</a></td><td>KV-Cache Linear-RoPE k_bias Separation, Full-128D Hadamard and Paley vs. V720-64B Pareto Showdown, and Zero-Label QA Self-Distillation Falsification</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-ropebias-had16-s220-s222">kv-ropebias-had16-s220-s222</a></td><td>Exact 0-bpw Linear-RoPE k_bias Separation &amp; Sloane Had.16.3 2-Bit / 2.56-Bit KV-Cache (S220–S222)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/moe-router-flip-asymmetry">moe-router-flip-asymmetry</a></td><td>MoE router flips under asymmetric quantization</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/pd_tubeguard_fouroversix_braid">pd_tubeguard_fouroversix_braid</a></td><td>Adaptive 4/6 NVFP4 × Mean-Centred FWHT-16 and Precision-Disaggregated TubeGuard Serving</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/prokv-fwht-exact">prokv-fwht-exact</a></td><td>Pre-RoPE offset removal and Sylvester–Hadamard mixing</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-live-llm-a16-eval">rtx3080-live-llm-a16-eval</a></td><td>Live Real-Weight Open LLM (Qwen2.5-0.5B &amp; SmolLM2-360M) RTX 3080 sm_86 A_16 / Block-H2 / H_16 / E8_Had Evaluation &amp; End-to-End CUDA Transcode Serving</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s73-lowbit-and-sharednorm-quad-snake">rtx3080-s73-lowbit-and-sharednorm-quad-snake</a></td><td>RTX 3080 Live-Weight Study: PTX-Ready Shared-RMSNorm quad_snake, Exact Load-Power p-Curve, and the 3.0 bpw Two-Level Stratified BlockH4 Frontier</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-siliquant-a16">rtx3080-siliquant-a16</a></td><td>RTX 3080 sm_86 A_16 / Block-H2 / 18B &amp; 72B Wire-Format CUDA &amp; Anisotropic Calibration Study</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s73b-heavy-tail-lpt-starvation-lean4">s73b-heavy-tail-lpt-starvation-lean4</a></td><td>Heavy-Tail Greedy-LPT Starvation, Load-Power Compression Phase Theory &amp; Low-Bitrate Pareto Dominance (Lean 4.36.0 Formal Companion)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s74-siliquant-hf-v1-publisher">s74-siliquant-hf-v1-publisher</a></td><td>Quant HF v1 (siliquant-hf-v1): Bit-Packed A_16 Lattice Model Publisher &amp; transformers Loader</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s78-engram-lora-capacity-siliquant-mdl">s78-engram-lora-capacity-siliquant-mdl</a></td><td>Engram LoRA Bit-Capacity, Two-Part MDL, and Joint (bpw, rank) Bit-Allocation Law (Lean 4.36.0 Formal Companion)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws">s79-2dsd-multipole-dense-sparse-laws</a></td><td>Exact Operator &amp; Roofline Laws for 2DSD, Dense-and-Sparse CSR vs. siliquant, and Fast-Multipole Attention (Lean 4.36.0 Formal Companion)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/smollm2_e8_2bpw">smollm2_e8_2bpw</a></td><td>Two-bit shifted E8 on a 30-layer transformer</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/ternary-a16-carving-lockout">ternary-a16-carving-lockout</a></td><td>Ternary A_16 Extended-Hamming Sign-Flip Switch vs. Clip-at-Zero Lockout (Lean 4.36.0 &amp; Exact Pure-Z/Q Verification)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/track-s20b-gate8-live-eval">track-s20b-gate8-live-eval</a></td><td>Track S20b Live Gate-8 Evaluation (studies/track-s20b-gate8-live-eval)</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/vandermonde-curvature-compensation">vandermonde-curvature-compensation</a></td><td>Vandermonde curvature compensation</td></tr><tr><td><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/wave6_joint_braid">wave6_joint_braid</a></td><td>Joint weight and KV quantisation on SmolLM2-135M</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>Preregistrations and Merged Work</h2>
-      <h3>Gemma Ball Preregistration</h3>
-      <p><a href="https://github.com/Moissanite-Labs/quant/pull/47">PR #47</a> landed the preregistration for the integer ball on Gemma, smallest models first, before any Gemma weight passed through the ball. It is now at <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23">experiments/model-output-gemma-ball-2026-11-23</a>. Results from that sweep are on main; the preregistered primary Gemma 4 E4B BF16 sweep is still outstanding.</p>
-      <h3>Hadamard-Turned E8</h3>
-      <p><a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a> is merged and its turned E8 record is on main. Still open: a packed format and decoder for the turned lattice, the Voronoi arms on Llama-3.2, and Gemma-2B.</p>
-    </section>
-
-    <section>
-      <h2>Limits</h2>
-      <ul>
-        <li><strong>Decode is slow.</strong> A packed ball file decodes at 20 to 25 million weights a second on one core, about a minute for a model. The file is decoded to floats first, so nothing is saved when the model runs. No run-time saving yet. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed-ball-format-2026-11-18</a>.</li>
-        <li><strong>The Gemma 4 E4B bridge has a limit.</strong> Its two E8 Voronoi arms were scored against Q8_0, not BF16, with no stock comparison arm. The preregistered BF16 sweep is still outstanding. The E8 headline above uses an 8-bit reference, not the weights as trained.</li>
-        <li><strong>The zero codeword is model-dependent.</strong> On Qwen2.5 a codeword at zero helps E8; on SmolLM2 it does not. The two models disagree about the centre.</li>
-        <li><strong>The headline line fails on the third model.</strong> With no matrix on either side, the ball arm is behind Q4_K_M on Llama-3.2: 0.0478 against 0.0432 on wikitext. With a matrix it is far ahead, and with ten loud columns left whole it is ahead with no data at all. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">third-model-llama32-2026-11-18</a>.</li>
-        <li><strong>Accuracy is a bound, not a win.</strong> On the MMLU subset the ball arms sit within 0.70 points of the 16-bit model, and the run can only resolve a loss of 1.1 to 1.7 points. Source: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">mmlu-subset-2026-11-18</a>.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
-      <ul>
-        <li>Repo: <a href="https://github.com/Moissanite-Labs/quant">Moissanite-Labs/quant</a></li>
-        <li>All experiment records: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">experiments/</a>, indexed above</li>
-        <li>Machine-readable data for this page: <a href="data.json">data.json</a>, generated by <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/build_hub.py">site/build_hub.py</a></li>
-        <li>One pager: <a href="siliquant-one-pager.pdf">siliquant-one-pager.pdf</a></li>
-      </ul>
-      <p class="foot">This page is generated from files in this repo only; the builder never uses the network. CI (.github/workflows/site-hub-check.yml) fails when this page or data.json no longer matches the sources.</p>
-    </section>
-
+      <h1>Every study, and what came of it</h1>
+      <p class="lede">84 studies and 28 experiments, with the main results on real models. This is a working record. It has not been peer reviewed, and nothing here is a finished product.</p>
+      <ul class="jump"><li><a href="#results">Main results</a></li><li><a href="#studies">Studies</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#limits">Limits</a></li><li><a href="data.json">Data as JSON</a></li></ul>
     </div>
-  </main>
+  </div>
+
+  <section class="band band--ice" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="results-title">Main results</h2>
+        <p>Mean KL divergence from the 16-bit model on 10,200 positions of WikiText-2, at 4.5 bits a weight. Lower is closer to the original. Q4_K_M is llama.cpp's format at about 4.8 bits.</p>
+      </div>
+      <div class="topics">
+        <div>
+          <h3>Integer ball, with calibration</h3>
+          <p>Integer levels cut to a ball over 128 weights. Both columns use the same importance matrix, the ball at half strength. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">two-model record</a> and the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Llama 3.2 record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Ball</th><th scope="col" class="r">Q4_K_M</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5-1.5B-Instruct</th><td class="n r" data-l="Ball">0.0209</td><td class="n r" data-l="Q4_K_M">0.0282</td></tr>
+<tr><th scope="row">SmolLM2-1.7B-Instruct</th><td class="n r" data-l="Ball">0.0282</td><td class="n r" data-l="Q4_K_M">0.0378</td></tr>
+<tr><th scope="row">Llama-3.2-1B-Instruct</th><td class="n r" data-l="Ball">0.0242</td><td class="n r" data-l="Q4_K_M">0.0359</td></tr>
+</tbody></table></div>
+        </div>
+        <div>
+          <h3>Turned E8, without calibration</h3>
+          <p>The E8 lattice turned by a Hadamard matrix, one ball for each 128 weights. It has no packed file or decoder yet, and it was not timed. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">merged record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Turned E8</th><th scope="col" class="r">Q4_K_M</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5-1.5B-Instruct</th><td class="n r" data-l="Turned E8">0.0189</td><td class="n r" data-l="Q4_K_M">0.0333</td></tr>
+<tr><th scope="row">SmolLM2-1.7B-Instruct</th><td class="n r" data-l="Turned E8">0.0515</td><td class="n r" data-l="Q4_K_M">0.0838</td></tr>
+<tr><th scope="row">Llama-3.2-1B-Instruct</th><td class="n r" data-l="Turned E8">0.0360</td><td class="n r" data-l="Q4_K_M">0.0432</td></tr>
+</tbody></table></div>
+        </div>
+        <div>
+          <h3>Packed ball file</h3>
+          <p>The uncalibrated ball stored as a file and read back bit for bit. It saves disk space only, because no engine reads it. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">packed format record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col" class="r">Mean KL</th><th scope="col" class="r">Bits a weight</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5-1.5B-Instruct</th><td class="n r" data-l="Mean KL">0.0245</td><td class="n r" data-l="Bits a weight">4.500</td></tr>
+<tr><th scope="row">SmolLM2-1.7B-Instruct</th><td class="n r" data-l="Mean KL">0.0589</td><td class="n r" data-l="Bits a weight">4.500</td></tr>
+</tbody></table></div>
+        </div>
+        <div>
+          <h3>E8 on Gemma 4 E4B</h3>
+          <p>Measured against an 8-bit file and not the weights as trained. E8 beats scalar rounding at the same size, and Q4_K_M is ahead of both with more bits. From the <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">Gemma record</a>.</p>
+          <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Format</th><th scope="col" class="r">Mean KL</th></tr></thead><tbody>
+<tr><th scope="row">E8, 4.5 bits</th><td class="n r" data-l="Mean KL">0.0747</td></tr>
+<tr><th scope="row">Scalar rounding, 4.5 bits</th><td class="n r" data-l="Mean KL">0.1173</td></tr>
+<tr><th scope="row">Q4_K_M, 4.8 bits</th><td class="n r" data-l="Mean KL">0.0689</td></tr>
+</tbody></table></div>
+        </div>
+      </div>
+      <div style="margin-top:56px" id="gemma-3">
+        <h3 style="font-size:1.5rem">Same quality in fewer bits on Gemma 3</h3>
+        <p style="max-width:44rem;margin-top:10px">How many bits the calibrated ball needs to match the KL of calibrated Q4_K_M. The matching point is interpolated between measured ones, and the saving counts the quantized blocks only, not the whole model or its memory in use. The <a href="paper/#gemma-impact">working paper</a> carries the same six rows, and the build fails if the two disagree.</p>
+        <div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Model and text</th><th scope="col" class="r">Ball, bits</th><th scope="col" class="r">Q4_K_M, bits</th><th scope="col" class="r">Saved</th><th scope="col">Basis</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">270M, WikiText</th><td class="n r" data-l="Ball, bits">4.4137</td><td class="n r" data-l="Q4_K_M, bits">5.4338</td><td class="n r" data-l="Saved">−18.77%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md">Report</a></td></tr>
+<tr><th scope="row">270M, Python</th><td class="n r" data-l="Ball, bits">4.6562</td><td class="n r" data-l="Q4_K_M, bits">5.4338</td><td class="n r" data-l="Saved">−14.31%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-270m-it/IMPACT_TABLES.md">Report</a></td></tr>
+<tr><th scope="row">1B, WikiText</th><td class="n r" data-l="Ball, bits">4.6547</td><td class="n r" data-l="Q4_K_M, bits">5.4818</td><td class="n r" data-l="Saved">−15.09%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md">Report</a></td></tr>
+<tr><th scope="row">1B, Python</th><td class="n r" data-l="Ball, bits">4.6610</td><td class="n r" data-l="Q4_K_M, bits">5.4818</td><td class="n r" data-l="Saved">−14.97%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-1b-it/IMPACT_TABLES.md">Report</a></td></tr>
+<tr><th scope="row">4B, WikiText</th><td class="n r" data-l="Ball, bits">4.3644</td><td class="n r" data-l="Q4_K_M, bits">4.8151</td><td class="n r" data-l="Saved">−9.36%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md">Report</a></td></tr>
+<tr><th scope="row">4B, Python</th><td class="n r" data-l="Ball, bits">4.3790</td><td class="n r" data-l="Q4_K_M, bits">4.8151</td><td class="n r" data-l="Saved">−9.06%</td><td data-l="Basis">interpolated</td><td data-l="Source"><a href="https://github.com/Moissanite-Labs/quant/blob/main/experiments/model-output-gemma-ball-2026-11-23/reports/impact/gemma-3-4b-it/IMPACT_TABLES.md">Report</a></td></tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="studies" aria-labelledby="studies-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="studies-title">Studies</h2>
+        <p>Each study is a folder with its write-up, code and outputs. The label says how its main result came out, and the date is its last substantive change.</p>
+      </div>
+      <dl class="oc-key">
+<div><dt><span class="oc oc--held">Held: 7</span></dt><dd>The main result passed the test the study set for it.</dd></div>
+<div><dt><span class="oc oc--mixed">Mixed: 22</span></dt><dd>Some of it held and some did not.</dd></div>
+<div><dt><span class="oc oc--failed">Did not hold: 7</span></dt><dd>The main idea failed its test, or a release was refused.</dd></div>
+<div><dt><span class="oc oc--measured">Measured: 10</span></dt><dd>A measurement with no pass mark.</dd></div>
+<div><dt><span class="oc oc--proof">Proof: 29</span></dt><dd>Exact arithmetic, Lean or synthetic data. No real model was run.</dd></div>
+<div><dt><span class="oc oc--audit">Audit: 9</span></dt><dd>A check of another project&#x27;s code or numbers.</dd></div>
+</dl>
+      <div style="margin-top:44px">
+<details class="topic" id="topic-weights" open><summary><h3>Rounding and lattices</h3><span>29</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/int4-fp4-crest-crossover">When a 4-bit float grid beats 4-bit integers</a></h4><p>The exact crossover sits at a scale ratio of about 0.76. A Hadamard rotation can flip the choice in either direction.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/vandermonde-curvature-compensation">Cancelling drift with signed weights</a></h4><p>Exact weights that cancel linear drift across two channels, and linear and quadratic drift across three, with 141 theorems.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/affine-bias-factorization-vctrl">Keep a layer&#x27;s bias off the low-bit grid</a></h4><p>Storing the key bias at full width beside the quantized weights costs about 0.0045 bits a weight and removes an error the grid cannot represent.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hadamard-dc-separation-pcwsc">Centre the weights before rotating them</a></h4><p>Taking the mean out first gains 9.69 dB on a GELU layer and nothing on SwiGLU layers. 95 Lean theorems state when it helps.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/600cell-2i-spherical-11design-codebook">A codebook from the 600-cell</a></h4><p>The 120 vertices of the 600-cell as an exact four-dimensional codebook. It is not better than simpler codes at every size.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-12">12 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/equal-byte-sq-e8k-runtime">E8 in llama.cpp&#x27;s byte budget</a></h4><p>A lattice format that fits the same 144 and 84 bytes per 256 weights as llama.cpp&#x27;s Q4_K and Q2_K blocks, with a C11 reference decoder that matches bit for bit.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-11">11 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/heteroscedastic-ga-cw3840-ablation">Scale the columns, then rotate</a></h4><p>The Gemma ball quantizer applied column weights after the rotation, which breaks the error it was meant to minimise. The order is fixed, checked exactly and run on Gemma 3 12B on an H200.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-11">11 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/smollm2_e8_2bpw">Two-bit weights for SmolLM2</a></h4><p>A shifted lattice code brings test perplexity to 87.67 at 2.25 bits a weight and 82.12 at 2.50, from 179.57 for the lab&#x27;s earlier two-bit format. The study aimed for 55 and missed it.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-11">11 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/beehive-e8-bw16-posttrain-kn">E8 with a 64-point Hadamard turn</a></h4><p>Exact checks of how E8 and the 16-dimensional Barnes-Wall lattice relate, and a quantizer with 11.7% less error at 4 bits and 14.9% less at 2 bits than scalar rounding on synthetic heavy-tailed weights.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-04">4 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/ternary-a16-carving-lockout">A sign switch that can be undone</a></h4><p>Zeroing a row of weights and clipping its gate loses the row for good. A switch between minus one, zero and one does not. Proved in Lean, with no model trained.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-01">1 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-e8had-anisotropy-audit119br">Why the turned E8 lattice suits real weights</a></h4><p>An exact argument from outlier columns, and four predictions written down for later runs.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-live-llm-a16-eval">Rotation helps E8 and hurts A16</a></h4><p>On Qwen2.5-0.5B and SmolLM2-360M a Hadamard turn lowers KL for the E8 lattice and raises it for A16, over 26 arms.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-qwen15b-scale-law">Lattice arms on Qwen2.5-1.5B</a></h4><p>Sixteen arms on a laptop GPU. Calibration on random tokens keeps 91.82% of the real-text gain, down from 97.78% at 0.5B.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-qwen3b-ceer-scale">The rotation rule at 3 billion weights</a></h4><p>The preregistered prediction failed: at 3B the unrotated A16 lattice is ahead again. Calibration on random tokens keeps less of its gain as models grow.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s73-lowbit-and-sharednorm-quad-snake">Column orders at 3 and 4.5 bits on four models</a></h4><p>96 full-model arms on four models up to 3B. One column order shared by the whole layer lowers KL on the 3B model on both texts, and needs no reordering when the model runs.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/track-s20b-gate8-live-eval">Scoring those E8 predictions</a></h4><p>The first of the four predictions passes, but only as a check made after its data existed. The other three had not been run.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/exact-e8-vs-a16-hadamard-law">Why rotation helps E8 and hurts A16</a></h4><p>An exact account, checked in Lean, of the opposite signs measured on real models.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hamming-construction-a-lattices">Lattices from Hamming codes</a></h4><p>Exact facts about the 8, 16 and 32-dimensional lattices behind the A16 format, and the point at which a decoder using 64-bit floats stops being exact.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/lean4-s70-cross-layer-sorted-blockh4-theory">Why the best layer choices do not add up</a></h4><p>21 Lean theorems behind the sorted-column studies.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/lean4-s72b-two-level-saddle-point">Theory of the two-level column order</a></h4><p>Lean proofs for the order that spreads loud columns both inside and across groups.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s67-blockh4-reentrant-flip-ceer">Smaller rotations inside the A16 lattice</a></h4><p>Live arms for 4-point and 8-point rotations. The 4-point turn wins on Python text and only part of the prediction held.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s68-adaptive-blockh4-ptx">Choosing the rotation layer by layer</a></h4><p>A router that picks a rotation for each layer without calibration data helps SmolLM2. On Qwen2.5 the best choice for each layer alone was not the best choice for the model.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s69-sorted-blockh4-coupled">Sorting columns by importance</a></h4><p>Sorting columns globally made all four models worse. Sorting them only inside each group helped, and the study explains the difference.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-s72-stratified-quad-blockh4">Spreading loud columns across blocks</a></h4><p>A two-level column order beats the previous best calibrated arm on all three Qwen2.5 sizes, over 87 full-model arms.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s73b-heavy-tail-lpt-starvation-lean4">When balancing columns goes wrong</a></h4><p>One very loud column can starve the rest under a greedy balancer. 21 theorems, and a compressed load that avoids it.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siliquant85-cross-scale-pattern-atlas">Checking the numbers behind the A16 results</a></h4><p>Traces the figures in pull request #85 to its 18 evidence outputs and describes five patterns across model sizes.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-gemma-m1-tomography-audit130r2">Gemma 3 on an M1 Max</a></h4><p>How ball rounding error behaves on the 270M, 1B and 4B models, and the missing support that let E8 arms run on the original weights.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-lattice-spectral-symbiosis">Decoders for 16 and 24 dimensions</a></h4><p>Exact decoders for larger lattices, and a check for outlier columns that uses no floating point.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-conformal-coxeter-audit121ar">Uniform shells against balls in eight dimensions</a></h4><p>Putting every codeword on equal shells costs bits against a plain lattice ball. The exact crossover is given.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-moe"><summary><h3>Mixture-of-experts models</h3><span>11</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/moe-router-flip-asymmetry">A more accurate model can route worse</a></h4><p>An exact example in which the arm with the smaller error matches none of 100 expert choices and the arm with the larger error matches all 100. 93 Lean theorems.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligemma4-26b-online-fwht-publish">Gemma 4 26B in 14.59 GiB</a></h4><p>Down from 48.07 GiB, with perplexity 58.90 against 57.90 for the original and all 12 test prompts and image-text checks passed. Released.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/qwen4_35b_joint1b46_stack">Qwen4 35B at 5.56 bits a weight</a></h4><p>Perplexity 9.3132 against 9.2252, with fewer routing changes than the comparison arm on all 39 layers tested. The added sleep consolidation step failed its control.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/gemma4-26b-a4b-usws-rem-pcwsc">Rotation helps Gemma 4 26B at 4 bits</a></h4><p>A blockwise Hadamard turn cuts KL to 0.0600, 17.9% under the same quantizer without it, at 14.75 GiB. The last stage was put off when the compute budget ran out.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/gemma4-26b-cross-arch-router-cliff-spectral-vctrl">The routers are the fragile part</a></h4><p>Rounding only the 30 expert routers of Gemma 4 26B, 0.0422% of its weights, costs 1.297 nats of KL. The baseline perplexity gate failed because the run used no chat template.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/inkling-2-mini-loop-rem-usws">Consolidation on Inkling-2-Mini</a></h4><p>Two of four gates passed, so the release was refused.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/qwen4-35b-a3b-live-control-plane-tomography">Attacks that arrive through the image input</a></h4><p>A low-pass filter stopped all three known image exploits against Qwen4 35B and kept all 12 reading checks. Several other defences failed, and attackers who adapt to the filter were not tested.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/silinkling-3-0-compound">Stacking methods on Inkling</a></h4><p>Combining methods that each worked alone took the test prompts from 20 of 20 to 18 and 19. Not published.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/strike-e-qwen4-35b-moe">Fourteen gates on Qwen4 35B</a></h4><p>Seven gates verified, three partly and four falsified, across routing, rotation and visual filtering.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/feistel-had163-rho-star">Prune experts or rotate them</a></h4><p>When to drop experts from a mixture-of-experts layer and when to rotate and round them, at 2 to 4 bits. Lean proofs and a C11 kernel, measured on synthetic layers.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-05">5 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-atomic-mova-uno-roofline">Streaming experts from an SSD</a></h4><p>Exact limits for a model larger than memory, and the budget at which a draft model starts to pay for itself.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-kv"><summary><h3>KV cache and serving</h3><span>5</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/prokv-fwht-exact">Remove the key offset before rotating</a></h4><p>On synthetic keys the order matters: the right one lowers error from 0.175 to 0.026. Proved exactly, not yet run on a real model.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/pd_tubeguard_fouroversix_braid">Serving from three pools</a></h4><p>A 4-bit format combined with separate prefill, decode and rescue pools. Simulated only, with no live cluster.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/wave6_joint_braid">Quantizing weights and cache together</a></h4><p>On SmolLM2-135M no rotated arm beat the simpler pairing at equal size on the main workload.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-12-12">12 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-ropebias-had16-s220-s222">A 2-bit KV cache that still works</a></h4><p>Plain 2-bit rounding of the cache sent Qwen2.5-1.5B to a perplexity of 21,926. Taking out the static key bias and protecting the first tokens brought it to 14.24. Some registered gates are still missed.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-11">11 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/kv-cache-kbias-had16-v720-showdown">A KV cache at about three bits</a></h4><p>Qwen2.5-1.5B passes 40 of 40 passkey checks with its cache at 2.56 and 3.06 bits. One gate, for a small attention sink, failed.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-01">1 December 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-provers"><summary><h3>Theorem provers</h3><span>7</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/constrained-grpo-euclidean-projection">Rewards that cannot praise a wrong answer</a></h4><p>Charging for length can give a wrong answer a positive training signal. This gives the nearest correction that cannot, with 95 theorems.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligoedel-v31-pcwsc-schmitt">Stopping a prover from looping</a></h4><p>A loop guard cut attempts rejected for looping from 21 to 15 of 320. The number of theorems solved stayed the same. Released as version 3.1.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-15">15 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligoedel-v33-sleep-fwht">Sleep consolidation on a prover</a></h4><p>Lean proofs found in four tries rose from 37 to 41 of 80 with no training, only calibration. The gain is within chance (p = 0.29), so the release gate was not met.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligoedel_v33_joint1b46_honex">A smaller prover with byte-sized escalation</a></h4><p>Quantizing took the prover from 29 to 19 of 80, and a 24-byte escalation controller brought it back to 23. Not published.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/tubeguard-e2e-lean4">Ask the full model only when unsure</a></h4><p>A heavily compressed prover solves 3 of 80. Sending the least certain 9.74% of tokens to the full model lifts that to 17, against 7 for random tokens (p = 0.041) and 26 for the full model.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/goedel-prover-v2-8b-rem-pcwsc">Goedel-Prover at 4 bits</a></h4><p>First-try proofs held at 9 of 80 against 6 for the original. A consolidation step improved the proxy measures and halved the proofs found in four tries, from 10 to 5.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligoedel-v32-pcwsc-lora-schmitt">Better scores, fewer proofs</a></h4><p>Every proxy measure improved and the prover fell from 20 to 15 of 80 theorems. The release was refused.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-calibration"><summary><h3>Calibration and consolidation</h3><span>8</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/nanbeige43-3b-dual-loop-pcwsc-drq-dmo">Calibrating both loops of a looped model</a></h4><p>Nanbeige 4.3 runs its layers twice. Calibrating on both passes instead of the first cuts 4-bit KL by 29.5%. At 3 bits it still fails the exact prompts.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/silinanbeige-4.3-3b-v2">Nanbeige 4.3 in 3.73 GB</a></h4><p>Down from 8.34 GB, with perplexity 31.20 against 31.73 and 8 of 16 prompts against 9. Released.</p><div class="foot"><span class="oc oc--held">Held</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/sleep-consolidation-nanbeige43-part2b">Consolidation, part two</a></h4><p>A low-rank correction after quantizing held up. Smoothing the weights before quantizing was falsified.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/sleep-consolidation-nanbeige43-pilot">Does shrinking weak weights help?</a></h4><p>It cuts KL by 53% for plain 3-bit rounding and does harm at 4 bits and at full precision. The later stages were not run.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/es-siliquant-holosphere">Tuning without gradients</a></h4><p>Evolution strategies on quantized weights missed both accuracy gates. The 21 theorems behind them were confirmed.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/hadwiger-john-siliquant">Column scales from convex geometry</a></h4><p>24 theorems were confirmed. On real weights the scales lost to plain folding in most comparisons at 3 bits.</p><div class="foot"><span class="oc oc--failed">Did not hold</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s78-engram-lora-capacity-siliquant-mdl">Splitting bits between weights and an adapter</a></h4><p>How to share a fixed budget between the weights and a low-rank correction. 17 theorems.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-fisher-kintsugi-memt">Where average KL misleads</a></h4><p>An exact example in which the arm with the higher average KL is the one that keeps the right answer, and the sample size needed to trust a worst-case figure.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-kernels"><summary><h3>Kernels, engines and files</h3><span>11</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study">Packing 16-bit weights with no loss</a></h4><p>Two codecs, 0 bit mismatches on 530 tensors. The one built for fast decoding ran slower than plain 16-bit on an RTX 3080, and the record says why.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-30">30 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-qwen25-live-llm-engine">A whole model on lattice weights</a></h4><p>Qwen2.5-0.5B running end to end from the A16 format on a laptop RTX 3080, with a parity check that found 0 errors. The engine report has the speeds.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/audit115r-e8had-simd-ballpack">Decoding turned E8 on a CPU</a></h4><p>The rotation can be skipped, but unpacking the lattice index still takes 68 to 75% of the time. No CPU advantage over Q4_K_M is claimed.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/audit116r-e8-leaf-stage1-attack">Speeding up the slow step</a></h4><p>A small guide table makes the slowest E8 decoding step 1.3 to 1.8 times faster. Two other ideas failed.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/rtx3080-siliquant-a16">Reading A16 from memory as it is stored</a></h4><p>Kernels for three packed layouts, each checked for parity errors while decoding.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s74-siliquant-hf-v1-publisher">Publishing A16 models</a></h4><p>The file format and loader behind the first A16 models on Hugging Face.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s79-2dsd-multipole-dense-sparse-laws">When a sparse side matrix pays</a></h4><p>Exact break-even points between storing outliers separately and spending the bits on the lattice.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-26">26 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-sm86-ptx-avx512-foundry">GPU and CPU kernels for A16</a></h4><p>15 GPU kernels that never spill to memory, and AVX-512 decoders for the same format.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-24">24 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-siliquant-bridges-audit103r2">Bandwidth ceilings on a TPU</a></h4><p>A branch-free E8 decoder and exact upper bounds for TPU v5e. Arithmetic only, with no kernel timed.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-tpu-bounds-residual-lut-audit132r2">Overflow and timing bounds for TPU kernels</a></h4><p>When 8-bit and 16-bit accumulators overflow, and an E8 decoder made of two flat tables.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-ballpack-tree-unrank-audit112r">Unpacking a lattice index without division</a></h4><p>A tree layout for the E8 index, with a C11 decoder that uses no divide instructions.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-guards"><summary><h3>Guards and exact checks</h3><span>5</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/exact_operator_quant">Seven exact checks for serving</a></h4><p>A collection on storage cells, budgets, split serving, KV allocation, expert routing, quantized training and speculative decoding. The checks feed the guard modules in the package.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-16">16 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/wilkinson-tubeguard-unification">Predicting which tokens rounding will change</a></h4><p>The gap between the top two scores predicts a changed token well (AUROC 0.9214), 48 points better than guessing. The five wider hypotheses had mixed results.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-12-14">14 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/pcwsc-spectral-firewall-vctrl">Rounding as a filter, in a toy model</a></h4><p>In an exact small example, coarse rounding removes a fixed attack. An attacker who knows the rounding still gets through.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-13">13 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/quantized-birkhoff-schur-cohn-braid">Rounding can make a loop unstable</a></h4><p>An exact example in which rounding breaks a stable mixing step, and a repair with a certificate.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-12-12">12 December 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-wht8-frobenius-bridge">Checking an adapter without unpacking it</a></h4><p>Exact size bounds read straight from the packed E8 bytes, so a file cannot understate how much it changes a model.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
+</ul></details>
+<details class="topic" id="topic-audits"><summary><h3>Audits of other projects</h3><span>8</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-gated-mlp-z2-audit106r">Sign symmetry in gated layers</a></h4><p>Exact counts that back a companion repository, with its limits written down.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-generalised-si-weighing-rotations">Sparse rotations from weighing matrices</a></h4><p>Checks of rotations that need fewer additions than a Hadamard turn, and of an outside set of witnesses.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-heedle-spaceship-laya-audit108r">Clean-room audit of heedle</a></h4><p>Three findings in a pruning tool, with exact versions of its main steps.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-inkling-loom-tomography">Inside a published Inkling package</a></h4><p>A read-only audit of a quantized speculative-decoding package. It found a silent cap of 64 candidates and a masking bug.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-laya-vegaml-audit107r">Recovering a quantized reader</a></h4><p>A closed-form refit that removes systematic drift, and checks of two related projects.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-magnitude-autotune-bridge">Audit of an autotuner</a></h4><p>Two ways a kernel can pass a check on average error and still be wrong, and a stricter check.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-neuron-homology-unlock">Checking a neuron map of Qwen</a></h4><p>A recount of another repository&#x27;s neuron groups, run with the standard library alone.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-wsp-self-rewriting-audit097r">Do small weight edits survive rounding?</a></h4><p>Rounding to 4-bit integers erased 43.83% of one set of small edits and changed more unedited weights than edits that survived.</p><div class="foot"><span class="oc oc--audit">Audit</span><time datetime="2026-11-22">22 November 2026</time></div></li>
+</ul></details>
+</div>
+    </div>
+  </section>
+
+  <section class="band" id="experiments" aria-labelledby="experiments-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="experiments-title">Experiments</h2>
+        <p>Runs on real weights and models, newest first. A plan on file means the predictions were written down in the folder as a preregistration.</p>
+      </div>
+      <div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Experiment</th><th scope="col">Date</th><th scope="col">Plan on file</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/tangential-kronecker-l27-clipping-2026-12-20">A better clip for the most sensitive layer</a></th><td data-l="Date">20 December 2026</td><td data-l="Plan on file">No</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-hamming-2026-11-24">The packed file with A_16 in place of the integers</a></th><td data-l="Date">24 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24">Lattices from extended Hamming codes, on real weights, and two baselines scored like the ball arms</a></th><td data-l="Date">24 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-ball-2026-11-23">Gemma impact analysis</a></th><td data-l="Date">23 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">E8 turned by a Hadamard matrix, on real weights</a></th><td data-l="Date">22 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-kept-columns-2026-11-19">The arm with kept columns, as a file</a></th><td data-l="Date">19 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">A third model: Llama-3.2-1B-Instruct</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/second-text-python-2026-11-18">The headline comparisons on a second text</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">A packed file for the integer ball arm, and the model read back from it</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">A subset of MMLU, for the arms of issue #14</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/loud-columns-2026-11-18">The loud columns of ffn_down</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-gain-parts-2026-11-18">What the gain of an importance matrix is made of</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-smollm2-2026-11-18">The clip of ffn_down on each layer of SmolLM2 alone</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-qwen25-2026-11-18">The clip of ffn_down on each layer of Qwen2.5 alone</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/bit-split-held-out-qwen25-2026-11-18">Bits split by kind of matrix, fitted on one text and scored on another</a></th><td data-l="Date">18 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/shape-formula-held-out-2026-11-17">The formula of issue #10, on matrices no codebook had been run on</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/region-shapes-no-clip-rule-2026-11-17">Codebooks cut from a lattice by a ball or a cross-polytope, under the rule that clips nothing</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/output-budget-gemma-e4b-2026-11-17">Where the bits and the damage go on a real model&#x27;s output</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-smollm2-2026-11-17">The ball arms and the zero codeword on a third model</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-qwen25-2026-11-17">The E8 result on a second model and text, and one ball per group on a model&#x27;s output</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-split-smollm2-2026-11-17">What in E8&#x27;s error costs SmolLM2 more than its size</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/incentre-vortex-codebooks-2026-11-17">The codebooks proposed in PR #6 against scalar rounding and E8 at equal bits per weight</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">llama.cpp&#x27;s files made with an importance matrix, beside the ball arms</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/fold-path-codebooks-2026-11-17">The fold as a path of codebooks over 3 weights</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-gain-largest-entry-rule-2026-11-17">Why E8 gains more than its cell is worth under the largest-entry rule</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/ball-dimension-no-clip-rule-2026-11-17">A ball over more than 8 weights, under the rule that clips nothing</a></th><td data-l="Date">17 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">Rounding a real model: what its output follows</a></th><td data-l="Date">15 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/lattice-vs-scalar-rounding-2026-11-15">Lattice rounding against scalar rounding at equal bits per weight</a></th><td data-l="Date">15 November 2026</td><td data-l="Plan on file">Yes</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band" id="limits" aria-labelledby="limits-title">
+    <div class="wrap two">
+      <div class="head">
+        <h2 id="limits-title">Limits</h2>
+        <p>What the main results do not show.</p>
+      </div>
+      <ul class="plain">
+        <li>Decoding is slow. A packed ball file decodes at 20 to 25 million weights a second on one core, which is about a minute for a model. It is decoded to floats first, so nothing is saved while the model runs. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">Record</a></li>
+        <li>Without calibration on either side, the integer ball loses to Q4_K_M on Llama 3.2, at 0.0478 against 0.0432. With ten loud columns left whole it is ahead with no data at all. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Record</a></li>
+        <li>On the MMLU subset the ball formats are within 0.70 points of the 16-bit model. The run can only resolve a loss of 1.1 to 1.7 points, so this is a bound and not a win. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/mmlu-subset-2026-11-18">Record</a></li>
+        <li>On Gemma 4 E4B the preregistered run against the original 16-bit weights has not been done. The two E8 formats were scored against an 8-bit file.</li>
+        <li>A codeword at zero helps E8 on Qwen2.5 and does not on SmolLM2.</li>
+        <li>The turned E8 lattice still needs a packed format and a decoder.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="sources" aria-labelledby="sources-title">
+    <div class="wrap two">
+      <div class="head"><h2 id="sources-title">How this page is made</h2></div>
+      <div>
+        <p>A script reads the records in <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">experiments</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies">studies</a> and writes this page and <a href="data.json">data.json</a>. It never uses the network, and it stops if a number disagrees with its source. The titles and summaries of the studies are written by hand in <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/summaries.json">summaries.json</a>.</p>
+        <p>Code: <a href="https://github.com/Moissanite-Labs/quant/blob/main/site/build_hub.py">build_hub.py</a>. A check on every pull request fails when the page is out of date.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Quant</h2>
+        <ul>
+          <li><a href="./hub.html">Research hub</a></li>
+          <li><a href="./status/">Status</a></li>
+          <li><a href="./paper/">Working paper</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/quant">Repository</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Moissanite Labs</h2>
+        <ul>
+          <li><a href="https://siliconcordat.org/">The Siliconcordat</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+          <li><a href="https://moissanite-labs.github.io/kernels/">Kernels</a></li>
+          <li><a href="https://moissanite-labs.github.io/holosphere/">HoloSphere</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://siliconcordat.com/weft/">Weft</a></li>
+          <li><a href="https://github.com/Moissanite-Labs">GitHub organisation</a></li>
+          <li><a href="https://huggingface.co/ahrazzle/models">Hugging Face models</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>Apache License 2.0. Most of the code and text in this repository was written by AI agents under the owner's direction, and checked by a second agent before merging.</p>
+      <p>Part of <a href="https://siliconcordat.org/">Moissanite Labs</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

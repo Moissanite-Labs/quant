@@ -1,187 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>quant status: real-weight results, open PRs, TPU v5e roofline</title>
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0a0908" />
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="../assets/fonts.css" />
-<style>
-  :root { color-scheme:dark; --ink:#ECE6DB; --ink-2:#C4BDB0; --muted:#969083; --teal:#B8CADD; --amber:#E6D2A8; --rose:#E08A7A; --bg:#0A0908; --card:#12100E; --sub:#1D1915; --line:#2A2520; --line-2:#3D352C; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 'IBM Plex Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
-  h1, h2 { font-family:'Source Serif 4',Georgia,serif; font-weight:500; letter-spacing:-0.01em; }
-  td { color:var(--ink-2); }
-  header { padding:28px 24px 8px; max-width:1100px; margin:0 auto; }
-  h1 { font-size:30px; line-height:1.15; margin:0 0 6px; }
-  h2 { font-size:21px; margin:0 0 10px; }
-  .sub { color:var(--muted); margin:0; }
-  main { max-width:1100px; margin:0 auto; padding:12px 24px 48px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:20px; margin:18px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
-  .card { border:1px solid var(--line); border-radius:6px; padding:14px; background:var(--bg); }
-  .card .k { font:500 11px 'IBM Plex Mono',ui-monospace,monospace; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-  .card .v { font-family:'Source Serif 4',Georgia,serif; font-size:24px; font-weight:500; margin-top:6px; }
-  .card .n { font-size:13px; color:var(--muted); margin-top:4px; }
-  table { width:100%; border-collapse:collapse; font-size:13.5px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:var(--sub); color:var(--teal); font:500 12px 'IBM Plex Mono',ui-monospace,monospace; letter-spacing:.04em; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line-2); background:transparent; }
-  .tag.open { color:var(--teal); }
-  .tag.merged { color:var(--ink-2); background:var(--sub); }
-  .tag.warn { color:var(--amber); }
-  .bar { height:14px; background:var(--teal); border-radius:4px; min-width:2px; }
-  .bar.alt { background:#5C554B; }
-  .barrow { display:grid; grid-template-columns:200px 1fr 110px; gap:10px; align-items:center; margin:6px 0; font-size:13.5px; }
-  .note { font-size:13px; color:var(--muted); }
-  a { color:var(--teal); }
-  code { font-family:'IBM Plex Mono',ui-monospace,monospace; background:var(--sub); padding:1px 5px; border-radius:4px; font-size:13px; }
-  @media (max-width:640px){ .barrow{ grid-template-columns:1fr; } }
-  @media (max-width:760px){ table { display:block; overflow-x:auto; } header, main { padding-left:16px; padding-right:16px; } section { padding:14px; } }
-  a { text-underline-offset:2px; }
-  a:focus-visible { outline:2px solid #E6D2A8; outline-offset:2px; }
-  .mlf { border-bottom:1px solid var(--line); }
-  .mlf-in { max-width:1100px; margin:0 auto; padding:0 24px; min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:0 18px; }
-  .mlf a { color:var(--ink-2); text-decoration:none; font-size:13px; font-weight:500; display:inline-flex; align-items:center; gap:8px; min-height:40px; }
-  .mlf a:hover { color:var(--ink); }
-  .mlf .mlf-home { color:var(--ink); font-family:'Source Serif 4',Georgia,serif; font-size:16px; margin-right:6px; }
-  .mlf .mlf-home img { width:22px; height:22px; }
-  .mlf .mlf-org { margin-left:auto; }
-  @media (max-width:480px){ .mlf-in { padding:0 16px; } .mlf .mlf-hide { display:none; } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant · Status</title>
+<meta name="description" content="Where the Quant work stands on 22 December 2026: what has been finished since November, what is under review and what is still missing.">
+<meta name="theme-color" content="#0a0908">
+<link rel="canonical" href="https://moissanite-labs.github.io/quant/status/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/family.css">
+<link rel="stylesheet" href="../assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moissanite Labs">
+<meta property="og:title" content="Quant · Status">
+<meta property="og:description" content="Where the Quant work stands on 22 December 2026: what has been finished since November, what is under review and what is still missing.">
+<meta property="og:url" content="https://moissanite-labs.github.io/quant/status/">
+<meta property="og:image" content="https://moissanite-labs.github.io/quant/assets/og-quant.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-<nav class="mlf" aria-label="Moissanite Labs">
-  <div class="mlf-in">
-    <a class="mlf-home" href="../"><img src="../assets/mark.svg" alt="" />Quant</a>
-    <a href="../#program">Program</a>
-    <a class="mlf-hide" href="https://moissanite-labs.github.io/stack/">Stack</a>
-    <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs</a>
+<body class="sq">
+<a class="skip" href="#main">Skip to content</a>
+<header class="family-header">
+  <div class="wrap">
+    <a class="fam-home" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg><span>Quant</span><small>Moissanite Labs</small></a>
+    <div class="nav-wide">
+      <nav aria-label="Quant">
+        <ul class="fam">
+          <li><a href="../#measured">Results</a></li>
+          <li><a href="../#program">Program</a></li>
+          <li><a href="../hub.html">Hub</a></li>
+          <li><a href="../status/" aria-current="page">Status</a></li>
+          <li><a href="../paper/">Paper</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+        </ul>
+      </nav>
+      <ul class="fam fam-gh"><li><a href="https://github.com/Moissanite-Labs/quant">GitHub</a></li></ul>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Quant (menu)">
+        <a href="../#measured">Results <span class="meta">numbers</span></a>
+        <a href="../#program">Program <span class="meta">repositories</span></a>
+        <a href="../hub.html">Hub <span class="meta">every study</span></a>
+        <a href="../status/" aria-current="page">Status <span class="meta">this month</span></a>
+        <a href="../paper/">Paper <span class="meta">24 November</span></a>
+        <a href="https://moissanite-labs.github.io/stack/">Stack <span class="meta">stack map</span></a>
+        <a href="https://siliconcordat.org/">Siliconcordat <span class="meta">the lab</span></a>
+        <a href="https://github.com/Moissanite-Labs/quant">GitHub <span class="meta">code</span></a>
+      </nav>
+    </details>
   </div>
-</nav>
-<header>
-  <h1>quant: where the work stands</h1>
-  <p class="sub">Repository status as of Tuesday, November 24, 2026 (UTC). Source: <a href="https://github.com/Moissanite-Labs/quant">Moissanite-Labs/quant</a>. Main is at <code>0a40250</code>.</p>
 </header>
-<main>
 
-<section>
-  <h2>Headline numbers</h2>
-  <div class="grid">
-    <div class="card"><div class="k">Real-weight E8 turned by Hadamard (PR #41)</div><div class="v">0.0189 KL</div><div class="n">Qwen2.5 at 4.5 bits. Q4_K_M: 0.0333. Measured on real weights, mean KL vs 16-bit model.</div></div>
-    <div class="card"><div class="k">SmolLM2 at 4.5 bits (PR #41)</div><div class="v">0.0515 vs 0.0838</div><div class="n">Turned E8 vs Q4_K_M at 4.8 bits.</div></div>
-    <div class="card"><div class="k">Llama-3.2 at 4.5 bits (PR #41)</div><div class="v">0.0360 vs 0.0432</div><div class="n">Turned E8 vs Q4_K_M at 4.8 bits.</div></div>
-    <div class="card"><div class="k">Z^32 packed footprint (PR #35)</div><div class="v">620.9 KB to 70.8 KB</div><div class="n">8.8x smaller compact table with zero shaping loss on the codebook count.</div></div>
-    <div class="card"><div class="k">A16 Hamming ball, Qwen2.5 at 4.5 bits (PR #85, merged today)</div><div class="v">0.018974</div><div class="n">Lowest arm or tied on all three models. Q4_K_M@16: 0.031690. 93–96% of small weights stored as zero.</div></div>
-    <div class="card"><div class="k">Packed A16 file + 10 kept columns (PR #85)</div><div class="v">0.020816 / 0.047987 / 0.026708</div><div class="n">Qwen2.5 / SmolLM2 / Llama-3.2; 14.9–21.8 errors under Q4_K_M@16 at identical bytes to the Z^32 file.</div></div>
-    <div class="card"><div class="k">Qwen2.5-3B record (PR #95, merged today)</div><div class="v">0.023154 / 0.020494</div><div class="n">Wiki / Python mean KL, stratified quad-snake A16_BlockH4 over 4,757,127,168 real weights, 87 arms.</div></div>
-    <div class="card"><div class="k">RTX 3080 sm_86 fused kernel (PR #91, merged today)</div><div class="v">592.31 Gw/s</div><div class="n">A16_BlockH4 PTX gather, 0 B spill, bit-exact; 213.48 tok/s projected on the 3B down_proj.</div></div>
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Where the work stands</h1>
+      <p class="lede">On 22 December 2026, 84 pull requests had been merged since 25 November and 16 were open. The three largest gaps are a fast decoder for the most accurate formats, a second machine to repeat the speed results, and outside review.</p>
+      <ul class="jump"><li><a href="#finished">Finished</a></li><li><a href="#review">Under review</a></li><li><a href="#missing">Still missing</a></li><li><a href="../archive/status-2026-11-24.html">Status on 24 November</a></li></ul>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>Real-weight results: where each arm sits</h2>
-  <p class="note">Mean KL divergence against the 16-bit model, wikitext-2 test text, no calibration data. Lower is better. Figures from PR #41 (head <code>ab1022b</code>). Q4_K_M is llama.cpp's own quantiser at about 4.8 bits.</p>
-  <table>
-    <thead><tr><th>Model</th><th class="num">Turned E8, 4.5 bits</th><th class="num">Q4_K_M, about 4.8 bits</th><th>Result</th></tr></thead>
-    <tbody>
-      <tr><td>Qwen2.5-1.5B</td><td class="num">0.018875</td><td class="num">0.033348</td><td>Turned E8 ahead</td></tr>
-      <tr><td>SmolLM2-1.7B</td><td class="num">0.051522</td><td class="num">0.083761</td><td>Turned E8 ahead</td></tr>
-      <tr><td>Llama-3.2-1B</td><td class="num">0.036038</td><td class="num">0.043179</td><td>Turned E8 ahead</td></tr>
-    </tbody>
-  </table>
-  <p class="note">At 3.0 bits there is no single winner: integer levels beat the turned lattice on SmolLM2 by 20.2 errors, which was not predicted. No E8 arm has a packed file or decoder yet; bit counts are counted, not stored.</p>
-</section>
+  <section class="band" id="finished" aria-labelledby="finished-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="finished-title">Finished since 24 November</h2>
+        <p>55 studies and one experiment were added or revised. In 7 the main result held, 19 were mixed, 7 did not hold, 7 are measurements with no pass mark and 16 are proofs. The <a href="../hub.html#studies">hub</a> lists every one.</p>
+      </div>
+      <ul class="plain">
+        <li>Gemma 4 26B was released at 14.59 GiB, down from 48.07, with perplexity 58.90 against 57.90. <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/siligemma4-26b-online-fwht-publish">Study</a></li>
+        <li>Qwen4 35B reached perplexity 9.3132 against 9.2252 at 5.56 bits a weight. The consolidation step added on top failed its control. <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/qwen4_35b_joint1b46_stack">Study</a></li>
+        <li>A prover compressed to about 2.5 bits went from 3 to 17 of 80 theorems by asking the full model about its least certain tokens. <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/tubeguard-e2e-lean4">Study</a></li>
+        <li>Two ideas did not hold. On SmolLM2 135M, no rotated pairing of weight and cache formats beat the simpler one at equal size. On Inkling, combining methods that each worked alone took the test prompts from 20 of 20 to 18 and 19. <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/wave6_joint_braid">Joint study</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/silinkling-3-0-compound">Inkling study</a></li>
+      </ul>
+      <h3 style="font-size:1.5rem;margin-top:52px">New code in the package</h3>
+      <ul class="studies studies--pair">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/exact_guards.py">Exact guards</a></h4><p>Bounds on rounding and overflow, kept in integers and fractions.</p></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/moe_router_guards.py">Expert routing</a></h4><p>Whether rounding a router can change which experts it picks.</p></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/training_ns_guards.py">Training steps</a></h4><p>Checks for quantized descent, Newton-Schulz iterations and AdamW.</p></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/spec_decode_guards.py">Speculative decoding</a></h4><p>Exact speedups, and how many KV cache pages the check needs.</p></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/lowrank_spectral_guards.py">Low-rank updates</a></h4><p>Rank and precision checks for spectra.</p></li>
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/blob/main/siliquant/siliquant_e8y_runtime.py">Packed E8 runtime</a></h4><p>Keeps a model's projections packed through decoding on CPU and CUDA.</p></li>
+      </ul>
+    </div>
+  </section>
 
-<section>
-  <h2>24 November: Hamming lattices A16/A32 and the packed A16 file (PR #85, merged as 8d7fb0f)</h2>
-  <p class="note">Mean KL divergence against the 16-bit model, wikitext-2 test text, no calibration data. Sources: <code>experiments/hamming-lattices-real-weights-2026-11-24/results.out</code> and <code>experiments/packed-hamming-2026-11-24/results.out</code> at <code>0a40250</code>. 14 of 15 and 6 of 6 preregistered predictions hold.</p>
-  <table>
-    <thead><tr><th>Model</th><th class="num">A16 ball, 4.5 bits</th><th class="num">A32 ball, 4.5 bits</th><th class="num">A16 packed file +10 cols</th><th class="num">Q4_K_M@16, 4.8 bits</th><th class="num">Q4_K_M committed, 4.8 bits</th></tr></thead>
-    <tbody>
-      <tr><td>Qwen2.5-1.5B</td><td class="num">0.018974</td><td class="num">0.019032</td><td class="num">0.020816</td><td class="num">0.031690</td><td class="num">0.033348</td></tr>
-      <tr><td>SmolLM2-1.7B</td><td class="num">0.047957</td><td class="num">0.045800</td><td class="num">0.047987</td><td class="num">0.072237</td><td class="num">0.083761</td></tr>
-      <tr><td>Llama-3.2-1B</td><td class="num">0.034455</td><td class="num">0.039540</td><td class="num">0.026708</td><td class="num">0.041195</td><td class="num">0.043179</td></tr>
-    </tbody>
-  </table>
-  <p class="note">At 3.0 bits on SmolLM2, A32 scores 0.358845 and A16 0.380994 against 0.419643 for integer levels; A16 is the lowest arm on Qwen2.5 (0.160368). The packed A16 file is the same 18 bytes per 32 weights as the Z^32 file, read back bit for bit, 0.83 dB lower weight error, and 4.6–12.7 errors lower with no columns kept; it decodes 2.5–3.0x slower on one core (9.4–10.1M weights/s). The 128-weight ball with a 16-bit scale stays 3.1–6.7 errors lower still.</p>
-  <p class="note">Live RTX 3080 (sm_86) studies merged the same day: 3B scale law with the opposite-sign A16 law returning (#86), A16_BlockH4 #1 on 3B Python (#90), 592.31 Gw/s zero-spill PTX kernel (#91), global-sort cannibalization falsified with a coupled-coherent cure (#93), and the stratified quad-snake 3B record 0.023154 / 0.020494 (#95), plus a 0.5B full-model engine at 400.58 tok/s, 5.60× faster than PyTorch BF16 (#88), and three pure-Init Lean 4.36.0 theory studies (#87, #92, #94).</p>
-</section>
+  <section class="band" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="review-title">Under review</h2>
+        <p>16 proposals are open, not counting changes to this site. Reviewers have asked for changes on 12, and 4 have no verdict yet. Their results are not on the hub until they merge.</p>
+      </div>
+<h3 style="font-size:1.5rem;margin-top:44px">Weights and rounding</h3>
+<div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Proposal</th><th scope="col">Opened</th><th scope="col">State</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/211">Error feedback along full rows, with ranked suggestions drawn from the open pull requests</a></th><td data-l="Opened">21 Dec</td><td data-l="State">Waiting for review</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/205">Clipping one sensitive SwiGLU layer with the circuit in view</a></th><td data-l="Opened">21 Dec</td><td data-l="State">Changes requested, conflicts with main</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/204">When shifting a 4-bit grid lowers the error of the worst block</a></th><td data-l="Opened">18 Dec</td><td data-l="State">Waiting for review</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/195">Block-local Walsh mixing and precision, tested against drift in the final answers</a></th><td data-l="Opened">16 Dec</td><td data-l="State">Waiting for review</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/189">Proven margins for a maximum, and routing between INT4 and FP4 at equal size</a></th><td data-l="Opened">15 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/150">Braided pruning and rounding, with Lean proofs</a></th><td data-l="Opened">12 Dec</td><td data-l="State">Changes requested, conflicts with main</td></tr>
+</tbody></table></div>
+<h3 style="font-size:1.5rem;margin-top:44px">Models</h3>
+<div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Proposal</th><th scope="col">Opened</th><th scope="col">State</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/209">Plan for quantizing Nemotron Cascade 3 30B</a></th><td data-l="Opened">21 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/188">Goedel-Prover V3.3 with selective correction and rescue</a></th><td data-l="Opened">14 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/180">Goedel-Prover V3.2, finding the cause of a masked-loss failure</a></th><td data-l="Opened">14 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/173">Publication records for Qwen4 35B v3</a></th><td data-l="Opened">13 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/165">Nanbeige 4.3 3B, second consolidation study</a></th><td data-l="Opened">13 Dec</td><td data-l="State">Changes requested</td></tr>
+</tbody></table></div>
+<h3 style="font-size:1.5rem;margin-top:44px">Engines, files and guards</h3>
+<div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Proposal</th><th scope="col">Opened</th><th scope="col">State</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/208">Handoff notes for an Apple M1 Max engine</a></th><td data-l="Opened">21 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/198">Exact KV cache allocation and strict attention rank checks</a></th><td data-l="Opened">16 Dec</td><td data-l="State">Waiting for review</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/197">Exact guards for KV serving, dropout and carries</a></th><td data-l="Opened">16 Dec</td><td data-l="State">Changes requested</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/153">Streaming GGUF v3 export</a></th><td data-l="Opened">12 Dec</td><td data-l="State">Changes requested, conflicts with main</td></tr>
+<tr><th scope="row"><a href="https://github.com/Moissanite-Labs/quant/pull/149">SmolLM2 135M end to end on an AVX-512 processor</a></th><td data-l="Opened">12 Dec</td><td data-l="State">Changes requested</td></tr>
+</tbody></table></div>
+      <p style="margin-top:28px">Of the twelve proposals open on 14 December, six have merged: <a href="https://github.com/Moissanite-Labs/quant/pull/142">#142</a>, <a href="https://github.com/Moissanite-Labs/quant/pull/151">#151</a>, <a href="https://github.com/Moissanite-Labs/quant/pull/174">#174</a>, <a href="https://github.com/Moissanite-Labs/quant/pull/176">#176</a>, <a href="https://github.com/Moissanite-Labs/quant/pull/178">#178</a> and <a href="https://github.com/Moissanite-Labs/quant/pull/183">#183</a>. The other six are in the tables above. <a href="https://github.com/Moissanite-Labs/quant/pulls">Live list on GitHub</a></p>
+    </div>
+  </section>
 
-<section>
-  <h2>Gemma-4-E4B-it (7.5B weights, 294 block matrices)</h2>
-  <p class="note">Output of the rounded model scored by llama.cpp's own tool against the unrounded model on 10,200 positions. Source: <code>experiments/model-output-gemma-e4b-2026-11-15/results.out</code>.</p>
-  <table>
-    <thead><tr><th>Variant</th><th class="num">Bits per weight</th><th class="num">Mean KL</th><th class="num">Top token kept, %</th></tr></thead>
-    <tbody>
-      <tr><td>Q4_0 (llama.cpp)</td><td class="num">4.500</td><td class="num">0.1173</td><td class="num">89.40</td></tr>
-      <tr><td>Q4_K_M (llama.cpp)</td><td class="num">4.803</td><td class="num">0.0689</td><td class="num">91.79</td></tr>
-      <tr><td>E8, one scale per 16 weights, with balancing (VE832:16)</td><td class="num">4.500</td><td class="num">0.0747</td><td class="num">91.57</td></tr>
-      <tr><td>E8 balanced, one scale per 32 weights (VE8R:32)</td><td class="num">5.005</td><td class="num">0.0593</td><td class="num">92.32</td></tr>
-    </tbody>
-  </table>
-  <p class="note">Scored record verdict: 10 of 18 predictions held. Weight error did not rank the arms by output: rank correlation with mean KL was about 0.75 on pooled weight error. The record reports that clipping the large weights of one matrix type costs more output than the rounding it avoids.</p>
-</section>
-
-<section>
-  <h2>Roofline: TPU v5e, decode ceilings (arithmetic, not measured)</h2>
-  <p class="note">Weight-only, batch 1, HBM bandwidth 819 GB/s. These are exact bandwidth ceilings from the bridge certificate (<code>studies/expedition-siliquant-bridges-audit103r2</code>). Measured kernel tokens per second are not present in the certificate (<code>measured_kernel_tok_s_present: false</code>).</p>
-  <h3 style="font-size:15px;margin:14px 0 4px">Gemma-4-E4B: decode ceiling, tokens per second</h3>
-  <div class="barrow"><span>FP16</span><div><div class="bar alt" style="width:28%"></div></div><span class="num">102.4</span></div>
-  <div class="barrow"><span>Q4_K_M (4.80 bits)</span><div><div class="bar alt" style="width:93%"></div></div><span class="num">341.3</span></div>
-  <div class="barrow"><span>ZBG128 (4.50 bits)</span><div><div class="bar" style="width:99%"></div></div><span class="num">364.0</span></div>
-  <div class="barrow"><span>E8_Had (4.47 bits)</span><div><div class="bar" style="width:100%"></div></div><span class="num">366.4</span></div>
-  <p class="note">E8_Had moves 2.235 GB per token against 2.400 GB for Q4_K_M, a 1.07x bandwidth ratio. That is the whole roofline gap on this model; it is not a speed claim.</p>
-  <h3 style="font-size:15px;margin:14px 0 4px">Measured CPU kernels (AMD Athlon Silver 3050U, Zen 1)</h3>
-  <table>
-    <thead><tr><th>Kernel</th><th class="num">Million weights per second</th><th class="num">Versus matched Q4</th></tr></thead>
-    <tbody>
-      <tr><td>Q4_K_M-style AVX2/FMA GEMV (baseline)</td><td class="num">6,178</td><td class="num">1.00x</td></tr>
-      <tr><td>E8_Had 136-bit, adjoint batch-4 GEMV</td><td class="num">34.8</td><td class="num">177.6x slower</td></tr>
-      <tr><td>E8_Had 88-bit (3.0 bpw), adjoint batch-4 GEMV</td><td class="num">63.0</td><td class="num">98.1x slower</td></tr>
-    </tbody>
-  </table>
-  <p class="note">Source: PR #36 (AUDIT-115R). Stage 1, inner E8 leaf unranking, takes 68 to 75 percent of cycles. Removing the Walsh-Hadamard step can gain only 2 to 3 percent until Stage 1 is redesigned. The record states no CPU superiority over Q4_K_M.</p>
-  <p class="note">PR #35 (AUDIT-112R) reports a C11 codec that reaches 46 to 65 million weights per second per core, still 689 to 1,233 times slower than the Q4_K_M CPU figure cited in #23. The record claims no CPU win.</p>
-</section>
-
-<section>
-  <h2>Open pull requests and in-flight work</h2>
-  <table>
-    <thead><tr><th>PR</th><th>Title</th><th>Author</th><th>Status</th><th>Head</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/85">#85</a>–<a href="https://github.com/Moissanite-Labs/quant/pull/95">#95</a></td><td>2026-11-24 batch: Hamming-lattice experiments + packed A16 file, RTX 3080 live studies s63–s72b, Lean 4.36.0 theory</td><td>43therean, ahrazzle, bayan</td><td><span class="tag merged">Merged 2026-11-24</span></td><td>Merge commits <code>8d7fb0f</code>…<code>0a40250</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/54">#54</a></td><td>Add auto-updating Quant research hub</td><td>ahrazzle</td><td><span class="tag open">Open</span> <span class="tag warn">Needs decision</span></td><td><code>f0e69fd</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/57">#57</a></td><td>Gemma ball sweep: impact analysis (270M, 1B, 4B), parser and audit trail</td><td>ahrazzle</td><td><span class="tag warn">Draft</span></td><td><code>3be6bfd</code></td></tr>
-      <tr><td><a href="https://github.com/Moissanite-Labs/quant/pull/67">#67</a></td><td>Add Quant weight quantization brief</td><td>—</td><td><span class="tag open">Open</span></td><td><code>summary</code> branch</td></tr>
-    </tbody>
-  </table>
-  <p class="note">All eleven PRs opened on 2026-11-24 (#85–#95) were reviewed and merged into main the same day; their CodeQL/Analyze checks were green and the repository's own checks (plan-before-data, claim ledger, number trace) exit 0 on the merged head <code>0a40250</code>. The three remaining open PRs are unchanged: #54 carries a needs-decision label, #57 is a draft, #67 awaits a decision.</p>
-</section>
-
-<section>
-  <h2>Stage 2 safety and bridge status</h2>
-  <div class="grid">
-    <div class="card"><div class="k">Bridge certificate</div><div class="v">Passed</div><div class="n">AUDIT-103, five axes and all gates passed (<code>siliquant_bridge_certificate.json</code>).</div></div>
-    <div class="card"><div class="k">Mutation kill rate, AUDIT-115R</div><div class="v">41 of 41</div><div class="n">Killed under aletheia v2.0.0 with zero survivors.</div></div>
-    <div class="card"><div class="k">Mutation kill rate, AUDIT-121AR</div><div class="v">74 of 74</div><div class="n">Plus exhaustive BoolOp check and a Zone-B fuzzer pass.</div></div>
-  </div>
-  <p class="note">These are verification results reported in each PR body. The repository's own checks (claim ledger, number trace, plan-before-data) were reported as exit 0 at the heads listed.</p>
-</section>
-
-<section>
-  <h2>Limits</h2>
-  <ul>
-    <li>Real-weight KL is measured on wikitext-2 test text only, with no calibration data. Other kinds of text are not yet tested for PR #41 arms.</li>
-    <li>A packed A16 file (hampack) now exists and is read back bit for bit, but it decodes 2.5–3.0x slower than the Z^32 file on one core. No packed format exists yet for the turned E8 lattice; its bit counts are counted, not stored.</li>
-    <li>Roofline figures are bandwidth ceilings. RTX 3080 sm_86 kernels are now measured (up to 592.31 Gw/s fused gather, 213.48 tok/s projected on the 3B down_proj); TPU v5e / Pallas remain unmeasured.</li>
-    <li>On CPU, every E8 arm is far slower than the Q4_K_M baseline. The records state this and do not claim otherwise.</li>
-  </ul>
-</section>
-
+  <section class="band" id="missing" aria-labelledby="missing-title">
+    <div class="wrap two">
+      <div class="head">
+        <h2 id="missing-title">Still missing</h2>
+        <p>Work the records themselves say has not been done.</p>
+      </div>
+      <ul class="plain">
+        <li>A fast processor decoder for the ball formats. The packed file decodes at 20 to 25 million weights a second on one core. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/packed-ball-format-2026-11-18">Record</a></li>
+        <li>A packed file and a decoder for the turned E8 lattice. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/e8-hadamard-real-weights-2026-11-22">Record</a></li>
+        <li>The laptop engine's speed on a second GPU of the same class. <a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-qwen25-live-llm-engine">Study</a></li>
+        <li>Gemma 4 E4B scored against its original 16-bit weights. The current scores use an 8-bit file as the reference. <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/model-output-gemma-e4b-2026-11-15">Record</a></li>
+        <li>Review by anyone outside the lab.</li>
+      </ul>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Quant</h2>
+        <ul>
+          <li><a href="../hub.html">Research hub</a></li>
+          <li><a href="../status/">Status</a></li>
+          <li><a href="../paper/">Working paper</a></li>
+          <li><a href="https://github.com/Moissanite-Labs/quant">Repository</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Moissanite Labs</h2>
+        <ul>
+          <li><a href="https://siliconcordat.org/">The Siliconcordat</a></li>
+          <li><a href="https://moissanite-labs.github.io/stack/">Stack</a></li>
+          <li><a href="https://moissanite-labs.github.io/kernels/">Kernels</a></li>
+          <li><a href="https://moissanite-labs.github.io/holosphere/">HoloSphere</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://siliconcordat.com/weft/">Weft</a></li>
+          <li><a href="https://github.com/Moissanite-Labs">GitHub organisation</a></li>
+          <li><a href="https://huggingface.co/ahrazzle/models">Hugging Face models</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>Apache License 2.0. Most of the code and text in this repository was written by AI agents under the owner's direction, and checked by a second agent before merging.</p>
+      <p>Part of <a href="https://siliconcordat.org/">Moissanite Labs</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
