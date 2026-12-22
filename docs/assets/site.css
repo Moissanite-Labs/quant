@@ -80,6 +80,7 @@
 .kl-key { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 18px; padding: 0; list-style: none; color: var(--ice-ink); font-weight: 500; }
 .kl-key li { display: inline-flex; align-items: center; gap: 9px; }
 .kl-key i { width: 14px; height: 14px; border-radius: 50%; background: var(--ember); }
+.kl i.ball { border-radius: 2px; rotate: 45deg; }
 .kl i.q, .kl-key .q i { background: var(--ice); border: 3px solid var(--ice-ink-2); }
 .kl h3 { font: 600 1.0625rem/1.4 var(--font-body); letter-spacing: 0; padding: 20px 0 6px; }
 .kl-row { display: grid; grid-template-columns: 9.5rem 1fr 6.5rem; align-items: center; min-height: 58px; border-top: 1px solid rgb(16 22 29 / 0.16); color: var(--ice-ink); }

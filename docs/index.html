@@ -93,30 +93,31 @@
         <p>Rounding changes what a model predicts next. This is how far the predictions drift from the 16-bit model, measured as mean KL divergence on the same 10,200 positions of WikiText-2. Left is better.</p>
       </div>
       <figure class="kl" aria-label="Mean KL divergence for lattice formats and Q4_K_M on three models">
-        <ul class="kl-key"><li><i></i>Lattice format, 4.5 bits a weight</li><li class="q"><i></i>llama.cpp Q4_K_M, 4.8 bits a weight</li></ul>
-        <h3>Without calibration text</h3>
+        <ul class="kl-key"><li><i></i>A16 lattice, 4.5 bits a weight</li><li><i class="ball"></i>Integer ball, 4.5 bits a weight</li><li class="q"><i></i>llama.cpp Q4_K_M, 4.8 bits a weight</li></ul>
+        <h3>A16 lattice, without calibration text</h3>
         <div class="kl-row"><div>Qwen2.5 1.5B</div><div class="kl-track"><b style="left:23.7%;width:15.9%"></b><i style="left:23.7%"></i><i class="q" style="left:39.6%"></i><span class="a" style="left:23.7%">0.0190</span><span class="z" style="left:39.6%">0.0317</span></div><div class="cut">40% less</div></div>
         <div class="kl-row"><div>SmolLM2 1.7B</div><div class="kl-track"><b style="left:59.9%;width:30.3%"></b><i style="left:59.9%"></i><i class="q" style="left:90.3%"></i><span class="a" style="left:59.9%">0.0480</span><span class="z" style="left:90.3%">0.0722</span></div><div class="cut">34% less</div></div>
         <div class="kl-row"><div>Llama 3.2 1B</div><div class="kl-track"><b style="left:43.1%;width:8.4%"></b><i style="left:43.1%"></i><i class="q" style="left:51.5%"></i><span class="a" style="left:43.1%">0.0345</span><span class="z" style="left:51.5%">0.0412</span></div><div class="cut">16% less</div></div>
-        <h3>With calibration text</h3>
-        <div class="kl-row"><div>Qwen2.5 1.5B</div><div class="kl-track"><b style="left:26.1%;width:9.1%"></b><i style="left:26.1%"></i><i class="q" style="left:35.3%"></i><span class="a" style="left:26.1%">0.0209</span><span class="z" style="left:35.3%">0.0282</span></div><div class="cut">26% less</div></div>
-        <div class="kl-row"><div>SmolLM2 1.7B</div><div class="kl-track"><b style="left:35.3%;width:12.0%"></b><i style="left:35.3%"></i><i class="q" style="left:47.3%"></i><span class="a" style="left:35.3%">0.0282</span><span class="z" style="left:47.3%">0.0378</span></div><div class="cut">25% less</div></div>
-        <div class="kl-row"><div>Llama 3.2 1B</div><div class="kl-track"><b style="left:30.3%;width:14.6%"></b><i style="left:30.3%"></i><i class="q" style="left:44.9%"></i><span class="a" style="left:30.3%">0.0242</span><span class="z" style="left:44.9%">0.0359</span></div><div class="cut">33% less</div></div>
+        <h3>Integer ball, with calibration text</h3>
+        <div class="kl-row"><div>Qwen2.5 1.5B</div><div class="kl-track"><b style="left:26.1%;width:9.1%"></b><i class="ball" style="left:26.1%"></i><i class="q" style="left:35.3%"></i><span class="a" style="left:26.1%">0.0209</span><span class="z" style="left:35.3%">0.0282</span></div><div class="cut">26% less</div></div>
+        <div class="kl-row"><div>SmolLM2 1.7B</div><div class="kl-track"><b style="left:35.3%;width:12.0%"></b><i class="ball" style="left:35.3%"></i><i class="q" style="left:47.3%"></i><span class="a" style="left:35.3%">0.0282</span><span class="z" style="left:47.3%">0.0378</span></div><div class="cut">25% less</div></div>
+        <div class="kl-row"><div>Llama 3.2 1B</div><div class="kl-track"><b style="left:30.3%;width:14.6%"></b><i class="ball" style="left:30.3%"></i><i class="q" style="left:44.9%"></i><span class="a" style="left:30.3%">0.0242</span><span class="z" style="left:44.9%">0.0359</span></div><div class="cut">33% less</div></div>
         <div class="kl-axis"><span></span><div aria-hidden="true"><span style="left:0">0</span><span style="left:25%">0.02</span><span style="left:50%">0.04</span><span style="left:75%">0.06</span><span style="left:100%">0.08</span></div><span></span></div>
       </figure>
       <div class="notes">
-        <p>Without calibration, the lattice is A16 and Q4_K_M is scored in the same 16-bit runtime, which is its better score. With calibration, both sides use the same importance matrix and the lattice is the plain integer grid cut to a ball.</p>
+        <p>These are rounding results. The bits for A16 and the ball are counted, and no packed file was written for these runs, so the chart shows no download size, memory saving or speed gain.</p>
+        <p>Without calibration, Q4_K_M is scored in the same 16-bit runtime, which is its better score. With calibration, both sides use the same importance matrix, and the ball is the plain integer grid cut to a ball.</p>
         <p>Calibration matters as much as the format. On SmolLM2, A16 without it (0.0480) is behind Q4_K_M with it (0.0378).</p>
-        <p>Sources: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24">A16 record</a>, <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">calibrated record</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Llama 3.2 record</a>. The gain is in file size. CPU decoding of these formats is still slow.</p>
+        <p>Sources: <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/hamming-lattices-real-weights-2026-11-24">A16 record</a>, <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/imatrix-baseline-2026-11-17">calibrated record</a> and <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments/third-model-llama32-2026-11-18">Llama 3.2 record</a>.</p>
       </div>
       <details class="fold"><summary>Show the numbers as a table</summary>
-        <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Model</th><th scope="col">Calibration</th><th scope="col" class="r">Lattice</th><th scope="col" class="r">Q4_K_M</th></tr></thead><tbody>
-<tr><th scope="row">Qwen2.5 1.5B</th><td>None</td><td class="n r">0.018974</td><td class="n r">0.031690</td></tr>
-<tr><th scope="row">SmolLM2 1.7B</th><td>None</td><td class="n r">0.047957</td><td class="n r">0.072237</td></tr>
-<tr><th scope="row">Llama 3.2 1B</th><td>None</td><td class="n r">0.034455</td><td class="n r">0.041195</td></tr>
-<tr><th scope="row">Qwen2.5 1.5B</th><td>Importance matrix</td><td class="n r">0.020898</td><td class="n r">0.028205</td></tr>
-<tr><th scope="row">SmolLM2 1.7B</th><td>Importance matrix</td><td class="n r">0.028205</td><td class="n r">0.037827</td></tr>
-<tr><th scope="row">Llama 3.2 1B</th><td>Importance matrix</td><td class="n r">0.024224</td><td class="n r">0.035923</td></tr>
+        <div class="scroll"><table class="tbl tbl--stack"><thead><tr><th scope="col">Model</th><th scope="col">Format</th><th scope="col" class="r">Format KL</th><th scope="col" class="r">Q4_K_M KL</th></tr></thead><tbody>
+<tr><th scope="row">Qwen2.5 1.5B</th><td data-l="Format">A16, uncalibrated</td><td class="n r" data-l="Format KL">0.018974</td><td class="n r" data-l="Q4_K_M KL">0.031690</td></tr>
+<tr><th scope="row">SmolLM2 1.7B</th><td data-l="Format">A16, uncalibrated</td><td class="n r" data-l="Format KL">0.047957</td><td class="n r" data-l="Q4_K_M KL">0.072237</td></tr>
+<tr><th scope="row">Llama 3.2 1B</th><td data-l="Format">A16, uncalibrated</td><td class="n r" data-l="Format KL">0.034455</td><td class="n r" data-l="Q4_K_M KL">0.041195</td></tr>
+<tr><th scope="row">Qwen2.5 1.5B</th><td data-l="Format">Ball, calibrated</td><td class="n r" data-l="Format KL">0.020898</td><td class="n r" data-l="Q4_K_M KL">0.028205</td></tr>
+<tr><th scope="row">SmolLM2 1.7B</th><td data-l="Format">Ball, calibrated</td><td class="n r" data-l="Format KL">0.028205</td><td class="n r" data-l="Q4_K_M KL">0.037827</td></tr>
+<tr><th scope="row">Llama 3.2 1B</th><td data-l="Format">Ball, calibrated</td><td class="n r" data-l="Format KL">0.024224</td><td class="n r" data-l="Q4_K_M KL">0.035923</td></tr>
 </tbody></table></div>
       </details>
     </div>
@@ -148,7 +149,7 @@
       <div class="scroll"><table class="tbl tbl--stack">
         <thead><tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">Compressed</th><th scope="col">Quality</th></tr></thead>
         <tbody>
-<tr><th scope="row"><a href="https://huggingface.co/ahrazzle/Goedel-Prover-V3-PCWSC-DRQ-LoRA-SchmittTrigger-v3.2-mlabs">Goedel-Prover V3, 27B</a><span class="sub">Writes Lean 4 proofs</span></th><td class="n" data-l="Original">Not on the card</td><td class="n" data-l="Compressed">7.92 GiB</td><td data-l="Quality"><span>19 of 80 theorems proved at the first try and 37 in four, against 8 and 20 for the parent release</span></td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/ahrazzle/Goedel-Prover-V3-PCWSC-DRQ-LoRA-SchmittTrigger-v3.2-mlabs">Goedel-Prover V3, 27B</a><span class="sub">Writes Lean 4 proofs</span></th><td class="n" data-l="Original">Not on the card</td><td class="n" data-l="Compressed">7.92 GiB<br>plus a 97.07 MiB adapter</td><td data-l="Quality"><span>19 of 80 theorems proved at the first try and 37 in four, against 8 and 20 for the parent release. The sizes are files, not memory in use</span></td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/ahrazzle/Gemma-4-26B-A4B-it-FWHT-PCWSC-DRQ-4bit-mlabs">Gemma 4 26B</a><span class="sub">Text and images</span></th><td class="n" data-l="Original">48.07 GiB</td><td class="n" data-l="Compressed">14.59 GiB</td><td data-l="Quality"><span>58.90 perplexity, against 57.90</span></td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/ahrazzle/Qwen4-35B-A3B-OnlineFWHT-PCWSC-DRQ-4bit-mlabs">Qwen4 35B, 4-bit</a><span class="sub">Text and images</span></th><td class="n" data-l="Original">66.10 GiB</td><td class="n" data-l="Compressed">23.53 GiB</td><td data-l="Quality"><span>9.75 perplexity, against 9.77. Another 19.67 GiB sits in CPU memory</span></td></tr>
 <tr><th scope="row"><a href="https://huggingface.co/ahrazzle/Qwen4-35B-A3B-Joint1b46-NVFP4-FWHT-TubeGuard-mlabs">Qwen4 35B, 5.56-bit</a><span class="sub">Text and images</span></th><td class="n" data-l="Original">66.09 GiB</td><td class="n" data-l="Compressed">26.95 GiB</td><td data-l="Quality"><span>9.31 perplexity, against 9.23. Another 38.15 GiB sits in CPU memory</span></td></tr>
