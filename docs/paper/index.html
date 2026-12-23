@@ -95,9 +95,9 @@
       --accent-soft: rgba(157, 176, 196, 0.12);
       --accent-border: rgba(157, 176, 196, 0.34);
 
-      --win: #34D399;
-      --win-soft: rgba(16, 185, 129, 0.12);
-      --win-border: rgba(52, 211, 153, 0.28);
+      --win: #AFC3D8;
+      --win-soft: rgba(157, 176, 196, 0.12);
+      --win-border: rgba(157, 176, 196, 0.34);
 
       --warn: #FBBF24;
       --warn-soft: rgba(245, 158, 11, 0.12);
@@ -110,7 +110,7 @@
       --chart-grid: #27272A;
       --chart-axis: #52525B;
       --chart-e8: #60A5FA;
-      --chart-ball: #34D399;
+      --chart-ball: #D99A5E;
       --chart-q4: #A1A1AA;
       --chart-q4km: #71717A;
 
@@ -1815,42 +1815,17 @@
   </style>
   <style>
     /* Moissanite Labs family strip: the same mark, type and links as the Quant home and siliconcordat.org. */
-    .mlf { background: #0A0908; border-bottom: 1px solid #2A2520; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
-    .mlf-in { max-width: 1240px; margin: 0 auto; padding: 0 20px; min-height: 44px; display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; }
-    .mlf a { color: #C4BDB0; text-decoration: none; font-size: 0.8125rem; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
-    .mlf a:hover { color: #ECE6DB; }
-    .mlf a:focus-visible { outline: 2px solid #E6D2A8; outline-offset: 2px; }
-    .mlf .mlf-home { color: #ECE6DB; font-family: 'Source Serif 4', Georgia, serif; font-size: 1rem; margin-right: 6px; }
-    .mlf .mlf-home svg { width: 22px; height: 22px; }
-    .mlf .mlf-sep { color: #5C554B; font: 500 0.6875rem 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
-    .mlf .mlf-org { margin-left: auto; }
-    @media (max-width: 640px) { .mlf .mlf-hide { display: none; } .mlf-in { gap: 0 14px; } }
-    @media print { .mlf { display: none; } }
   </style>
 </head>
 <body>
-  <div class="mlf" role="navigation" aria-label="Moissanite Labs family">
-    <div class="mlf-in">
-      <a class="mlf-home" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg>Quant</a>
-      <span class="mlf-sep mlf-hide">Working paper</span>
-      <a href="../#program">Program</a>
-      <a href="https://moissanite-labs.github.io/stack/">Stack</a>
-      <a class="mlf-org" href="https://siliconcordat.org/">Moissanite Labs<span class="mlf-hide">&nbsp;· Siliconcordat</span></a>
-    </div>
-  </div>
   <!-- =======================================================================
        TOP UTILITY BAR
        ======================================================================= -->
   <header class="topbar" role="banner">
     <div class="topbar-inner">
-      <a href="#overview" class="brand" aria-label="Quant top">
-        <!-- Minimal geometric E8 dual-D4 lattice emblem -->
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-          <polygon points="12,2 20.5,6.8 20.5,17.2 12,22 3.5,17.2 3.5,6.8" />
-          <polygon points="12,6.2 17,9.1 17,14.9 12,17.8 7,14.9 7,9.1" stroke-opacity="0.55" />
-          <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
-        </svg>
-        <span>QUANT</span>
+      <a href="../" class="brand" aria-label="Quant home">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 8.81 L20.23 11.25 L20.23 20.75 L16 23.19 L11.77 20.75 L11.77 11.25 Z" fill="#e6d2a8"/><path d="M12 6.5 L20.23 11.25 L20.23 20.75 L12 25.5 L3.77 20.75 L3.77 11.25 Z" fill="none" stroke="#c4844a" stroke-width="2"/><path d="M20 6.5 L28.23 11.25 L28.23 20.75 L20 25.5 L11.77 20.75 L11.77 11.25 Z" fill="none" stroke="#9db0c4" stroke-width="2"/></svg>
+        <span>Quant</span>
         <span class="brand-tag">Working Paper · 24 Nov 2026</span>
       </a>
 
@@ -1888,6 +1863,9 @@
       </div>
     </div>
   </header>
+
+<style>@media print{.dated{display:none}}</style>
+<div class="dated" role="note" style="background:#0A0908;color:#C4BDB0;border-bottom:1px solid #2A2520;font:400 16px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding:4px 20px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;justify-content:center"><span style="padding:6px 0">This paper is dated 24 November 2026. Newer results are elsewhere on the site.</span><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../">Quant home</a><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../hub.html">All studies</a><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../status/">Current status</a></div>
 
   <!-- Mobile Horizontal Section Rail -->
   <nav class="mobile-toc" aria-label="Section navigation">
@@ -3382,7 +3360,7 @@
         <div class="sec-head">
           <div class="sec-title-wrap">
             <span class="sec-num">05b</span>
-            <h2 class="sec-title">Latest across the lab: silikernels &amp; HoloSphere</h2>
+            <h2 class="sec-title">Across the lab in November: kernels &amp; HoloSphere</h2>
           </div>
           <span class="sec-spec">merged and reviewed results from the companion repos, each with its source</span>
         </div>
@@ -3403,7 +3381,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>silikernels</strong></td>
+                <td><strong>kernels</strong></td>
                 <td>27 of 27 SU(2) holonomy, SLERP/Hopf-S<sup>3</sup> and Cayley kernels compile for <code>sm_86</code> with 0 B register spill, 0 PTX <code>ld/st.local</code> and 0 SASS <code>LDL</code>/<code>STL</code></td>
                 <td>compile-time receipt from <code>nvcc 13.4</code>; review reproduced the ptxas counts on nvcc 13.0 and 13.2; no GPU run was part of the review</td>
                 <td><a href="https://github.com/Moissanite-Labs/kernels/blob/d4a61afe17e592a7a74f3cc1017fc72b0709d65c/receipts/su2_holonomy_sm86_ptxas_receipt.json" target="_blank" rel="noopener noreferrer">ptxas/SASS receipt</a> · <a href="https://github.com/Moissanite-Labs/kernels/pull/3" target="_blank" rel="noopener noreferrer">PR #3</a></td>
@@ -3433,7 +3411,7 @@
                 <td><a href="https://github.com/Moissanite-Labs/holosphere/blob/42acf10c42a74e7ccfb2d61af5e69ab68058675e/research/SCORECARD_S106_S114.md" target="_blank" rel="noopener noreferrer">scorecard S106–S114</a></td>
               </tr>
               <tr>
-                <td><strong>siliquant</strong></td>
+                <td><strong>quant</strong></td>
                 <td>Two Lean 4.36.0 studies merged after review: 21 theorems on heavy-tail LPT starvation (PR #99) and 17 on joint (bpw, LoRA rank) bit allocation (PR #105)</td>
                 <td>formal and exact-arithmetic results, not measurements</td>
                 <td><a href="https://github.com/Moissanite-Labs/quant/pull/99" target="_blank" rel="noopener noreferrer">PR #99</a> · <a href="https://github.com/Moissanite-Labs/quant/pull/105" target="_blank" rel="noopener noreferrer">PR #105</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s73b-heavy-tail-lpt-starvation-lean4" target="_blank" rel="noopener noreferrer">s73b study</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/ce3fb14ec8e7e9d7c682b6bd463995baa1683819/studies/s78-engram-lora-capacity-siliquant-mdl" target="_blank" rel="noopener noreferrer">s78 study</a></td>

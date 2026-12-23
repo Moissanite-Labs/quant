@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Siliquant's measured results on low-bitrate weight quantisation, with sources and evidence status.">
-  <title>Siliquant · Quantisation results</title>
+  <meta name="description" content="Quant's measured results on low-bitrate weight quantisation, with sources and evidence status.">
+  <title>Quant · Quantisation results</title>
   <style>
     :root { color-scheme: light; --ink: #182a2b; --muted: #465e5e; --line: #ccdad6; --teal: #075e50; --mint: #e1f2eb; --paper: #f7f8f3; }
     * { box-sizing: border-box; }
@@ -86,9 +86,11 @@
   </style>
 </head>
 <body>
+<style>@media print{.dated{display:none}}</style>
+<div class="dated" role="note" style="background:#0A0908;color:#C4BDB0;border-bottom:1px solid #2A2520;font:400 16px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding:4px 20px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;justify-content:center"><span style="padding:6px 0">A report from 24 November 2026, kept as it was.</span><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../">Quant home</a><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../hub.html">All studies</a><a style="color:#B8CADD;text-underline-offset:3px;display:inline-block;padding:10px 0" href="../status/">Current status</a></div>
   <header class="mast">
     <div class="wrap">
-      <span class="brand">Siliquant</span>
+      <span class="brand">Quant</span>
       <nav aria-label="Report">
         <a href="#rotation">Turned E8</a>
         <a href="#packed">Packed results</a>
@@ -100,10 +102,10 @@
   </header>
   <main class="wrap">
     <header class="hero">
-      <p class="eyebrow">Siliquant research · 24 November 2026</p>
+      <p class="eyebrow">Quant research · 24 November 2026</p>
       <h1>Quantisation results</h1>
       <p class="lede">At about 4.5 bits per weight, turned E8 gave the lowest mean KL among three ball codebooks on Qwen2.5, SmolLM2 and Llama-3.2. On Gemma 3 270M and 1B, the calibrated integer ball beat calibrated Q4_K_M on both texts at about 5 bpw, with mixed results near 4.5 bpw; on 4B it won on both texts at 4.5040 bpw versus 4.8151 bpw, an unequal-rate comparison. The separate Gemma 4 E4B bridge matches the earlier Q8_0-based result within the preregistered tolerance.</p>
-      <p>Siliquant rounds a group of weights jointly to a point in a finite codebook, cut from the integer grid or the eight-dimensional E8 lattice. The cut and the lattice orientation change which vectors can be represented at a given bit budget. The studies below ask what survives when the rounded weights are put back into the model: mean KL divergence measures the departure from the reference model’s next-token distribution (lower is closer). Bits per weight (bpw) describe the quantised matrices, not whole-model size.</p>
+      <p>Quant rounds a group of weights jointly to a point in a finite codebook, cut from the integer grid or the eight-dimensional E8 lattice. The cut and the lattice orientation change which vectors can be represented at a given bit budget. The studies below ask what survives when the rounded weights are put back into the model: mean KL divergence measures the departure from the reference model’s next-token distribution (lower is closer). Bits per weight (bpw) describe the quantised matrices, not whole-model size.</p>
     </header>
 
     <section class="chapter" id="rotation">
@@ -134,7 +136,7 @@
       </div>
       <p class="small">The three ball arms count about 4.5 bpw; stock Q4_K_M uses about 4.8 bpw without an importance matrix. The figure divides the KL difference by stock KL. The turned arm’s bit count is not a measured packed file size.</p>
       <p>At 3 bpw, plain E8 wins on Qwen2.5 (0.169338 vs. turned E8 at 0.178526); integer levels win on SmolLM2 (0.419643 vs. 0.629902). In the separate 4.5-bpw Voronoi code, turning helps SmolLM2 but hurts Qwen2.5, and both turned arms trail stock Q4_K_M.</p>
-      <p class="sources">Sources: <a href="https://github.com/Moissanite-Labs/siliquant/pull/41">PR #41</a> · <a href="https://github.com/Moissanite-Labs/siliquant/blob/ab1022b0ec17b9c6dcd9fb3ce25d9f7b1ec9cb3b/experiments/e8-hadamard-real-weights-2026-11-22/results.out#L1-L41">turned-E8 scores and standard errors</a>.</p>
+      <p class="sources">Sources: <a href="https://github.com/Moissanite-Labs/quant/pull/41">PR #41</a> · <a href="https://github.com/Moissanite-Labs/quant/blob/ab1022b0ec17b9c6dcd9fb3ce25d9f7b1ec9cb3b/experiments/e8-hadamard-real-weights-2026-11-22/results.out#L1-L41">turned-E8 scores and standard errors</a>.</p>
     </section>
 
     <section class="chapter page-break" id="packed">
@@ -153,17 +155,17 @@
         </table>
       </div>
       <p>The calibration-free packed ball with kept columns beats uncalibrated Q4_K_M on all three models. Giving stock Q4_K_M an importance matrix, which uses model activations to weight columns, changes the comparison: the packed ball remains ahead on Qwen2.5 and Llama but falls behind on SmolLM2. Readback establishes fidelity, not inference speed.</p>
-      <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/siliquant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/packed-kept-columns-2026-11-19/results.out#L1-L20">packed scores and file bytes</a> (main snapshot).</p>
+      <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/quant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/packed-kept-columns-2026-11-19/results.out#L1-L20">packed scores and file bytes</a> (main snapshot).</p>
       <div class="pair note">
         <div>
           <h3>A second text</h3>
           <p>On a Python source sample, SmolLM2’s 128-weight integer ball with a WikiText-derived importance matrix scores 0.016664 against 0.023435 for Q4_K_M with that matrix. On Qwen2.5, the plain ball scores 0.013971, the ball with the importance matrix 0.015366, and Q4_K_M with that same matrix 0.019446. This test uses counted balls, not the 32-weight packed files above.</p>
-          <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/siliquant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/second-text-python-2026-11-18/results.out#L1-L17">Python and WikiText scores</a> (main snapshot).</p>
+          <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/quant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/second-text-python-2026-11-18/results.out#L1-L17">Python and WikiText scores</a> (main snapshot).</p>
         </div>
         <div>
           <h3>Downstream accuracy</h3>
           <p>On 2,000 MMLU questions, the calibrated ball versus calibrated Q4_K_M differed by −0.10 ± 0.55 percentage points on Qwen2.5 and +0.75 ± 0.51 on SmolLM2 (paired standard errors). The subset does not establish an accuracy advantage for the calibrated ball.</p>
-          <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/siliquant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/mmlu-subset-2026-11-18/results.out#L1-L40">MMLU scores and paired differences</a> (main snapshot).</p>
+          <p class="sources">Source: <a href="https://github.com/Moissanite-Labs/quant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/mmlu-subset-2026-11-18/results.out#L1-L40">MMLU scores and paired differences</a> (main snapshot).</p>
         </div>
       </div>
     </section>
@@ -187,7 +189,7 @@
         </table>
       </div>
       <p>Without calibration, EBG128 scores lower than HBG128 on both texts at the same reported rate. With the calibrated ball, keeping ten <code>ffn_down</code> columns per layer (340 in total) costs a little more and lowers neither measured KL.</p>
-      <p class="sources">4B sources at <code>86bb1b2</code>: <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-4b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-4b-it/results.jsonl">JSONL</a>.</p>
+      <p class="sources">4B sources at <code>86bb1b2</code>: <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-4b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-4b-it/results.jsonl">JSONL</a>.</p>
       <h3>270M and 1B: the calibrated ball needs a higher rate</h3>
       <p>At practically the same block rate, the uncalibrated 128-weight ball cuts mean KL by 58–63% versus Q4_0 across these two models and texts. Calibrated Q4_K_M is a stronger control: at about 4.5 bpw, the calibrated ball is lower only for 270M on WikiText. At about 5 bpw it is lower in all four comparisons, against stock rates of about 5.43–5.48 bpw.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Gemma 3 mean KL and block bitrate">
@@ -202,10 +204,10 @@
           </tbody>
         </table>
       </div>
-      <p class="small">The 270M and 1B records use the same evaluation text hashes. These are block-rate and fidelity measurements, not packed file sizes or downstream accuracy. The <a href="https://github.com/Moissanite-Labs/siliquant/pull/47">preregistered sweep (#47)</a> is still partial: the primary Gemma 4 E4B BF16 sweep is outstanding. Draft <a href="https://github.com/Moissanite-Labs/siliquant/pull/57">PR #57</a> analyses the 270M, 1B and 4B results; its estimates of quantized-block storage and deployment savings are not measured whole-model memory or serving savings.</p>
-      <p class="sources">Sources at <code>86bb1b2</code>: 270M <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-270m-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-270m-it/results.jsonl">JSONL</a> · 1B <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-1b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-1b-it/results.jsonl">JSONL</a>.</p>
+      <p class="small">The 270M and 1B records use the same evaluation text hashes. These are block-rate and fidelity measurements, not packed file sizes or downstream accuracy. The <a href="https://github.com/Moissanite-Labs/quant/pull/47">preregistered sweep (#47)</a> is still partial: the primary Gemma 4 E4B BF16 sweep is outstanding. Draft <a href="https://github.com/Moissanite-Labs/quant/pull/57">PR #57</a> analyses the 270M, 1B and 4B results; its estimates of quantized-block storage and deployment savings are not measured whole-model memory or serving savings.</p>
+      <p class="sources">Sources at <code>86bb1b2</code>: 270M <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-270m-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-270m-it/results.jsonl">JSONL</a> · 1B <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-1b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-1b-it/results.jsonl">JSONL</a>.</p>
       <h3 id="gemma-3-12b">12B: lower observed KL, pending a tensor-matched control</h3>
-      <p>Against the BF16 reference, the calibrated ball has lower observed mean KL on both texts at a block rate 0.3050 bpw below calibrated Q4_K_M. Both arms use the same importance matrix, but the comparison is neither rate- nor tensor-matched. All three stock arms flag <code>token_embd.weight</code> as different: the <a href="https://github.com/Moissanite-Labs/siliquant/blob/ca10cdacd9b1251b989d5fb66578bfe7e8f2554e/experiments/model-output-gemma-ball-2026-11-23/run.py#L731-L752">stock runner</a> requests F16 for that tensor, while the ball path copies it unchanged from BF16. The result is provisional until a tensor-matched stock rerun.</p>
+      <p>Against the BF16 reference, the calibrated ball has lower observed mean KL on both texts at a block rate 0.3050 bpw below calibrated Q4_K_M. Both arms use the same importance matrix, but the comparison is neither rate- nor tensor-matched. All three stock arms flag <code>token_embd.weight</code> as different: the <a href="https://github.com/Moissanite-Labs/quant/blob/ca10cdacd9b1251b989d5fb66578bfe7e8f2554e/experiments/model-output-gemma-ball-2026-11-23/run.py#L731-L752">stock runner</a> requests F16 for that tensor, while the ball path copies it unchanged from BF16. The result is provisional until a tensor-matched stock rerun.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Gemma 3 12B mean KL and block bitrate">
         <table>
           <caption>Gemma 3 12B IT · mean KL ± standard error to BF16</caption>
@@ -219,16 +221,16 @@
       <p>The observed KL is 24.0% lower on WikiText and 17.6% lower on Python. Dividing each difference by the two standard errors combined in quadrature gives 5.23 and 1.52, respectively; this is not a paired significance test.</p>
       <p>Interpolating the calibrated ball between <code>b496</code> and <code>b560</code> to the stock KL gives estimated block-storage savings of 10.64% on WikiText and 8.88% on Python when log KL is linear in bpw (9.83% and 8.18% with linear KL). These estimates inherit the embedding confound and concern only quantised blocks, not whole-model storage or serving throughput.</p>
       <p>Without calibration, <code>ZBG128:b560s16</code> scores 26.1% lower on WikiText and 36.7% lower on Python than uncalibrated Q4_K_M, again at unequal rates. For the calibrated ball, the geometric mean of the <code>b496</code> and <code>b624</code> KLs is 1.61% above the measured <code>b560</code> KL on WikiText and 3.43% below it on Python; the arithmetic mean overestimates it by 23.79% and 31.58%.</p>
-      <p class="sources">12B sources at <code>ba5ec5a</code>: <a href="https://github.com/Moissanite-Labs/siliquant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/siliquant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.jsonl">JSONL</a> (34 scored rows).</p>
+      <p class="sources">12B sources at <code>ba5ec5a</code>: <a href="https://github.com/Moissanite-Labs/quant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/quant/blob/ba5ec5a64c3252ef4c0caa1c23bc33b0594ab506/experiments/model-output-gemma-ball-2026-11-23/out/gemma-3-12b-it/results.jsonl">JSONL</a> (34 scored rows).</p>
       <h3 class="page-break" id="e4b-bridge">Gemma 4 E4B: the Q8_0 bridge</h3>
-      <p>The <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/PREREG.md#L83-L85">preregistered P7 check</a> connects this sweep to the earlier E4B result on main. The two E8 Voronoi variants were scored against Q8_0, not BF16, and there is no stock comparison arm in these receipts. Both run at 4.5000 block bits per weight; the receipts record 258 of 294 block matrices as active and a reference perplexity of 7.595148.</p>
-      <p>Mean KL (± standard error) was <strong>0.074682 ± 0.002264</strong> for centred <code>VE832:16</code> and <strong>0.077252 ± 0.002314</strong> for uncentred <code>VE8Z32:16</code>. The centred result meets the preregistered tolerance of ±0.002 around the <a href="https://github.com/Moissanite-Labs/siliquant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/model-output-gemma-e4b-2026-11-15/results.out#L88-L101">earlier 0.0747</a>; that earlier run also recorded 0.1173 for scalar rounding at the same block rate.</p>
-      <p class="sources">Bridge sources at <code>86bb1b2</code>: <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-4-E4B-it-bridge/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/siliquant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-4-E4B-it-bridge/results.jsonl">JSONL</a>.</p>
+      <p>The <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/PREREG.md#L83-L85">preregistered P7 check</a> connects this sweep to the earlier E4B result on main. The two E8 Voronoi variants were scored against Q8_0, not BF16, and there is no stock comparison arm in these receipts. Both run at 4.5000 block bits per weight; the receipts record 258 of 294 block matrices as active and a reference perplexity of 7.595148.</p>
+      <p>Mean KL (± standard error) was <strong>0.074682 ± 0.002264</strong> for centred <code>VE832:16</code> and <strong>0.077252 ± 0.002314</strong> for uncentred <code>VE8Z32:16</code>. The centred result meets the preregistered tolerance of ±0.002 around the <a href="https://github.com/Moissanite-Labs/quant/blob/f32d750eb01cb4f9cae9b4f742d1c9f35a05fce5/experiments/model-output-gemma-e4b-2026-11-15/results.out#L88-L101">earlier 0.0747</a>; that earlier run also recorded 0.1173 for scalar rounding at the same block rate.</p>
+      <p class="sources">Bridge sources at <code>86bb1b2</code>: <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-4-E4B-it-bridge/results.out">scores</a> and <a href="https://github.com/Moissanite-Labs/quant/blob/86bb1b2a2178bd8b68912c1e7496426f53e9ffa8/experiments/model-output-gemma-ball-2026-11-23/out/gemma-4-E4B-it-bridge/results.jsonl">JSONL</a>.</p>
       <div class="note">
         <span class="tag">On main · kernel benchmarks</span>
         <h2>Smaller tables have not closed the decode gap</h2>
         <p>At the 88-bit point budget, the compact E8⁴ decoder in #35 needs 19,122 hot bytes rather than the earlier BallIndex table’s 1,376,760. That is a working-set comparison, not model storage. In #36, the 4.5-bpw fused turned-E8 matrix-vector kernel was still about 178–220× slower than a byte-matched custom Q4 proxy on one Zen 1 CPU. The comparator was not llama.cpp Q4_K_M; neither benchmark measures serving throughput.</p>
-        <p class="sources">Sources: <a href="https://github.com/Moissanite-Labs/siliquant/pull/35">PR #35</a> · <a href="https://github.com/Moissanite-Labs/siliquant/blob/419477abbd3da76c58a570fa982f3bbb2d782eae/studies/expedition-ballpack-tree-unrank-audit112r/c-bench/bench_results.json#L2312-L2351">working-set measurements</a> · <a href="https://github.com/Moissanite-Labs/siliquant/pull/36">PR #36</a> · <a href="https://github.com/Moissanite-Labs/siliquant/blob/e1b7f734f944a4251e1c62936c5a43eb97b3decc/studies/audit115r-e8had-simd-ballpack/c-bench/simd_bench_results.json">GEMV measurements</a>.</p>
+        <p class="sources">Sources: <a href="https://github.com/Moissanite-Labs/quant/pull/35">PR #35</a> · <a href="https://github.com/Moissanite-Labs/quant/blob/419477abbd3da76c58a570fa982f3bbb2d782eae/studies/expedition-ballpack-tree-unrank-audit112r/c-bench/bench_results.json#L2312-L2351">working-set measurements</a> · <a href="https://github.com/Moissanite-Labs/quant/pull/36">PR #36</a> · <a href="https://github.com/Moissanite-Labs/quant/blob/e1b7f734f944a4251e1c62936c5a43eb97b3decc/studies/audit115r-e8had-simd-ballpack/c-bench/simd_bench_results.json">GEMV measurements</a>.</p>
       </div>
     </section>
 
@@ -263,13 +265,13 @@
         <span class="tag">On main · live GPU + Lean</span>
         <h2>RTX 3080 sm_86 and exact theory, same day (PRs #86–#95)</h2>
         <p>Preregistered live runs on a leased RTX 3080 laptop GPU: the Qwen2.5-3B scale law with the opposite-sign A16 Hadamard effect returning (#86), A16_BlockH4 first overall on 3B Python (#90), a zero-spill sm_86 PTX fused gather at <strong>592.31 Gw/s</strong> on the 4096×11008 down_proj, 213.48 tok/s projected (#91), global-sort cannibalization falsified on 4/4 models with a zero-calibration coupled cure (#93), and the stratified quad-snake arm setting the 3B record <strong>0.023154 Wiki / 0.020494 Python KL</strong> across 87 arms and 4,757,127,168 weights (#95). A full-model Qwen2.5-0.5B engine reaches 400.58 tok/s, 5.60× faster than PyTorch BF16 (#88). Alongside, three pure-<code>Init</code> Lean 4.36.0 studies kernel-check 45 theorems: the exact 8× opposite-sign E8-vs-A16 law (#87), cross-layer non-additivity and the R_cross reversal threshold (#92), and the two-level saddle point behind quad-interleaving (#94).</p>
-        <p class="sources">Sources at <code>0a40250</code>: <a href="https://github.com/Moissanite-Labs/siliquant/blob/0a402504fc66a303f32153c30e97ec6bec95454b/experiments/hamming-lattices-real-weights-2026-11-24/results.out">hamming-lattice scores</a> · <a href="https://github.com/Moissanite-Labs/siliquant/blob/0a402504fc66a303f32153c30e97ec6bec95454b/experiments/packed-hamming-2026-11-24/results.out">packed A16 file scores</a> · <a href="https://github.com/Moissanite-Labs/siliquant/tree/0a402504fc66a303f32153c30e97ec6bec95454b/studies">studies s63–s72b</a>.</p>
+        <p class="sources">Sources at <code>0a40250</code>: <a href="https://github.com/Moissanite-Labs/quant/blob/0a402504fc66a303f32153c30e97ec6bec95454b/experiments/hamming-lattices-real-weights-2026-11-24/results.out">hamming-lattice scores</a> · <a href="https://github.com/Moissanite-Labs/quant/blob/0a402504fc66a303f32153c30e97ec6bec95454b/experiments/packed-hamming-2026-11-24/results.out">packed A16 file scores</a> · <a href="https://github.com/Moissanite-Labs/quant/tree/0a402504fc66a303f32153c30e97ec6bec95454b/studies">studies s63–s72b</a>.</p>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a href="https://github.com/Moissanite-Labs/siliquant/tree/main/experiments">Experiment index</a> ·
+      <a href="https://github.com/Moissanite-Labs/quant/tree/main/experiments">Experiment index</a> ·
       <a href="../codebooks-pr6.html">Earlier codebook study</a> ·
       <a href="../siliquant-one-pager.pdf">Earlier PDF</a>
     </div>
