@@ -1,0 +1,52 @@
+{
+  "compute_spend_usd": {
+    "hard_budget_cap_usd": 0.3733,
+    "running_secs_cost_usd": 0.372444,
+    "total_secs_cost_usd": 0.373333
+  },
+  "created_at_utc": "2026-12-13T14:06:16.596000+00:00",
+  "docker_image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-devel",
+  "durations": {
+    "running_secs": 1676,
+    "scheduling_secs": 4,
+    "total_secs": 1680
+  },
+  "finished_at_utc": "2026-12-13T14:34:17.335000+00:00",
+  "flavor": "l4x1",
+  "hourly_rate_usd": 0.8,
+  "job_id": "6b1ea65883f78225c4a2ab2a",
+  "job_name": "nanbeige43-sleep-part2-v1",
+  "last_stdout_elapsed_secs": 1701.3,
+  "last_stdout_log_utc": "2026-12-13T14:34:59Z",
+  "platform": "Hugging Face Jobs",
+  "provenance_hashes": {
+    "locked_preregistration_sha256": "b9526051e642da7a6b5d3e0baefd8cc5f6c68ea033b985aef1d14990e42107f2",
+    "locked_script_sha256": "6b9b63002237c1e6908f1fe8ab20a03b8bd48a7a188df16b80c36ac383dd4301",
+    "sealed_stage_p0_file_sha256": "bfd37ee96690f50dfb1db9ca113adecc5ff7d02327c4aa25ffcdd0085793cfdb",
+    "sealed_stage_p0_receipt_sha256": "3b1fe160f0d62adba96506a7db88a54352cf261d6ccb9b9f86839080d57c3591",
+    "stdout_log_sha256": "b0dcd891b59831633789ce6e3570747d7a704c667e30a97801cfb620c6e8e80e"
+  },
+  "schema": "hf_job_execution_metadata_v1",
+  "stage_execution_summary": {
+    "completed_and_logged_stdout_pre_timeout": [
+      "P1a",
+      "P1b"
+    ],
+    "completed_and_sealed_json": [
+      "P0"
+    ],
+    "unrun_due_to_timeout": [
+      "P1c",
+      "P2a",
+      "P2b",
+      "P3"
+    ]
+  },
+  "started_at_utc": "2026-12-13T14:06:21.258000+00:00",
+  "status": {
+    "message": "Job timeout",
+    "stage": "ERROR"
+  },
+  "timeout_mins": 28,
+  "transformers_version": "4.51.1"
+}
