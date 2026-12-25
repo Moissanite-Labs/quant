@@ -1,0 +1,266 @@
+{
+  "schema": "dory2.stage1b.e2e_consolidated.v1",
+  "status": "PARTIAL_HOST_GPU_RESET_BLOCKED_POST_E2E",
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "cloud_spend": {
+    "nebius_token_factory": {
+      "smoke_usd": 0.005884,
+      "main_usd": 0.822023,
+      "total_usd": 0.827907,
+      "cap_usd": 2.0,
+      "settled_calls": 4836,
+      "failed_or_pending_calls": 0,
+      "verified_rows_main": 4482,
+      "total_tokens_main": 5456776,
+      "supervised_tokens_main": 1322355,
+      "jsonl_sha256": "e1656d0948699613133c46bbf7cfc99ad60e8a38c2a9b1c347dadbddc7ba9754"
+    },
+    "modal": {
+      "cpu_verify_and_stage_usd": 0.001786,
+      "h200_run1_seconds": 836.81,
+      "h200_run1_usd": 1.322561,
+      "total_usd": 1.324347,
+      "cap_usd": 1.8,
+      "cap_seconds": 1050,
+      "retries": 0,
+      "volume_deleted_post_download": true
+    },
+    "combined_cloud_usd": 2.152254,
+    "combined_cap_usd": 3.8
+  },
+  "h200_bf16_before_after": {
+    "before": {
+      "wt2_512": 6.3214,
+      "c4_512": 17.0872,
+      "k1_to_k4_agreement": 0.8584,
+      "flip_8k_128tok": 0.0703,
+      "k4_clamped_wt2": 6.7962,
+      "k5_clamped_wt2": 8.3277,
+      "k6_clamped_wt2": 12.6498,
+      "k8_clamped_wt2": 32.1314
+    },
+    "after": {
+      "wt2_512": 6.1191,
+      "c4_512": 16.2614,
+      "k1_to_k4_agreement": 0.8789,
+      "flip_8k_128tok": 0.0859,
+      "k4_clamped_wt2": 6.5048,
+      "k5_clamped_wt2": 7.9577,
+      "k6_clamped_wt2": 12.1141,
+      "k8_clamped_wt2": 30.7574,
+      "emitted_L3_chopped32_wt2c4": 1.125,
+      "phase1_opt_steps": 23,
+      "phase2_steps": 679,
+      "phase2_tokens": 2058728,
+      "phase2_final_train_kl": 0.9073,
+      "phase2_final_train_p1_acc": 0.8635,
+      "peak_hbm_gib": 24.68
+    }
+  },
+  "local_rtx3080_w4a16_quality_and_equal_byte_w8_ablation": {
+    "equal_payload_bytes": 3049760000,
+    "equal_payload_gib": 2.84031,
+    "winner": "arm_a_blueprint_hdiag",
+    "arm_a_blueprint_hdiag": {
+      "k4_wt2": 10.3515,
+      "k4_c4": 19.0282,
+      "k4_math": 2.207,
+      "k4_wt2_1024": 8.283,
+      "k4_geomean": 7.57532,
+      "k1_to_k4_agreement_pct": 87.966,
+      "ratios_vs_stage1a_bf16": {
+        "k4_wt2": 0.9808,
+        "k4_c4": 0.9851,
+        "k4_math": 0.9696,
+        "k4_wt2_1024": 1.007
+      }
+    },
+    "arm_b_uniq_top6": {
+      "k4_wt2": 10.3678,
+      "k4_c4": 18.9683,
+      "k4_math": 2.211,
+      "k4_wt2_1024": 8.2667,
+      "k4_geomean": 7.57591,
+      "k1_to_k4_agreement_pct": 87.843
+    },
+    "teardown_alloc_bytes": 0,
+    "peak_alloc_mib": 4187.49
+  },
+  "local_rtx3080_e2e_crystalspec_v7_mtp4": {
+    "measurement_source": "Recorded guarded RTX 3080 runs before the local NVRM 0x62 fault.",
+    "crystaldraft_vs_pytorch_mtp_parity": {
+      "max_logit_diff": 0.125,
+      "top1_match_all_4_heads": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "footprint": {
+      "load_seconds": 8.23,
+      "allocated_after_load_mib": 2743.5,
+      "nvidia_smi_after_load_mib": 3331.0,
+      "peak_nvidia_smi_mib": 4043.0,
+      "peak_nvidia_smi_gib": 3.948,
+      "peak_vram_le_4_2_gib": true
+    },
+    "modes_ood_4prompt_math_code_prose_chat_64tok": {
+      "fused_m1_k4": {
+        "mean_decode_tok_per_s": 53.06,
+        "m1_graph_latency_ms": 17.08,
+        "nvidia_smi_mib": 4015.0
+      },
+      "lossless_mtp4_L3_M4": {
+        "mean_decode_tok_per_s": 43.75,
+        "speedup_vs_m1": 0.824,
+        "mean_EL": 1.626,
+        "mean_per_head_accept": [
+          0.474,
+          0.2279,
+          0.1667
+        ],
+        "strict_det_mismatches": 0,
+        "strict_det_checked": 144,
+        "nvidia_smi_mib": 4031.0
+      },
+      "lossless_mtp4_L3_M4_plus_sam": {
+        "mean_decode_tok_per_s": 44.49,
+        "speedup_vs_m1": 0.838,
+        "mean_EL": 1.645,
+        "mean_per_head_accept": [
+          0.5013,
+          0.2373,
+          0.1429
+        ],
+        "strict_det_mismatches": 0,
+        "strict_det_checked": 144,
+        "nvidia_smi_mib": 4031.0
+      },
+      "lossless_mtp4_L4_M5": {
+        "mean_decode_tok_per_s": 38.19,
+        "speedup_vs_m1": 0.72,
+        "mean_EL": 1.623,
+        "mean_per_head_accept": [
+          0.4591,
+          0.2111,
+          0.1667,
+          0.125
+        ],
+        "strict_det_mismatches": 0,
+        "strict_det_checked": 144,
+        "nvidia_smi_mib": 4043.0
+      },
+      "lossless_mtp4_L4_M5_plus_sam": {
+        "mean_decode_tok_per_s": 37.73,
+        "speedup_vs_m1": 0.711,
+        "mean_EL": 1.663,
+        "mean_per_head_accept": [
+          0.5021,
+          0.2135,
+          0.2429,
+          0.125
+        ],
+        "strict_det_mismatches": 0,
+        "strict_det_checked": 144,
+        "nvidia_smi_mib": 4043.0
+      },
+      "lossless_sampled_rejection_T0p7_topp0p95": {
+        "mean_decode_tok_per_s": 38.75,
+        "mean_EL": 1.502,
+        "max_real_logit_fp64_tvd": 1.499e-15,
+        "exact_rejection_law_pass": true
+      },
+      "lossless_k1_to_4_self_spec_sam": {
+        "mean_decode_tok_per_s": 49.01,
+        "mean_EL": 3.154,
+        "mean_pos0_p1": 0.8682
+      },
+      "adaptive_direct_margin": {
+        "kbar_2.17": {
+          "direct_margin_tok_per_s": 75.62,
+          "mean_k_bar": 2.04,
+          "forced_teacher_k4_agreement_pct": 91.67,
+          "plus_mtp4_tok_per_s": 56.4,
+          "plus_mtp4_k_bar": 2.31,
+          "plus_mtp4_EL": 1.571
+        },
+        "kbar_2.49": {
+          "direct_margin_tok_per_s": 69.28,
+          "mean_k_bar": 2.2,
+          "forced_teacher_k4_agreement_pct": 90.08,
+          "plus_mtp4_tok_per_s": 44.17,
+          "plus_mtp4_k_bar": 2.97,
+          "plus_mtp4_EL": 1.748
+        }
+      }
+    },
+    "mtp4_domain_generalization_diagnostic_256tok": {
+      "neb_math_in_dist": {
+        "vs_tgt_argmax": [
+          0.904,
+          0.789,
+          0.717,
+          0.598
+        ],
+        "E_L3": 3.175,
+        "E_L4": 3.546
+      },
+      "neb_prose_in_dist": {
+        "vs_tgt_argmax": [
+          0.606,
+          0.363,
+          0.219,
+          0.139
+        ],
+        "E_L3": 1.968,
+        "E_L4": 2.008
+      },
+      "wt2_eval_ood": {
+        "vs_tgt_argmax": [
+          0.355,
+          0.12,
+          0.088,
+          0.056
+        ],
+        "E_L3": 1.414,
+        "E_L4": 1.414
+      },
+      "c4_eval_ood": {
+        "vs_tgt_argmax": [
+          0.139,
+          0.06,
+          0.028,
+          0.024
+        ],
+        "E_L3": 1.151,
+        "E_L4": 1.151
+      }
+    },
+    "sparse_atomicadd_zero_tie_finding": {
+      "description": "Warp atomicAdd reserves slots in the squared ReLU compaction list. The resulting order changes the downstream floating-point sum and can break zero-margin BF16 ties between repeated M=1 runs.",
+      "strict_deterministic_prompts_mtp4_mismatches": "0/144 across all 4 MTP-4 modes (L3, L3+SAM, L4, L4+SAM)",
+      "m1_run1_vs_run2_mismatches": {
+        "math": 0,
+        "code": 45,
+        "prose": 32,
+        "chat": 7
+      }
+    },
+    "nvml_telemetry_status": {
+      "status": "UNAVAILABLE_AFTER_HOST_NVRM_0x62_FAULT",
+      "reason": "The run exited with a 3.5 MiB teardown reference before JSON flush. After the source fix, the host fault blocked further GPU dispatches. Stage 1A reference only: 78-82 W, 1.675 J/tok (M=1 k=4), 1.143 J/tok (direct_margin).",
+      "disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits)."
+    }
+  },
+  "gpu_driver_fault_block": {
+    "timestamp_cst": "2026-12-25 01:41:43",
+    "kernel_error": "NVRM: GPU0 RmCheckForGcxSupportOnCurrentState: NVRM, Failed to get GCx pre-requisite, status=0x62 / NV_ERR_RESET_REQUIRED",
+    "guard_response": "host_resource_guard.py safely rejected GPU dispatch with ERROR[GPU_NEEDS_RESET]; nvidia-smi memory.used=2 MiB",
+    "deferred_until_gpu_reset": [
+      "bench_stage1b_e2e.py (post-teardown-fix clean 0 B JSON + NVML J/tok flush)",
+      "run_stage1b_lyapunov.py (local W4 k=1..8 lambda_L; H200 BF16 clamped_k4 k=4..8 already recorded)",
+      "run_stage1b_longctx.py (local W4 1K-8K NIAH + AR flip; H200 BF16 8K flip already recorded)"
+    ]
+  }
+}
