@@ -1,0 +1,350 @@
+{
+  "ctx_8k_smoke": {
+    "decode_step_ms_at_8k": 167.66,
+    "gdp_state_mib": 45.61,
+    "kv_cache_mib": 192.02,
+    "nvidia_smi_mib": 3753.0,
+    "peak_allocated_mib": 3566.19,
+    "tokens": 8192
+  },
+  "gate_checks": {
+    "8k_ctx_no_oom": true,
+    "gpu_clean_release_zero": true,
+    "k4_c4_ppl_ratio_le_1_05x": true,
+    "k4_wt2_ppl_ratio_le_1_05x": true,
+    "peak_infer_vram_le_3_5_gib": true,
+    "weights_le_3_0_gib": true
+  },
+  "heldout_w4_ppl_by_k": {
+    "k1": {
+      "c4_val_256": {
+        "nll": 3.041624,
+        "ppl": 20.9392,
+        "ratio_vs_bf16": 1.01873,
+        "tokens": 1530
+      },
+      "math_eval_256": {
+        "nll": 0.862728,
+        "ppl": 2.3696,
+        "ratio_vs_bf16": 1.00556,
+        "tokens": 1020
+      },
+      "wt2_val_1024": {
+        "nll": 2.217228,
+        "ppl": 9.1818,
+        "ratio_vs_bf16": 1.06198,
+        "tokens": 1023
+      },
+      "wt2_val_256": {
+        "nll": 2.451592,
+        "ppl": 11.6068,
+        "ratio_vs_bf16": 1.01617,
+        "tokens": 1530
+      }
+    },
+    "k2": {
+      "c4_val_256": {
+        "nll": 2.992232,
+        "ppl": 19.9301,
+        "ratio_vs_bf16": 1.00846,
+        "tokens": 1530
+      },
+      "math_eval_256": {
+        "nll": 0.830963,
+        "ppl": 2.2955,
+        "ratio_vs_bf16": 0.99679,
+        "tokens": 1020
+      },
+      "wt2_val_1024": {
+        "nll": 2.163293,
+        "ppl": 8.6997,
+        "ratio_vs_bf16": 1.04377,
+        "tokens": 1023
+      },
+      "wt2_val_256": {
+        "nll": 2.399467,
+        "ppl": 11.0173,
+        "ratio_vs_bf16": 1.01356,
+        "tokens": 1530
+      }
+    },
+    "k3": {
+      "c4_val_256": {
+        "nll": 2.977599,
+        "ppl": 19.6406,
+        "ratio_vs_bf16": 1.0146,
+        "tokens": 1530
+      },
+      "math_eval_256": {
+        "nll": 0.828474,
+        "ppl": 2.2898,
+        "ratio_vs_bf16": 0.99974,
+        "tokens": 1020
+      },
+      "wt2_val_1024": {
+        "nll": 2.151486,
+        "ppl": 8.5976,
+        "ratio_vs_bf16": 1.0332,
+        "tokens": 1023
+      },
+      "wt2_val_256": {
+        "nll": 2.379559,
+        "ppl": 10.8001,
+        "ratio_vs_bf16": 1.01179,
+        "tokens": 1530
+      }
+    },
+    "k4": {
+      "c4_val_256": {
+        "nll": 2.961495,
+        "ppl": 19.3268,
+        "ratio_vs_bf16": 1.00054,
+        "tokens": 1530
+      },
+      "math_eval_256": {
+        "nll": 0.821095,
+        "ppl": 2.273,
+        "ratio_vs_bf16": 0.99864,
+        "tokens": 1020
+      },
+      "wt2_val_1024": {
+        "nll": 2.13746,
+        "ppl": 8.4779,
+        "ratio_vs_bf16": 1.03069,
+        "tokens": 1023
+      },
+      "wt2_val_256": {
+        "nll": 2.369355,
+        "ppl": 10.6905,
+        "ratio_vs_bf16": 1.01297,
+        "tokens": 1530
+      }
+    }
+  },
+  "benchmark_verdict": "PASS",
+  "live_generation": {
+    "configs": {
+      "k1_per_loop": {
+        "code": {
+          "decode_seconds": 2.952,
+          "decode_tok_per_s": 15.92,
+          "gdp_state_mib": 18.73,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1776.0,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\nDo not include any imports. Write the function. Ensure it handles edge cases: n < 2, n = 2, n = 3",
+          "prefill_ms": 77.44,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 2.968,
+          "decode_tok_per_s": 15.83,
+          "gdp_state_mib": 18.73,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1920.0,
+          "output_preview": " To solve the problem step by step, we start with the given equation:\n\n**Step 1: Solve for x.**  \nWe are given the equation:  \n$$3x + 7 = 28$$\n\nSubtract",
+          "prefill_ms": 90.93,
+          "prompt_tokens": 33
+        },
+        "mean_decode_tok_per_s": 15.88
+      },
+      "k2_per_loop": {
+        "code": {
+          "decode_seconds": 3.941,
+          "decode_tok_per_s": 11.93,
+          "gdp_state_mib": 27.69,
+          "generated_tokens": 48,
+          "kv_cache_kib": 2664.0,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 98.69,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 3.942,
+          "decode_tok_per_s": 11.92,
+          "gdp_state_mib": 27.69,
+          "generated_tokens": 48,
+          "kv_cache_kib": 2880.0,
+          "output_preview": " To solve the problem step by step:\n\n1. **Start with the given equation:**\n   $$3x + 7 = 28$$\n\n2. **Solve for $x$:**\n   - Subtract 7 from both sides",
+          "prefill_ms": 123.19,
+          "prompt_tokens": 33
+        },
+        "mean_decode_tok_per_s": 11.92
+      },
+      "k4_last_loop_gauge": {
+        "code": {
+          "decode_seconds": 5.94,
+          "decode_tok_per_s": 7.91,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1776.0,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 150.95,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 5.943,
+          "decode_tok_per_s": 7.91,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1920.0,
+          "output_preview": " To solve the problem step by step:\n\n**Step 1: Solve for x in the equation 3x + 7 = 28.**\n\nStart with the given equation:\n3x + 7 = 28\n\nSub",
+          "prefill_ms": 191.7,
+          "prompt_tokens": 33
+        },
+        "mean_decode_tok_per_s": 7.91
+      },
+      "k4_last_loop_raw": {
+        "code": {
+          "decode_seconds": 5.94,
+          "decode_tok_per_s": 7.91,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1776.0,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 151.57,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 5.924,
+          "decode_tok_per_s": 7.93,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 1920.0,
+          "output_preview": " To solve the problem step by step:\n\n**Step 1: Solve for x in the equation 3x + 7 = 28.**\n\nStart with the given equation:\n3x + 7 = 28\n\nSub",
+          "prefill_ms": 191.54,
+          "prompt_tokens": 33
+        },
+        "mean_decode_tok_per_s": 7.92
+      },
+      "k4_per_loop": {
+        "code": {
+          "decode_seconds": 5.915,
+          "decode_tok_per_s": 7.95,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 4440.0,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 150.81,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 5.914,
+          "decode_tok_per_s": 7.95,
+          "gdp_state_mib": 45.61,
+          "generated_tokens": 48,
+          "kv_cache_kib": 4800.0,
+          "output_preview": " To solve the problem step by step:\n\n**Step 1: Solve for x in the equation 3x + 7 = 28.**\n\nStart with the given equation:\n3x + 7 = 28\n\nSub",
+          "prefill_ms": 191.63,
+          "prompt_tokens": 33
+        },
+        "mean_decode_tok_per_s": 7.95
+      }
+    },
+    "energy_telemetry": {
+      "disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+      "k4_last_loop_gauge_j_per_tok": 10.008,
+      "k4_last_loop_gauge_tok_per_j": 0.0999,
+      "nvidia_smi_avg_power_w": 79.16
+    }
+  },
+  "native_gpu_footprint": {
+    "allocated_after_load_gib": 2.8498,
+    "allocated_after_load_mib": 2918.17,
+    "final_allocated_bytes": 0,
+    "final_rss_mib": 2799.57,
+    "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+    "load_seconds": 0.72,
+    "nvidia_smi_after_load_mib": 3141.0,
+    "nvidia_smi_infer_mib": 3191.0,
+    "peak_infer_allocated_gib": 3.4826,
+    "peak_infer_allocated_mib": 3566.19
+  },
+  "quant_manifest": {
+    "byte_ledger": {
+      "analytic_gauge_adapter": {
+        "bytes": 73728,
+        "mib": 0.07
+      },
+      "core_w4": {
+        "bytes": 1085128704,
+        "mib": 1034.859
+      },
+      "embed_lm_head_w8": {
+        "bytes": 817889280,
+        "mib": 780.0
+      },
+      "gdp_ab_proj_w8": {
+        "bytes": 27555840,
+        "mib": 26.279
+      },
+      "gdp_alog_dtbias_fp32": {
+        "bytes": 17664,
+        "mib": 0.017
+      },
+      "l26_v_proj_bf16": {
+        "bytes": 6291456,
+        "mib": 6.0
+      },
+      "loop_machinery_bf16": {
+        "bytes": 330147840,
+        "mib": 314.854
+      },
+      "mlp_down_uniq_top6_w8": {
+        "bytes": 453672960,
+        "mib": 432.656
+      },
+      "mlp_down_w4": {
+        "bytes": 253034496,
+        "mib": 241.312
+      },
+      "norms_conv_bf16": {
+        "bytes": 2539520,
+        "mib": 2.422
+      },
+      "rec_attn_w8": {
+        "bytes": 73482240,
+        "mib": 70.078
+      }
+    },
+    "checkpoint_dir": ".",
+    "gauge_adapter_bytes": 73728,
+    "gauge_adapter_mode": "affine_diag",
+    "model_safetensors_bytes": 3049950440,
+    "model_safetensors_gib": 2.8405,
+    "model_safetensors_sha256": "fdfd623b518250cdc8846367538f8c081b24ee95cebf45bd6873a35614b7c1dd",
+    "quant_wall_seconds": 21.62,
+    "total_payload_bytes": 3049833728,
+    "total_payload_gib": 2.8404,
+    "uniq_top6_mlp_pinned": [
+      10,
+      3,
+      6,
+      8,
+      51,
+      43
+    ],
+    "w4_module_count": 158,
+    "w8_module_count": 74
+  },
+  "schema": "dory2.stage1a.quant_bench.v1",
+  "total_wall_seconds": 281.56,
+  "triton_w4_real_weight_parity": {
+    "b17_max_abs_err": 0.004387,
+    "b1_max_abs_err": 0.004373,
+    "b32_max_abs_err": 0.004447
+  },
+  "true_ar_last_loop_eval": {
+    "decode_steps": 64,
+    "kl_reduction_pct": 1.24,
+    "last_loop_gauge_mean_kl": 0.006557,
+    "last_loop_gauge_ppl": 6.0399,
+    "last_loop_gauge_top1_flip_rate": 0.04688,
+    "last_loop_raw_mean_kl": 0.00664,
+    "last_loop_raw_ppl": 6.0024,
+    "last_loop_raw_top1_flip_rate": 0.05469,
+    "n_sequences": 6,
+    "per_loop_ppl": 5.9616,
+    "prefill_len": 192,
+    "total_decode_tokens": 384
+  }
+}
