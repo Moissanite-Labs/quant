@@ -1,0 +1,56 @@
+name: Verify SmolLM2 Zero-LUT E8 Runtime
+
+on:
+  push:
+    paths:
+      - 'engines/zero_lut_e8_llm/**'
+      - '.github/workflows/verify-smollm2-zero-lut-e8.yml'
+  pull_request:
+    paths:
+      - 'engines/zero_lut_e8_llm/**'
+      - '.github/workflows/verify-smollm2-zero-lut-e8.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-zero-lut-e8:
+    name: C11 ASan+UBSan, 0-ULP Parity, 22-Mutant Suite & 3-Mode Determinism
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python and NumPy
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install NumPy
+        run: python3 -m pip install --upgrade pip numpy
+
+      - name: Check zero bare assert statements
+        run: |
+          set -euo pipefail
+          python3 -I -B -c '
+          import ast, pathlib, sys
+          for p in sorted(pathlib.Path("engines/zero_lut_e8_llm").glob("*.py")):
+              tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+              if any(isinstance(n, ast.Assert) for n in ast.walk(tree)):
+                  sys.exit(f"Bare assert found in {p}")
+          print("Zero bare asserts verified.")
+          '
+
+      - name: Run 3-mode isolated verification and byte-identical stdout check
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+          HF_HUB_OFFLINE: "1"
+        run: |
+          set -euo pipefail
+          python3 -I -B engines/zero_lut_e8_llm/verify_smollm2_zero_lut_e8.py > /tmp/out_m1.json
+          python3 -I -O -B engines/zero_lut_e8_llm/verify_smollm2_zero_lut_e8.py > /tmp/out_m2.json
+          python3 -I -B -W error engines/zero_lut_e8_llm/verify_smollm2_zero_lut_e8.py > /tmp/out_m3.json
+          cmp -s /tmp/out_m1.json /tmp/out_m2.json
+          cmp -s /tmp/out_m1.json /tmp/out_m3.json
+          echo "Byte-identical 3-mode verification passed:"
+          sha256sum /tmp/out_m1.json
