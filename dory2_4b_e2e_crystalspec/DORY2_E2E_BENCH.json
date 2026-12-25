@@ -1,0 +1,400 @@
+{
+  "checkpoint": "dory2-4b-crystalspec-stage1",
+  "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+  "energy_wh_run": 0.77461,
+  "footprint": {
+    "allocated_after_load_mib": 2743.55,
+    "end_allocated_bytes": 0,
+    "end_nvidia_smi_mib": 591.2,
+    "free_vram_at_peak_gib": 3.999,
+    "nvidia_smi_after_load_mib": 3351.2,
+    "peak_allocated_mib": 3415.22,
+    "peak_nvidia_smi_gib": 4.001,
+    "peak_nvidia_smi_mib": 4097.2
+  },
+  "gates": {
+    "gpu_clean_teardown_zero": true,
+    "lossless_k1_to_4_zero_mismatches": true,
+    "lossless_k2_to_4_zero_mismatches": true,
+    "peak_vram_le_4_2_gib": true,
+    "prefill_top1_100pct_vs_eager": true
+  },
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "max_new_tokens": 64,
+  "modes": {
+    "1_eager_stage1a_k4": {
+      "energy_j_per_tok": 10.157,
+      "energy_tok_per_j": 0.0985,
+      "mean_decode_tok_per_s": 8.04,
+      "nvidia_smi_mib": 3439.2,
+      "nvml_avg_power_w": 79.53,
+      "per_prompt": {
+        "code": {
+          "decode_seconds": 7.7987,
+          "decode_tok_per_s": 8.08,
+          "generated_tokens": 64,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 155.65,
+          "prompt_tokens": 27
+        },
+        "math": {
+          "decode_seconds": 7.7583,
+          "decode_tok_per_s": 8.12,
+          "generated_tokens": 64,
+          "output_preview": " To solve the problem step by step:\n\n**Step 1: Solve for x in the equation 3x + 7 = 28.**\n\nStart with the given equation:\n3x + 7 = 28\n\nSub",
+          "prefill_ms": 203.3,
+          "prompt_tokens": 33
+        },
+        "prose": {
+          "decode_seconds": 7.9561,
+          "decode_tok_per_s": 7.92,
+          "generated_tokens": 64,
+          "output_preview": "1. Quantization reduces the memory bandwidth requirement for the full weight matrix during inference.\n2. Speculative decoding reduces the number of tokens that must be generated sequentially.\n3. Together, they address th",
+          "prefill_ms": 155.44,
+          "prompt_tokens": 32
+        }
+      },
+      "speedup_vs_eager": 1.0
+    },
+    "2_fused_sm86_sparse_graphed_k4": {
+      "energy_j_per_tok": 1.692,
+      "energy_tok_per_j": 0.5909,
+      "mean_decode_tok_per_s": 56.57,
+      "mean_greedy_match_vs_eager_pct": 97.92,
+      "nvidia_smi_mib": 3965.2,
+      "nvml_avg_power_w": 81.36,
+      "per_prompt": {
+        "code": {
+          "decode_seconds": 1.107,
+          "decode_tok_per_s": 56.91,
+          "gdp_mib": 45.61,
+          "greedy_match_vs_eager_pct": 100.0,
+          "kv_kib": 5400.0,
+          "n_decode_tokens": 63,
+          "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+          "prefill_ms": 189.93
+        },
+        "math": {
+          "decode_seconds": 1.1031,
+          "decode_tok_per_s": 57.11,
+          "gdp_mib": 45.61,
+          "greedy_match_vs_eager_pct": 93.75,
+          "kv_kib": 5760.0,
+          "n_decode_tokens": 63,
+          "output_preview": " To solve the problem step by step:\n\n**Step 1: Solve for x in the equation 3x + 7 = 28.**\n\nStart with the given equation:\n3x + 7 = 28\n\nSub",
+          "prefill_ms": 203.72
+        },
+        "prose": {
+          "decode_seconds": 1.131,
+          "decode_tok_per_s": 55.7,
+          "gdp_mib": 45.61,
+          "greedy_match_vs_eager_pct": 100.0,
+          "kv_kib": 5700.0,
+          "n_decode_tokens": 63,
+          "output_preview": "1. Quantization reduces the memory bandwidth requirement for the full weight matrix during inference.\n2. Speculative decoding reduces the number of tokens that must be generated sequentially.\n3. Together, they address th",
+          "prefill_ms": 191.96
+        }
+      },
+      "speedup_vs_eager": 7.036
+    },
+    "3_lossless_k1_to_4_self_spec_sam": {
+      "energy_j_per_tok": 1.73,
+      "energy_tok_per_j": 0.5781,
+      "mean_EL": 3.005,
+      "mean_alpha": 0.7388,
+      "mean_decode_tok_per_s": 55.83,
+      "mean_pos0_p1": 0.827,
+      "nvidia_smi_mib": 4077.2,
+      "nvml_avg_power_w": 78.1,
+      "per_prompt": {
+        "code": {
+          "acceptance_rate_alpha": 0.7368,
+          "checked_tokens": 64,
+          "decode_seconds": 1.0298,
+          "decode_tok_per_s": 61.18,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 59.46,
+          "kv_kib": 6776.0,
+          "mean_accepted_per_verify_EL": 3.0,
+          "n_decode_tokens": 63,
+          "neural_accepted": 29,
+          "neural_proposed": 36,
+          "pos0_acceptance_rate_p1": 0.8421,
+          "prefill_ms": 251.11,
+          "sam_accepted": 13,
+          "sam_mean_us": 5.24,
+          "sam_proposed": 21,
+          "tie_guard_triggers": 0,
+          "verify_calls": 21
+        },
+        "math": {
+          "acceptance_rate_alpha": 0.6833,
+          "checked_tokens": 64,
+          "decode_seconds": 1.1467,
+          "decode_tok_per_s": 54.94,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 59.46,
+          "kv_kib": 7248.0,
+          "mean_accepted_per_verify_EL": 2.864,
+          "n_decode_tokens": 63,
+          "neural_accepted": 33,
+          "neural_proposed": 45,
+          "pos0_acceptance_rate_p1": 0.75,
+          "prefill_ms": 275.09,
+          "sam_accepted": 8,
+          "sam_mean_us": 5.89,
+          "sam_proposed": 15,
+          "tie_guard_triggers": 3,
+          "verify_calls": 22
+        },
+        "prose": {
+          "acceptance_rate_alpha": 0.7963,
+          "checked_tokens": 64,
+          "decode_seconds": 1.2263,
+          "decode_tok_per_s": 51.37,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 59.46,
+          "kv_kib": 7188.0,
+          "mean_accepted_per_verify_EL": 3.15,
+          "n_decode_tokens": 63,
+          "neural_accepted": 43,
+          "neural_proposed": 54,
+          "pos0_acceptance_rate_p1": 0.8889,
+          "prefill_ms": 252.8,
+          "sam_accepted": 0,
+          "sam_mean_us": 6.4,
+          "sam_proposed": 0,
+          "tie_guard_triggers": 7,
+          "verify_calls": 20
+        }
+      },
+      "speedup_vs_eager": 6.944,
+      "speedup_vs_fused_m1": 0.987,
+      "total_checked_tokens": 192,
+      "total_exact_mismatches_vs_k4": 0
+    },
+    "4_lossless_k2_to_4_self_spec_sam": {
+      "energy_j_per_tok": 2.06,
+      "energy_tok_per_j": 0.4854,
+      "mean_EL": 3.205,
+      "mean_alpha": 0.8184,
+      "mean_decode_tok_per_s": 49.55,
+      "mean_pos0_p1": 0.8867,
+      "nvidia_smi_mib": 4097.2,
+      "nvml_avg_power_w": 82.1,
+      "per_prompt": {
+        "code": {
+          "acceptance_rate_alpha": 0.7963,
+          "checked_tokens": 64,
+          "decode_seconds": 1.1508,
+          "decode_tok_per_s": 54.74,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 68.41,
+          "kv_kib": 7808.0,
+          "mean_accepted_per_verify_EL": 3.15,
+          "n_decode_tokens": 63,
+          "neural_accepted": 30,
+          "neural_proposed": 30,
+          "pos0_acceptance_rate_p1": 0.8889,
+          "prefill_ms": 287.16,
+          "sam_accepted": 13,
+          "sam_mean_us": 5.28,
+          "sam_proposed": 24,
+          "tie_guard_triggers": 0,
+          "verify_calls": 20
+        },
+        "math": {
+          "acceptance_rate_alpha": 0.7963,
+          "checked_tokens": 64,
+          "decode_seconds": 1.2575,
+          "decode_tok_per_s": 50.1,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 68.41,
+          "kv_kib": 8364.0,
+          "mean_accepted_per_verify_EL": 3.15,
+          "n_decode_tokens": 63,
+          "neural_accepted": 34,
+          "neural_proposed": 39,
+          "pos0_acceptance_rate_p1": 0.8889,
+          "prefill_ms": 314.03,
+          "sam_accepted": 9,
+          "sam_mean_us": 5.55,
+          "sam_proposed": 15,
+          "tie_guard_triggers": 3,
+          "verify_calls": 20
+        },
+        "prose": {
+          "acceptance_rate_alpha": 0.8627,
+          "checked_tokens": 64,
+          "decode_seconds": 1.4381,
+          "decode_tok_per_s": 43.81,
+          "exact_mismatches_vs_k4": 0,
+          "gdp_mib": 68.41,
+          "kv_kib": 8304.0,
+          "mean_accepted_per_verify_EL": 3.316,
+          "n_decode_tokens": 63,
+          "neural_accepted": 44,
+          "neural_proposed": 51,
+          "pos0_acceptance_rate_p1": 0.8824,
+          "prefill_ms": 290.82,
+          "sam_accepted": 0,
+          "sam_mean_us": 5.82,
+          "sam_proposed": 0,
+          "tie_guard_triggers": 9,
+          "verify_calls": 19
+        }
+      },
+      "speedup_vs_eager": 6.163,
+      "speedup_vs_fused_m1": 0.876,
+      "total_checked_tokens": 192,
+      "total_exact_mismatches_vs_k4": 0
+    },
+    "5_direct_margin_adaptive_exit": {
+      "kbar_2.17": {
+        "energy_j_per_tok": 1.143,
+        "energy_tok_per_j": 0.8749,
+        "forced_teacher_k4_agreement_pct": 94.71,
+        "forced_teacher_mean_k_bar": 2.021,
+        "mean_decode_tok_per_s": 87.77,
+        "mean_greedy_match_vs_k4_pct": 23.44,
+        "mean_k_bar": 2.011,
+        "nvidia_smi_mib": 3857.2,
+        "nvml_avg_power_w": 78.57,
+        "per_prompt": {
+          "code": {
+            "decode_seconds": 0.7087,
+            "decode_tok_per_s": 88.89,
+            "exit_counts": {
+              "k2": 63,
+              "k4": 0
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 32.81,
+            "kv_kib": 2160.0,
+            "margin_threshold": 0.125,
+            "mean_k_bar": 2.0,
+            "n_decode_tokens": 63,
+            "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output: \n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False",
+            "prefill_ms": 189.92
+          },
+          "math": {
+            "decode_seconds": 0.7247,
+            "decode_tok_per_s": 86.93,
+            "exit_counts": {
+              "k2": 62,
+              "k4": 1
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 15.62,
+            "kv_kib": 2304.0,
+            "margin_threshold": 0.125,
+            "mean_k_bar": 2.032,
+            "n_decode_tokens": 63,
+            "output_preview": " To solve the problem step by step:\n\n1. **Start with the given equation:**\n   $$3x + 7 = 28$$\n\n2. **Solve for $x$:**\n   - Subtract 7 from both sides",
+            "prefill_ms": 204.64
+          },
+          "prose": {
+            "decode_seconds": 0.72,
+            "decode_tok_per_s": 87.5,
+            "exit_counts": {
+              "k2": 63,
+              "k4": 0
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 21.88,
+            "kv_kib": 2280.0,
+            "margin_threshold": 0.125,
+            "mean_k_bar": 2.0,
+            "n_decode_tokens": 63,
+            "output_preview": "1. Quantization reduces the memory bandwidth requirement for the full weight matrix.\n2. Speculative decoding reduces the number of tokens that must be generated.\n3. The combined ef",
+            "prefill_ms": 192.2
+          }
+        },
+        "speedup_vs_eager": 10.917,
+        "threshold": 0.125
+      },
+      "kbar_2.49": {
+        "energy_j_per_tok": 1.281,
+        "energy_tok_per_j": 0.7807,
+        "forced_teacher_k4_agreement_pct": 93.65,
+        "forced_teacher_mean_k_bar": 2.159,
+        "mean_decode_tok_per_s": 81.68,
+        "mean_greedy_match_vs_k4_pct": 42.19,
+        "mean_k_bar": 2.127,
+        "nvidia_smi_mib": 3857.2,
+        "nvml_avg_power_w": 82.87,
+        "per_prompt": {
+          "code": {
+            "decode_seconds": 0.7227,
+            "decode_tok_per_s": 87.17,
+            "exit_counts": {
+              "k2": 62,
+              "k4": 1
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 100.0,
+            "kv_kib": 2160.0,
+            "margin_threshold": 0.4972,
+            "mean_k_bar": 2.032,
+            "n_decode_tokens": 63,
+            "output_preview": "def is_prime(n: int) -> bool:\n    # Your code here\n```\n4. Output:\n```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n   ",
+            "prefill_ms": 189.84
+          },
+          "math": {
+            "decode_seconds": 0.7375,
+            "decode_tok_per_s": 85.42,
+            "exit_counts": {
+              "k2": 61,
+              "k4": 2
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 14.06,
+            "kv_kib": 2304.0,
+            "margin_threshold": 0.4972,
+            "mean_k_bar": 2.063,
+            "n_decode_tokens": 63,
+            "output_preview": " To solve the problem step by step:\n\n1. Start with the given equation:  \n   3x + 7 = 28\n\n2. Subtract 7 from both sides to isolate the term with x:  \n",
+            "prefill_ms": 204.65
+          },
+          "prose": {
+            "decode_seconds": 0.8695,
+            "decode_tok_per_s": 72.45,
+            "exit_counts": {
+              "k2": 54,
+              "k4": 9
+            },
+            "gdp_mib": 45.61,
+            "greedy_match_vs_k4_pct": 12.5,
+            "kv_kib": 2280.0,
+            "margin_threshold": 0.4972,
+            "mean_k_bar": 2.286,
+            "n_decode_tokens": 63,
+            "output_preview": "1. Quantization reduces the memory bandwidth bottleneck by reducing the number of bytes transferred per token.\n2. Speculative decoding reduces the bandwidth bottleneck by avoiding ",
+            "prefill_ms": 192.22
+          }
+        },
+        "speedup_vs_eager": 10.159,
+        "threshold": 0.4972
+      }
+    }
+  },
+  "parity_vs_eager_stage1a": {
+    "code": {
+      "cosine_sim": 0.9995683,
+      "max_logit_diff": 0.29932,
+      "top1_match": true
+    },
+    "math": {
+      "cosine_sim": 0.9993333,
+      "max_logit_diff": 0.33984,
+      "top1_match": true
+    },
+    "prose": {
+      "cosine_sim": 0.999733,
+      "max_logit_diff": 0.25,
+      "top1_match": true
+    }
+  },
+  "schema": "dory2.e2e_crystalspec.bench.v1",
+  "wall_seconds": 35.22
+}

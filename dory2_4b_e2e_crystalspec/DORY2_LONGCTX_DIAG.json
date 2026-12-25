@@ -1,0 +1,1267 @@
+{
+  "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+  "energy_wh_run": 24.11354,
+  "footprint": {
+    "end_allocated_bytes": 0,
+    "end_nvidia_smi_mib": 539.2,
+    "peak_allocated_mib": 3696.84,
+    "peak_nvidia_smi_mib": 3381.2
+  },
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "training_recommendation": {
+    "k1_distill_high_roi": false,
+    "key_metrics": {
+      "k1_to_4_agreement_reasoning_code": 0.95404,
+      "k2_to_4_agreement_reasoning_code": 0.98468,
+      "max_1k_to_8k_ar_flip_raw": 0.11719,
+      "max_1k_to_8k_ar_kl_raw": 0.034899,
+      "max_1k_to_8k_streaming_ppl_ratio_raw": 1.0056,
+      "niah_multi_distractor_drop_pp": 0.0,
+      "niah_single_drop_pp": 0.0,
+      "reasoning_code_forced_flip_rate_raw": 0.01741,
+      "reasoning_code_pass_drop_pp": 0.0
+    },
+    "last_loop_material_gap": false,
+    "rationale": "PIVOT Stage-1B from repair-only to (B) k=1->4 self-distillation + reasoning/code/IFBench: raw last_loop holds up tightly across 1K..8K (max_stream_ratio=1.0056, max_ar_KL=0.03490, NIAH drop=0.0pp, multi drop=0.0pp, RC drop=0.0pp, flip=1.74%), whereas boosting k=1->4 acceptance from 95.40% -> >95% directly unlocks massive lossless laptop tok/s + reasoning gains (optionally keeping 0.15 last_loop consistency loss as free insurance).",
+    "recommendation": "OPTION_B_K1_TO_4_SELF_DISTILL_AND_REASONING"
+  },
+  "long_context_ppl_and_ar_drift": {
+    "ar_steps": 64,
+    "by_context_length": {
+      "ctx_1024": {
+        "arms": {
+          "last_loop_gauge": {
+            "c4_eval": {
+              "ar_cont_nll": 2.743778,
+              "ar_cont_ppl": 15.5456,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 3.025091,
+              "streaming_exposed_ppl": 20.5959
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.461004,
+              "ar_cont_ppl": 11.7166,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 1.72058,
+              "streaming_exposed_ppl": 5.5878
+            }
+          },
+          "last_loop_raw": {
+            "c4_eval": {
+              "ar_cont_nll": 2.741397,
+              "ar_cont_ppl": 15.5086,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 3.030312,
+              "streaming_exposed_ppl": 20.7037
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.436386,
+              "ar_cont_ppl": 11.4317,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 1.711909,
+              "streaming_exposed_ppl": 5.5395
+            }
+          },
+          "per_loop": {
+            "c4_eval": {
+              "ar_cont_nll": 2.754203,
+              "ar_cont_ppl": 15.7085,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 3.021615,
+              "streaming_exposed_ppl": 20.5244
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.459569,
+              "ar_cont_ppl": 11.6998,
+              "exposed_tokens": 768,
+              "streaming_exposed_nll": 1.713129,
+              "streaming_exposed_ppl": 5.5463
+            }
+          }
+        },
+        "drift_vs_per_loop": {
+          "last_loop_gauge": {
+            "ar_top1_flip_rate": 0.03906,
+            "mean_ar_kl_vs_per_loop": 0.01166,
+            "mean_ar_ppl_ratio": 0.99553,
+            "mean_streaming_ppl_ratio": 1.00548
+          },
+          "last_loop_raw": {
+            "ar_top1_flip_rate": 0.03125,
+            "mean_ar_kl_vs_per_loop": 0.010334,
+            "mean_ar_ppl_ratio": 0.98218,
+            "mean_streaming_ppl_ratio": 1.00375
+          }
+        }
+      },
+      "ctx_2048": {
+        "arms": {
+          "last_loop_gauge": {
+            "c4_eval": {
+              "ar_cont_nll": 2.550267,
+              "ar_cont_ppl": 12.8105,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 2.825426,
+              "streaming_exposed_ppl": 16.8681
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.796731,
+              "ar_cont_ppl": 6.0299,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 1.905548,
+              "streaming_exposed_ppl": 6.7231
+            }
+          },
+          "last_loop_raw": {
+            "c4_eval": {
+              "ar_cont_nll": 2.540824,
+              "ar_cont_ppl": 12.6901,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 2.820637,
+              "streaming_exposed_ppl": 16.7875
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.801419,
+              "ar_cont_ppl": 6.0582,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 1.902794,
+              "streaming_exposed_ppl": 6.7046
+            }
+          },
+          "per_loop": {
+            "c4_eval": {
+              "ar_cont_nll": 2.559962,
+              "ar_cont_ppl": 12.9353,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 2.816055,
+              "streaming_exposed_ppl": 16.7108
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.774099,
+              "ar_cont_ppl": 5.895,
+              "exposed_tokens": 1792,
+              "streaming_exposed_nll": 1.899041,
+              "streaming_exposed_ppl": 6.6795
+            }
+          }
+        },
+        "drift_vs_per_loop": {
+          "last_loop_gauge": {
+            "ar_top1_flip_rate": 0.07812,
+            "mean_ar_kl_vs_per_loop": 0.028476,
+            "mean_ar_ppl_ratio": 1.00662,
+            "mean_streaming_ppl_ratio": 1.00797
+          },
+          "last_loop_raw": {
+            "ar_top1_flip_rate": 0.05469,
+            "mean_ar_kl_vs_per_loop": 0.034899,
+            "mean_ar_ppl_ratio": 1.00436,
+            "mean_streaming_ppl_ratio": 1.00417
+          }
+        }
+      },
+      "ctx_4096": {
+        "arms": {
+          "last_loop_gauge": {
+            "c4_eval": {
+              "ar_cont_nll": 2.944502,
+              "ar_cont_ppl": 19.0012,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 2.823688,
+              "streaming_exposed_ppl": 16.8388
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.337148,
+              "ar_cont_ppl": 3.8082,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 1.960735,
+              "streaming_exposed_ppl": 7.1045
+            }
+          },
+          "last_loop_raw": {
+            "c4_eval": {
+              "ar_cont_nll": 2.955344,
+              "ar_cont_ppl": 19.2083,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 2.822744,
+              "streaming_exposed_ppl": 16.8229
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.337146,
+              "ar_cont_ppl": 3.8082,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 1.957565,
+              "streaming_exposed_ppl": 7.0821
+            }
+          },
+          "per_loop": {
+            "c4_eval": {
+              "ar_cont_nll": 2.956014,
+              "ar_cont_ppl": 19.2212,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 2.819594,
+              "streaming_exposed_ppl": 16.77
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 1.312186,
+              "ar_cont_ppl": 3.7143,
+              "exposed_tokens": 3840,
+              "streaming_exposed_nll": 1.953266,
+              "streaming_exposed_ppl": 7.0517
+            }
+          }
+        },
+        "drift_vs_per_loop": {
+          "last_loop_gauge": {
+            "ar_top1_flip_rate": 0.10938,
+            "mean_ar_kl_vs_per_loop": 0.018332,
+            "mean_ar_ppl_ratio": 1.00692,
+            "mean_streaming_ppl_ratio": 1.0058
+          },
+          "last_loop_raw": {
+            "ar_top1_flip_rate": 0.0625,
+            "mean_ar_kl_vs_per_loop": 0.015812,
+            "mean_ar_ppl_ratio": 1.0123,
+            "mean_streaming_ppl_ratio": 1.00373
+          }
+        }
+      },
+      "ctx_8192": {
+        "arms": {
+          "last_loop_gauge": {
+            "c4_eval": {
+              "ar_cont_nll": 2.584379,
+              "ar_cont_ppl": 13.2551,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 2.871756,
+              "streaming_exposed_ppl": 17.668
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.732522,
+              "ar_cont_ppl": 15.3716,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 1.970193,
+              "streaming_exposed_ppl": 7.1721
+            }
+          },
+          "last_loop_raw": {
+            "c4_eval": {
+              "ar_cont_nll": 2.546281,
+              "ar_cont_ppl": 12.7596,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 2.87172,
+              "streaming_exposed_ppl": 17.6674
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.740037,
+              "ar_cont_ppl": 15.4876,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 1.967215,
+              "streaming_exposed_ppl": 7.1507
+            }
+          },
+          "per_loop": {
+            "c4_eval": {
+              "ar_cont_nll": 2.5868,
+              "ar_cont_ppl": 13.2872,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 2.86674,
+              "streaming_exposed_ppl": 17.5796
+            },
+            "wt2_eval": {
+              "ar_cont_nll": 2.744986,
+              "ar_cont_ppl": 15.5644,
+              "exposed_tokens": 7936,
+              "streaming_exposed_nll": 1.961024,
+              "streaming_exposed_ppl": 7.1066
+            }
+          }
+        },
+        "drift_vs_per_loop": {
+          "last_loop_gauge": {
+            "ar_top1_flip_rate": 0.09375,
+            "mean_ar_kl_vs_per_loop": 0.012282,
+            "mean_ar_ppl_ratio": 0.9926,
+            "mean_streaming_ppl_ratio": 1.00712
+          },
+          "last_loop_raw": {
+            "ar_top1_flip_rate": 0.11719,
+            "mean_ar_kl_vs_per_loop": 0.012071,
+            "mean_ar_ppl_ratio": 0.97768,
+            "mean_streaming_ppl_ratio": 1.0056
+          }
+        }
+      }
+    },
+    "chunk_size": 256
+  },
+  "niah_1k_to_8k": {
+    "k1_per_loop": {
+      "by_length_acc": {
+        "1024": 1.0,
+        "2048": 1.0,
+        "4096": 1.0,
+        "8192": 1.0
+      },
+      "details": [
+        {
+          "ctx_len": 1024,
+          "depth": 0.1,
+          "expected": "452047",
+          "hit": true,
+          "kind": "single",
+          "output": "452047.</think>452047"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.3,
+          "expected": "461184",
+          "hit": true,
+          "kind": "single",
+          "output": "461184.</think>461184"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.5,
+          "expected": "470321",
+          "hit": true,
+          "kind": "single",
+          "output": "470321.</think>470321"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.7,
+          "expected": "479458",
+          "hit": true,
+          "kind": "single",
+          "output": "479458.</think>479458"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.9,
+          "expected": "488595",
+          "hit": true,
+          "kind": "single",
+          "output": "488595."
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.1,
+          "expected": "489935",
+          "hit": true,
+          "kind": "single",
+          "output": "489935.</think>489935"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.3,
+          "expected": "499072",
+          "hit": true,
+          "kind": "single",
+          "output": "499072.</think>499072"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.5,
+          "expected": "508209",
+          "hit": true,
+          "kind": "single",
+          "output": "508209.</think>508209"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.7,
+          "expected": "517346",
+          "hit": true,
+          "kind": "single",
+          "output": "517346.</think>517346"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.9,
+          "expected": "526483",
+          "hit": true,
+          "kind": "single",
+          "output": "526483."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.1,
+          "expected": "565711",
+          "hit": true,
+          "kind": "single",
+          "output": "565711.</think>565711"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.3,
+          "expected": "574848",
+          "hit": true,
+          "kind": "single",
+          "output": "574848."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.5,
+          "expected": "583985",
+          "hit": true,
+          "kind": "single",
+          "output": "583985.</think>583985"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.7,
+          "expected": "593122",
+          "hit": true,
+          "kind": "single",
+          "output": "593122.</think>593122"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.9,
+          "expected": "602259",
+          "hit": true,
+          "kind": "single",
+          "output": "602259.</think>602259"
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.1,
+          "expected": "717263",
+          "hit": true,
+          "kind": "single",
+          "output": "717263."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.3,
+          "expected": "726400",
+          "hit": true,
+          "kind": "single",
+          "output": "726400."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.5,
+          "expected": "735537",
+          "hit": true,
+          "kind": "single",
+          "output": "735537."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.7,
+          "expected": "744674",
+          "hit": true,
+          "kind": "single",
+          "output": "744674."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.9,
+          "expected": "753811",
+          "hit": true,
+          "kind": "single",
+          "output": "753811.</think>753811"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.2,
+          "expected": "732515",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "732515."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.2,
+          "expected": "736611",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "736611."
+        },
+        {
+          "ctx_len": 2048,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "0.000000."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        }
+      ],
+      "multi_distractor_acc": 1.0,
+      "multi_hits": "2/2",
+      "no_needle_decoy_false_pos": 0,
+      "single_hits": "20/20",
+      "single_overall_acc": 1.0
+    },
+    "k4_last_loop_gauge": {
+      "by_length_acc": {
+        "1024": 1.0,
+        "2048": 1.0,
+        "4096": 1.0,
+        "8192": 1.0
+      },
+      "details": [
+        {
+          "ctx_len": 1024,
+          "depth": 0.1,
+          "expected": "452047",
+          "hit": true,
+          "kind": "single",
+          "output": "452047.</think>The passkey is 452"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.3,
+          "expected": "461184",
+          "hit": true,
+          "kind": "single",
+          "output": "461184.</think>The passkey is 461"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.5,
+          "expected": "470321",
+          "hit": true,
+          "kind": "single",
+          "output": "470321.</think>The passkey is 470"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.7,
+          "expected": "479458",
+          "hit": true,
+          "kind": "single",
+          "output": "479458.</think>The passkey is 479"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.9,
+          "expected": "488595",
+          "hit": true,
+          "kind": "single",
+          "output": "488595.</think>The passkey is 488"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.1,
+          "expected": "489935",
+          "hit": true,
+          "kind": "single",
+          "output": "489935.</think>The passkey is 489"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.3,
+          "expected": "499072",
+          "hit": true,
+          "kind": "single",
+          "output": "499072.</think>The passkey is 499"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.5,
+          "expected": "508209",
+          "hit": true,
+          "kind": "single",
+          "output": "508209.</think>508209"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.7,
+          "expected": "517346",
+          "hit": true,
+          "kind": "single",
+          "output": "517346.</think>517346"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.9,
+          "expected": "526483",
+          "hit": true,
+          "kind": "single",
+          "output": "526483.</think>The secret verification passkey for Vault-Al"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.1,
+          "expected": "565711",
+          "hit": true,
+          "kind": "single",
+          "output": "565711.</think>565711"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.3,
+          "expected": "574848",
+          "hit": true,
+          "kind": "single",
+          "output": "574848.</think>574848"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.5,
+          "expected": "583985",
+          "hit": true,
+          "kind": "single",
+          "output": "583985.</think>583985"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.7,
+          "expected": "593122",
+          "hit": true,
+          "kind": "single",
+          "output": "593122.</think>593122"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.9,
+          "expected": "602259",
+          "hit": true,
+          "kind": "single",
+          "output": "602259.</think>602259"
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.1,
+          "expected": "717263",
+          "hit": true,
+          "kind": "single",
+          "output": "717263."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.3,
+          "expected": "726400",
+          "hit": true,
+          "kind": "single",
+          "output": "726400."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.5,
+          "expected": "735537",
+          "hit": true,
+          "kind": "single",
+          "output": "735537."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.7,
+          "expected": "744674",
+          "hit": true,
+          "kind": "single",
+          "output": "744674."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.9,
+          "expected": "753811",
+          "hit": true,
+          "kind": "single",
+          "output": "753811.</think>753811"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.2,
+          "expected": "732515",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "732515."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.2,
+          "expected": "736611",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "736611."
+        },
+        {
+          "ctx_len": 2048,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        }
+      ],
+      "multi_distractor_acc": 1.0,
+      "multi_hits": "2/2",
+      "no_needle_decoy_false_pos": 0,
+      "single_hits": "20/20",
+      "single_overall_acc": 1.0
+    },
+    "k4_last_loop_raw": {
+      "by_length_acc": {
+        "1024": 1.0,
+        "2048": 1.0,
+        "4096": 1.0,
+        "8192": 1.0
+      },
+      "details": [
+        {
+          "ctx_len": 1024,
+          "depth": 0.1,
+          "expected": "452047",
+          "hit": true,
+          "kind": "single",
+          "output": "452047.</think>The passkey is 452"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.3,
+          "expected": "461184",
+          "hit": true,
+          "kind": "single",
+          "output": "461184.</think>The passkey is 461"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.5,
+          "expected": "470321",
+          "hit": true,
+          "kind": "single",
+          "output": "470321.</think>The passkey is 470"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.7,
+          "expected": "479458",
+          "hit": true,
+          "kind": "single",
+          "output": "479458.</think>The passkey is 479"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.9,
+          "expected": "488595",
+          "hit": true,
+          "kind": "single",
+          "output": "488595.</think>The passkey is 488"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.1,
+          "expected": "489935",
+          "hit": true,
+          "kind": "single",
+          "output": "489935.</think>The passkey is 489"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.3,
+          "expected": "499072",
+          "hit": true,
+          "kind": "single",
+          "output": "499072.</think>The passkey is 499"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.5,
+          "expected": "508209",
+          "hit": true,
+          "kind": "single",
+          "output": "508209.</think>508209"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.7,
+          "expected": "517346",
+          "hit": true,
+          "kind": "single",
+          "output": "517346.</think>517346"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.9,
+          "expected": "526483",
+          "hit": true,
+          "kind": "single",
+          "output": "526483."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.1,
+          "expected": "565711",
+          "hit": true,
+          "kind": "single",
+          "output": "565711.</think>565711"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.3,
+          "expected": "574848",
+          "hit": true,
+          "kind": "single",
+          "output": "574848."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.5,
+          "expected": "583985",
+          "hit": true,
+          "kind": "single",
+          "output": "583985."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.7,
+          "expected": "593122",
+          "hit": true,
+          "kind": "single",
+          "output": "593122."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.9,
+          "expected": "602259",
+          "hit": true,
+          "kind": "single",
+          "output": "602259."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.1,
+          "expected": "717263",
+          "hit": true,
+          "kind": "single",
+          "output": "717263."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.3,
+          "expected": "726400",
+          "hit": true,
+          "kind": "single",
+          "output": "726400."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.5,
+          "expected": "735537",
+          "hit": true,
+          "kind": "single",
+          "output": "735537."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.7,
+          "expected": "744674",
+          "hit": true,
+          "kind": "single",
+          "output": "744674."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.9,
+          "expected": "753811",
+          "hit": true,
+          "kind": "single",
+          "output": "753811.</think>753811"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.2,
+          "expected": "732515",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "732515."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.2,
+          "expected": "736611",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "736611."
+        },
+        {
+          "ctx_len": 2048,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        }
+      ],
+      "multi_distractor_acc": 1.0,
+      "multi_hits": "2/2",
+      "no_needle_decoy_false_pos": 0,
+      "single_hits": "20/20",
+      "single_overall_acc": 1.0
+    },
+    "k4_per_loop": {
+      "by_length_acc": {
+        "1024": 1.0,
+        "2048": 1.0,
+        "4096": 1.0,
+        "8192": 1.0
+      },
+      "details": [
+        {
+          "ctx_len": 1024,
+          "depth": 0.1,
+          "expected": "452047",
+          "hit": true,
+          "kind": "single",
+          "output": "452047.</think>The passkey is 452"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.3,
+          "expected": "461184",
+          "hit": true,
+          "kind": "single",
+          "output": "461184.</think>The passkey is 461"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.5,
+          "expected": "470321",
+          "hit": true,
+          "kind": "single",
+          "output": "470321.</think>The passkey is 470"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.7,
+          "expected": "479458",
+          "hit": true,
+          "kind": "single",
+          "output": "479458.</think>The passkey is 479"
+        },
+        {
+          "ctx_len": 1024,
+          "depth": 0.9,
+          "expected": "488595",
+          "hit": true,
+          "kind": "single",
+          "output": "488595.</think>The passkey is 488"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.1,
+          "expected": "489935",
+          "hit": true,
+          "kind": "single",
+          "output": "489935.</think>The passkey is 489"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.3,
+          "expected": "499072",
+          "hit": true,
+          "kind": "single",
+          "output": "499072.</think>The passkey is 499"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.5,
+          "expected": "508209",
+          "hit": true,
+          "kind": "single",
+          "output": "508209.</think>508209"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.7,
+          "expected": "517346",
+          "hit": true,
+          "kind": "single",
+          "output": "517346.</think>517346"
+        },
+        {
+          "ctx_len": 2048,
+          "depth": 0.9,
+          "expected": "526483",
+          "hit": true,
+          "kind": "single",
+          "output": "526483.</think>526483"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.1,
+          "expected": "565711",
+          "hit": true,
+          "kind": "single",
+          "output": "565711.</think>565711"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.3,
+          "expected": "574848",
+          "hit": true,
+          "kind": "single",
+          "output": "574848."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.5,
+          "expected": "583985",
+          "hit": true,
+          "kind": "single",
+          "output": "583985.</think>583985"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.7,
+          "expected": "593122",
+          "hit": true,
+          "kind": "single",
+          "output": "593122.</think>593122"
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.9,
+          "expected": "602259",
+          "hit": true,
+          "kind": "single",
+          "output": "602259.</think>602259"
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.1,
+          "expected": "717263",
+          "hit": true,
+          "kind": "single",
+          "output": "717263."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.3,
+          "expected": "726400",
+          "hit": true,
+          "kind": "single",
+          "output": "726400."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.5,
+          "expected": "735537",
+          "hit": true,
+          "kind": "single",
+          "output": "735537."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.7,
+          "expected": "744674",
+          "hit": true,
+          "kind": "single",
+          "output": "744674."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.9,
+          "expected": "753811",
+          "hit": true,
+          "kind": "single",
+          "output": "753811."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": 0.2,
+          "expected": "732515",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "732515."
+        },
+        {
+          "ctx_len": 8192,
+          "depth": 0.2,
+          "expected": "736611",
+          "hit": true,
+          "kind": "multi_distractor",
+          "output": "736611."
+        },
+        {
+          "ctx_len": 2048,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        },
+        {
+          "ctx_len": 4096,
+          "depth": -1.0,
+          "expected": "849203",
+          "hit": false,
+          "kind": "no_needle_decoy",
+          "output": "000000."
+        }
+      ],
+      "multi_distractor_acc": 1.0,
+      "multi_hits": "2/2",
+      "no_needle_decoy_false_pos": 0,
+      "single_hits": "20/20",
+      "single_overall_acc": 1.0
+    }
+  },
+  "reasoning_and_code": {
+    "per_task_pass": {
+      "k1_per_loop": {
+        "code_01_is_prime": true,
+        "code_02_gcd": false,
+        "code_03_rle": false,
+        "code_04_balanced": false,
+        "code_05_two_sum": false,
+        "code_06_fib": false,
+        "math_01_linear_quad": true,
+        "math_02_work_rate": true,
+        "math_03_train_meet": false,
+        "math_04_percent_chain": true,
+        "math_05_arith_sum": false,
+        "math_06_system": false
+      },
+      "k2_per_loop": {
+        "code_01_is_prime": true,
+        "code_02_gcd": false,
+        "code_03_rle": false,
+        "code_04_balanced": false,
+        "code_05_two_sum": false,
+        "code_06_fib": false,
+        "math_01_linear_quad": true,
+        "math_02_work_rate": false,
+        "math_03_train_meet": false,
+        "math_04_percent_chain": false,
+        "math_05_arith_sum": false,
+        "math_06_system": false
+      },
+      "k4_last_loop_gauge": {
+        "code_01_is_prime": true,
+        "code_02_gcd": false,
+        "code_03_rle": false,
+        "code_04_balanced": false,
+        "code_05_two_sum": false,
+        "code_06_fib": false,
+        "math_01_linear_quad": true,
+        "math_02_work_rate": false,
+        "math_03_train_meet": false,
+        "math_04_percent_chain": false,
+        "math_05_arith_sum": false,
+        "math_06_system": false
+      },
+      "k4_last_loop_raw": {
+        "code_01_is_prime": true,
+        "code_02_gcd": false,
+        "code_03_rle": false,
+        "code_04_balanced": false,
+        "code_05_two_sum": false,
+        "code_06_fib": false,
+        "math_01_linear_quad": true,
+        "math_02_work_rate": false,
+        "math_03_train_meet": false,
+        "math_04_percent_chain": false,
+        "math_05_arith_sum": false,
+        "math_06_system": false
+      },
+      "k4_per_loop": {
+        "code_01_is_prime": true,
+        "code_02_gcd": false,
+        "code_03_rle": false,
+        "code_04_balanced": false,
+        "code_05_two_sum": false,
+        "code_06_fib": false,
+        "math_01_linear_quad": true,
+        "math_02_work_rate": false,
+        "math_03_train_meet": false,
+        "math_04_percent_chain": false,
+        "math_05_arith_sum": false,
+        "math_06_system": false
+      }
+    },
+    "summary": {
+      "k1_per_loop": {
+        "code_pass": "1/6",
+        "code_pass_rate": 0.1667,
+        "exact_free_traj_match_vs_per_loop": "0/12",
+        "forced_teacher_flip_rate_all": 0.04596,
+        "forced_teacher_flip_rate_code": 0.04322,
+        "forced_teacher_flip_rate_math": 0.04837,
+        "forced_teacher_top1_agreement": 0.95404,
+        "math_pass": "3/6",
+        "math_pass_rate": 0.5,
+        "overall_pass": "4/12",
+        "overall_pass_rate": 0.3333
+      },
+      "k2_per_loop": {
+        "code_pass": "1/6",
+        "code_pass_rate": 0.1667,
+        "exact_free_traj_match_vs_per_loop": "1/12",
+        "forced_teacher_flip_rate_all": 0.01532,
+        "forced_teacher_flip_rate_code": 0.01639,
+        "forced_teacher_flip_rate_math": 0.01438,
+        "forced_teacher_top1_agreement": 0.98468,
+        "math_pass": "1/6",
+        "math_pass_rate": 0.1667,
+        "overall_pass": "2/12",
+        "overall_pass_rate": 0.1667
+      },
+      "k4_last_loop_gauge": {
+        "code_pass": "1/6",
+        "code_pass_rate": 0.1667,
+        "exact_free_traj_match_vs_per_loop": "0/12",
+        "forced_teacher_flip_rate_all": 0.01602,
+        "forced_teacher_flip_rate_code": 0.01937,
+        "forced_teacher_flip_rate_math": 0.01307,
+        "forced_teacher_top1_agreement": 0.98398,
+        "math_pass": "1/6",
+        "math_pass_rate": 0.1667,
+        "overall_pass": "2/12",
+        "overall_pass_rate": 0.1667
+      },
+      "k4_last_loop_raw": {
+        "code_pass": "1/6",
+        "code_pass_rate": 0.1667,
+        "exact_free_traj_match_vs_per_loop": "1/12",
+        "forced_teacher_flip_rate_all": 0.01741,
+        "forced_teacher_flip_rate_code": 0.01788,
+        "forced_teacher_flip_rate_math": 0.01699,
+        "forced_teacher_top1_agreement": 0.98259,
+        "math_pass": "1/6",
+        "math_pass_rate": 0.1667,
+        "overall_pass": "2/12",
+        "overall_pass_rate": 0.1667
+      },
+      "k4_per_loop": {
+        "code_pass": "1/6",
+        "code_pass_rate": 0.1667,
+        "exact_free_traj_match_vs_per_loop": "12/12",
+        "math_pass": "1/6",
+        "math_pass_rate": 0.1667,
+        "overall_pass": "2/12",
+        "overall_pass_rate": 0.1667
+      }
+    }
+  },
+  "schema": "dory2.longctx_diag.v1",
+  "wall_seconds": 1091.02
+}
