@@ -1,0 +1,194 @@
+{
+  "all_gates_passed": true,
+  "export_stats_summary": {
+    "flagship_repo": "ahrazzle/SiliGoedel-V3.2",
+    "flagship_rev": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "lora_sleep_sha256": "33737298579c25ab65e9cb0f1960a0788278adee88149ac685189fc837319e54",
+    "mlp_bypass_frac": 0.41975,
+    "mlp_rel_rmse": 0.077073,
+    "mlp_sel4_frac": 0.3971,
+    "mlp_sqnr_db": 22.2619,
+    "n_blocks": 1069547520,
+    "n_packed_mlp_matrices": 192,
+    "n_preserved_bf16_token_mixing_matrices": 208,
+    "quant_scope": "mlp_only",
+    "quant_time_s": 53.05,
+    "save_time_s": 7.21,
+    "upstream_base_repo": "PrincetonPLI/Goedel-Prover-V3",
+    "upstream_base_rev": "a3c768ef80fa584bee63777bc68eecaf6c0858ca"
+  },
+  "live_lean436_batch_parity": {
+    "batch_slice": "length_sorted_batch3_26_of_80",
+    "exact_solved_set_match": true,
+    "expected_pass_at_1_count": 15,
+    "gen_tok_per_s": 134.24,
+    "gen_wall_seconds": 39.69,
+    "n_theorems": 26,
+    "nan_inf_count": 0,
+    "pass1_record_ids": [
+      "0ea959ebfeb1c0b0",
+      "1147210ba4aeda8f",
+      "1217b9806c40514c",
+      "1e21d6d49936e476",
+      "3123e5c9da7ab18b",
+      "52c2fbd8796c78a7",
+      "56a51bd78d899592",
+      "5a460def94cc73a9",
+      "7398db8cc2204f6a",
+      "865ebe52f4b2cadc",
+      "99c0d7921762f5b0",
+      "ba97d407a957b3e0",
+      "e4f87e46f30b38f3",
+      "eeb1be43ccf34da6",
+      "ef77b1425edebdec"
+    ],
+    "pass_at_1_count": 15,
+    "passed": true,
+    "tactic_loop_rejected_count": 0,
+    "total_axiom_violations": 0,
+    "total_gen_tokens": 5328
+  },
+  "load_wall_seconds": 7.02,
+  "nvml_telemetry": {
+    "cold_reload_verify_phase": {
+      "driver_version": "580.196.11",
+      "energy_j_per_tok": 0.708962,
+      "energy_j_total": 26963.237,
+      "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+      "energy_tok_per_j": 1.4105,
+      "energy_wh_run": 7.48979,
+      "gpu_name": "NVIDIA H200",
+      "gpu_temp_c_mean": 50.18,
+      "gpu_temp_c_peak": 61.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 466.133,
+      "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+      "nvml_peak_power_w": 674.607,
+      "nvml_sample_hz": 10.0,
+      "nvml_samples": 567,
+      "nvml_wall_seconds": 57.84,
+      "peak_vram_nvml_gib": 63.867,
+      "peak_vram_torch_gib": 60.613,
+      "throttle_mask_or_hex": "0x4",
+      "total_tokens_processed": 38032,
+      "unknown_throttle_bits_hex": "0x0",
+      "vram_total_gib": 140.401
+    },
+    "combined_export_and_cold_reload": {
+      "energy_j_per_tok": 1.13953,
+      "energy_j_total": 43338.621,
+      "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+      "energy_tok_per_j": 0.8776,
+      "energy_wh_run": 12.03851,
+      "nvml_avg_power_w": 270.849,
+      "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+      "nvml_wall_seconds": 160.01,
+      "total_tokens_processed": 38032
+    },
+    "export_phase": {
+      "driver_version": "580.196.11",
+      "energy_j_per_tok": null,
+      "energy_j_total": 16375.384,
+      "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+      "energy_tok_per_j": null,
+      "energy_wh_run": 4.54872,
+      "gpu_name": "NVIDIA H200",
+      "gpu_temp_c_mean": 34.26,
+      "gpu_temp_c_peak": 40.0,
+      "nvml_available": true,
+      "nvml_avg_power_w": 160.279,
+      "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+      "nvml_peak_power_w": 257.298,
+      "nvml_sample_hz": 10.0,
+      "nvml_samples": 999,
+      "nvml_wall_seconds": 102.17,
+      "peak_vram_nvml_gib": 9.305,
+      "peak_vram_torch_gib": 7.31,
+      "throttle_mask_or_hex": "0x0",
+      "total_tokens_processed": 0,
+      "unknown_throttle_bits_hex": "0x0",
+      "vram_total_gib": 140.401
+    }
+  },
+  "packed_footprint": {
+    "bf16_400_linear_bytes": 48653926400,
+    "bf16_token_mixing_bytes": 14428405760,
+    "bf16_total_checkpoint_bytes": 53797287936,
+    "compression_ratio_400_linear_vs_bf16": 1.8481,
+    "compression_ratio_total_checkpoint_vs_bf16": 1.7095,
+    "effective_bpw_400_linear": 8.65776,
+    "max_shard_gb": 4.4975,
+    "other_non_linear_bytes": 5143361536,
+    "packed_400_linear_bytes": 26327123456,
+    "packed_mlp_buffers": 1152,
+    "packed_mlp_bytes": 11898717696,
+    "shard_count": 8,
+    "shards": [
+      {
+        "bytes": 2542796896,
+        "filename": "model-00001-of-00008.safetensors",
+        "gb": 2.5428,
+        "gib": 2.3682
+      },
+      {
+        "bytes": 4497533376,
+        "filename": "model-00002-of-00008.safetensors",
+        "gb": 4.4975,
+        "gib": 4.1887
+      },
+      {
+        "bytes": 4489554808,
+        "filename": "model-00003-of-00008.safetensors",
+        "gb": 4.4896,
+        "gib": 4.1812
+      },
+      {
+        "bytes": 4496151504,
+        "filename": "model-00004-of-00008.safetensors",
+        "gb": 4.4962,
+        "gib": 4.1874
+      },
+      {
+        "bytes": 4487916656,
+        "filename": "model-00005-of-00008.safetensors",
+        "gb": 4.4879,
+        "gib": 4.1797
+      },
+      {
+        "bytes": 4466495040,
+        "filename": "model-00006-of-00008.safetensors",
+        "gb": 4.4665,
+        "gib": 4.1597
+      },
+      {
+        "bytes": 4446670320,
+        "filename": "model-00007-of-00008.safetensors",
+        "gb": 4.4467,
+        "gib": 4.1413
+      },
+      {
+        "bytes": 2043599960,
+        "filename": "model-00008-of-00008.safetensors",
+        "gb": 2.0436,
+        "gib": 1.9033
+      }
+    ],
+    "total_checkpoint_tensor_bytes": 31470484992,
+    "total_safetensors_file_bytes": 31470718560,
+    "total_safetensors_file_gb": 31.4707,
+    "verified_bf16_token_mixing_matrices": 208
+  },
+  "schema_version": "siligoedel-v33-selective-gdn-cold-reload-v1",
+  "timestamp_utc": "2026-12-14T21:11:07Z",
+  "wikitext2_cold_reload": {
+    "abs_ppl_diff_vs_ref": 0.0,
+    "dataset": "Salesforce/wikitext (wikitext-2-raw-v1, test, 64x512)",
+    "mean_nll": 2.141435,
+    "nan_inf_count": 0,
+    "passed": true,
+    "ppl": 8.511642,
+    "reference_arm_b_ppl": 8.511642,
+    "tolerance": 0.01,
+    "wt2_sha256": "c5b5caea5bd655cb221545a484f2f0f59d35092a17a66840d7b9513d0b99687d"
+  }
+}

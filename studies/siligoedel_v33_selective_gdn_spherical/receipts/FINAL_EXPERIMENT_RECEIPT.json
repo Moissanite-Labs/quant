@@ -1,0 +1,2273 @@
+{
+  "arm_d_selection": {
+    "arm_d_alt_name": "Arm_D_alt_mlp_and_attn_HoneX24_5pct",
+    "arm_d_name": "Arm_D_mlp_only_HoneX24_5pct",
+    "winner_base_arm": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+    "winner_scope": "mlp_only"
+  },
+  "arm_telemetry": {
+    "Arm_0_V32Sleep_BF16": {
+      "arm": "Arm_0_V32Sleep_BF16",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 205.04,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.491696,
+        "energy_j_total": 56327.288,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.4013,
+        "energy_wh_run": 15.64647,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 52.32,
+        "gpu_temp_c_peak": 66.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 511.029,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 676.484,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1096,
+        "nvml_wall_seconds": 110.22,
+        "peak_vram_nvml_gib": 63.148,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22606,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 0,
+      "schmitt_latches": 0,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 22606,
+      "total_gen_tokens": 22606,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 110.25,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_A_V32Sleep_All400_Joint1b46": {
+      "arm": "Arm_A_V32Sleep_All400_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 197.36,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.6131,
+        "energy_j_total": 56996.936,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3827,
+        "energy_wh_run": 15.83248,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 55.62,
+        "gpu_temp_c_peak": 65.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 515.867,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 678.683,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1097,
+        "nvml_wall_seconds": 110.49,
+        "peak_vram_nvml_gib": 64.557,
+        "peak_vram_torch_gib": 60.616,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21812,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 9,
+      "schmitt_latches": 2,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 21812,
+      "total_gen_tokens": 21812,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 110.52,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+      "arm": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 203.11,
+      "margin_distribution": {
+        "count": 22895,
+        "mean": 5.91795,
+        "p01": 0.0,
+        "p05": 0.25,
+        "p10": 0.375,
+        "p25": 1.125,
+        "p50": 4.5,
+        "p75": 10.625,
+        "p90": 12.9375,
+        "p99": 15.75375
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.508218,
+        "energy_j_total": 57425.64,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3987,
+        "energy_wh_run": 15.95157,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 58.39,
+        "gpu_temp_c_peak": 68.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 509.731,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 690.426,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1121,
+        "nvml_wall_seconds": 112.66,
+        "peak_vram_nvml_gib": 64.674,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22895,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 16,
+      "schmitt_latches": 2,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 22895,
+      "total_gen_tokens": 22895,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 112.72,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+      "arm": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 206.11,
+      "margin_distribution": {
+        "count": 23345,
+        "mean": 6.76402,
+        "p01": 0.0,
+        "p05": 0.25,
+        "p10": 0.5,
+        "p25": 1.5,
+        "p50": 6.625,
+        "p75": 11.625,
+        "p90": 13.5625,
+        "p99": 16.25
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.472326,
+        "energy_j_total": 57716.447,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.4045,
+        "energy_wh_run": 16.03235,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 59.04,
+        "gpu_temp_c_peak": 69.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 509.814,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 681.378,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1126,
+        "nvml_wall_seconds": 113.21,
+        "peak_vram_nvml_gib": 65.103,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 23345,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 19,
+      "schmitt_latches": 4,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 23345,
+      "total_gen_tokens": 23345,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 113.27,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_D_alt_mlp_and_attn_HoneX24_5pct": {
+      "arm": "Arm_D_alt_mlp_and_attn_HoneX24_5pct",
+      "base_quant_scope": "mlp_and_attn",
+      "base_selective_arm": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "empirical_escalation_rate": 0.049263,
+      "escalated_change_rate": 0.386342,
+      "escalated_steps": 1069,
+      "escalated_token_changed": 413,
+      "fp_catchup_calls": 1069,
+      "fp_catchup_tokens": 94423,
+      "gen_tok_per_s": 79.17,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.0725,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 3276,
+          "state_bytes": 24,
+          "target_rate_exact": 0.04998779
+        },
+        "empirical_rate": 0.049263,
+        "escalated": 1069,
+        "final_debt_q32": -67581771776,
+        "final_debt_tokens": -15.735107,
+        "final_drift_q32": -74004843,
+        "final_tau_float": 0.265568,
+        "final_tau_q32": 1140605036,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 3.806946,
+        "min_debt_tokens": -88.45874,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "6c40fc43000000000000d043f0ffffff95c696fbffffffff",
+        "steps": 21700,
+        "target_rate": 0.049988,
+        "tau0_float": 0.125,
+        "tau0_q32": 536870912,
+        "tau_max_float": 0.265568,
+        "tau_min_float": 0.121581,
+        "trace_fnv64": "c4e1613a1c65c28d",
+        "unconditional_budget_theorem": {
+          "escalated": 1069,
+          "passed": true,
+          "steps": 21700,
+          "upper_bound_exact_float": 1101.68512
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 4.452445,
+        "energy_j_total": 96618.058,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.2246,
+        "energy_wh_run": 26.83835,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 48.78,
+        "gpu_temp_c_peak": 63.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 352.563,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 670.364,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 2724,
+        "nvml_wall_seconds": 274.04,
+        "peak_vram_nvml_gib": 114.07,
+        "peak_vram_torch_gib": 106.669,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21700,
+        "vram_total_gib": 140.401
+      },
+      "policy": "honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 28,
+      "schmitt_latches": 5,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 21700,
+      "total_gen_tokens": 21700,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 274.11,
+      "zero_bf16_weights_at_inference": false,
+      "zero_peeking_verified": true
+    },
+    "Arm_D_mlp_only_HoneX24_5pct": {
+      "arm": "Arm_D_mlp_only_HoneX24_5pct",
+      "base_quant_scope": "mlp_only",
+      "base_selective_arm": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "empirical_escalation_rate": 0.04793,
+      "escalated_change_rate": 0.360806,
+      "escalated_steps": 1092,
+      "escalated_token_changed": 394,
+      "fp_catchup_calls": 1092,
+      "fp_catchup_tokens": 92402,
+      "gen_tok_per_s": 81.18,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.2057,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 3276,
+          "state_bytes": 24,
+          "target_rate_exact": 0.04998779
+        },
+        "empirical_rate": 0.04793,
+        "escalated": 1092,
+        "final_debt_q32": -201313222656,
+        "final_debt_tokens": -46.871887,
+        "final_drift_q32": -71122571,
+        "final_tau_float": 0.187021,
+        "final_tau_q32": 803250176,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 3.459839,
+        "min_debt_tokens": -59.739502,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "00a0e02f000000000000cc20d1ffffff75c1c2fbffffffff",
+        "steps": 22783,
+        "target_rate": 0.049988,
+        "tau0_float": 0.125,
+        "tau0_q32": 536870912,
+        "tau_max_float": 0.187021,
+        "tau_min_float": 0.121621,
+        "trace_fnv64": "948b37b78bb0428d",
+        "unconditional_budget_theorem": {
+          "escalated": 1092,
+          "passed": true,
+          "steps": 22783,
+          "upper_bound_exact_float": 1155.821899
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 4.235588,
+        "energy_j_total": 96499.409,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.2361,
+        "energy_wh_run": 26.80539,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 46.79,
+        "gpu_temp_c_peak": 61.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 343.871,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 840.281,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 2787,
+        "nvml_wall_seconds": 280.63,
+        "peak_vram_nvml_gib": 113.713,
+        "peak_vram_torch_gib": 106.797,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22783,
+        "vram_total_gib": 140.401
+      },
+      "policy": "honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 12,
+      "schmitt_latches": 3,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 22783,
+      "total_gen_tokens": 22783,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 280.66,
+      "zero_bf16_weights_at_inference": false,
+      "zero_peeking_verified": true
+    },
+    "Arm_E_All400_SphericalRescue_HoneX24_10pct": {
+      "arm": "Arm_E_All400_SphericalRescue_HoneX24_10pct",
+      "empirical_escalation_rate": 0.099517,
+      "escalated_change_rate": 0.113997,
+      "escalated_steps": 2079,
+      "escalated_token_changed": 237,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 86.52,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.0474,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 6553,
+          "state_bytes": 24,
+          "target_rate_exact": 0.09999084
+        },
+        "empirical_rate": 0.099517,
+        "escalated": 2079,
+        "final_debt_q32": -42557702144,
+        "final_debt_tokens": -9.908737,
+        "final_drift_q32": 52081688,
+        "final_tau_float": 0.599039,
+        "final_tau_q32": 2572852947,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 6.79982,
+        "min_debt_tokens": -98.641815,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "d39e5a990000000000005d17f6ffffff18b41a0300000000",
+        "steps": 20891,
+        "target_rate": 0.099991,
+        "tau0_float": 0.375,
+        "tau0_q32": 1610612736,
+        "tau_max_float": 0.684685,
+        "tau_min_float": 0.368585,
+        "trace_fnv64": "0d44914b6b9652ec",
+        "unconditional_budget_theorem": {
+          "escalated": 2079,
+          "passed": true,
+          "steps": 20891,
+          "upper_bound_exact_float": 2105.808746
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 4.386705,
+        "energy_j_total": 91642.647,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.228,
+        "energy_wh_run": 25.45629,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 50.68,
+        "gpu_temp_c_peak": 67.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 379.614,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 670.927,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 2398,
+        "nvml_wall_seconds": 241.41,
+        "peak_vram_nvml_gib": 64.605,
+        "peak_vram_torch_gib": 58.937,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 20891,
+        "vram_total_gib": 140.401
+      },
+      "policy": "spherical_honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 9,
+      "schmitt_latches": 2,
+      "steer_alpha": 0.005,
+      "steered_reforward_calls": 1137,
+      "total_decode_steps": 20891,
+      "total_gen_tokens": 20891,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 241.47,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_E_null_All400_RandomOrthSpherical_HoneX24_10pct": {
+      "arm": "Arm_E_null_All400_RandomOrthSpherical_HoneX24_10pct",
+      "empirical_escalation_rate": 0.099238,
+      "escalated_change_rate": 0.052822,
+      "escalated_steps": 2215,
+      "escalated_token_changed": 117,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 88.85,
+      "honex24_controller": {
+        "abs_rate_error_pp": 0.0752,
+        "config": {
+          "beta_shift": 9,
+          "d_hard_q32": 68719476736,
+          "d_max_q32": 1099511627776,
+          "eta_fast_down": 4,
+          "eta_fast_up": 2,
+          "eta_med": 6,
+          "eta_slow": 8,
+          "kp_neg_shift": 9,
+          "kp_pos_shift": 4,
+          "p_star_q16": 6553,
+          "state_bytes": 24,
+          "target_rate_exact": 0.09999084
+        },
+        "empirical_rate": 0.099238,
+        "escalated": 2215,
+        "final_debt_q32": -72136785920,
+        "final_debt_tokens": -16.795654,
+        "final_drift_q32": 41994090,
+        "final_tau_float": 0.617406,
+        "final_tau_q32": 2651740528,
+        "hard_cap_hits": 0,
+        "max_debt_tokens": 10.201797,
+        "min_debt_tokens": -102.955597,
+        "mode": "honex_24b_zero_float_q32_32",
+        "state_bytes": 24,
+        "state_final_hex_24b": "70590e9e0000000000005034efffffff6ac7800200000000",
+        "steps": 22320,
+        "target_rate": 0.099991,
+        "tau0_float": 0.375,
+        "tau0_q32": 1610612736,
+        "tau_max_float": 0.746393,
+        "tau_min_float": 0.367173,
+        "trace_fnv64": "d434563605a14ec3",
+        "unconditional_budget_theorem": {
+          "escalated": 2215,
+          "passed": true,
+          "steps": 22320,
+          "upper_bound_exact_float": 2248.695663
+        }
+      },
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 4.218597,
+        "energy_j_total": 94159.093,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.237,
+        "energy_wh_run": 26.1553,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 49.44,
+        "gpu_temp_c_peak": 62.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 374.871,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 671.137,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 2498,
+        "nvml_wall_seconds": 251.18,
+        "peak_vram_nvml_gib": 64.605,
+        "peak_vram_torch_gib": 58.937,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 22320,
+        "vram_total_gib": 140.401
+      },
+      "policy": "spherical_honex",
+      "schmitt_enabled": true,
+      "schmitt_interventions": 9,
+      "schmitt_latches": 2,
+      "steer_alpha": 0.005,
+      "steered_reforward_calls": 1209,
+      "total_decode_steps": 22320,
+      "total_gen_tokens": 22320,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 251.22,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    },
+    "Arm_S_Stock_MLPOnly_Joint1b46": {
+      "arm": "Arm_S_Stock_MLPOnly_Joint1b46",
+      "empirical_escalation_rate": 0.0,
+      "escalated_change_rate": 0.0,
+      "escalated_steps": 0,
+      "escalated_token_changed": 0,
+      "fp_catchup_calls": 0,
+      "fp_catchup_tokens": 0,
+      "gen_tok_per_s": 198.94,
+      "n_theorems": 80,
+      "nan_inf_detected": 0,
+      "nvml": {
+        "driver_version": "595.112.13",
+        "energy_j_per_tok": 2.611519,
+        "energy_j_total": 57155.715,
+        "energy_power_status": "UNCONTROLLED_CLOUD_H200_NOT_CONTROLLED_BENCHMARK",
+        "energy_tok_per_j": 0.3829,
+        "energy_wh_run": 15.87659,
+        "gpu_name": "NVIDIA H200",
+        "gpu_temp_c_mean": 60.02,
+        "gpu_temp_c_peak": 70.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 519.814,
+        "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+        "nvml_peak_power_w": 678.09,
+        "nvml_sample_hz": 10.0,
+        "nvml_samples": 1094,
+        "nvml_wall_seconds": 109.95,
+        "peak_vram_nvml_gib": 63.873,
+        "peak_vram_torch_gib": 60.613,
+        "throttle_mask_or_hex": "0x4",
+        "total_tokens": 21886,
+        "vram_total_gib": 140.401
+      },
+      "policy": "none",
+      "schmitt_enabled": false,
+      "schmitt_interventions": 0,
+      "schmitt_latches": 0,
+      "steered_reforward_calls": 0,
+      "total_decode_steps": 21886,
+      "total_gen_tokens": 21886,
+      "total_prompt_tokens": 94872,
+      "wall_seconds": 110.01,
+      "zero_bf16_weights_at_inference": true,
+      "zero_peeking_verified": true
+    }
+  },
+  "datasets": {
+    "dev_test_cal_overlap": [
+      0,
+      0,
+      0
+    ],
+    "test_eval_80_sha256": "00617c16d2552bb3e6e789ec9ee172b6e637936a4a03581190dba80cb893be24",
+    "wt2_test_sha256": "c5b5caea5bd655cb221545a484f2f0f59d35092a17a66840d7b9513d0b99687d"
+  },
+  "decision_gates": {
+    "Gate1_recurrent_gdn_cliff": {
+      "arm_b_clears": false,
+      "arm_c_clears": false,
+      "err_statement_tampered_arm0": 29,
+      "err_statement_tampered_armA": 37,
+      "err_statement_tampered_armB": 35,
+      "err_statement_tampered_armC": 35,
+      "mean_first_diff_armA": 10.44,
+      "mean_first_diff_armB": 19.77,
+      "mean_first_diff_armC": 10.16,
+      "mean_first_diff_ratio_B_over_A": 1.894,
+      "mean_first_diff_ratio_C_over_A": 0.973,
+      "pass1_arm0_bf16": 29,
+      "pass1_armA_all400": 19,
+      "pass1_armB_mlp_only": 23,
+      "pass1_armC_mlp_attn": 19,
+      "passed": false
+    },
+    "Gate2_spherical_quantization_rescue": {
+      "artifact_payload_bytes": 327936,
+      "delta_E_vs_A": 2,
+      "delta_E_vs_null": 3,
+      "pass1_armA_all400": 19,
+      "pass1_armE_null_random_orth": 18,
+      "pass1_armE_spherical_rescue": 21,
+      "passed": false,
+      "required_margin": 3,
+      "selected_alpha": 0.005,
+      "zero_bf16_weights_at_inference": true
+    },
+    "Gate3_hf_publish_eligibility": {
+      "best_honex5_pass1": 27,
+      "best_honex5_retention_vs_arm0": 0.931,
+      "best_standalone_pass1": 23,
+      "best_standalone_retention_vs_arm0": 0.7931,
+      "compression_armB_400_linear": 1.8481,
+      "compression_armC_400_linear": 2.0156,
+      "honex5_branch_passed": true,
+      "min_compression_threshold": 1.6,
+      "pass1_armS_stock_mlp_only": 21,
+      "passed": true,
+      "recommended_export_scope": "mlp_only",
+      "standalone_branch_passed": false
+    }
+  },
+  "estimated_h200_cost_usd": 3.1773,
+  "gpu_name": "NVIDIA H200",
+  "lean436_verification": {
+    "grading_wall_secs": 121.5,
+    "summary_by_arm": {
+      "Arm_0_V32Sleep_BF16": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 5,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 13,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 4,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 51,
+        "error_code_counts": {
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 4,
+          "ERR_LEAN_TYPECHECK": 16,
+          "ERR_STATEMENT_TAMPERED": 29,
+          "OK": 29
+        },
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 282.57,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2acdcb30d0c2c3ba",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "56a51bd78d899592",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "865ebe52f4b2cadc",
+          "8cd130a6dad1685f",
+          "991a26ec38e2dee9",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ae6127c4324a6c3f",
+          "b357014230ed03e6",
+          "ba97d407a957b3e0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec",
+          "f8cc96943b2c0231"
+        ],
+        "pass_at_1_ci95": [
+          0.265708,
+          0.471892
+        ],
+        "pass_at_1_count": 29,
+        "pass_at_1_rate": 0.3625,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 1,
+        "truncated_rejected_count": 43
+      },
+      "Arm_A_V32Sleep_All400_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 12,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 61,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 7,
+          "ERR_BANNED_SORRY": 3,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 10,
+          "ERR_LEAN_UNCLOSED_STRING": 1,
+          "ERR_STATEMENT_TAMPERED": 37,
+          "OK": 19
+        },
+        "mathlib_hallucination_rejected_count": 2,
+        "mean_gen_tokens": 272.65,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "dec99c9157a6845f",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6"
+        ],
+        "pass_at_1_ci95": [
+          0.157647,
+          0.341408
+        ],
+        "pass_at_1_count": 19,
+        "pass_at_1_rate": 0.2375,
+        "sorry_or_axiom_rejected_count": 6,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 46
+      },
+      "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 0,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 57,
+        "error_code_counts": {
+          "ERR_BANNED_COMMAND_OR_IMPORT": 1,
+          "ERR_BANNED_META_ELAB": 2,
+          "ERR_BANNED_SECONDARY_DECL": 3,
+          "ERR_BANNED_SORRY": 8,
+          "ERR_LEAN_SYNTAX": 1,
+          "ERR_LEAN_TYPECHECK": 7,
+          "ERR_STATEMENT_TAMPERED": 35,
+          "OK": 23
+        },
+        "mathlib_hallucination_rejected_count": 8,
+        "mean_gen_tokens": 286.19,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1be7dd8d678d178b",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "56a51bd78d899592",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "99c0d7921762f5b0",
+          "ae6127c4324a6c3f",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.199869,
+          0.394603
+        ],
+        "pass_at_1_count": 23,
+        "pass_at_1_rate": 0.2875,
+        "sorry_or_axiom_rejected_count": 10,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 48
+      },
+      "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 13,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 61,
+        "error_code_counts": {
+          "ERR_BANNED_META_ELAB": 1,
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 5,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 11,
+          "ERR_STATEMENT_TAMPERED": 35,
+          "OK": 19
+        },
+        "mathlib_hallucination_rejected_count": 7,
+        "mean_gen_tokens": 291.81,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "865ebe52f4b2cadc",
+          "99c0d7921762f5b0",
+          "ba97d407a957b3e0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.157647,
+          0.341408
+        ],
+        "pass_at_1_count": 19,
+        "pass_at_1_rate": 0.2375,
+        "sorry_or_axiom_rejected_count": 5,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 52
+      },
+      "Arm_D_alt_mlp_and_attn_HoneX24_5pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 13,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 60,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 7,
+          "ERR_LEAN_SYNTAX": 1,
+          "ERR_LEAN_TYPECHECK": 16,
+          "ERR_STATEMENT_TAMPERED": 30,
+          "OK": 20
+        },
+        "mathlib_hallucination_rejected_count": 5,
+        "mean_gen_tokens": 271.25,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "865ebe52f4b2cadc",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.168062,
+          0.354847
+        ],
+        "pass_at_1_count": 20,
+        "pass_at_1_rate": 0.25,
+        "sorry_or_axiom_rejected_count": 10,
+        "tactic_loop_rejected_count": 2,
+        "truncated_rejected_count": 47
+      },
+      "Arm_D_mlp_only_HoneX24_5pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 6,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 4,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 53,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 7,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 8,
+          "ERR_STATEMENT_TAMPERED": 29,
+          "OK": 27
+        },
+        "mathlib_hallucination_rejected_count": 4,
+        "mean_gen_tokens": 284.79,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2acdcb30d0c2c3ba",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "56a51bd78d899592",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "840876063166f938",
+          "865ebe52f4b2cadc",
+          "991a26ec38e2dee9",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ae6127c4324a6c3f",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eba988b590df777b",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.243456,
+          0.446435
+        ],
+        "pass_at_1_count": 27,
+        "pass_at_1_rate": 0.3375,
+        "sorry_or_axiom_rejected_count": 7,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 46
+      },
+      "Arm_E_All400_SphericalRescue_HoneX24_10pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 13,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 2,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 59,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 2,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 13,
+          "ERR_STATEMENT_TAMPERED": 35,
+          "OK": 21
+        },
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 261.14,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2aaf57fcbb084c15",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "865ebe52f4b2cadc",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ba97d407a957b3e0",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.178574,
+          0.36819
+        ],
+        "pass_at_1_count": 21,
+        "pass_at_1_rate": 0.2625,
+        "sorry_or_axiom_rejected_count": 3,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 45
+      },
+      "Arm_E_null_All400_RandomOrthSpherical_HoneX24_10pct": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 11,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 3,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 62,
+        "error_code_counts": {
+          "ERR_BANNED_SECONDARY_DECL": 6,
+          "ERR_BANNED_SORRY": 4,
+          "ERR_LEAN_SYNTAX": 1,
+          "ERR_LEAN_TYPECHECK": 10,
+          "ERR_LEAN_UNCLOSED_STRING": 1,
+          "ERR_STATEMENT_TAMPERED": 40,
+          "OK": 18
+        },
+        "mathlib_hallucination_rejected_count": 3,
+        "mean_gen_tokens": 279.0,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "3123e5c9da7ab18b",
+          "52c2fbd8796c78a7",
+          "588189f9c57372a8",
+          "5a460def94cc73a9",
+          "936f1584aef58ded",
+          "99c0d7921762f5b0",
+          "bbfc9c88ba71b376",
+          "de66474040b24395",
+          "dec99c9157a6845f",
+          "e4f87e46f30b38f3",
+          "e98c63dacbe5e940",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.147332,
+          0.327868
+        ],
+        "pass_at_1_count": 18,
+        "pass_at_1_rate": 0.225,
+        "sorry_or_axiom_rejected_count": 5,
+        "tactic_loop_rejected_count": 0,
+        "truncated_rejected_count": 48
+      },
+      "Arm_S_Stock_MLPOnly_Joint1b46": {
+        "by_module": {
+          "ground0/packages/orth-gate-white-cert-lean/OrthGateWhiteCert.lean": {
+            "pass1": 3,
+            "total": 16
+          },
+          "ground0/packages/swa-yarn-qknorm-cert-lean/SWAYaRNQKNormCert.lean": {
+            "pass1": 14,
+            "total": 16
+          },
+          "ground0/packages/vehicle-operators-v1-lean/VehicleOperators.lean": {
+            "pass1": 2,
+            "total": 16
+          },
+          "ground0/packages/ws-compiler-cert-lean/WSCompilerCert.lean": {
+            "pass1": 1,
+            "total": 16
+          },
+          "incentre-lattices/studies/incentre-cwc-bridge/IncentreCWCBridge.lean": {
+            "pass1": 1,
+            "total": 16
+          }
+        },
+        "compiler_rejected_count": 59,
+        "error_code_counts": {
+          "ERR_BANNED_META_ELAB": 1,
+          "ERR_BANNED_SECONDARY_DECL": 4,
+          "ERR_BANNED_SORRY": 7,
+          "ERR_LEAN_SYNTAX": 3,
+          "ERR_LEAN_TYPECHECK": 13,
+          "ERR_STATEMENT_TAMPERED": 31,
+          "OK": 21
+        },
+        "mathlib_hallucination_rejected_count": 7,
+        "mean_gen_tokens": 273.57,
+        "n_theorems": 80,
+        "pass1_record_ids": [
+          "0e06fe97060bc2e3",
+          "0ea959ebfeb1c0b0",
+          "1147210ba4aeda8f",
+          "1217b9806c40514c",
+          "1e21d6d49936e476",
+          "2b1896f6f2d0a03e",
+          "3123e5c9da7ab18b",
+          "399d05366128319b",
+          "52c2fbd8796c78a7",
+          "5a460def94cc73a9",
+          "7398db8cc2204f6a",
+          "865ebe52f4b2cadc",
+          "99c0d7921762f5b0",
+          "9baf6e1bddf740ef",
+          "ae6127c4324a6c3f",
+          "ba97d407a957b3e0",
+          "c2dadeaa6320fe24",
+          "de66474040b24395",
+          "e4f87e46f30b38f3",
+          "eeb1be43ccf34da6",
+          "ef77b1425edebdec"
+        ],
+        "pass_at_1_ci95": [
+          0.178574,
+          0.36819
+        ],
+        "pass_at_1_count": 21,
+        "pass_at_1_rate": 0.2625,
+        "sorry_or_axiom_rejected_count": 12,
+        "tactic_loop_rejected_count": 2,
+        "truncated_rejected_count": 49
+      }
+    },
+    "total_axiom_violations": 0,
+    "total_rows_graded": 720,
+    "unique_pairs_verified": 530
+  },
+  "lineage": {
+    "flagship_repo": "ahrazzle/SiliGoedel-V3.2",
+    "flagship_rev": "06726556b10be7b54156deba9d700dd6eeca2134",
+    "lora_sleep_file": "lora_arm1_snrem_usws.safetensors",
+    "lora_sleep_sha256": "33737298579c25ab65e9cb0f1960a0788278adee88149ac685189fc837319e54",
+    "upstream_base_repo": "PrincetonPLI/Goedel-Prover-V3",
+    "upstream_base_rev": "a3c768ef80fa584bee63777bc68eecaf6c0858ca",
+    "vit_tensors_stripped": 333
+  },
+  "mcnemar_holm_comparisons": {
+    "ArmB_MLPOnly_vs_Arm0_BF16": {
+      "a_only": 3,
+      "arm_a": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "arm_b": "Arm_0_V32Sleep_BF16",
+      "b_only": 9,
+      "n_discordant": 12,
+      "net_delta": -6,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.14599609
+    },
+    "ArmB_MLPOnly_vs_ArmA_All400": {
+      "a_only": 7,
+      "arm_a": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "arm_b": "Arm_A_V32Sleep_All400_Joint1b46",
+      "b_only": 3,
+      "n_discordant": 10,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.34375
+    },
+    "ArmB_MLPOnly_vs_ArmC_MLPAttn": {
+      "a_only": 6,
+      "arm_a": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "arm_b": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "b_only": 2,
+      "n_discordant": 8,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.2890625
+    },
+    "ArmB_MLPOnly_vs_ArmS_StockMLPOnly": {
+      "a_only": 4,
+      "arm_a": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "arm_b": "Arm_S_Stock_MLPOnly_Joint1b46",
+      "b_only": 2,
+      "n_discordant": 6,
+      "net_delta": 2,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.6875
+    },
+    "ArmC_MLPAttn_vs_Arm0_BF16": {
+      "a_only": 1,
+      "arm_a": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "arm_b": "Arm_0_V32Sleep_BF16",
+      "b_only": 11,
+      "n_discordant": 12,
+      "net_delta": -10,
+      "p_holm_bonferroni": 0.06982426,
+      "p_two_sided": 0.00634766
+    },
+    "ArmC_MLPAttn_vs_ArmA_All400": {
+      "a_only": 4,
+      "arm_a": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "arm_b": "Arm_A_V32Sleep_All400_Joint1b46",
+      "b_only": 4,
+      "n_discordant": 8,
+      "net_delta": 0,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 1.0
+    },
+    "ArmD_WinnerHoneX5_vs_Arm0_BF16": {
+      "a_only": 3,
+      "arm_a": "Arm_D_mlp_only_HoneX24_5pct",
+      "arm_b": "Arm_0_V32Sleep_BF16",
+      "b_only": 5,
+      "n_discordant": 8,
+      "net_delta": -2,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.7265625
+    },
+    "ArmD_WinnerHoneX5_vs_WinnerBase": {
+      "a_only": 5,
+      "arm_a": "Arm_D_mlp_only_HoneX24_5pct",
+      "arm_b": "Arm_B_V32Sleep_MLPOnly_Joint1b46",
+      "b_only": 1,
+      "n_discordant": 6,
+      "net_delta": 4,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.21875
+    },
+    "ArmD_alt_HoneX5_vs_AltBase": {
+      "a_only": 3,
+      "arm_a": "Arm_D_alt_mlp_and_attn_HoneX24_5pct",
+      "arm_b": "Arm_C_V32Sleep_MLPAttn_Joint1b46",
+      "b_only": 2,
+      "n_discordant": 5,
+      "net_delta": 1,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 1.0
+    },
+    "ArmE_Spherical_vs_ArmA_All400": {
+      "a_only": 4,
+      "arm_a": "Arm_E_All400_SphericalRescue_HoneX24_10pct",
+      "arm_b": "Arm_A_V32Sleep_All400_Joint1b46",
+      "b_only": 2,
+      "n_discordant": 6,
+      "net_delta": 2,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.6875
+    },
+    "ArmE_Spherical_vs_ArmE_null": {
+      "a_only": 5,
+      "arm_a": "Arm_E_All400_SphericalRescue_HoneX24_10pct",
+      "arm_b": "Arm_E_null_All400_RandomOrthSpherical_HoneX24_10pct",
+      "b_only": 2,
+      "n_discordant": 7,
+      "net_delta": 3,
+      "p_holm_bonferroni": 1.0,
+      "p_two_sided": 0.453125
+    }
+  },
+  "nvml_methodology_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits). Board-level GPU power is sampled via NVML nvmlDeviceGetPowerUsage at 10 Hz (trapezoidal integration over wall time) and excludes host CPU, DRAM, NIC, storage, and datacenter PUE overhead. Board-rail GPU energy per token sits orders of magnitude above the Landauer physical erasure floor (k_B T ln 2 ~= 2.87e-21 J/bit at 300 K) because CMOS capacitance switching, HBM/SRAM data movement, and static leakage dominate real silicon dissipation.",
+  "receipt_sha256": "90b7106952438210b4b6a83231951da90cc8924c4be5a660357cbeb00f647bab",
+  "schema_version": "siligoedel-v33-selective-gdn-spherical-v1",
+  "spherical_rescue_calibration_dev16": {
+    "dev_alpha_sweep_rescue": [
+      {
+        "all_proof_nll": 0.069199,
+        "alpha": 0.005,
+        "low_margin_flip_rate_vs_bf16": 0.346154,
+        "low_margin_nll": 0.650829,
+        "n_low_margin_tokens": 26
+      },
+      {
+        "all_proof_nll": 0.07035,
+        "alpha": 0.01,
+        "low_margin_flip_rate_vs_bf16": 0.346154,
+        "low_margin_nll": 0.662088,
+        "n_low_margin_tokens": 26
+      },
+      {
+        "all_proof_nll": 0.076328,
+        "alpha": 0.03,
+        "low_margin_flip_rate_vs_bf16": 0.230769,
+        "low_margin_nll": 0.713707,
+        "n_low_margin_tokens": 26
+      },
+      {
+        "all_proof_nll": 0.326274,
+        "alpha": 0.06,
+        "low_margin_flip_rate_vs_bf16": 0.615385,
+        "low_margin_nll": 3.136182,
+        "n_low_margin_tokens": 26
+      },
+      {
+        "all_proof_nll": 0.354526,
+        "alpha": 0.1,
+        "low_margin_flip_rate_vs_bf16": 0.769231,
+        "low_margin_nll": 3.392781,
+        "n_low_margin_tokens": 26
+      }
+    ],
+    "dev_baseline_alpha0": {
+      "all_proof_nll": 0.068318,
+      "alpha": 0.0,
+      "low_margin_flip_rate_vs_bf16": 0.346154,
+      "low_margin_nll": 0.643538,
+      "n_low_margin_tokens": 26
+    },
+    "dev_null_at_selected_alpha": {
+      "all_proof_nll": 0.067107,
+      "alpha": 0.005,
+      "low_margin_flip_rate_vs_bf16": 0.346154,
+      "low_margin_nll": 0.630945,
+      "n_low_margin_tokens": 26
+    },
+    "improved_dev_low_margin_nll_vs_alpha0": false,
+    "low_margin_threshold": 2.4375,
+    "max_relative_layer_drift": 0.068683,
+    "mean_relative_layer_drift": 0.037555,
+    "n_dev_proof_tokens": 256,
+    "n_dev_sequences": 16,
+    "n_low_margin_tokens": 26,
+    "null_bank_stats": {
+      "dtype": "int8_symmetric_unit",
+      "hidden_size": 5120,
+      "max_abs_cosine_to_rescue": 0.000314,
+      "mean_int8_cosine_fidelity": 0.999961,
+      "min_int8_cosine_fidelity": 0.999925,
+      "n_layers": 64,
+      "payload_bytes": 327936,
+      "payload_kib": 320.25,
+      "payload_sha256": "a932ea0899cc4d5ed566809781a48dc0bd6279bab0020cd0caa14410cb73e4b2",
+      "seed": 20261623
+    },
+    "rescue_bank_stats": {
+      "dtype": "int8_symmetric_unit",
+      "hidden_size": 5120,
+      "mean_int8_cosine_fidelity": 0.998681,
+      "min_int8_cosine_fidelity": 0.994506,
+      "n_layers": 64,
+      "payload_bytes": 327936,
+      "payload_kib": 320.25,
+      "payload_sha256": "4c3cf77316e565309b160b7d226646c199264731fbbdfaca642b942eaeaa6f1d"
+    },
+    "saved_artifact_file_check": {
+      "file_bytes": 328088,
+      "file_kib": 320.398,
+      "file_sha256": "468974da77ab53f96f630bfa3006501e920f6f194cdedbdd98e498d6edcc9dd3",
+      "filename": "spherical_rescue_int8_vectors.safetensors"
+    },
+    "selected_alpha": 0.005
+  },
+  "sqnr_and_footprint_by_arm": {
+    "Arm_0_V32Sleep_BF16": {
+      "bf16_400_linear_bytes": 48653926400,
+      "build_wall_seconds": 8.9,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": null,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 34225520640,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 335544320,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 3019898880,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": null,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 11072962560,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        }
+      },
+      "compression_ratio_400_linear_vs_bf16": 1.0,
+      "effective_bpw_400_linear": 16.0,
+      "gpu_resident_bf16_bytes": 51254491136,
+      "gpu_resident_compression_vs_bf16": 1.0,
+      "gpu_resident_packed_bytes": 51254491136,
+      "lora_merged_count": 192,
+      "n_bf16_linear_matrices": 400,
+      "n_quantized_matrices": 0,
+      "packed_400_linear_bytes": 48653926400,
+      "preserved_bf16_linear_bytes": 48653926400,
+      "preserved_bf16_linear_params": 24326963200,
+      "quant_mode": "bf16",
+      "quantized_linear_packed_bytes": 0,
+      "quantized_linear_params": 0,
+      "quantized_subset_bypass_frac": null,
+      "quantized_subset_rel_rmse": null,
+      "quantized_subset_sel4_frac": null,
+      "quantized_subset_sqnr_db": null,
+      "total_400_linear_params": 24326963200,
+      "total_checkpoint_bf16_bytes": 53797287936,
+      "total_checkpoint_compression_vs_bf16": 1.0,
+      "total_checkpoint_packed_bytes": 53797287936
+    },
+    "Arm_A_V32Sleep_All400_Joint1b46": {
+      "bf16_400_linear_bytes": 48653926400,
+      "build_wall_seconds": 24.2,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": 0.42258,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 116654336,
+          "rel_rmse": 0.077092,
+          "sel4_frac": 0.38977,
+          "sqnr_db": 22.2598,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": 0.42028,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 1049886976,
+          "rel_rmse": 0.077065,
+          "sel4_frac": 0.39552,
+          "sqnr_db": 22.2629,
+          "status": "quant_joint1b46"
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": 0.41968,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 3849585792,
+          "rel_rmse": 0.077061,
+          "sel4_frac": 0.39674,
+          "sqnr_db": 22.2633,
+          "status": "quant_joint1b46"
+        }
+      },
+      "compression_ratio_400_linear_vs_bf16": 2.8764,
+      "effective_bpw_400_linear": 5.5625,
+      "gpu_resident_bf16_bytes": 51254491136,
+      "gpu_resident_compression_vs_bf16": 2.6264,
+      "gpu_resident_packed_bytes": 19515409536,
+      "lora_merged_count": 192,
+      "n_bf16_linear_matrices": 0,
+      "n_quantized_matrices": 400,
+      "packed_400_linear_bytes": 16914844800,
+      "preserved_bf16_linear_bytes": 0,
+      "preserved_bf16_linear_params": 0,
+      "quant_mode": "all_400",
+      "quantized_linear_packed_bytes": 16914844800,
+      "quantized_linear_params": 24326963200,
+      "quantized_subset_bypass_frac": 0.41979,
+      "quantized_subset_rel_rmse": 0.077069,
+      "quantized_subset_sel4_frac": 0.39687,
+      "quantized_subset_sqnr_db": 22.2624,
+      "total_400_linear_params": 24326963200,
+      "total_checkpoint_bf16_bytes": 53797287936,
+      "total_checkpoint_compression_vs_bf16": 2.4389,
+      "total_checkpoint_packed_bytes": 22058206336
+    },
+    "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+      "bf16_400_linear_bytes": 48653926400,
+      "build_wall_seconds": 23.24,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 335544320,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 3019898880,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": null,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 11072962560,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        }
+      },
+      "compression_ratio_400_linear_vs_bf16": 1.8481,
+      "effective_bpw_400_linear": 8.65776,
+      "gpu_resident_bf16_bytes": 51254491136,
+      "gpu_resident_compression_vs_bf16": 1.7718,
+      "gpu_resident_packed_bytes": 28927688192,
+      "lora_merged_count": 192,
+      "n_bf16_linear_matrices": 208,
+      "n_quantized_matrices": 192,
+      "packed_400_linear_bytes": 26327123456,
+      "preserved_bf16_linear_bytes": 14428405760,
+      "preserved_bf16_linear_params": 7214202880,
+      "quant_mode": "mlp_only",
+      "quantized_linear_packed_bytes": 11898717696,
+      "quantized_linear_params": 17112760320,
+      "quantized_subset_bypass_frac": 0.41975,
+      "quantized_subset_rel_rmse": 0.077073,
+      "quantized_subset_sel4_frac": 0.3971,
+      "quantized_subset_sqnr_db": 22.2619,
+      "total_400_linear_params": 24326963200,
+      "total_checkpoint_bf16_bytes": 53797287936,
+      "total_checkpoint_compression_vs_bf16": 1.7095,
+      "total_checkpoint_packed_bytes": 31470484992
+    },
+    "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+      "bf16_400_linear_bytes": 48653926400,
+      "build_wall_seconds": 19.96,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": 0.42258,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 116654336,
+          "rel_rmse": 0.077092,
+          "sel4_frac": 0.38977,
+          "sqnr_db": 22.2598,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": 0.42028,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 1049886976,
+          "rel_rmse": 0.077065,
+          "sel4_frac": 0.39552,
+          "sqnr_db": 22.2629,
+          "status": "quant_joint1b46"
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": null,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 11072962560,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        }
+      },
+      "compression_ratio_400_linear_vs_bf16": 2.0156,
+      "effective_bpw_400_linear": 7.93793,
+      "gpu_resident_bf16_bytes": 51254491136,
+      "gpu_resident_compression_vs_bf16": 1.9169,
+      "gpu_resident_packed_bytes": 26738786304,
+      "lora_merged_count": 192,
+      "n_bf16_linear_matrices": 144,
+      "n_quantized_matrices": 256,
+      "packed_400_linear_bytes": 24138221568,
+      "preserved_bf16_linear_bytes": 11072962560,
+      "preserved_bf16_linear_params": 5536481280,
+      "quant_mode": "mlp_and_attn",
+      "quantized_linear_packed_bytes": 13065259008,
+      "quantized_linear_params": 18790481920,
+      "quantized_subset_bypass_frac": 0.41982,
+      "quantized_subset_rel_rmse": 0.077073,
+      "quantized_subset_sel4_frac": 0.39691,
+      "quantized_subset_sqnr_db": 22.262,
+      "total_400_linear_params": 24326963200,
+      "total_checkpoint_bf16_bytes": 53797287936,
+      "total_checkpoint_compression_vs_bf16": 1.8372,
+      "total_checkpoint_packed_bytes": 29281583104
+    },
+    "Arm_S_Stock_MLPOnly_Joint1b46": {
+      "bf16_400_linear_bytes": 48653926400,
+      "build_wall_seconds": 18.17,
+      "by_group": {
+        "dense_mlp_mat": {
+          "bypass_frac": 0.41975,
+          "n_matrices": 192,
+          "n_params": 17112760320,
+          "packed_bytes": 11898717696,
+          "rel_rmse": 0.077073,
+          "sel4_frac": 0.3971,
+          "sqnr_db": 22.2619,
+          "status": "quant_joint1b46"
+        },
+        "full_attn_kv_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 167772160,
+          "packed_bytes": 335544320,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "full_attn_qo_mat": {
+          "bypass_frac": null,
+          "n_matrices": 32,
+          "n_params": 1509949440,
+          "packed_bytes": 3019898880,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        },
+        "gdn_linear_attn_mat": {
+          "bypass_frac": null,
+          "n_matrices": 144,
+          "n_params": 5536481280,
+          "packed_bytes": 11072962560,
+          "rel_rmse": 0.0,
+          "sel4_frac": null,
+          "sqnr_db": null,
+          "status": "bf16_preserved"
+        }
+      },
+      "compression_ratio_400_linear_vs_bf16": 1.8481,
+      "effective_bpw_400_linear": 8.65776,
+      "gpu_resident_bf16_bytes": 51254491136,
+      "gpu_resident_compression_vs_bf16": 1.7718,
+      "gpu_resident_packed_bytes": 28927688192,
+      "lora_merged_count": 0,
+      "n_bf16_linear_matrices": 208,
+      "n_quantized_matrices": 192,
+      "packed_400_linear_bytes": 26327123456,
+      "preserved_bf16_linear_bytes": 14428405760,
+      "preserved_bf16_linear_params": 7214202880,
+      "quant_mode": "mlp_only",
+      "quantized_linear_packed_bytes": 11898717696,
+      "quantized_linear_params": 17112760320,
+      "quantized_subset_bypass_frac": 0.41975,
+      "quantized_subset_rel_rmse": 0.077073,
+      "quantized_subset_sel4_frac": 0.3971,
+      "quantized_subset_sqnr_db": 22.2619,
+      "total_400_linear_params": 24326963200,
+      "total_checkpoint_bf16_bytes": 53797287936,
+      "total_checkpoint_compression_vs_bf16": 1.7095,
+      "total_checkpoint_packed_bytes": 31470484992
+    }
+  },
+  "sqnr_per_layer_audit_sha256": "2ef573763c818fb3e0b3d661b0cc312cdb134c170301fa1c0bbfd51eb32ac93f",
+  "stage0_dev_calibration_by_scope": {
+    "all_400": {
+      "dev_margin_distribution": {
+        "count": 3642,
+        "mean": 6.27363,
+        "p01": 0.0,
+        "p05": 0.25,
+        "p10": 0.375,
+        "p25": 1.25,
+        "p50": 5.75,
+        "p75": 11.0,
+        "p90": 13.1875,
+        "p99": 15.82375
+      },
+      "n_dev_tokens": 3642,
+      "tau0_10_float": 0.375,
+      "tau0_5_float": 0.25,
+      "tau0_q32_10": 1610612736,
+      "tau0_q32_5": 1073741824
+    },
+    "mlp_and_attn": {
+      "dev_margin_distribution": {
+        "count": 4019,
+        "mean": 6.03288,
+        "p01": 0.0,
+        "p05": 0.125,
+        "p10": 0.375,
+        "p25": 1.25,
+        "p50": 5.0,
+        "p75": 10.625,
+        "p90": 13.125,
+        "p99": 15.625
+      },
+      "n_dev_tokens": 4019,
+      "tau0_10_float": 0.375,
+      "tau0_5_float": 0.125,
+      "tau0_q32_10": 1610612736,
+      "tau0_q32_5": 536870912
+    },
+    "mlp_only": {
+      "dev_margin_distribution": {
+        "count": 4462,
+        "mean": 5.63359,
+        "p01": 0.0,
+        "p05": 0.125,
+        "p10": 0.375,
+        "p25": 1.0,
+        "p50": 3.625,
+        "p75": 10.5,
+        "p90": 13.18125,
+        "p99": 16.0
+      },
+      "n_dev_tokens": 4462,
+      "tau0_10_float": 0.375,
+      "tau0_5_float": 0.125,
+      "tau0_q32_10": 1610612736,
+      "tau0_q32_5": 536870912
+    }
+  },
+  "teacher_forced_gold_proof_diagnostics": {
+    "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+      "flip_rate_vs_arm0_bf16": 0.01616,
+      "honex24_10pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 3.2025,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 6553,
+            "state_bytes": 24,
+            "target_rate_exact": 0.09999084
+          },
+          "empirical_rate": 0.067966,
+          "escalated": 286,
+          "final_debt_q32": -578796126208,
+          "final_debt_tokens": -134.761475,
+          "final_drift_q32": -116196135,
+          "final_tau_float": 1.670988,
+          "final_tau_q32": 7176840625,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.900009,
+          "min_debt_tokens": -135.661484,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "b1e5c5ab010000000000103d79ffffffd9fc12f9ffffffff",
+          "steps": 4208,
+          "target_rate": 0.099991,
+          "tau0_float": 0.375,
+          "tau0_q32": 1610612736,
+          "tau_max_float": 1.67688,
+          "tau_min_float": 0.373682,
+          "trace_fnv64": "e9ddb70ed9ffa056",
+          "unconditional_budget_theorem": {
+            "escalated": 286,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 437.661484
+          }
+        },
+        "escalated_tokens": 286,
+        "escalation_rate": 0.067966,
+        "flip_precision": 0.216783,
+        "flip_recall": 0.911765,
+        "precision_lift_vs_base": 13.4151,
+        "total_flips": 68,
+        "true_flips_caught": 62
+      },
+      "honex24_5pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 2.4798,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 3276,
+            "state_bytes": 24,
+            "target_rate_exact": 0.04998779
+          },
+          "empirical_rate": 0.02519,
+          "escalated": 106,
+          "final_debt_q32": -448173965312,
+          "final_debt_tokens": -104.348633,
+          "final_drift_q32": -74648389,
+          "final_tau_float": 0.516419,
+          "final_tau_q32": 2218002384,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.950012,
+          "min_debt_tokens": -105.298645,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "d0073484000000000000c0a697ffffffbbf48cfbffffffff",
+          "steps": 4208,
+          "target_rate": 0.049988,
+          "tau0_float": 0.125,
+          "tau0_q32": 536870912,
+          "tau_max_float": 0.518332,
+          "tau_min_float": 0.124072,
+          "trace_fnv64": "5060b80c2920830d",
+          "unconditional_budget_theorem": {
+            "escalated": 106,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 227.298645
+          }
+        },
+        "escalated_tokens": 106,
+        "escalation_rate": 0.02519,
+        "flip_precision": 0.358491,
+        "flip_recall": 0.558824,
+        "precision_lift_vs_base": 22.1842,
+        "total_flips": 68,
+        "true_flips_caught": 38
+      },
+      "mean_gold_proof_nll": 0.182292,
+      "n_tokens": 4208,
+      "neg_margin_flip_auroc": 0.984395,
+      "total_flips_vs_arm0_bf16": 68
+    },
+    "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+      "flip_rate_vs_arm0_bf16": 0.019011,
+      "honex24_10pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 3.3213,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 6553,
+            "state_bytes": 24,
+            "target_rate_exact": 0.09999084
+          },
+          "empirical_rate": 0.066778,
+          "escalated": 281,
+          "final_debt_q32": -600270962688,
+          "final_debt_tokens": -139.761475,
+          "final_drift_q32": -73397893,
+          "final_tau_float": 1.520961,
+          "final_tau_q32": 6532476463,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.900009,
+          "min_debt_tokens": -140.661484,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "2fae5d85010000000000103d74ffffff7b09a0fbffffffff",
+          "steps": 4208,
+          "target_rate": 0.099991,
+          "tau0_float": 0.375,
+          "tau0_q32": 1610612736,
+          "tau_max_float": 1.526317,
+          "tau_min_float": 0.373682,
+          "trace_fnv64": "f4ee5b9789418d5b",
+          "unconditional_budget_theorem": {
+            "escalated": 281,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 437.661484
+          }
+        },
+        "escalated_tokens": 281,
+        "escalation_rate": 0.066778,
+        "flip_precision": 0.256228,
+        "flip_recall": 0.9,
+        "precision_lift_vs_base": 13.4776,
+        "total_flips": 80,
+        "true_flips_caught": 72
+      },
+      "honex24_5pct_teacher_forced": {
+        "controller": {
+          "abs_rate_error_pp": 1.0777,
+          "config": {
+            "beta_shift": 9,
+            "d_hard_q32": 68719476736,
+            "d_max_q32": 1099511627776,
+            "eta_fast_down": 4,
+            "eta_fast_up": 2,
+            "eta_med": 6,
+            "eta_slow": 8,
+            "kp_neg_shift": 9,
+            "kp_pos_shift": 4,
+            "p_star_q16": 3276,
+            "state_bytes": 24,
+            "target_rate_exact": 0.04998779
+          },
+          "empirical_rate": 0.039211,
+          "escalated": 165,
+          "final_debt_q32": -194770894848,
+          "final_debt_tokens": -45.348633,
+          "final_drift_q32": 6134677,
+          "final_tau_float": 0.669185,
+          "final_tau_q32": 2874128180,
+          "hard_cap_hits": 0,
+          "max_debt_tokens": 0.0,
+          "min_debt_tokens": -64.41449,
+          "mode": "honex_24b_zero_float_q32_32",
+          "state_bytes": 24,
+          "state_final_hex_24b": "34b74fab000000000000c0a6d2ffffff959b5d0000000000",
+          "steps": 4208,
+          "target_rate": 0.049988,
+          "tau0_float": 0.125,
+          "tau0_q32": 536870912,
+          "tau_max_float": 0.874282,
+          "tau_min_float": 0.125,
+          "trace_fnv64": "fee2842f10084e25",
+          "unconditional_budget_theorem": {
+            "escalated": 165,
+            "passed": true,
+            "steps": 4208,
+            "upper_bound_exact_float": 227.298645
+          }
+        },
+        "escalated_tokens": 165,
+        "escalation_rate": 0.039211,
+        "flip_precision": 0.351515,
+        "flip_recall": 0.725,
+        "precision_lift_vs_base": 18.4897,
+        "total_flips": 80,
+        "true_flips_caught": 58
+      },
+      "mean_gold_proof_nll": 0.184494,
+      "n_tokens": 4208,
+      "neg_margin_flip_auroc": 0.98122,
+      "total_flips_vs_arm0_bf16": 80
+    },
+    "bf16_arm0_mean_nll": 0.181726,
+    "total_proof_tokens": 4208
+  },
+  "timestamp_utc": "2026-12-14T20:04:37Z",
+  "trajectory_match_vs_arm0_bf16": {
+    "Arm_A_V32Sleep_All400_Joint1b46": {
+      "aligned_token_match_rate": 0.049039,
+      "exact_seq_match_count": 9,
+      "exact_seq_match_rate": 0.1125,
+      "mean_first_mismatch_pos": 10.44,
+      "mean_prefix_match_ratio": 0.141436,
+      "n_theorems": 80
+    },
+    "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+      "aligned_token_match_rate": 0.081662,
+      "exact_seq_match_count": 15,
+      "exact_seq_match_rate": 0.1875,
+      "mean_first_mismatch_pos": 19.77,
+      "mean_prefix_match_ratio": 0.229937,
+      "n_theorems": 80
+    },
+    "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+      "aligned_token_match_rate": 0.049752,
+      "exact_seq_match_count": 11,
+      "exact_seq_match_rate": 0.1375,
+      "mean_first_mismatch_pos": 10.16,
+      "mean_prefix_match_ratio": 0.155352,
+      "n_theorems": 80
+    },
+    "Arm_D_alt_mlp_and_attn_HoneX24_5pct": {
+      "aligned_token_match_rate": 0.09465,
+      "exact_seq_match_count": 17,
+      "exact_seq_match_rate": 0.2125,
+      "mean_first_mismatch_pos": 23.73,
+      "mean_prefix_match_ratio": 0.244689,
+      "n_theorems": 80
+    },
+    "Arm_D_mlp_only_HoneX24_5pct": {
+      "aligned_token_match_rate": 0.131592,
+      "exact_seq_match_count": 17,
+      "exact_seq_match_rate": 0.2125,
+      "mean_first_mismatch_pos": 32.81,
+      "mean_prefix_match_ratio": 0.273453,
+      "n_theorems": 80
+    },
+    "Arm_E_All400_SphericalRescue_HoneX24_10pct": {
+      "aligned_token_match_rate": 0.048409,
+      "exact_seq_match_count": 11,
+      "exact_seq_match_rate": 0.1375,
+      "mean_first_mismatch_pos": 9.79,
+      "mean_prefix_match_ratio": 0.162829,
+      "n_theorems": 80
+    },
+    "Arm_E_null_All400_RandomOrthSpherical_HoneX24_10pct": {
+      "aligned_token_match_rate": 0.049565,
+      "exact_seq_match_count": 8,
+      "exact_seq_match_rate": 0.1,
+      "mean_first_mismatch_pos": 9.64,
+      "mean_prefix_match_ratio": 0.128187,
+      "n_theorems": 80
+    },
+    "Arm_S_Stock_MLPOnly_Joint1b46": {
+      "aligned_token_match_rate": 0.062586,
+      "exact_seq_match_count": 13,
+      "exact_seq_match_rate": 0.1625,
+      "mean_first_mismatch_pos": 13.3,
+      "mean_prefix_match_ratio": 0.195213,
+      "n_theorems": 80
+    }
+  },
+  "vram_total_gib": 139.803,
+  "wall_seconds_total": 2287.69,
+  "wikitext2_ppl_by_arm": {
+    "Arm_0_V32Sleep_BF16": {
+      "mean_nll": 2.128588,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.402989,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.32
+    },
+    "Arm_A_V32Sleep_All400_Joint1b46": {
+      "mean_nll": 2.151564,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.598297,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.3
+    },
+    "Arm_B_V32Sleep_MLPOnly_Joint1b46": {
+      "mean_nll": 2.141435,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.511642,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.32
+    },
+    "Arm_C_V32Sleep_MLPAttn_Joint1b46": {
+      "mean_nll": 2.142599,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.52156,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.31
+    },
+    "Arm_S_Stock_MLPOnly_Joint1b46": {
+      "mean_nll": 2.144694,
+      "n_chunks": 64,
+      "nan_inf_batches": 0,
+      "ppl": 8.539424,
+      "predicted_tokens": 32704,
+      "seq_len": 512,
+      "wall_seconds": 6.34
+    }
+  }
+}

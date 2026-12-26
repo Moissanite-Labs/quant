@@ -1,0 +1,40 @@
+{
+  "calibrated_tau0_10pct_float": 0.375,
+  "calibrated_tau0_5pct_float": 0.125,
+  "calibrated_tau0_q32_10pct": 1610612736,
+  "calibrated_tau0_q32_5pct": 536870912,
+  "calibration_split": "disjoint_dev_val_16 (4,462 decode tokens, 0/0/0 overlap with test_eval_80)",
+  "controller": "HoneX24TubeGuardController",
+  "d_hard_q32": 10737418240,
+  "default_target_escalation_rate": 0.05,
+  "err_clip_q16": 13107,
+  "k_int_q16": 1311,
+  "k_prop_q16": 2621,
+  "p_star_q16": 3276,
+  "quant_scope": "mlp_only",
+  "schema_version": "honex_24b_tubeguard_v1",
+  "schmitt_loop_stabilizer": {
+    "enabled": true,
+    "min_tokens_before_latch": 24,
+    "penalty_delta": 3.5,
+    "repeat_hi": 3,
+    "repeat_lo": 1,
+    "window": 48
+  },
+  "signal": "quantized_top2_logit_margin",
+  "state_bytes": 24,
+  "verified_h200_80_theorem_performance": {
+    "err_statement_tampered": 29,
+    "escalated_steps": 1092,
+    "escalated_token_changed": 394,
+    "fallback_bf16_model": "ahrazzle/SiliGoedel-V3.2",
+    "n_theorems": 80,
+    "pass_at_1_count": 27,
+    "realised_escalation_rate": 0.04793,
+    "retention_vs_bf16_29_80": 0.931,
+    "tactic_loops": 0,
+    "total_decode_steps": 22783
+  },
+  "zero_bf16_peeking": true,
+  "zero_float_arithmetic": true
+}
