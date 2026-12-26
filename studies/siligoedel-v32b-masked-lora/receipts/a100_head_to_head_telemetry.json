@@ -1,0 +1,725 @@
+{
+  "arms": {
+    "SiliGoedel_V3_1_Schmitt": {
+      "arm": "Arm_T1_V3_Schmitt",
+      "candidates_file": "candidates_Arm_T1_V3_Schmitt.jsonl",
+      "candidates_sha256": "a2f997cebb1ea54ef87df5e2ec244bc052a6f9639e36335be38cbfee3d978e28",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 802.8948,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.8308,
+        "energy_j_total": 256424.5615,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.353254,
+        "energy_wh_run": 71.229045,
+        "gpu_temp_c": 64.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 319.3751,
+        "nvml_hz": 9.98,
+        "nvml_samples": 8014,
+        "temp_mean_c": 52.79,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 8014,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 90583,
+        "unknown_bits": 0
+      },
+      "schmitt_summary": {
+        "candidates_intervened": 8,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 82,
+        "total_latches": 17
+      },
+      "throughput_tok_s": 112.82,
+      "total_gen_tokens": 90583,
+      "wall_seconds": 802.9
+    },
+    "SiliGoedel_V3_Baseline": {
+      "arm": "Arm_V3_Base",
+      "candidates_file": "candidates_Arm_V3_Base.jsonl",
+      "candidates_sha256": "37bbea3b6ffb4da3fba3607fe222d7be08f64997f0f4152bc51124853a85ebc5",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 805.6169,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.9064,
+        "energy_j_total": 264716.656,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.344066,
+        "energy_wh_run": 73.532404,
+        "gpu_temp_c": 71.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 328.5888,
+        "nvml_hz": 9.98,
+        "nvml_samples": 8039,
+        "temp_mean_c": 61.4,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 8039,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 91080,
+        "unknown_bits": 0
+      },
+      "schmitt_summary": {
+        "candidates_intervened": 0,
+        "config": null,
+        "enabled": false,
+        "total_interventions": 0,
+        "total_latches": 0
+      },
+      "throughput_tok_s": 113.06,
+      "total_gen_tokens": 91080,
+      "wall_seconds": 805.62
+    },
+    "Track2_PCWSC_MaskedLoRA": {
+      "arm": "Arm_T2_LoRA",
+      "candidates_file": "candidates_Arm_T2_LoRA.jsonl",
+      "candidates_sha256": "60ddc6c62572e3fdbe094eda557692865710be70ea25e1b6e5abe45b7facce32",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 793.0646,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.5424,
+        "energy_j_total": 259719.0207,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.393337,
+        "energy_wh_run": 72.144172,
+        "gpu_temp_c": 62.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 327.4879,
+        "nvml_hz": 9.98,
+        "nvml_samples": 7917,
+        "temp_mean_c": 52.74,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7917,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 102157,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 64.922,
+      "schmitt_summary": {
+        "candidates_intervened": 0,
+        "config": null,
+        "enabled": false,
+        "total_interventions": 0,
+        "total_latches": 0
+      },
+      "throughput_tok_s": 128.81,
+      "total_gen_tokens": 102157,
+      "wall_seconds": 793.07
+    },
+    "Track2_PCWSC_MaskedLoRA_Schmitt": {
+      "arm": "Arm_T2_LoRA_Schmitt",
+      "candidates_file": "candidates_Arm_T2_LoRA_Schmitt.jsonl",
+      "candidates_sha256": "969637b7495c26294d90c295c4cc768ec843832fa1c964ed91537aee2255d713",
+      "num_candidates": 320,
+      "nvml": {
+        "duration_s": 794.9799,
+        "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+        "energy_j_per_tok": 2.5517,
+        "energy_j_total": 259161.4004,
+        "energy_power_status": "UNCONTROLLED_CLOUD_BOARD_ONLY_NOT_CLAIMED",
+        "energy_tok_per_j": 0.391899,
+        "energy_wh_run": 71.989278,
+        "gpu_temp_c": 59.0,
+        "nvml_available": true,
+        "nvml_avg_power_w": 325.9974,
+        "nvml_hz": 9.98,
+        "nvml_samples": 7937,
+        "temp_mean_c": 51.75,
+        "thr_fail_cnt": 0,
+        "thr_ok_cnt": 7937,
+        "throttle_mask_hex": "0x0000000000000004",
+        "tokens": 101565,
+        "unknown_bits": 0
+      },
+      "peak_vram_gib": 64.922,
+      "schmitt_summary": {
+        "candidates_intervened": 6,
+        "config": {
+          "enabled": true,
+          "max_banned": 4,
+          "max_period": 64,
+          "min_match": 12,
+          "min_period": 3,
+          "penalty": 10.0,
+          "require_full_period": true,
+          "step_down": 1,
+          "step_up": 2,
+          "theta_high": 8,
+          "theta_low": 4,
+          "v_max": 32
+        },
+        "enabled": true,
+        "total_interventions": 38,
+        "total_latches": 7
+      },
+      "throughput_tok_s": 127.76,
+      "total_gen_tokens": 101565,
+      "wall_seconds": 794.98
+    }
+  },
+  "energy_disclaimer": "Energy readings are not guaranteed to be consistent due to uncontrollable variables (thermal state, ambient temperature, fan curve, and dynamic power limits).",
+  "hardware": {
+    "decode_eval_bs": 40,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "peak_vram_gib": 64.922,
+    "prefill_chunk_bs": 16,
+    "vram_headroom_gib": 14.328,
+    "vram_total_gib": 79.25
+  },
+  "p6_SiliGoedel_V3_1_Schmitt": [
+    {
+      "gen_tokens": 70,
+      "id": "p1_add_comm_assoc",
+      "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc]\n  rw [Nat.add_comm]\n  rw [Nat.add_assoc]\n  rw [Nat.add_comm]\n```",
+      "prompt_tokens": 86,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 4,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+      "tok_s": 41.05
+    },
+    {
+      "gen_tokens": 57,
+      "id": "p2_mul_add_distrib",
+      "output_text": "```lean4\ntheorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by\n  rw [Nat.add_mul]\n  rw [Nat.mul_comm c a]\n```",
+      "prompt_tokens": 87,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+      "tok_s": 41.05
+    },
+    {
+      "gen_tokens": 53,
+      "id": "p3_list_reverse_length",
+      "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  simp [List.reverse_append, List.length_append]\n```",
+      "prompt_tokens": 89,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+      "tok_s": 41.05
+    },
+    {
+      "gen_tokens": 56,
+      "id": "p4_nat_ineq_omega",
+      "output_text": "```lean4\ntheorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by\n  omega\n```",
+      "prompt_tokens": 101,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+      "tok_s": 41.05
+    },
+    {
+      "gen_tokens": 57,
+      "id": "p5_bool_demorgan",
+      "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp [Bool.and_eq, Bool.or_eq]\n```",
+      "prompt_tokens": 83,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+      "tok_s": 41.05
+    },
+    {
+      "gen_tokens": 50,
+      "id": "p6_exists_even_square",
+      "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring",
+      "prompt_tokens": 91,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+      "tok_s": 41.05
+    }
+  ],
+  "p6_SiliGoedel_V3_Baseline": [
+    {
+      "gen_tokens": 70,
+      "id": "p1_add_comm_assoc",
+      "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc]\n  rw [Nat.add_comm]\n  rw [Nat.add_assoc]\n  rw [Nat.add_comm]\n```",
+      "prompt_tokens": 86,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+      "tok_s": 42.01
+    },
+    {
+      "gen_tokens": 57,
+      "id": "p2_mul_add_distrib",
+      "output_text": "```lean4\ntheorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by\n  rw [Nat.add_mul]\n  rw [Nat.mul_comm c a]\n```",
+      "prompt_tokens": 87,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+      "tok_s": 42.01
+    },
+    {
+      "gen_tokens": 53,
+      "id": "p3_list_reverse_length",
+      "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  simp [List.reverse_append, List.length_append]\n```",
+      "prompt_tokens": 89,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+      "tok_s": 42.01
+    },
+    {
+      "gen_tokens": 56,
+      "id": "p4_nat_ineq_omega",
+      "output_text": "```lean4\ntheorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by\n  omega\n```",
+      "prompt_tokens": 101,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+      "tok_s": 42.01
+    },
+    {
+      "gen_tokens": 57,
+      "id": "p5_bool_demorgan",
+      "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp [Bool.and_eq, Bool.or_eq]\n```",
+      "prompt_tokens": 83,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+      "tok_s": 42.01
+    },
+    {
+      "gen_tokens": 50,
+      "id": "p6_exists_even_square",
+      "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring",
+      "prompt_tokens": 91,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+      "tok_s": 42.01
+    }
+  ],
+  "p6_Track2_PCWSC_MaskedLoRA": [
+    {
+      "gen_tokens": 55,
+      "id": "p1_add_comm_assoc",
+      "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n```",
+      "prompt_tokens": 86,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+      "tok_s": 32.54
+    },
+    {
+      "gen_tokens": 128,
+      "id": "p2_mul_add_distrib",
+      "output_text": "I need to prove `(a + b) * c = c * a + b * c` for natural numbers using only core Init.\n\nLet me think about how to prove this. In Lean 4 core, `Nat.mul_add` gives `a * (b + c) = a * b + a * c`. Also `Nat.add_mul` gives `(a + b) * c = a * c + b * c`. And `Nat.mul_comm` gives `a * b = b * a`.\n\nSo the proof is:\n```\n(a + b) * c = a * c + b *",
+      "prompt_tokens": 87,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+      "tok_s": 32.54
+    },
+    {
+      "gen_tokens": 70,
+      "id": "p3_list_reverse_length",
+      "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih =>\n      simp [List.reverse_cons, ih]\n```",
+      "prompt_tokens": 89,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+      "tok_s": 32.54
+    },
+    {
+      "gen_tokens": 128,
+      "id": "p4_nat_ineq_omega",
+      "output_text": "I need to prove `n ≤ 3` given `2*n + m ≤ 10` and `m ≥ 4`.\n\nSince `m ≥ 4`, we have `2*n + m ≥ 2*n + 4`. Combined with `2*n + m ≤ 10`, we get `2*n + 4 ≤ 10`, so `2*n ≤ 6`, hence `n ≤ 3`.\n\nIn Lean 4 with only core Init, I can use `omega` tactic which handles linear arithmetic over Nat.\n\n```lean4\ntheorem p4_nat_ineq_",
+      "prompt_tokens": 101,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+      "tok_s": 32.54
+    },
+    {
+      "gen_tokens": 48,
+      "id": "p5_bool_demorgan",
+      "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+      "prompt_tokens": 83,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+      "tok_s": 32.54
+    },
+    {
+      "gen_tokens": 52,
+      "id": "p6_exists_even_square",
+      "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+      "prompt_tokens": 91,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+      "tok_s": 32.54
+    }
+  ],
+  "p6_Track2_PCWSC_MaskedLoRA_Schmitt": [
+    {
+      "gen_tokens": 55,
+      "id": "p1_add_comm_assoc",
+      "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n```",
+      "prompt_tokens": 86,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+      "tok_s": 30.62
+    },
+    {
+      "gen_tokens": 128,
+      "id": "p2_mul_add_distrib",
+      "output_text": "I need to prove `(a + b) * c = c * a + b * c` for natural numbers using only core Init.\n\nLet me think about how to prove this. In Lean 4 core, `Nat.mul_add` gives `a * (b + c) = a * b + a * c`. Also `Nat.add_mul` gives `(a + b) * c = a * c + b * c`. And `Nat.mul_comm` gives `a * b = b * a`.\n\nSo the proof is:\n```\n(a + b) * c = a * c + b *",
+      "prompt_tokens": 87,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+      "tok_s": 30.62
+    },
+    {
+      "gen_tokens": 70,
+      "id": "p3_list_reverse_length",
+      "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih =>\n      simp [List.reverse_cons, ih]\n```",
+      "prompt_tokens": 89,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+      "tok_s": 30.62
+    },
+    {
+      "gen_tokens": 128,
+      "id": "p4_nat_ineq_omega",
+      "output_text": "I need to prove `n ≤ 3` given `2*n + m ≤ 10` and `m ≥ 4`.\n\nSince `m ≥ 4`, we have `2*n + m ≥ 2*n + 4`. Combined with `2*n + m ≤ 10`, we get `2*n + 4 ≤ 10`, so `2*n ≤ 6`, hence `n ≤ 3`.\n\nIn Lean 4 with only core Init, I can use `omega` tactic which handles linear arithmetic over Nat.\n\n```lean4\ntheorem p4_nat_ineq_",
+      "prompt_tokens": 101,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+      "tok_s": 30.62
+    },
+    {
+      "gen_tokens": 48,
+      "id": "p5_bool_demorgan",
+      "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+      "prompt_tokens": 83,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+      "tok_s": 30.62
+    },
+    {
+      "gen_tokens": 52,
+      "id": "p6_exists_even_square",
+      "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+      "prompt_tokens": 91,
+      "schmitt": {
+        "enabled": true,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+      "tok_s": 30.62
+    }
+  ],
+  "p6_Track2_ZeroShot": [
+    {
+      "gen_tokens": 73,
+      "id": "p1_add_comm_assoc",
+      "output_text": "```lean4\ntheorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by\n  rw [Nat.add_assoc, Nat.add_comm c (a + b)]\n  rw [Nat.add_comm a b]\n  rw [Nat.add_assoc]\n```",
+      "prompt_tokens": 86,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p1_add_comm_assoc (a b c : Nat) : a + (b + c) = c + (a + b) := by",
+      "tok_s": 47.98
+    },
+    {
+      "gen_tokens": 74,
+      "id": "p2_mul_add_distrib",
+      "output_text": "```lean4\ntheorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by\n  induction c with\n  | zero => simp\n  | succ c ih =>\n    rw [Nat.mul_succ, ih, Nat.mul_succ]\n    omega\n```",
+      "prompt_tokens": 87,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p2_mul_add_distrib (a b c : Nat) : (a + b) * c = c * a + b * c := by",
+      "tok_s": 47.98
+    },
+    {
+      "gen_tokens": 70,
+      "id": "p3_list_reverse_length",
+      "output_text": "```lean4\ntheorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by\n  induction xs with\n  | nil => simp\n  | cons x xs ih =>\n      simp [List.reverse_cons, ih]\n```",
+      "prompt_tokens": 89,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p3_list_reverse_length {α : Type} (xs ys : List α) : (xs ++ ys).reverse.length = ys.length + xs.length := by",
+      "tok_s": 47.98
+    },
+    {
+      "gen_tokens": 56,
+      "id": "p4_nat_ineq_omega",
+      "output_text": "```lean4\ntheorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by\n  omega\n```",
+      "prompt_tokens": 101,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p4_nat_ineq_omega (n m : Nat) (h1 : 2 * n + m ≤ 10) (h2 : m ≥ 4) : n ≤ 3 := by",
+      "tok_s": 47.98
+    },
+    {
+      "gen_tokens": 48,
+      "id": "p5_bool_demorgan",
+      "output_text": "```lean4\ntheorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by\n  cases a <;> cases b <;> simp\n```",
+      "prompt_tokens": 83,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p5_bool_demorgan (a b : Bool) : (!(a && b)) = ((!a) || (!b)) := by",
+      "tok_s": 47.98
+    },
+    {
+      "gen_tokens": 52,
+      "id": "p6_exists_even_square",
+      "output_text": "```lean4\ntheorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by\n  use n * n\n  ring\n```",
+      "prompt_tokens": 91,
+      "schmitt": {
+        "enabled": false,
+        "first_latch_step": -1,
+        "max_pressure": 0,
+        "n_interventions": 0,
+        "n_latches": 0
+      },
+      "theorem": "theorem p6_exists_even_square (n : Nat) : ∃ k : Nat, (2 * n) * (2 * n) = 4 * k := by",
+      "tok_s": 47.98
+    }
+  ],
+  "protocol": {
+    "candidates_per_arm": 320,
+    "coupled_rng_seed": 20261213,
+    "eval_split": "test_eval_80.jsonl",
+    "k0_sampling": "greedy",
+    "k1_3_sampling": "temp=0.6,top_p=0.95",
+    "k_eval": 4,
+    "max_new_tokens": 384,
+    "num_theorems": 80
+  },
+  "receipt_sha256": "9800bba3441051b9c9a7521f03bfbc930b46a5707c4f2d74d1db29181131aac8",
+  "schema": "siligoedel_v32b_a100_head_to_head_telemetry.v1",
+  "track2_schmitt_interventions": [
+    {
+      "base_gen_tokens": 372,
+      "first_latch_step": 339,
+      "n_interventions": 5,
+      "n_latches": 1,
+      "record_id": "0edd876300bc16ec",
+      "sample_idx": 2,
+      "schmitt_gen_tokens": 371,
+      "theorem_name": "subPair_of_add_eq",
+      "token_delta": -1
+    },
+    {
+      "base_gen_tokens": 384,
+      "first_latch_step": 287,
+      "n_interventions": 8,
+      "n_latches": 1,
+      "record_id": "93efdbe4c37c0ae2",
+      "sample_idx": 0,
+      "schmitt_gen_tokens": 384,
+      "theorem_name": "sumFin_swap",
+      "token_delta": 0
+    },
+    {
+      "base_gen_tokens": 384,
+      "first_latch_step": 99,
+      "n_interventions": 10,
+      "n_latches": 2,
+      "record_id": "72447e2879d40d20",
+      "sample_idx": 1,
+      "schmitt_gen_tokens": 384,
+      "theorem_name": "int_neg_eq_neg_one_mul_af",
+      "token_delta": 0
+    },
+    {
+      "base_gen_tokens": 384,
+      "first_latch_step": 171,
+      "n_interventions": 5,
+      "n_latches": 1,
+      "record_id": "840876063166f938",
+      "sample_idx": 2,
+      "schmitt_gen_tokens": 384,
+      "theorem_name": "int_sub_eq_add_neg_one_mul_af",
+      "token_delta": 0
+    },
+    {
+      "base_gen_tokens": 384,
+      "first_latch_step": 52,
+      "n_interventions": 8,
+      "n_latches": 1,
+      "record_id": "621d8559ab99b99d",
+      "sample_idx": 0,
+      "schmitt_gen_tokens": 84,
+      "theorem_name": "crossSumSq_example",
+      "token_delta": -300
+    },
+    {
+      "base_gen_tokens": 384,
+      "first_latch_step": 91,
+      "n_interventions": 2,
+      "n_latches": 1,
+      "record_id": "621d8559ab99b99d",
+      "sample_idx": 3,
+      "schmitt_gen_tokens": 93,
+      "theorem_name": "crossSumSq_example",
+      "token_delta": -291
+    }
+  ]
+}
