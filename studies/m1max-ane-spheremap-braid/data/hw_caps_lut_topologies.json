@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "lut4_g64_out",
+    "counts": {
+      "ANE": 1,
+      "CPU": 0,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 861.1,
+    "ane0_rd_mib": 18.461,
+    "ane0_dcs_rd_mib": 18.138,
+    "ane0_wr_mib": 0.796,
+    "cpu_dcs_rd_mib": 3.073
+  },
+  {
+    "variant": "lut4_g64_in",
+    "counts": {
+      "ANE": 0,
+      "CPU": 1,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 3599.9,
+    "ane0_rd_mib": 0.044,
+    "ane0_dcs_rd_mib": 0.004,
+    "ane0_wr_mib": 0.023,
+    "cpu_dcs_rd_mib": 77.459
+  },
+  {
+    "variant": "lut4_per_out_ch",
+    "counts": {
+      "ANE": 1,
+      "CPU": 0,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 2041.4,
+    "ane0_rd_mib": 19.639,
+    "ane0_dcs_rd_mib": 19.334,
+    "ane0_wr_mib": 0.802,
+    "cpu_dcs_rd_mib": 4.361
+  },
+  {
+    "variant": "lut4_per_tensor_spheremap_h64",
+    "counts": {
+      "ANE": 10,
+      "CPU": 0,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 858.3,
+    "ane0_rd_mib": 18.452,
+    "ane0_dcs_rd_mib": 18.148,
+    "ane0_wr_mib": 0.795,
+    "cpu_dcs_rd_mib": 2.065
+  },
+  {
+    "variant": "lut3_g64_out",
+    "counts": {
+      "ANE": 1,
+      "CPU": 0,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 789.6,
+    "ane0_rd_mib": 18.447,
+    "ane0_dcs_rd_mib": 18.152,
+    "ane0_wr_mib": 0.794,
+    "cpu_dcs_rd_mib": 3.48
+  },
+  {
+    "variant": "lut2_g64_out",
+    "counts": {
+      "ANE": 1,
+      "CPU": 0,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 822.3,
+    "ane0_rd_mib": 9.441,
+    "ane0_dcs_rd_mib": 9.146,
+    "ane0_wr_mib": 0.793,
+    "cpu_dcs_rd_mib": 1.92
+  },
+  {
+    "variant": "lut8_vec4_in",
+    "counts": {
+      "ANE": 0,
+      "CPU": 1,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 3597.3,
+    "ane0_rd_mib": 0.043,
+    "ane0_dcs_rd_mib": 0.007,
+    "ane0_wr_mib": 0.023,
+    "cpu_dcs_rd_mib": 79.253
+  },
+  {
+    "variant": "int4_blk64_control",
+    "counts": {
+      "ANE": 0,
+      "CPU": 1,
+      "GPU": 0,
+      "other": 1
+    },
+    "p50_us": 3615.9,
+    "ane0_rd_mib": 0.044,
+    "ane0_dcs_rd_mib": 0.006,
+    "ane0_wr_mib": 0.023,
+    "cpu_dcs_rd_mib": 78.406
+  }
+]
