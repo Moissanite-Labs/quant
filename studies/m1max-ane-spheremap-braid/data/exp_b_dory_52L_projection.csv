@@ -1,0 +1,8 @@
+strategy,nonloop_13L_arm,loop4_10L_arm,nonloop_13L_ms,loop4_40pass_ms,total_53pass_ms,mlp_tok_per_s,total_dram_rd_mib_per_tok,est_mlp_mj_per_tok,est_mlp_tok_per_joule
+1_all_metal_fp16,metal_fp16_1L_r1_cold,metal_fp16_1L_r4_loop,6.277,17.663,23.939,41.77,7667.16,408.31,2.45
+2_all_metal_lut4_g64_cold_core,metal_lut4_g64_1L_r1_cold,metal_lut4_g64_2L_r4_loop_spill,2.714,7.211,9.926,100.75,1911.28,387.97,2.58
+3_all_metal_lut4_g64_slc_core,metal_lut4_g64_1L_r1_cold,metal_lut4_g64_1L_r4_loop_slc,2.714,7.356,10.071,99.3,1336.88,386.87,2.58
+4_all_ane_lut4_g64,ane_lut4_g64_1L_r1,ane_lut4_g64_1L_r4_loop,14.813,35.623,50.436,19.83,1916.57,467.56,2.14
+5_hybrid_ane_nonloop_metal_slc_lut4,ane_lut4_g64_1L_r1,metal_lut4_g64_1L_r4_loop_slc,14.813,7.356,22.169,45.11,1335.87,411.27,2.43
+6_all_ane_lut2_g64,ane_lut2_g64_1L_r1,ane_lut2_g64_1L_r4_loop,14.679,35.097,49.776,20.09,960.5,353.9,2.83
+7_hybrid_ane_nonloop_metal_slc_lut2,ane_lut2_g64_1L_r1,metal_lut2_g64_2L_r4_loop_slc,14.679,5.35,20.029,49.93,681.13,345.51,2.89
