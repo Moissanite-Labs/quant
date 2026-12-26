@@ -53,6 +53,17 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/clip-by-layer-smollm2-2026-11-18"
     },
     {
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": true,
+      "has_results_jsonl": false,
+      "has_results_out": false,
+      "name": "dory2_stage2b",
+      "prereg_files": [],
+      "title": "Dory 2.0 4B Stage 2 and 2B",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/dory2_stage2b"
+    },
+    {
       "has_prereg": true,
       "has_readme": true,
       "has_results": true,
