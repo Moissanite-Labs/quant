@@ -1,0 +1,170 @@
+{
+  "counts": {
+    "attention_o_proj": 6,
+    "loop_conditioning_weights": 228,
+    "mlp_down_proj": 23,
+    "post_rmsnorm_projections": 202
+  },
+  "dependent_path_cpu_overhead_us": {
+    "gain_only_k0_192_scale_unscale_p50": 10.583,
+    "gain_only_k0_192_scale_unscale_p95": 11.669,
+    "packed_18mb_strided_2col_extract_merge_what_only_p50": 19.708,
+    "packed_18mb_strided_2col_extract_merge_what_only_p95": 29.333,
+    "packed_matrix_bytes": 18874368,
+    "scan_cert_err_amx_p50": 52.25,
+    "scan_cert_fast_192_p50": 41.292,
+    "scan_cert_table_amx_p50": 67.667,
+    "scan_cert_table_scalar_p50": 342.646,
+    "sidecar_256col_fp16_bytes": 1572864,
+    "sidecar_256col_fp16_hit_only_p50": 0.625,
+    "sidecar_256col_fp16_hit_only_p95": 1.0,
+    "sidecar_256col_fp16_mixed_fallback_mean": 5.429,
+    "sidecar_256col_fp16_mixed_fallback_p50": 2.75,
+    "sidecar_256col_fp16_mixed_fallback_p95": 16.856,
+    "sidecar_hit_only_both_present": 200,
+    "sidecar_mixed_both_missing": 50,
+    "sidecar_mixed_both_present": 100,
+    "sidecar_mixed_col_hit_rate": 0.625,
+    "sidecar_mixed_one_present": 50,
+    "synthetic_real_sized_buffers": true
+  },
+  "down_proj_23layer_params": 868220928,
+  "down_proj_23layer_regimes": {
+    "exact_weight_coord_sha256": "6047d0b6ab91fe0d59be17ac7c8a20f3e46c32c38eede9a58fe1a0cb34977837",
+    "fp16_alpha_slice_0x3ad1_overflow_count": 7,
+    "fp16_bound_ratio_max": 6.666617,
+    "fp16_bound_ratio_min": 6.666567,
+    "fp16_bulk24_max": 10758.7335,
+    "fp16_bulk24_min": 5326.1382,
+    "fp16_bulk24_overflow_count": 0,
+    "fp16_min_safe_160_spikes_unpeeled": 97,
+    "fp16_nonneg_box_160_crossing_layers": [
+      1,
+      3,
+      6,
+      8,
+      10,
+      13,
+      36
+    ],
+    "fp16_nonneg_box_160_overflow_count": 7,
+    "fp16_uniform_a160_best2_peel_max": 71567.7964,
+    "fp16_uniform_a160_best2_peel_min": 35477.2127,
+    "fp16_uniform_a160_best2_peel_overflow_count": 23,
+    "fp16_uniform_a160_max": 71724.3589,
+    "fp16_uniform_a160_min": 35507.0564,
+    "fp16_uniform_a160_overflow_count": 23,
+    "fp16_unpeeled_2spike160_bulk24_max": 10900.046,
+    "fp16_unpeeled_2spike160_bulk24_overflow_count": 0,
+    "input_nonloop_shared_worst_row": 1276,
+    "lightest_layer": 27,
+    "lut4_bulk24_max": 9856.9739,
+    "lut4_bulk24_min": 5318.6378,
+    "lut4_min_safe_160_spikes_unpeeled": 1780,
+    "lut4_nonneg_box_160_crossing_layers": [
+      1,
+      3,
+      6,
+      8,
+      10,
+      13,
+      36
+    ],
+    "lut4_nonneg_box_160_overflow_count": 7,
+    "lut4_uniform_a160_best2_peel_overflow_count": 23,
+    "lut4_uniform_a160_max": 65712.6282,
+    "lut4_uniform_a160_min": 35457.0542,
+    "lut4_uniform_a160_overflow_count": 23,
+    "lut4_unpeeled_2spike160_bulk24_max": 9882.0091,
+    "lut4_unpeeled_2spike160_bulk24_overflow_count": 0,
+    "rna_drift_k12288": 0.09375,
+    "worst_layer": 3
+  },
+  "embed_lm_params": 805306368,
+  "energy_input_regime": "nonneg_relu2_2spike_bulk24_matched_all_arms",
+  "header_tensor_count": 774,
+  "idle_smc_baseline": {
+    "have_m1max_sense": 1,
+    "hid_tdie0_c": 59.063201904296875,
+    "smc_phpc_w": 6.779284954071045,
+    "smc_pmvr_w": 6.168161869049072,
+    "smc_pstr_w": 12.590240955352783,
+    "smc_psvr_w": 4.127100348472595,
+    "smc_rejected_reads": 0,
+    "smc_soc_phpc_pmvr_w": 12.947446823120117,
+    "smc_ticks_seen": 3,
+    "smc_valid": 1,
+    "smc_valid_samples": 2
+  },
+  "model": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+  "non_down_proj_bounds": {
+    "attention_o_proj": {
+      "count": 6,
+      "crossings_at_a160": [
+        {
+          "max_w_l1": 224.5394,
+          "s160_with_rna": 35926.33,
+          "tensor": "model.layers.12.mixer.o_proj.weight"
+        }
+      ],
+      "max_w_l1": 224.5394,
+      "overflow_at_a160": 1,
+      "overflow_at_a24": 0,
+      "s160_with_rna": 35926.3305,
+      "s24_with_rna": 5388.9695,
+      "worst_key": "model.layers.12.mixer.o_proj.weight"
+    },
+    "loop_conditioning": {
+      "count": 228,
+      "crossings_at_a160": [],
+      "max_w_l1": 78.4934,
+      "overflow_at_a160": 0,
+      "overflow_at_a24": 0,
+      "s160_with_rna": 12558.9629,
+      "s24_with_rna": 1883.8644,
+      "worst_key": "model.layers.37.loop_conditioning.down_proj.weight"
+    },
+    "post_rmsnorm": {
+      "count": 202,
+      "crossings_at_a160": [
+        {
+          "max_w_l1": 266.7254,
+          "s160_with_rna": 42676.09,
+          "tensor": "model.layers.0.mixer.out_proj.weight"
+        },
+        {
+          "max_w_l1": 249.3905,
+          "s160_with_rna": 39902.5,
+          "tensor": "model.layers.2.mixer.out_proj.weight"
+        },
+        {
+          "max_w_l1": 216.1099,
+          "s160_with_rna": 34577.6,
+          "tensor": "model.layers.7.mixer.out_proj.weight"
+        }
+      ],
+      "max_w_l1": 266.7254,
+      "overflow_at_a160": 3,
+      "overflow_at_a24": 0,
+      "s160_with_rna": 42676.0941,
+      "s24_with_rna": 6401.434,
+      "worst_key": "model.layers.0.mixer.out_proj.weight"
+    }
+  },
+  "other_1d_conv_params": 1656128,
+  "scanned_matrix_count": 459,
+  "snapshot_revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+  "total_params": 4116202816,
+  "trunk_2d_params": 3309240320,
+  "weight_only_memory_estimates": {
+    "exp_b_budgeted_128col_sidecar_23layers_mib": 17.25,
+    "exp_b_budgeted_256col_sidecar_23layers_mib": 34.5,
+    "exp_b_full_group_table_23layers_mib": 25.875,
+    "exp_b_lmax_192_table_23layers_bytes": 8832,
+    "peer_unified_release_gib": 2.639,
+    "static_2col_fp16_sidecar_23layers_bytes": 282624,
+    "static_2col_fp16_sidecar_pct_of_peer_release": 0.00997,
+    "trunk_4_25bpw_plus_emb_lm_8bpw_gib": 2.390381,
+    "trunk_uniform_4_0013bpw_plus_emb_lm_8bpw_gib": 2.294571
+  }
+}
