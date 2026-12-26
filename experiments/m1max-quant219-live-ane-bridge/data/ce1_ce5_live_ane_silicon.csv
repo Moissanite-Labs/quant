@@ -1,0 +1,10 @@
+case_id,K,probe_dev,ane_ops,cpu_ops,ane0_dcs_rd_mib,expected_status,observed_ane_status,status_match,exact_real_dot,ane_y0,ane_y0_f16_hex,gpu_y0,cpu_y0,abs_err_vs_real,notes
+CE1_boundary_safe,64,ANE,6,0,8.05,FINITE,FINITE,True,32752.0,32752.0,0x77ff,32752.0,32752.0,0.0,quant#219 CE1 exact safe max 32752.0
+CE1_boundary_overflow,64,ANE,6,0,8.048,POS_INF,POS_INF,True,32768.0,+inf,0x7c00,32768.0,32768.0,inf,quant#219 CE1 exact 32768.0 -> +Inf on ANE vs finite on GPU/CPU
+CE2_watchdog_hang_zero_dot,64,SKIPPED,0,0,0.0,WATCHDOG_HANG,SKIPPED_WATCHDOG_KNOWN_V013,True,0.0,SKIPPED,SKIPPED,0.0,0.0,SKIPPED,Skipped on live ANE per mandatory safety rule (known V013 +Inf+(-Inf) 100s watchdog hang); cured in CE4
+CE3a_direct_fp16_cast,64,ANE,6,0,8.05,POS_INF,POS_INF,True,32768.0,+inf,0x7c00,32768.0,32768.0,inf,fp16(512-2^-17)==512.0 collapses to CE1
+CE3b_true_fp16_rna_drift_over,64,ANE,6,0,8.048,POS_INF,POS_INF,True,32767.99987793,+inf,0x7c00,32768.0,32768.0,inf,Exact FP16 inputs: real sum=32768-2^-13 < 32768 yet 16x RNA(2^-17->2^-16) overflows ANE to +Inf
+CE3c_true_fp16_rna_drift_safe,64,ANE,6,0,8.192,FINITE,FINITE,True,32767.9998703,32768.0,0x7800,32768.0,32768.0,0.00013,15x RNA(2^-17->2^-16): Q15.16 sum=32768-2^-16 stays FINITE on ANE
+CE4_prescale_cure_of_CE2,64,ANE,6,0,8.228,FINITE,FINITE,True,0.0,0.0,0x0000,0.0,0.0,0.0,quant#219 CE4 alpha=0x37ff cures CE2 to exact 0.0 with zero hang
+CE5_q219_amax160_uncured,12288,ANE,6,0,10.021,POS_INF,POS_INF,True,38448.40359688,+inf,0x7c00,21072.0,21072.0,inf,quant#219 CE5 row w_l1=240.303 aligned A_max=160 -> S_l1=38448.5 -> +Inf
+CE5_q219_amax160_global_alpha,12288,ANE,6,0,10.018,FINITE,FINITE,True,32760.0549221,32768.0,0x7800,17808.0,17808.0,7.945078,quant#219 CE5 global alpha=0x3ad1 -> S_l1=32760.15 -> FINITE

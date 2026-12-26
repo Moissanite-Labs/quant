@@ -1,0 +1,14 @@
+tag,weight_fmt,regime,method,ane_ops,cpu_ops,p50_us,ane0_dcs_rd_mib,s_l1_worst_row1276,s_l1_med_row,nonfinite_rows,worst_row1276_val,rmse_vs_fp64,linf_vs_fp64,cos_vs_fp64,row0_early_zero_prods
+l6_r1276_aligned160_uncured,fp16_row1276_anchored,worst_row1276_aligned,uncured,6,0,548.0,9.95,69776.52,36024.39,1,+inf,inf,inf,nan,0
+l6_r1276_aligned160_alpha0x3ad1,fp16_row1276_anchored,worst_row1276_aligned,global_alpha_0x3ad1,6,0,508.2,9.945,59453.14,30694.61,1,+inf,inf,inf,nan,0
+l6_r1276_aligned24_2ch_peel,fp16_row1276_anchored,worst_row1276_aligned,2ch_spike_peel_alpha1,6,0,603.2,9.968,10466.48,5403.66,0,10464.0,0.861214,0.861214,1.0,0
+l6_fp16_r1_uncured,fp16,spike160_m155_bulk24,uncured,1,0,1634.1,72.391,69776.52,36024.39,0,33.3125,0.002462,0.015444,1.0,0
+l6_fp16_r1_alpha0x3ad1,fp16,spike160_m155_bulk24,global_alpha_0x3ad1,1,0,1622.2,72.4,59453.14,30694.61,0,33.302,0.003519,0.019946,1.0,0
+l6_fp16_r1_2ch_peel,fp16,spike160_m155_bulk24,2ch_spike_peel_alpha1,1,0,1626.1,72.396,10466.48,5403.66,0,33.2988,0.002231,0.012238,1.0,0
+l6_lut4_r1_uncured,lut4_g64_out,spike160_m155_bulk24,uncured,1,0,719.0,18.416,69776.52,36024.39,0,15.9297,0.002476,0.0148,1.0,0
+l6_lut4_r1_alpha0x3ad1,lut4_g64_out,spike160_m155_bulk24,global_alpha_0x3ad1,3,0,728.1,18.445,59453.14,30694.61,0,15.9531,0.005467,0.027432,1.0,0
+l6_lut4_r1_2ch_peel,lut4_g64_out,spike160_m155_bulk24,2ch_spike_peel_alpha1,1,0,701.0,18.42,10466.48,5403.66,0,15.9296,0.002238,0.015368,1.0,0
+l6_fp16_r2_alpha0x3ad1,fp16,spike160_m155_smallbulk,global_alpha_0x3ad1,1,0,1595.2,72.387,59453.14,30694.61,0,21.6756,0.001771,0.01189,1.0,2565
+l6_fp16_r2_2ch_peel,fp16,spike160_m155_smallbulk,2ch_spike_peel_alpha1,1,0,1595.6,72.393,26.17,13.51,0,21.6656,0.000716,0.00331,1.0,2284
+l6_lut4_r2_alpha0x3ad1,lut4_g64_out,spike160_m155_smallbulk,global_alpha_0x3ad1,3,0,676.4,18.424,59453.14,30694.61,0,15.4062,0.003531,0.01584,1.0,2416
+l6_lut4_r2_2ch_peel,lut4_g64_out,spike160_m155_smallbulk,2ch_spike_peel_alpha1,1,0,714.2,18.411,26.17,13.51,0,15.3946,0.00076,0.003002,1.0,2104
