@@ -1,0 +1,51 @@
+{
+  "all_154_k_div_512": true,
+  "dialogue_ids_sha256": "edff3d2d7f6fa725c0fc93cee905a524480465b203fc5ae4934f1b9aa5be6457",
+  "dialogue_token_count": 290,
+  "effective_layers": 44,
+  "ih4_license": "Apache-2.0",
+  "ih4_model_safetensors_bytes": 2725863928,
+  "ih4_model_safetensors_sha256": "a1dcaa194296acf7e15a30cc1287ba21ede2c13d6ff33fa7eb51ab14f120217f",
+  "ih4_payload_bytes": 2725804032,
+  "ih4_payload_gib": 2.538603,
+  "ih4_repo": "ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4",
+  "logical_params": 4169800704,
+  "m1max_cpu_reproduction": {
+    "bf16_ppl": 138.7447,
+    "ih4_kl": 0.276509,
+    "ih4_l21_down_sqnr_db": 22.362,
+    "ih4_logit_rmse": 1.1994,
+    "ih4_ppl": 119.614,
+    "ih4_top1_pct": 77.51,
+    "ih4_w4_mean_sqnr_db": 22.3506
+  },
+  "num_loops": 2,
+  "num_physical_layers": 22,
+  "rtx3080_receipt_reference": {
+    "bf16_ppl_1tok": 139.3646,
+    "bf16_ppl_8tok": 136.8426,
+    "ih4_kl_8tok": 0.277674,
+    "ih4_l21_down_sqnr_db": 22.364,
+    "ih4_logit_rmse_8tok": 1.1962,
+    "ih4_ppl_1tok": 120.384,
+    "ih4_ppl_8tok": 119.6808,
+    "ih4_top1_pct_8tok": 79.2388,
+    "ih4_w4_mean_sqnr_db": 22.3526
+  },
+  "runtime_env": {
+    "python_version": "3.12.15",
+    "torch_version": "2.16.0"
+  },
+  "scored_tokens": 289,
+  "untied_w8_embed_sqnr_db": 44.152,
+  "untied_w8_lm_head_sqnr_db": 44.222,
+  "upstream_license": "Apache-2.0",
+  "upstream_repo": "Nanbeige/Nanbeige4.3-3B",
+  "upstream_revision": "1839e48bbb22c1991b1b7ff53122a26d981fc82d",
+  "upstream_shard_count": 2,
+  "upstream_shard_sha256": [
+    "77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f",
+    "eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405"
+  ],
+  "w4_matrix_count": 154
+}

@@ -543,6 +543,13 @@
    "title": "Speeding up the slow step",
    "summary": "A small guide table makes the slowest E8 decoding step 1.3 to 1.8 times faster. Two other ideas failed."
   },
+  "m1max-nanbeige43-3b-metal-ih4-lut4": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Rotated lookup tables or trellis codes for Nanbeige on M1 Max",
+   "summary": "Rotated 4-bit lookup-table kernels ran a synthetic layer stream 1.40 times faster than the trellis format on an M1 Max GPU. The trellis format kept lower output error on a 289-token chat."
+  },
   "expedition-ballpack-tree-unrank-audit112r": {
    "date": "2026-11-22",
    "topic": "kernels",
