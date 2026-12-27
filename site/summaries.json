@@ -529,6 +529,13 @@
    "title": "Publishing A16 models",
    "summary": "The file format and loader behind the first A16 models on Hugging Face."
   },
+  "m1max-spark-x26-4b-ane-lut4-h512": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Four-bit Spark on the Apple Neural Engine",
+   "summary": "Lookup-table weights ran 1.9 to 2.4 times faster than FP16 on one large matrix, timed alone on an M1 Max. Output error trails the trellis format by 2.2 to 3.0 dB. No full model ran on the Neural Engine."
+  },
   "audit115r-e8had-simd-ballpack": {
    "date": "2026-11-26",
    "topic": "kernels",
