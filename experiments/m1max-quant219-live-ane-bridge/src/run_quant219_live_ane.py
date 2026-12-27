@@ -1,28 +1,14 @@
-"""Live M1 Max 16-core ANE Silicon Bridge Verification for Moissanite-Labs/quant#219.
+"""Live M1 Max 16-core ANE runs of the quant#219 vectors.
 
-Executes directly on real Apple M1 Max 16-core ANE hardware (verified per-op via
-MLComputePlan + live V020 IOReport ANE0 DCS RD bytes under .bench_lock):
-  1. CE1-CE5 Q15.16 RNA safety counterexamples & cures from ane_q15_16_and_lut_vectors.json
-     (sha256: a11252946fc4...):
-       - CE1_boundary_safe (511.75 -> 32752.0) & CE1_boundary_overflow (512.0 -> +Inf)
-       - CE2_watchdog_hang_zero_dot: EXPLICITLY SKIPPED ON LIVE ANE (SKIPPED_WATCHDOG_KNOWN_V013)
-       - CE3_rna_drift_overflow: both direct FP16 cast (collapses to 512.0) AND exact
-         FP16-representable RNA drift witness (exact real sum = 32768 - 2^-13 < 32768 -> +Inf!)
-       - CE4_prescale_cure_of_CE2 (alpha = 0x37ff -> FINITE 0.0, zero hang)
-       - CE5_down_proj_swiglu_spike: BOTH exact quant#219 seed=2026122605 row (w_l1=240.303,
-         sha256=8eb62ada...) AND real cached Dory-2.0-4B model.layers.6.mixer.down_proj.weight
-         [3072, 12288] (incl. worst row 1276, w_l1=436.103, A_max*=75.14!) comparing uncured,
-         global alpha=0.85205 (0x3ad1), and 2-channel SwiGLU spike peel ({160,-155}, bulk<=24)
-         on BOTH FP16 and ANE-native lut4_g64_out weights!
-  2. All 5 packed 64x128 low-nibble-first LUT4 & LSB-first LUT2 tiles (10 packed tiles)
-     from ane_q15_16_and_lut_vectors.json:
-       - Verifies zero-repack wire parity (packed_u8_sha256 + little-endian uint32 words)
-       - Tests CoreML input-axis LUT lowering ((64, 2, ...) and (1, 2, ...)) -> exposes CPU fallback
-       - Executes 100% ANE-native Split-K shared-codebook (Lowering B) and pre-folded per-row LUT
-         (Lowering C) live on 16c ANE, comparing against y_fp32_ref_lut4, y_q15_16_ane_lut4,
-         y_fp32_ref_lut2, and CPU/GPU controls!
+  1. CE1-CE5 Q15.16 safety vectors. CE2 is skipped on every device because raw
+     +Inf + (-Inf) hangs the ANE for about 100 s (V013). CE3b/CE3c use exact binary16 inputs.
+  2. Real Dory-2.0-4B L6.down_proj [3072, 12288] with synthetic PRNG inputs. In the
+     2ch_spike_peel arms the host adds the two spike products in FP64, so their error is a
+     best case and p50_us leaves out that work.
+  3. The five packed 64x128 LUT4/LUT2 tiles in three Core ML lowerings.
 
-Zero hardcoded host paths, zero bare asserts, LF-only CSV/JSON output.
+Needs `make build`, coremltools and the pinned Dory snapshot. Also saves the raw binary16
+outputs that src/verify_quant219_ane.py and src/model_l6_cpu.py check against.
 """
 
 from __future__ import annotations
@@ -32,7 +18,6 @@ import csv
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import random
 import shutil
@@ -48,28 +33,19 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 BRIDGE_ROOT = HERE.parent
-ANE_ROOT = BRIDGE_ROOT.parent
-WAVE5_SRC = ANE_ROOT / "wave5_palettization" / "src"
 DATA_DIR = BRIDGE_ROOT / "data"
 MODEL_DIR = BRIDGE_ROOT / "models"
-ANE_RUNNER = ANE_ROOT / "bin" / "ane_runner"
-RUN_LOCKED = ANE_ROOT / "run_locked.sh"
+ANE_RUNNER = BRIDGE_ROOT / "bin" / "ane_runner"
+RUN_LOCKED = HERE / "run_locked.sh"
 VECTORS_JSON = DATA_DIR / "ane_q15_16_and_lut_vectors.json"
+RAW_L6: list[dict[str, Any]] = []
+RAW_TILES: list[dict[str, Any]] = []
 EXPECTED_VECTORS_SHA256 = "a11252946fc4667b6e4ea6fd3363601b4635e3aaa67e8dd53f3cda39ab13dce3"
 
-sys.path.insert(0, str(WAVE5_SRC))
+sys.path.insert(0, str(HERE))
+from dory_snapshot import find_dory_snapshot
 from safetensors_reader import ShardedSafeTensors
 from spheremap_quant import quantize_weight_arm
-
-
-def find_dory_snapshot() -> Path:
-    hf_home = os.environ.get("HF_HOME")
-    hub_dir = (Path(hf_home) / "hub") if hf_home else (Path.home() / ".cache" / "huggingface" / "hub")
-    model_dir = hub_dir / "models--nvidia--NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" / "snapshots"
-    snaps = sorted([p for p in model_dir.iterdir() if p.is_dir()])
-    if not snaps:
-        raise FileNotFoundError("Dory-2.0-4B-BF16 snapshot missing in HF cache")
-    return snaps[-1]
 
 
 def f16_hex(val: float) -> str:
@@ -284,19 +260,19 @@ def run_part1_ce_vectors(vec_data: dict[str, Any], anchor_ws: list[np.ndarray]) 
         "case_id": "CE2_watchdog_hang_zero_dot",
         "K": 64,
         "probe_dev": "SKIPPED",
-        "ane_ops": 0,
-        "cpu_ops": 0,
-        "ane0_dcs_rd_mib": 0.0,
+        "ane_ops": "",
+        "cpu_ops": "",
+        "ane0_dcs_rd_mib": "",
         "expected_status": "WATCHDOG_HANG",
         "observed_ane_status": "SKIPPED_WATCHDOG_KNOWN_V013",
-        "status_match": True,
+        "status_match": "",
         "exact_real_dot": 0.0,
         "ane_y0": "SKIPPED",
         "ane_y0_f16_hex": "SKIPPED",
-        "gpu_y0": 0.0,
-        "cpu_y0": 0.0,
+        "gpu_y0": "SKIPPED",
+        "cpu_y0": "SKIPPED",
         "abs_err_vs_real": "SKIPPED",
-        "notes": "Skipped on live ANE per mandatory safety rule (known V013 +Inf+(-Inf) 100s watchdog hang); cured in CE4",
+        "notes": "Not run on any device: known V013 +Inf+(-Inf) 100s watchdog hang on the ANE. CE4 runs the pre-scaled form",
     })
     print("  [CE2_watchdog_hang_zero_dot    ] SKIPPED_WATCHDOG_KNOWN_V013 (mandatory safety rule)", flush=True)
 
@@ -310,7 +286,7 @@ def run_part1_ce_vectors(vec_data: dict[str, Any], anchor_ws: list[np.ndarray]) 
     #   31 terms: w=1.0, x=1024.0 -> 31744.0
     #    1 term : w=1.0, x=1023.5 -> 32767.5
     #    1 term : w=0.5, x=0.99951171875 (1 - 2^-11) -> 32767.999755859375 = 32768 - 2^-12
-    #   16 terms: w=0.5, x=2^-16 (0x0010 exact fp16 subnormal) -> exact prod 2^-17 -> RNA rounds each to +2^-16!
+    #   16 terms: w=0.5, x=2^-16 (0x0100 exact fp16 subnormal) -> exact prod 2^-17 -> RNA rounds each to +2^-16!
     #   Exact real sum = 32768 - 2^-12 + 16*2^-17 = 32768 - 2^-13 = 32767.99987793 < 32768!
     #   Q15.16 RNA sum = 32768 - 16*2^-16 + 16*2^-16 = 32768.0 -> POS_INF!
     w_ce3b = np.zeros(64, dtype=np.float16)
@@ -479,9 +455,12 @@ def run_part1b_dory_l6_spike_peel(anchor_ws: list[np.ndarray]) -> list[dict[str,
         ane_dcs = float(rec.get("ioreport", {}).get("amc", {}).get("ANE0 DCS RD", 0)) / n_it / 1048576.0
         p50_us = float(rec.get("latency", {}).get("p50_us", -1.0))
 
-        y_ane = np.fromfile(str(out_p), dtype=np.float16).astype(np.float64) * float(post_host_unscale)
+        raw_ane = np.fromfile(str(out_p), dtype=np.float16)
+        RAW_L6.append({"tag": tag, "f16_values": raw_ane.size, "ane_output_sha256": hashlib.sha256(raw_ane.tobytes()).hexdigest()})
+        y_ane = raw_ane.astype(np.float64) * float(post_host_unscale)
         if peel_indices is not None:
             p1, p2 = peel_indices
+            # Host FP64, not the ANE: a best case for the peel arms.
             y_spike = (
                 w_ref[:, p1].astype(np.float64) * float(x_full_ref[p1])
                 + w_ref[:, p2].astype(np.float64) * float(x_full_ref[p2])
@@ -533,8 +512,9 @@ def run_part1b_dory_l6_spike_peel(anchor_ws: list[np.ndarray]) -> list[dict[str,
     # Test worst real row 1276 (w_l1=436.103, A_max*=75.14) isolated in anchored row 0 so all
     # 12,288 products are strictly >= 0 (ZERO +Inf+(-Inf) hang risk on other rows!):
     #   - uncured aligned A_max=160 -> S_l1=69,776.5 -> POS_INF
-    #   - global alpha=0x3ad1 aligned A_max=160 -> S_l1=59,446.6 -> STILL POS_INF! (proves slice-calibrated alpha fails full L6!)
-    #   - 2-channel spike peel bulk aligned A_max=24 -> S_l1=10,466.5 -> FINITE!
+    #   - global alpha=0x3ad1 aligned A_max=160 -> S_l1=59,453.1 -> still POS_INF
+    #   - aligned A_max=24 with the two spike channels set to zero -> S_l1=10,466.5 -> FINITE.
+    #     This is a smaller input, not a peel: nothing is added back.
     anchor_in_path = MODEL_DIR / "x_anchor_1024.bin"
     w_r1276 = w_l6_f16[worst_row]
     x_r3_160 = np.where(w_r1276 >= 0, np.float16(160.0), np.float16(-160.0)).astype(np.float16)
@@ -544,7 +524,7 @@ def run_part1b_dory_l6_spike_peel(anchor_ws: list[np.ndarray]) -> list[dict[str,
     for r3_tag, r3_method, r3_w, r3_x, r3_sl1 in [
         ("l6_r1276_aligned160_uncured", "uncured", w_r1276, x_r3_160, max_l1 * 160.0),
         ("l6_r1276_aligned160_alpha0x3ad1", "global_alpha_0x3ad1", (w_r1276 * alpha_f16).astype(np.float16), x_r3_160, max_l1 * 160.0 * alpha_f64),
-        ("l6_r1276_aligned24_2ch_peel", "2ch_spike_peel_alpha1", w_r1276, x_r3_24, max_l1 * 24.0),
+        ("l6_r1276_aligned24_2ch_zeroed", "bulk24_two_channels_zeroed_no_peel", w_r1276, x_r3_24, max_l1 * 24.0),
     ]:
         mlc_r3 = build_anchored_probe_fp16(r3_tag, r3_w, anchor_ws)
         xin_r3 = MODEL_DIR / f"xin_{r3_tag}.bin"
@@ -573,7 +553,7 @@ def run_part1b_dory_l6_spike_peel(anchor_ws: list[np.ndarray]) -> list[dict[str,
             "worst_row1276_val": ("+inf" if math.isinf(y0) and y0 > 0 else round(y0, 4)),
             "rmse_vs_fp64": round(err0, 6) if math.isfinite(err0) else "inf",
             "linf_vs_fp64": round(err0, 6) if math.isfinite(err0) else "inf",
-            "cos_vs_fp64": 1.0 if math.isfinite(y0) else "nan",
+            "cos_vs_fp64": "" if math.isfinite(y0) else "nan",  # one scalar has no cosine
             "row0_early_zero_prods": count_early_zero_prods(r3_w, r3_x),
         }
         results.append(row_r3)
@@ -627,6 +607,8 @@ def run_part2_packed_lut_tiles(vec_data: dict[str, Any], anchor_ws: list[np.ndar
     cb4_0 = np.array([int(h, 16) for h in codebooks[t0["packed_lut4_codebook_name"]]["u16_hex"]], dtype=np.uint16).view(np.float16)
     s4_0 = np.frombuffer(base64.b64decode(t0["packed_lut4"]["scales_f16_u16_b64"]), dtype=np.float16).reshape(64, 2)
     x0_f16 = np.frombuffer(base64.b64decode(t0["x_fp16_u16_b64"]), dtype=np.float16)
+    sha_ok_0 = hashlib.sha256(p4_0.tobytes()).hexdigest() == t0["packed_lut4"]["packed_u8_sha256"]
+    u32_ok_0 = [f"0x{w:08x}" for w in struct.unpack("<4I", p4_0[:16].tobytes())] == t0["packed_lut4"]["first4_u32_le_hex"]
     xin_t0 = MODEL_DIR / "xin_tile0.bin"
     x0_f16.tofile(str(xin_t0))
 
@@ -663,8 +645,8 @@ def run_part2_packed_lut_tiles(vec_data: dict[str, Any], anchor_ws: list[np.ndar
             "bits": 4,
             "lowering": trap_name,
             "codebook": t0["packed_lut4_codebook_name"],
-            "wire_sha256_ok": True,
-            "u32_le_parity_ok": True,
+            "wire_sha256_ok": sha_ok_0,
+            "u32_le_parity_ok": u32_ok_0,
             "probe_conv_dev": str(first_conv.get("preferred")),
             "ane_ops": int(rec.get("compute_plan", {}).get("counts", {}).get("ANE", 0)),
             "cpu_ops": int(rec.get("compute_plan", {}).get("counts", {}).get("CPU", 0)),
@@ -674,7 +656,7 @@ def run_part2_packed_lut_tiles(vec_data: dict[str, Any], anchor_ws: list[np.ndar
             "cos_vs_fp32_ref": "",
             "max_abs_err_vs_q15_16_sim": "",
             "ane_vs_cpu_max_err": "",
-            "ane_finite": True,
+            "ane_finite": bool(np.all(np.isfinite(np.fromfile(str(MODEL_DIR / f"out_{trap_name}.bin"), dtype=np.float16)))),
         })
 
     # Now execute ALL 5 tiles x BOTH LUT4 and LUT2 via 100%-ANE Lowering B (Split-K shared unit codebook + post-scale)
@@ -778,6 +760,13 @@ def run_part2_packed_lut_tiles(vec_data: dict[str, Any], anchor_ws: list[np.ndar
 
                 y_ane = np.fromfile(str(out_ane_p), dtype=np.float16)[:64].astype(np.float64)
                 y_cpu = np.fromfile(str(out_cpu_p), dtype=np.float16)[:64].astype(np.float64)
+                RAW_TILES.append({
+                    "tile": tname,
+                    "bits": bits,
+                    "lowering": lowering,
+                    "ane_f16_le_hex": y_ane.astype("<f2").tobytes().hex(),
+                    "cpu_f16_le_hex": y_cpu.astype("<f2").tobytes().hex(),
+                })
                 fin = bool(np.all(np.isfinite(y_ane)))
                 diff_ref = y_ane - y_fp32_ref
                 max_err_ref = float(np.max(np.abs(diff_ref)))
@@ -831,6 +820,8 @@ def main() -> int:
         ("ce1_ce5_live_ane_silicon.csv", ce_rows),
         ("l6_down_proj_spike_peel_live_ane.csv", l6_rows),
         ("packed_lut_tiles_live_ane.csv", tile_rows),
+        ("l6_raw_output_sha256.csv", RAW_L6),
+        ("packed_lut_tiles_raw_outputs.csv", RAW_TILES),
     ]:
         p = DATA_DIR / fname
         with p.open("w", newline="", encoding="utf-8") as fp:
