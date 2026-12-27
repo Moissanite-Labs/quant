@@ -2,8 +2,11 @@
 """Pure-stdlib offline exact-math, hardware-data, canonical-README, and hygiene verifier
 for nanbeige43_3b_metal_ih4_lut4 (Nanbeige/Nanbeige4.3-3B Apache-2.0 live Apple M1 Max Metal study).
 
+This is a consistency check of committed receipts. It never runs the Metal engine, the PyTorch
+runner or the weights, so it cannot tell whether a consistently edited measurement is true.
+
 Runs identically across -I -B, -I -O -B, and -I -B -W error with zero external packages.
-Supports --fault-test to prove 54/54 semantic, directional, and manifest corruptions are caught.
+Supports --fault-test to prove 63/63 semantic, directional, and manifest corruptions are caught.
 """
 
 from __future__ import annotations
@@ -417,6 +420,14 @@ def render_canonical_readme(
     closed_h512_kl = 100.0 * (kl_unrot - kl_h512_ls3) / (kl_unrot - kl_ih4)
     closed_peel_rms_kl = 100.0 * (kl_unrot - kl_peel_rms) / (kl_unrot - kl_ih4)
     closed_ls3_kl = 100.0 * (kl_unrot - kl_ls3) / (kl_unrot - kl_ih4)
+    rm_unrot, rm_ih4 = float(ab_unrot["logit_rmse_vs_bf16"]), float(ab_ih4["logit_rmse_vs_bf16"])
+
+    def rm_closed(row: Dict[str, str]) -> float:
+        return 100.0 * (rm_unrot - float(row["logit_rmse_vs_bf16"])) / (rm_unrot - rm_ih4)
+
+    rm_h64, rm_h512, rm_h512p, rm_unrot_p = (rm_closed(x) for x in (ab_h64_ls3, ab_h512_ls3, ab_h512_peel, ab_peel_ls3))
+    closed_h512p_kl = 100.0 * (kl_unrot - kl_h512_peel) / (kl_unrot - kl_ih4)
+    closed_peel_ls3_kl = 100.0 * (kl_unrot - kl_peel_ls3) / (kl_unrot - kl_ih4)
     sqnr_gap = float(ab_ih4["w4_mean_sqnr_db"]) - float(ab_h64_ls3["w4_mean_sqnr_db"])
 
     rot_arms = (ab_h64_ls3, ab_h512_ls3, ab_h512_peel)
@@ -461,9 +472,9 @@ def render_canonical_readme(
     )
     lines.append("")
     lines.append(
-        f"It tests three concrete questions on a third architecture. First, does leaving `down_proj` unrotated "
-        f"reproduce Tier 1 `LUT4`'s `L21.down_proj` drop (`{float(l21_down_row['lut4_unrot_down_rms_db']):.2f} dB`) "
-        f"and `{kl_ratio:.1f}x` higher KL divergence, and do `H_64 + D_64 + LS3` or `H_512 + D_512 + LS3` close that "
+        f"It tests three concrete questions on a third architecture. First, our Tier 1-style `LUT4` arm (1-shot RMS "
+        f"scales, `down_proj` not rotated) drops `L21.down_proj` to `{float(l21_down_row['lut4_unrot_down_rms_db']):.2f} dB` "
+        f"and has `{kl_ratio:.1f}x` the KL divergence of `IH-4`. No published Tier 1 result is committed here to compare with. Do `H_64 + D_64 + LS3` or `H_512 + D_512 + LS3` close that "
         f"gap across `44` effective recurrent layers?"
     )
     lines.append("")
@@ -489,24 +500,35 @@ def render_canonical_readme(
     lines.append("")
     lines.append(
         "On M1 Max, rotating all `154` matrices with `H_64 + D_64 + LS3` closes "
-        f"`{closed_h64_kl:.1f}%` of the KL gap between unrotated Tier 1 `LUT4` and published `IH-4` on this "
-        f"single-seed run (`{closed_h512_kl:.1f}%` for `H_512 + D_512 + LS3`) and runs `{l64_vs_ih4_sp:.2f}x` faster "
-        f"per modeled projection-stream step than activation-side-shared Metal `IH-4` (`{l64_vs_ih4_gpu:.2f}x` lower "
-        "`IOReport` GPU energy)."
+        f"`{closed_h64_kl:.1f}%` of the KL gap between our Tier 1-style `LUT4` arm and published `IH-4`, but only "
+        f"`{rm_h64:.1f}%` of the logit-RMSE gap. `H_512 + D_512 + LS3` closes `{closed_h512_kl:.1f}%` and `{rm_h512:.1f}%`. "
+        "Each arm is one run with one diagonal seed."
+    )
+    lines.append("")
+    lines.append(
+        f"The `H_64` kernel runs `{l64_vs_ih4_sp:.2f}x` faster per modeled projection-stream step than Metal `IH-4`, with "
+        f"`{l64_vs_ih4_gpu:.2f}x` lower `IOReport` GPU energy. That ratio compares codec plus dispatch shape, because "
+        "the `LUT4` kernels work on 2 rows per SIMDgroup and `IH-4` on 1."
     )
     lines.append("")
     lines.append(
         f"On the `289`-token chat eval, `IH-4` keeps lower KL (`{kl_ih4:.4f}` vs `{rot_kl_lo:.4f}..{rot_kl_hi:.4f}`), "
         f"lower logit RMSE (`{float(ab_ih4['logit_rmse_vs_bf16']):.4f}` vs `{rot_rm_lo:.4f}..{rot_rm_hi:.4f}`), "
-        f"and higher Top-1 (`{int(ab_ih4['top1_matches'])}` vs `{rot_t1_lo}..{rot_t1_hi}/289`), placing `IH-4` "
-        "(fidelity default) and fused `DL3` (`H_64 + D_64 + LUT4`, turbo tier) on a clean speed-versus-quality frontier."
+        f"and higher Top-1 (`{int(ab_ih4['top1_matches'])}` vs `{rot_t1_lo}..{rot_t1_hi}/289`), so the "
+        "choice between `IH-4` (lower error) and fused `DL3` (`H_64 + D_64 + LUT4`, faster) is a speed-versus-quality trade-off."
     )
     lines.append("")
-    lines.append("## Part E: Exact Codec, Artifact, and Kernel Soundness")
+    lines.append("## Part E: Exact Codec Math, Artifact Digests, and Kernel Checks")
     lines.append("")
     lines.append(
-        "The pure-stdlib verifier (`verify_nanbeige_metal_ih4_lut4.py`) and dual-mode Metal engine "
-        "(`src/nanbeige_metal_ih4_lut4.mm`) verify exact algebraic and byte-level properties before timings:"
+        "The pure-stdlib verifier (`verify_nanbeige_metal_ih4_lut4.py`) proves the exact codec math with its own code and "
+        "checks that the committed receipts agree with each other and with this page. It never runs the Metal engine or the "
+        "PyTorch runner. It is not a check of the kernels, and a timing or KL value changed consistently everywhere still passes."
+    )
+    lines.append("")
+    lines.append(
+        "The digests below were checked by `src/run_nanbeige43_3b_ablation.py`, and the last two bullets report live runs of "
+        "`src/nanbeige_metal_ih4_lut4.mm` on the M1 Max:"
     )
     lines.append("")
     lines.append(
@@ -594,8 +616,8 @@ def render_canonical_readme(
         f"`lut4_unrot_down_rms` has lower chat PPL (`{float(ab_unrot['ppl']):.2f}`) than BF16 "
         f"(`{float(ab['bf16_ref']['ppl']):.2f}`) because its negative target-alignment "
         f"(`{float(ab_unrot['target_alignment_nats']):+.4f} nats`) overpowers `+{kl_unrot:.4f}` KL "
-        f"(same sign on this single-seed `DL3` run, `{float(ab_h64_ls3['target_alignment_nats']):+.4f}` vs `IH-4` "
-        f"`{float(ab_ih4['target_alignment_nats']):+.4f}`, though `DL3` PPL sign can flip across seeds)."
+        f"(same sign on this one-seed `DL3` run, `{float(ab_h64_ls3['target_alignment_nats']):+.4f}` vs `IH-4` "
+        f"`{float(ab_ih4['target_alignment_nats']):+.4f}`, seed sensitivity not measured)."
     )
     lines.append(
         f"- **Sub-linear dual-loop drift under rotation:** Across all four rotated `LUT4` arms (including "
@@ -605,16 +627,30 @@ def render_canonical_readme(
         f"Unrotated `LUT4` reaches `{float(ab_unrot['loop1_hidden_rel_rmse']):.4f}` at Pass-1 end (not layer-isolated)."
     )
     lines.append(
-        f"- **`LS3` beats `Peel2` alone, and full rotation closes `{closed_h512_kl:.1f}%..{closed_h64_kl:.1f}%` of KL gap on this seed:** "
+        f"- **`LS3` beats `Peel2` alone on both metrics:** "
         f"`Peel2` alone closes `{closed_peel_rms_kl:.1f}%` of the KL gap (`{kl_peel_rms:.4f}`), while `LS3` (`0 B` extra) "
-        f"closes `{closed_ls3_kl:.1f}%` (`{kl_ls3:.4f}`). Rotating all `154` matrices with `H_64 + D_64 + LS3` reaches "
+        f"closes `{closed_ls3_kl:.1f}%` (`{kl_ls3:.4f}`). Logit RMSE falls from `{rm_unrot:.4f}` to "
+        f"`{float(ab_peel_rms['logit_rmse_vs_bf16']):.4f}` and `{float(ab_ls3['logit_rmse_vs_bf16']):.4f}`."
+    )
+    lines.append(
+        f"- **How much of the gap rotation closes depends on the metric:** `H_64 + D_64 + LS3` closes `{closed_h64_kl:.1f}%` on KL and "
+        f"`{rm_h64:.1f}%` on logit RMSE. `H_512 + D_512 + LS3` closes `{closed_h512_kl:.1f}%` and `{rm_h512:.1f}%`, and `+Peel2` closes "
+        f"`{closed_h512p_kl:.1f}%` and `{rm_h512p:.1f}%`."
+    )
+    lines.append(
+        f"- **On logit RMSE an unrotated arm beats all three:** `lut4_unrot_down_peel2_ls3` leaves `down_proj` unrotated and reaches "
+        f"`{float(ab_peel_ls3['logit_rmse_vs_bf16']):.4f}` (`{rm_unrot_p:.1f}%` closed) against `{rot_rm_lo:.4f}..{rot_rm_hi:.4f}` for the "
+        f"rotated `LS3` arms. On KL it is worse (`{kl_peel_ls3:.4f}`, `{closed_peel_ls3_kl:.1f}%` closed)."
+    )
+    lines.append(
+        f"- **Rotated arms in detail:** Rotating all `154` matrices with `H_64 + D_64 + LS3` reaches "
         f"`KL {kl_h64_ls3:.4f}` (`{int(ab_h64_ls3['top1_matches'])}/289` Top-1, `L21` `{float(ab_h64_ls3['l21_down_proj_sqnr_db']):.2f} dB`), "
         f"and `H_512 + D_512 + LS3` reaches `KL {kl_h512_ls3:.4f}` (`{int(ab_h512_ls3['top1_matches'])}/289` Top-1)."
     )
     lines.append(
-        f"- **Single-seed variation and speed-versus-quality trade-off:** The spread among the three rotated `LS3` "
+        f"- **One diagonal seed per rotated arm, and a speed-versus-quality trade-off:** The spread among the three rotated `LS3` "
         f"arms (`{rot_kl_lo:.4f}..{rot_kl_hi:.4f}` KL, `{rot_t1_lo}..{rot_t1_hi}/289` Top-1, "
-        f"`{rot_rm_lo:.4f}..{rot_rm_hi:.4f}` RMSE) is single-seed 289-token variance. At `{float(ab_ih4['payload_gib']):.4f} GiB`, "
+        f"`{rot_rm_lo:.4f}..{rot_rm_hi:.4f}` RMSE) comes from one seed and `289` tokens. We did not measure seed sensitivity, so we do not rank them. At `{float(ab_ih4['payload_gib']):.4f} GiB`, "
         f"`IH-4` keeps a `+{sqnr_gap:.2f} dB` W4 SQNR edge (`{float(ab_ih4['w4_mean_sqnr_db']):.2f}` vs "
         f"`{float(ab_h64_ls3['w4_mean_sqnr_db']):.2f} dB`), lower KL (`{kl_ih4:.4f}`), and lower RMSE (`{float(ab_ih4['logit_rmse_vs_bf16']):.4f}`)."
     )
@@ -624,7 +660,7 @@ def render_canonical_readme(
     lines.append(
         f"All `{sum(p6_all)}/{total_timed}` timed rows (`{len(d44_rows)}` modeled 44L rows + `{len(sh_rows)}` "
         "per-shape rows) ran on Apple M1 Max (`MacBookPro18,2`, 32-core Apple7 GPU, 48 MiB SLC, 64 GiB LPDDR5, "
-        f"AC power) under an atomic `.bench_lock` with fail-closed `GPUPH P6 = 1` (`{min_mhz:.1f}..{max_mhz:.1f} MHz`), "
+        f"AC power) one job at a time under a local benchmark lock, with fail-closed `GPUPH P6 = 1` (`{min_mhz:.1f}..{max_mhz:.1f} MHz`), "
         "`smc_fallback = 0`, and `0` rejected SMC reads."
     )
     lines.append("")
@@ -692,12 +728,16 @@ def render_canonical_readme(
         f"`{float(bf_44['gpu_j_per_step']):.3f} GPU J/step`)."
     )
     lines.append(
-        f"- **Rotated `LUT4` wins on matched-harness speed and GPU energy:** `lut4_h64_fused` runs in "
+        f"- **Rotated `LUT4` kernels are faster and use less GPU energy in this harness:** `lut4_h64_fused` runs in "
         f"`{float(l64_44['med_ms_per_step']):.2f}` vs `{float(ih4_44['med_ms_per_step']):.2f} ms/step` "
         f"(`{float(l64_44['steps_per_s']):.2f} steps/s`, `{float(l64_44['speedup_vs_bf16']):.2f}x` BF16, "
         f"`{l64_vs_ih4_sp:.2f}x` faster than `ih4_fused`) at `{float(l64_44['eff_gb_s']):.1f} GB/s`, with "
         f"`{l64_vs_ih4_gpu:.2f}x` lower GPU energy than `IH-4` (`{float(l64_44['gpu_j_per_step']):.3f}` vs "
         f"`{float(ih4_44['gpu_j_per_step']):.3f} GPU J/step`) and `{l64_vs_bf_gpu:.2f}x` lower than BF16."
+    )
+    lines.append(
+        f"- **What the `{l64_vs_ih4_sp:.2f}x` compares:** It is codec plus dispatch shape, not codec alone. `LUT4` kernels handle 2 rows per "
+        "SIMDgroup and `ih4_fused` handles 1. That difference may be part of the ratio on every shape. We did not run a 1-row `LUT4` kernel."
     )
     lines.append(
         f"- **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches "
@@ -721,8 +761,8 @@ def render_canonical_readme(
         f"On narrow GQA `k_v_proj` (`1024x3072`), 1-row-per-SIMDgroup `ih4_fused` (`256` threadgroups = `8` "
         f"TGs/core, `{kv_ih4_us:.2f} us`) beats 2-row-per-SIMDgroup `lut4_fused` (`128` TGs = `4` TGs/core, "
         f"`{kv_l0_us:.2f} us`), `lut4_h64_fused` (`{kv_l64_us:.2f} us`), and `lut4_h512_fused` (`{kv_l512_us:.2f} us`). "
-        "This flip reflects the 1-row/SG vs 2-row/SG dispatch geometry rather than the codec (this study did not "
-        "sweep a 1-row/SG `LUT4` kernel):"
+        "The likely cause is the 1-row vs 2-row dispatch shape, since the order flips only on this narrow matrix. "
+        "This study did not sweep a 1-row `LUT4` kernel, so that is not proven:"
     )
     lines.append("")
     lines.append(
@@ -763,13 +803,32 @@ def render_canonical_readme(
     lines.append("# 2. Portable build + live 9/9 Metal selftest (K=3072) without m1max_sense_helper (-DHAVE_M1MAX_SENSE=0)")
     lines.append("make SENSE_DIR=/nonexistent build")
     lines.append("../bin/nanbeige_metal_ih4_lut4 selftest")
+    lines.append("```")
     lines.append("")
+    lines.append(
+        "The benchmarks need the MIT telemetry helper from the `sense` repository. It is not on the `sense` main branch yet, "
+        "so fetch it by commit. Without it `make build` prints a warning and `bench_44l` stops with an error."
+    )
+    lines.append("")
+    lines.append("```bash")
     lines.append("# 3. Full build + live 9/9 Metal selftest (K=3072) with IOReport/AppleSMC telemetry (-DHAVE_M1MAX_SENSE=1)")
-    lines.append("make build")
+    lines.append('SENSE="$(mktemp -d)/sense"')
+    lines.append('git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"')
+    lines.append('git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b')
+    lines.append('git -C "$SENSE" checkout FETCH_HEAD')
+    lines.append('make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build')
     lines.append("../bin/nanbeige_metal_ih4_lut4 selftest")
     lines.append("")
-    lines.append("# 4. Replay 44L cold-DRAM modeled projection stream into a scratch file (requires idle GPU)")
+    lines.append("# 4. Replay the 44L projection stream and the per-shape sweep into scratch files (requires idle GPU)")
     lines.append("../bin/nanbeige_metal_ih4_lut4 bench_44l ../bin/replay_44l.csv")
+    lines.append("../bin/nanbeige_metal_ih4_lut4 bench_shapes ../bin/replay_shapes.csv")
+    lines.append("")
+    lines.append("# 5. Rerun the 289-token CPU accuracy arms and the live Metal parity rows into a scratch folder")
+    lines.append("#    --lock-sh is optional: a wrapper script that runs GPU jobs one at a time")
+    lines.append(f"python3 -m pip install torch=={renv['torch_version']} numpy safetensors")
+    lines.append("hf download Nanbeige/Nanbeige4.3-3B --revision 1839e48bbb22c1991b1b7ff53122a26d981fc82d")
+    lines.append("hf download ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4 --revision 2cbcc0370a14e324f1beb58abc16e58d0d5ba527")
+    lines.append("python3 src/run_nanbeige43_3b_ablation.py --out-dir ../bin/replay --metal-bin ../bin/nanbeige_metal_ih4_lut4")
     lines.append("```")
     lines.append("")
     lines.append("Compiled binaries live in `../bin/` so zero binaries or weight files reside inside this study directory.")

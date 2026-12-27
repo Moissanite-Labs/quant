@@ -99,18 +99,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def find_hf_snapshot(repo_slug: str, rev: str | None = None) -> Path:
+def find_hf_snapshot(repo_slug: str, rev: str) -> Path:
+    """Return the cached snapshot for exactly rev. Never falls back to another revision."""
     base = Path.home() / ".cache" / "huggingface" / "hub" / ("models--" + repo_slug.replace("/", "--")) / "snapshots"
-    if not base.exists():
-        raise FileNotFoundError(f"HF cache missing {repo_slug} under {base}")
-    if rev is not None:
-        p = base / rev
-        if p.exists():
-            return p
-    snaps = sorted([p for p in base.iterdir() if p.is_dir()])
-    if not snaps:
-        raise FileNotFoundError(f"No snapshot found for {repo_slug}")
-    return snaps[-1]
+    snap = base / rev
+    if not snap.is_dir():
+        raise FileNotFoundError(f"Missing pinned snapshot; run `hf download {repo_slug} --revision {rev}`")
+    return snap
 
 
 def fwht_last(x: torch.Tensor, blk: int) -> torch.Tensor:
@@ -363,7 +358,7 @@ class BaseShardReader:
 
 def run_metal_parity_check(
     metal_bin: Path,
-    lock_sh: Path,
+    lock_sh: Path | None,
     scratch_dir: Path,
     mode: str,
     r: int,
@@ -392,7 +387,8 @@ def run_metal_parity_check(
             if mode == "lut4_h512_peel2":
                 tensors["peel_idx"].contiguous().numpy().tofile(scratch_dir / "peel_idx.u16")
                 tensors["peel_val"].contiguous().numpy().tofile(scratch_dir / "peel_val.f32")
-        cmd = [str(lock_sh), str(metal_bin), "verify_real", mode, str(r), str(k), str(scratch_dir)]
+        wrapper = [str(lock_sh)] if lock_sh is not None else []
+        cmd = wrapper + [str(metal_bin), "verify_real", mode, str(r), str(k), str(scratch_dir)]
         res = subprocess.run(cmd, check=True, capture_output=True, text=True)
         return json.loads(res.stdout.strip().splitlines()[-1])
     finally:
@@ -404,7 +400,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--metal-bin", type=Path, required=True)
-    ap.add_argument("--lock-sh", type=Path, required=True)
+    ap.add_argument("--lock-sh", type=Path, default=None, help="optional wrapper script that serialises GPU jobs; the binary runs directly without it")
     ap.add_argument("--parity-only", action="store_true")
     args = ap.parse_args()
 
@@ -414,7 +410,7 @@ def main() -> int:
     scratch_dir = args.metal_bin.parent / "_tmp_nanbeige_parity"
 
     base_dir = find_hf_snapshot("Nanbeige/Nanbeige4.3-3B", EXPECTED_BASE_REV)
-    ih4_dir = find_hf_snapshot("ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4")
+    ih4_dir = find_hf_snapshot("ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4", "2cbcc0370a14e324f1beb58abc16e58d0d5ba527")
     print(f"Base snapshot: {base_dir.name}")
     print(f"IH-4 snapshot: {ih4_dir.name}")
 
