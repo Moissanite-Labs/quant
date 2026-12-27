@@ -1,0 +1,50 @@
+{
+  "upstream_repo": "XHToken/Spark-X2.6-4B",
+  "upstream_revision": "12ccdad6047e5a42fc84915b73ec854b50b6cba5",
+  "upstream_license": "Apache-2.0",
+  "upstream_shard_sha256": [
+    "9ba8a59a47ce4197d5c749c76c04272e0b4b880747b31b9167a82d8757e90665",
+    "f0cad973670dda858a177d62a1845f9ec3c3e2a7a1cdbd34f98ab6789fbd452d",
+    "479c8aecd24d1d4c6c2243541b36acc6a84df4c0706a7ccaacda748eac46b8e8",
+    "766cd843c58676b0be533b465368a76f574f36bea074f4d16f7e37d910423d08",
+    "e2cb22cc6aa1dccdc30042170841058a1a8cffb7e9eb57356c86ae14fc4ca0e3"
+  ],
+  "ih4_repo": "ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4",
+  "ih4_license": "Apache-2.0",
+  "ih4_model_safetensors_sha256": "c4f277d3641f18db399a2f04814163026f6a0563661842ac4941a91b010eb9c9",
+  "ih4_payload_bytes": 2354754560,
+  "ih4_payload_gib": 2.193,
+  "logical_params": 4112079360,
+  "w4_matrices": 180,
+  "w4_all_k_divisible_by_512": true,
+  "tied_w8_sqnr_db": 44.3083,
+  "token_ids_sha256": "a23fbe31d0084082ee58b1a737977956056e84318f9822fe655c550d7673d8e1",
+  "scored_tokens": 244,
+  "passage_lengths": [
+    73,
+    56,
+    67,
+    52
+  ],
+  "rtx3080_receipt_reference": {
+    "bf16_ppl": 40.2555,
+    "ih4_ppl": 42.166,
+    "ih4_top1_pct": 84.02,
+    "ih4_kl": 0.071471,
+    "ih4_logit_rmse": 0.5193,
+    "ih4_decode_tok_s": 9.96,
+    "ih4_nvml_j_per_tok": 7.855
+  },
+  "m1max_cpu_reproduction": {
+    "bf16_ppl": 40.2696,
+    "ih4_ppl": 42.265,
+    "ih4_top1_pct": 83.2,
+    "ih4_kl": 0.071275,
+    "ih4_logit_rmse": 0.5153,
+    "ih4_w4_mean_sqnr_db": 22.3496
+  },
+  "runtime_env": {
+    "python_version": "3.12.15",
+    "torch_version": "2.16.0"
+  }
+}

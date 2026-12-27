@@ -57,7 +57,7 @@
   <div class="page-head">
     <div class="wrap">
       <h1>Every study, and what came of it</h1>
-      <p class="lede">84 studies and 28 experiments, with the main results on real models. This is a working record. It has not been peer reviewed, and nothing here is a finished product.</p>
+      <p class="lede">85 studies and 28 experiments, with the main results on real models. This is a working record. It has not been peer reviewed, and nothing here is a finished product.</p>
       <ul class="jump"><li><a href="#results">Main results</a></li><li><a href="#studies">Studies</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#limits">Limits</a></li><li><a href="data.json">Data as JSON</a></li></ul>
     </div>
   </div>
@@ -130,7 +130,7 @@
 <div><dt><span class="oc oc--held">Held: 7</span></dt><dd>The main result passed the test the study set for it.</dd></div>
 <div><dt><span class="oc oc--mixed">Mixed: 22</span></dt><dd>Some of it held and some did not.</dd></div>
 <div><dt><span class="oc oc--failed">Did not hold: 7</span></dt><dd>The main idea failed its test, or a release was refused.</dd></div>
-<div><dt><span class="oc oc--measured">Measured: 10</span></dt><dd>A measurement with no pass mark.</dd></div>
+<div><dt><span class="oc oc--measured">Measured: 11</span></dt><dd>A measurement with no pass mark.</dd></div>
 <div><dt><span class="oc oc--proof">Proof: 29</span></dt><dd>Exact arithmetic, Lean or synthetic data. No real model was run.</dd></div>
 <div><dt><span class="oc oc--audit">Audit: 9</span></dt><dd>A check of another project&#x27;s code or numbers.</dd></div>
 </dl>
@@ -205,7 +205,8 @@
 <li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/s78-engram-lora-capacity-siliquant-mdl">Splitting bits between weights and an adapter</a></h4><p>How to share a fixed budget between the weights and a low-rank correction. 17 theorems.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-24">24 November 2026</time></div></li>
 <li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/expedition-fisher-kintsugi-memt">Where average KL misleads</a></h4><p>An exact example in which the arm with the higher average KL is the one that keeps the right answer, and the sample size needed to trust a worst-case figure.</p><div class="foot"><span class="oc oc--proof">Proof</span><time datetime="2026-11-23">23 November 2026</time></div></li>
 </ul></details>
-<details class="topic" id="topic-kernels"><summary><h3>Kernels, engines and files</h3><span>11</span></summary><ul class="studies">
+<details class="topic" id="topic-kernels"><summary><h3>Kernels, engines and files</h3><span>12</span></summary><ul class="studies">
+<li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/m1max-spark-x26-4b-metal-ih4-lut4">Rotated lookup tables or trellis codes for Spark on M1 Max</a></h4><p>Rotated 4-bit lookup-table weights ran a synthetic layer stream 1.53 times faster than the trellis format on an M1 Max GPU. The trellis format kept lower output error on a 244-token test.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-12-27">27 December 2026</time></div></li>
 <li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/bf16-tbe-bf16x-codec-study">Packing 16-bit weights with no loss</a></h4><p>Two codecs, 0 bit mismatches on 530 tensors. The one built for fast decoding ran slower than plain 16-bit on an RTX 3080, and the record says why.</p><div class="foot"><span class="oc oc--mixed">Mixed</span><time datetime="2026-11-30">30 November 2026</time></div></li>
 <li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/aletheion-qwen25-live-llm-engine">A whole model on lattice weights</a></h4><p>Qwen2.5-0.5B running end to end from the A16 format on a laptop RTX 3080, with a parity check that found 0 errors. The engine report has the speeds.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
 <li><h4><a href="https://github.com/Moissanite-Labs/quant/tree/main/studies/audit115r-e8had-simd-ballpack">Decoding turned E8 on a CPU</a></h4><p>The rotation can be skipped, but unpacking the lattice index still takes 68 to 75% of the time. No CPU advantage over Q4_K_M is claimed.</p><div class="foot"><span class="oc oc--measured">Measured</span><time datetime="2026-11-26">26 November 2026</time></div></li>
