@@ -3,7 +3,7 @@
 for spark_x26_4b_metal_ih4_lut4 (XHToken/Spark-X2.6-4B Apache-2.0 live Apple M1 Max Metal study).
 
 Runs identically across -I -B, -I -O -B, and -I -B -W error with zero external packages.
-Supports --fault-test to prove 46/46 semantic and manifest corruptions are caught.
+Supports --fault-test to prove 48/48 semantic and manifest corruptions are caught.
 """
 
 from __future__ import annotations
@@ -284,7 +284,6 @@ def render_canonical_readme(
     l64_vs_bf_gpu = float(bf_36["gpu_j_per_tok"]) / float(l64_36["gpu_j_per_tok"])
     l512_vs_ih4_sp = float(ih4_36["med_ms_per_tok"]) / float(l512_36["med_ms_per_tok"])
     peel_36l_ms = float(l512p_36["med_ms_per_tok"]) - float(l512_36["med_ms_per_tok"])
-    ih4_m1_vs_rtx = float(ih4_36["tok_per_s"]) / float(rtx["ih4_decode_tok_s"])
 
     by_sa = {(r["shape"], r["arm"]): float(r["med_gpu_us"]) for r in sh_rows}
     peel_shape_all180_ms = 36.0 * (
@@ -373,8 +372,16 @@ def render_canonical_readme(
     lines.append(
         "On M1 Max, leaving `down_proj` unrotated under 1-shot RMS scaling explains almost all of Tier 1 `LUT4`'s "
         f"accuracy collapse. Rotating all 180 matrices with `H_64 + D_64 + LS3` closes `{closed_h64_pct:.1f}%` "
-        f"of the logit-RMSE gap and runs `{l64_vs_ih4_sp:.2f}x` faster than fused Metal `IH-4` (`{l64_vs_ih4_gpu:.2f}x` "
-        f"lower GPU energy), while `H_512 + D_512 + LS3` closes `{closed_h512_pct:.1f}%` and runs `{l512_vs_ih4_sp:.2f}x` faster."
+        f"of the logit-RMSE gap and runs `{l64_vs_ih4_sp:.2f}x` faster per modeled projection-stream step than "
+        f"fused Metal `IH-4` (`{l64_vs_ih4_gpu:.2f}x` lower GPU energy), while `H_512 + D_512 + LS3` closes "
+        f"`{closed_h512_pct:.1f}%` and runs `{l512_vs_ih4_sp:.2f}x` faster."
+    )
+    lines.append("")
+    lines.append(
+        f"On the `244`-token CPU eval, `IH-4` keeps lower KL (`{float(ab_ih4['kl_vs_bf16']):.4f}` vs "
+        f"`{float(ab_h64_ls3['kl_vs_bf16']):.4f}`) and higher Top-1 (`{int(ab_ih4['top1_matches'])}` vs "
+        f"`{int(ab_h64_ls3['top1_matches'])}/244`), so rotated `LUT4` vs `IH-4` is a speed-versus-quality trade-off "
+        "rather than a strict accuracy win."
     )
     lines.append("")
     lines.append("## Part E: Exact Codec, Artifact, and Kernel Soundness")
@@ -475,14 +482,15 @@ def render_canonical_readme(
         f"`{rot_ppl_lo:.2f}..{rot_ppl_hi:.2f}` PPL) is single-seed 244-token noise and can reorder across diagonal seeds."
     )
     lines.append(
-        f"- **True codec gap under matched rotation:** At `{float(ab_ih4['payload_gib']):.4f} GiB`, `IH-4` keeps "
-        f"a real `+{sqnr_gap:.2f} dB` W4 SQNR edge (`{float(ab_ih4['w4_mean_sqnr_db']):.2f}` vs "
+        f"- **Speed-versus-quality trade-off under matched rotation:** At `{float(ab_ih4['payload_gib']):.4f} GiB`, "
+        f"`IH-4` keeps a real `+{sqnr_gap:.2f} dB` W4 SQNR edge (`{float(ab_ih4['w4_mean_sqnr_db']):.2f}` vs "
         f"`{float(ab_h64_ls3['w4_mean_sqnr_db']):.2f} dB`), lower KL (`{float(ab_ih4['kl_vs_bf16']):.4f}` vs "
-        f"`{rot_kl_lo:.4f}..{rot_kl_hi:.4f}`), and lower logit RMSE (`{rm_ih4:.4f}` vs "
-        f"`{rot_rm_lo:.4f}..{rot_rm_hi:.4f}`, PPL `{float(ab_ih4['ppl']):.2f}`)."
+        f"`{rot_kl_lo:.4f}..{rot_kl_hi:.4f}`), higher Top-1 than `H_64 + D_64 + LS3` "
+        f"(`{int(ab_ih4['top1_matches'])}` vs `{int(ab_h64_ls3['top1_matches'])}/244`), and lower logit RMSE "
+        f"(`{rm_ih4:.4f}` vs `{rot_rm_lo:.4f}..{rot_rm_hi:.4f}`, PPL `{float(ab_ih4['ppl']):.2f}`)."
     )
     lines.append("")
-    lines.append("## Part I.2: Live M1 Max Metal Bandwidth, Decode Stream, and Energy")
+    lines.append("## Part I.2: Live M1 Max Metal Bandwidth, Modeled 36L Projection Stream, and Energy")
     lines.append("")
     lines.append(
         f"All `{total_timed}/{total_timed}` timed rows (`{len(d36_rows)}` full-36L rows + `{len(sh_rows)}` "
@@ -499,24 +507,31 @@ def render_canonical_readme(
         f"`{rail_gt_pstr_sh}/{len(sh_rows)}` shape rows)."
     )
     lines.append("")
-    lines.append("### 1. Full 36-Layer Cold-DRAM Projection + LM-Head Decode Stream (`data/spark_metal_36l_decode.csv`)")
+    lines.append("### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_decode.csv`)")
     lines.append("")
     lines.append(
-        f"Each token dispatches all `180` W4 projections, `36` BF16 `g_proj` gates, and the tied `W8` `(131072, 2560)` "
-        f"LM-head (`{float(ih4_36['logical_gib']):.4f} GiB` logical traffic vs `{float(bf_36['logical_gib']):.4f} GiB` "
+        f"Each modeled projection-stream step in `run_bench_36l` dispatches all `180` W4 projections, `36` BF16 "
+        f"`g_proj` gates, and the tied `W8` `(131072, 2560)` LM-head on constant rotating buffers with a fixed input "
+        f"vector (`{float(ih4_36['logical_gib']):.4f} GiB/step` logical traffic vs `{float(bf_36['logical_gib']):.4f} GiB/step` "
         "BF16, excluding the `373,760 B` RMSNorm vectors, KV attention, RMSNorm, and GeGLU ops)."
+    )
+    lines.append("")
+    lines.append(
+        "Because this synthetic harness excludes attention, normalization, and activations, the table reports matched-harness "
+        "rates and energy per modeled projection-stream step (`ms/step`, `steps/s`, `J/step`) rather than full end-to-end "
+        "token generation."
     )
     lines.append("")
     lines.append(
         f"Cold-SLC rotating rings (`968 MiB` for 4-bit, `1.21 GiB` for BF16, `>12x` M1 Max's 48 MB SLC) force true "
         f"LPDDR5 streaming (`SLC = {min_slc:.2f}%..{max_slc:.2f}%` on all fused arms). In this table, "
-        f"`lut4_h512_peel2_fused` adds `Peel2` to all `180` projections (`{float(l512p_36['logical_gib']):.4f} GiB`), "
+        f"`lut4_h512_peel2_fused` adds `Peel2` to all `180` projections (`{float(l512p_36['logical_gib']):.4f} GiB/step`), "
         f"an upper bound on `down_proj`-only `Peel2` (`{float(ab_h512_peel['payload_gib']):.4f} GiB`):"
     )
     lines.append("")
     lines.append(
-        "| 36L Metal Arm | Logical (`GiB`) | Median (`ms/tok`) | Decode (`tok/s`) | vs BF16 | "
-        "Eff (`GB/s`) | DCS RD (`GiB`) / SLC | Energy (`J/tok` GPU / PSTR / Rail) |"
+        "| 36L Metal Arm | Logical (`GiB/step`) | Median (`ms/step`) | Rate (`steps/s`) | vs BF16 | "
+        "Eff (`GB/s`) | DCS RD (`GiB/step`) / SLC | Energy (`J/step` GPU / PSTR / Rail) |"
     )
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for r in d36_rows:
@@ -532,31 +547,31 @@ def render_canonical_readme(
     lines.append(
         f"- **Fusing `IH-4` eliminates materialization overhead:** Stateless 4-step `uint` register decoding plus "
         f"online `H_64` (`ih4_fused`) runs `{ih4_vs_unp_sp:.2f}x` faster than unfused `ih4_unpacked_bf16` "
-        f"(`{float(ih4_36['tok_per_s']):.2f}` vs `{float(unp_36['tok_per_s']):.2f} tok/s`), cuts DRAM reads "
-        f"`{ih4_vs_unp_dcs:.2f}x`, and cuts `IOReport` GPU energy `{ih4_vs_unp_gpu:.2f}x`. For scale, this "
-        f"projection-only Metal stream is `{ih4_m1_vs_rtx:.2f}x` the full end-to-end generation rate "
-        f"(`{float(rtx['ih4_decode_tok_s']):.2f} tok/s`) on an RTX 3080 Laptop GPU."
+        f"(`{float(ih4_36['med_ms_per_tok']):.2f}` vs `{float(unp_36['med_ms_per_tok']):.2f} ms/step`, "
+        f"`{float(ih4_36['tok_per_s']):.2f}` vs `{float(unp_36['tok_per_s']):.2f} steps/s`), cuts DRAM reads "
+        f"`{ih4_vs_unp_dcs:.2f}x`, and cuts `IOReport` GPU energy `{ih4_vs_unp_gpu:.2f}x`."
     )
     lines.append(
         f"- **Per-block decode overhead limits `IH-4` on Apple7:** Although `ih4_fused` cuts DRAM reads "
         f"`{bf_vs_ih4_dcs:.2f}x` below BF16, its overall per-block decode, bit-unpack, and ALU overhead caps "
         f"effective bandwidth at `{float(ih4_36['eff_gb_s']):.1f} GB/s` and raises `IOReport` GPU energy "
         f"`{ih4_gpu_vs_bf:.2f}x` above BF16 (`{float(ih4_36['gpu_j_per_tok']):.3f}` vs "
-        f"`{float(bf_36['gpu_j_per_tok']):.3f} J/tok`)."
+        f"`{float(bf_36['gpu_j_per_tok']):.3f} GPU J/step`)."
     )
     lines.append(
-        f"- **Rotated `LUT4` wins on speed and GPU energy:** `lut4_h64_fused` reaches "
-        f"`{float(l64_36['tok_per_s']):.2f} tok/s` (`{float(l64_36['speedup_vs_bf16']):.2f}x` BF16, "
-        f"`{l64_vs_ih4_sp:.2f}x` faster than fused `IH-4`) at `{float(l64_36['eff_gb_s']):.1f} GB/s` with "
-        f"`{l64_vs_ih4_gpu:.2f}x` lower GPU energy than `IH-4` and `{l64_vs_bf_gpu:.2f}x` lower GPU energy than "
-        f"BF16 (`{float(l64_36['gpu_j_per_tok']):.3f}` vs `{float(bf_36['gpu_j_per_tok']):.3f} J/tok`)."
+        f"- **Rotated `LUT4` wins on matched-harness speed and GPU energy:** `lut4_h64_fused` runs in "
+        f"`{float(l64_36['med_ms_per_tok']):.2f}` vs `{float(ih4_36['med_ms_per_tok']):.2f} ms/step` "
+        f"(`{float(l64_36['tok_per_s']):.2f} steps/s`, `{float(l64_36['speedup_vs_bf16']):.2f}x` BF16, "
+        f"`{l64_vs_ih4_sp:.2f}x` faster than `ih4_fused`) at `{float(l64_36['eff_gb_s']):.1f} GB/s`, with "
+        f"`{l64_vs_ih4_gpu:.2f}x` lower GPU energy than `IH-4` (`{float(l64_36['gpu_j_per_tok']):.3f}` vs "
+        f"`{float(ih4_36['gpu_j_per_tok']):.3f} GPU J/step`) and `{l64_vs_bf_gpu:.2f}x` lower than BF16."
     )
     lines.append(
         f"- **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches "
-        f"`{float(l512_36['tok_per_s']):.2f} tok/s` (`{l512_vs_ih4_sp:.2f}x` `IH-4`). Adding `Peel2` across all "
-        f"`180` projections implies `+{peel_shape_all180_ms:.3f} ms/tok` from per-shape medians "
-        f"(`+{peel_shape_down_ms:.3f} ms/tok` for `down_proj`-only). The `+{peel_36l_ms:.3f} ms/tok` single-run "
-        f"36L stream delta lies within timing noise (`{float(l512p_36['tok_per_s']):.2f} tok/s`)."
+        f"`{float(l512_36['tok_per_s']):.2f} steps/s` (`{l512_vs_ih4_sp:.2f}x` `IH-4`). Adding `Peel2` across all "
+        f"`180` projections implies `+{peel_shape_all180_ms:.3f} ms/step` from per-shape medians "
+        f"(`+{peel_shape_down_ms:.3f} ms/step` for `down_proj`-only). The `+{peel_36l_ms:.3f} ms/step` single-run "
+        f"36L stream delta lies within timing noise (`{float(l512p_36['tok_per_s']):.2f} steps/s`)."
     )
     lines.append("")
     lines.append("### 2. Per-Shape Cold-DRAM Kernel Bandwidth (`data/spark_metal_shape_bandwidth.csv`)")
@@ -874,6 +889,10 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
     check(rm_peel_ls3_v > 1.0 and rm_peel_ls3_v > rm_h64_rms_v, "expected unrotated Peel2+LS3 to still stall > 1.0")
     check(rm_ih4_v < rm_h64_rms_v < 1.0 and rm_unrot_v / max(rm_h64_rms_v, 1e-9) > 5.0,
           "expected H_64 RMS rotation to cut unrotated RMSE > 5x into (IH-4, 1.0)")
+    check(
+        int(ab_by_arm["ih4_published"]["top1_matches"]) > int(ab_by_arm["lut4_h64_d64_all180_ls3"]["top1_matches"]),
+        "expected IH-4 Top-1 > H_64 + D_64 + LS3 Top-1",
+    )
     for rot_arm in ("lut4_h64_d64_all180_ls3", "lut4_h512_d512_all180_ls3", "lut4_h512_d512_peel2_ls3"):
         r_rm = float(ab_by_arm[rot_arm]["logit_rmse_vs_bf16"])
         r_kl = float(ab_by_arm[rot_arm]["kl_vs_bf16"])
@@ -1227,7 +1246,7 @@ def regen_readme_in_dir(dst: Path) -> None:
 
 
 def run_fault_tests() -> int:
-    """Verify baseline passes, then mutate temporary copies across 46 failure classes; require 46/46 caught."""
+    """Verify baseline passes, then mutate temporary copies across 48 failure classes; require 48/48 caught."""
     base_rc, base_rep = run_verification(ROOT)
     if base_rc != 0:
         print(f"FAULT_TEST_BASELINE_FAILED: {base_rep['errors']}", file=sys.stderr)

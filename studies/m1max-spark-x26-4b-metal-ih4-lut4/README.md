@@ -10,7 +10,9 @@ Zero model weights are stored in this study directory. All real-weight evaluatio
 
 Spark-X2.6-4B is a 4.11-billion-parameter language model with 36 layers, head-gated grouped-query attention, and GeGLU feed-forward blocks. All 180 of its 4-bit weight matrices have input widths divisible by both `64` and `512` (`2560`, `4096`, and `10240`), so both 64-point and 512-point Walsh-Hadamard rotations fit cleanly without padding.
 
-On M1 Max, leaving `down_proj` unrotated under 1-shot RMS scaling explains almost all of Tier 1 `LUT4`'s accuracy collapse. Rotating all 180 matrices with `H_64 + D_64 + LS3` closes `98.4%` of the logit-RMSE gap and runs `1.53x` faster than fused Metal `IH-4` (`1.53x` lower GPU energy), while `H_512 + D_512 + LS3` closes `97.9%` and runs `1.35x` faster.
+On M1 Max, leaving `down_proj` unrotated under 1-shot RMS scaling explains almost all of Tier 1 `LUT4`'s accuracy collapse. Rotating all 180 matrices with `H_64 + D_64 + LS3` closes `98.4%` of the logit-RMSE gap and runs `1.53x` faster per modeled projection-stream step than fused Metal `IH-4` (`1.53x` lower GPU energy), while `H_512 + D_512 + LS3` closes `97.9%` and runs `1.35x` faster.
+
+On the `244`-token CPU eval, `IH-4` keeps lower KL (`0.0713` vs `0.1106`) and higher Top-1 (`203` vs `193/244`), so rotated `LUT4` vs `IH-4` is a speed-versus-quality trade-off rather than a strict accuracy win.
 
 ## Part E: Exact Codec, Artifact, and Kernel Soundness
 
@@ -47,21 +49,23 @@ Key mechanistic findings across all `180` matrices (`data/spark_180_layer_sqnr.c
 - **Why `Peel2` alone stalls on unrotated `down_proj`:** Peeling 2 channels per row cuts unrotated RMS logit RMSE only to `3.5044` (`L35 down_proj` `18.71 dB`), because Spark's GeGLU `down_proj` spreads outliers across more than two channels (`0.0129%` above `5x` row RMS). Adding 3-step Lloyd-Max scaling (`LS3`, zero extra bytes) helps more than `Peel2` alone (`2.3548`), and `Peel2 + LS3` still stalls at `1.4923`.
 - **Rotating `down_proj` closes `97.9%..98.4%` of the gap:** Applying `H_64` to all `180` matrices under RMS scaling drops logit RMSE `9.55x` (`6.8483` to `0.7172`). Adding Rademacher diagonals and `LS3` drops it `11.10x` to `0.6172` (`H_64 + D_64`), `0.6452` (`H_512 + D_512`), and `0.6520` (`+Peel2`).
 - **Single-seed variation among rotated arms:** The small spread among the three rotated `LS3` arms (`0.6172..0.6520` RMSE, `193..205/244` Top-1, `40.33..42.36` PPL) is single-seed 244-token noise and can reorder across diagonal seeds.
-- **True codec gap under matched rotation:** At `2.1930 GiB`, `IH-4` keeps a real `+1.44 dB` W4 SQNR edge (`22.35` vs `20.91 dB`), lower KL (`0.0713` vs `0.0979..0.1106`), and lower logit RMSE (`0.5153` vs `0.6172..0.6520`, PPL `42.27`).
+- **Speed-versus-quality trade-off under matched rotation:** At `2.1930 GiB`, `IH-4` keeps a real `+1.44 dB` W4 SQNR edge (`22.35` vs `20.91 dB`), lower KL (`0.0713` vs `0.0979..0.1106`), higher Top-1 than `H_64 + D_64 + LS3` (`203` vs `193/244`), and lower logit RMSE (`0.5153` vs `0.6172..0.6520`, PPL `42.27`).
 
-## Part I.2: Live M1 Max Metal Bandwidth, Decode Stream, and Energy
+## Part I.2: Live M1 Max Metal Bandwidth, Modeled 36L Projection Stream, and Energy
 
 All `35/35` timed rows (`7` full-36L rows + `28` per-shape rows) ran on Apple M1 Max (`MacBookPro18,2`, 32-core Apple7 GPU, 48 MB SLC, 64 GiB LPDDR5, AC power) under an atomic `.bench_lock` with fail-closed `GPUPH P6 = 1` (`1294.2..1296.0 MHz`), `smc_fallback = 0`, and `0` rejected SMC reads.
 
 Headline energy comparisons use the repeatable `120 Hz` `IOReport` GPU energy counter. Because each burst captures only `2` to `3` `1 Hz` `AppleSMC` ticks, board-level `PSTR` and `PHPC + PMVR` rail sums have high run-to-run variance and are logged as secondary telemetry (`PHPC + PMVR` exceeds `PSTR` on `34/35` rows: `7/7` 36L and `27/28` shape rows).
 
-### 1. Full 36-Layer Cold-DRAM Projection + LM-Head Decode Stream (`data/spark_metal_36l_decode.csv`)
+### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_decode.csv`)
 
-Each token dispatches all `180` W4 projections, `36` BF16 `g_proj` gates, and the tied `W8` `(131072, 2560)` LM-head (`2.1927 GiB` logical traffic vs `7.6590 GiB` BF16, excluding the `373,760 B` RMSNorm vectors, KV attention, RMSNorm, and GeGLU ops).
+Each modeled projection-stream step in `run_bench_36l` dispatches all `180` W4 projections, `36` BF16 `g_proj` gates, and the tied `W8` `(131072, 2560)` LM-head on constant rotating buffers with a fixed input vector (`2.1927 GiB/step` logical traffic vs `7.6590 GiB/step` BF16, excluding the `373,760 B` RMSNorm vectors, KV attention, RMSNorm, and GeGLU ops).
 
-Cold-SLC rotating rings (`968 MiB` for 4-bit, `1.21 GiB` for BF16, `>12x` M1 Max's 48 MB SLC) force true LPDDR5 streaming (`SLC = 0.33%..1.43%` on all fused arms). In this table, `lut4_h512_peel2_fused` adds `Peel2` to all `180` projections (`2.2055 GiB`), an upper bound on `down_proj`-only `Peel2` (`2.1941 GiB`):
+Because this synthetic harness excludes attention, normalization, and activations, the table reports matched-harness rates and energy per modeled projection-stream step (`ms/step`, `steps/s`, `J/step`) rather than full end-to-end token generation.
 
-| 36L Metal Arm | Logical (`GiB`) | Median (`ms/tok`) | Decode (`tok/s`) | vs BF16 | Eff (`GB/s`) | DCS RD (`GiB`) / SLC | Energy (`J/tok` GPU / PSTR / Rail) |
+Cold-SLC rotating rings (`968 MiB` for 4-bit, `1.21 GiB` for BF16, `>12x` M1 Max's 48 MB SLC) force true LPDDR5 streaming (`SLC = 0.33%..1.43%` on all fused arms). In this table, `lut4_h512_peel2_fused` adds `Peel2` to all `180` projections (`2.2055 GiB/step`), an upper bound on `down_proj`-only `Peel2` (`2.1941 GiB`):
+
+| 36L Metal Arm | Logical (`GiB/step`) | Median (`ms/step`) | Rate (`steps/s`) | vs BF16 | Eff (`GB/s`) | DCS RD (`GiB/step`) / SLC | Energy (`J/step` GPU / PSTR / Rail) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `bf16_dense` | `7.6590` | `25.81` | `38.74` | `1.00x` | `318.6` | `7.808` / `0.33%` | `0.652` / `1.923` / `2.714` |
 | `ih4_fused` | `2.1927` | `18.01` | `55.52` | `1.43x` | `130.7` | `2.296` / `0.85%` | `0.865` / `1.780` / `1.911` |
@@ -71,10 +75,10 @@ Cold-SLC rotating rings (`968 MiB` for 4-bit, `1.21 GiB` for BF16, `>12x` M1 Max
 | `lut4_h512_fused` | `2.1927` | `13.30` | `75.20` | `1.94x` | `177.0` | `2.272` / `1.16%` | `0.574` / `1.316` / `1.419` |
 | `lut4_h512_peel2_fused` | `2.2055` | `13.31` | `75.12` | `1.94x` | `177.9` | `2.283` / `1.43%` | `0.581` / `1.299` / `1.404` |
 
-- **Fusing `IH-4` eliminates materialization overhead:** Stateless 4-step `uint` register decoding plus online `H_64` (`ih4_fused`) runs `5.50x` faster than unfused `ih4_unpacked_bf16` (`55.52` vs `10.10 tok/s`), cuts DRAM reads `3.26x`, and cuts `IOReport` GPU energy `3.64x`. For scale, this projection-only Metal stream is `5.57x` the full end-to-end generation rate (`9.96 tok/s`) on an RTX 3080 Laptop GPU.
-- **Per-block decode overhead limits `IH-4` on Apple7:** Although `ih4_fused` cuts DRAM reads `3.40x` below BF16, its overall per-block decode, bit-unpack, and ALU overhead caps effective bandwidth at `130.7 GB/s` and raises `IOReport` GPU energy `1.33x` above BF16 (`0.865` vs `0.652 J/tok`).
-- **Rotated `LUT4` wins on speed and GPU energy:** `lut4_h64_fused` reaches `84.76 tok/s` (`2.19x` BF16, `1.53x` faster than fused `IH-4`) at `199.6 GB/s` with `1.53x` lower GPU energy than `IH-4` and `1.16x` lower GPU energy than BF16 (`0.564` vs `0.652 J/tok`).
-- **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches `75.20 tok/s` (`1.35x` `IH-4`). Adding `Peel2` across all `180` projections implies `+0.165 ms/tok` from per-shape medians (`+0.013 ms/tok` for `down_proj`-only). The `+0.013 ms/tok` single-run 36L stream delta lies within timing noise (`75.12 tok/s`).
+- **Fusing `IH-4` eliminates materialization overhead:** Stateless 4-step `uint` register decoding plus online `H_64` (`ih4_fused`) runs `5.50x` faster than unfused `ih4_unpacked_bf16` (`18.01` vs `99.02 ms/step`, `55.52` vs `10.10 steps/s`), cuts DRAM reads `3.26x`, and cuts `IOReport` GPU energy `3.64x`.
+- **Per-block decode overhead limits `IH-4` on Apple7:** Although `ih4_fused` cuts DRAM reads `3.40x` below BF16, its overall per-block decode, bit-unpack, and ALU overhead caps effective bandwidth at `130.7 GB/s` and raises `IOReport` GPU energy `1.33x` above BF16 (`0.865` vs `0.652 GPU J/step`).
+- **Rotated `LUT4` wins on matched-harness speed and GPU energy:** `lut4_h64_fused` runs in `11.80` vs `18.01 ms/step` (`84.76 steps/s`, `2.19x` BF16, `1.53x` faster than `ih4_fused`) at `199.6 GB/s`, with `1.53x` lower GPU energy than `IH-4` (`0.564` vs `0.865 GPU J/step`) and `1.16x` lower than BF16.
+- **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches `75.20 steps/s` (`1.35x` `IH-4`). Adding `Peel2` across all `180` projections implies `+0.165 ms/step` from per-shape medians (`+0.013 ms/step` for `down_proj`-only). The `+0.013 ms/step` single-run 36L stream delta lies within timing noise (`75.12 steps/s`).
 
 ### 2. Per-Shape Cold-DRAM Kernel Bandwidth (`data/spark_metal_shape_bandwidth.csv`)
 
