@@ -1,0 +1,18 @@
+{
+  "arm": "arm4_l10_w8_int8_perch_ane_rescue",
+  "spike_col": 3072,
+  "ane_native": true,
+  "bpw_exact": 8.0013,
+  "weight_snr_db": 39.0642,
+  "spike_act_mse": 2.578085e-05,
+  "spike_act_snr_db": 43.3779,
+  "spike_logit_kl": 0.0001314059,
+  "spike_top1_agree": 1.0,
+  "spike_ppl_ratio": 0.98872,
+  "q15_16_safe": true,
+  "q15_16_wmax": 1.73439,
+  "ane_ops": 1,
+  "cpu_ops": 0,
+  "p50_us": 1086.2,
+  "ane0_dcs_rd_mib": 36.4
+}
