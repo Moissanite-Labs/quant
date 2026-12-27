@@ -2,16 +2,16 @@
 
 This study measures native 4-bit lookup-table (`constexpr_lut_to_dense`) and Kronecker Hadamard (`H_512 = H_8 x H_64`) execution for `Nanbeige/Nanbeige4.3-3B` (`4,169,800,704` parameters, `22` physical layers looped twice to `44` effective layers, Apache-2.0) on an Apple M1 Max 16-core Neural Engine (ANE H13).
 
-It pairs on the exact pinned model (`1839e48bbb22...`), published IH-4 checkpoint (`a1dcaa194296...`), and `289`-scored-token chat dialogue (`edff3d2d7f6f...`) with the M1 Max Metal IH-4 study.
+It pairs on the exact pinned model (`1839e48bbb22...`), published IH-4 checkpoint (`a1dcaa194296...`), and `289`-scored-token chat dialogue (`edff3d2d7f6f...`) with the M1 Max Metal IH-4 study in open PR #226.
 
-Kernel engineers and hardware researchers can use these live measurements and the offline verifier to check dual-loop Q15.16 bounds, non-BOS outlier persistence, shared-weight channel switching, ANE compiler placement rules, and power-of-2 lookup-table scaling.
+Kernel engineers and hardware researchers can use these live measurements to study dual-loop Q15.16 bounds, non-BOS outlier persistence, shared-weight channel switching, ANE compiler placement rules, and power-of-2 lookup-table scaling. The offline verifier checks that the committed numbers agree with each other. It does not rerun the hardware or the model.
 
 ## Plain-Language Summary of Key Findings
 
 - **BOS-only peeling fails on Nanbeige (`9/154` non-BOS crossings remain):** Across `154` W4 matrices, `0/154` cross `32,767` at `A = 24`, `54/154` at `A = 160`, `5/154` in Pass 1, `8/154` in Pass 2, and `9/154` in union. Excluding position 0 or all `5` BOS tokens (`0, 21, 60, 154, 189`) still leaves `9/154` crossings.
 - **`L1.down_proj` non-BOS triple-sink:** `L1.down_proj` peaks at `9,728` in Pass 1 (`6,560` without BOS) and `484` in Pass 2 on channels `[2493, 4983, 6883]`, collapsing unrotated 4-bit ANE to `1.05 dB` (Pass 1) and `1.16 dB` (Pass 2).
 - **`L21.down_proj` disjoint channel switching:** `L21.down_proj` (highest weight L1 at `783.24`) peaks on non-BOS tokens (`<= 1.61%` BOS energy) and switches from `[2184, 280]` in Pass 1 (`1,120`) to disjoint `[9914, 3422]` in Pass 2 (`278`).
-- **Zero-cost `2^-5` LUT exponent shift fixes pre-scale non-finites:** On `L1.down_proj` Pass 1, unit `S63` yields `3` non-finites (`12/0` ANE ops): two exceed binary16 max (`65,504`) and the third (`34,817`) exceeds `32,768` only (Q15.16 conv limit). Shifting `S63` by `2^-5` reaches `0` non-finite (`max = 29,872`) at zero cost.
+- **`2^-5` LUT exponent shift removes the non-finites:** On `L1.down_proj` Pass 1, unit `S63` yields `3` non-finite outputs of `890,880` (`12/0` ANE/CPU ops). Shifting `S63` by `2^-5` yields `0` (`max = 29,872`) with the same op count. The run stored only these counts and maxima, so it does not show which numeric limit each element hit.
 - **Width-safe `H_512` (`S <= 16,384`) and `QKV` fusion:** Packing `64 * b_blk` into `H` keeps every dim under ANE's `16,384` width limit at `S = 290` (`11/0` ops, `max_err = 0.043022`). Standalone `k_proj` (`1024x3072`) falls back to CPU at `S = 1` (`0/12`), whereas fused `qkv_fused` (`8192x3072`) runs `100%` on ANE (`12/0`, `510.4 us`).
 - **Live ANE accuracy rescue (`Peel3` and union `Peel4`):** Pure `H_512` lifts `L1.down_proj` Pass 1 to `22.77 dB` (`+9.82 dB` over `H_64`), and in-graph `Peel3` (`18/0`, `18 KiB`) hits `52.01 dB` (`52.52 dB` no-BOS). On `L21.down_proj`, union `Peel4` (`19/0`, `24 KiB`, `+20.6 us`) hits `33.52` (Pass 1) and `25.49 dB` (Pass 2).
 - **Modeled 44-layer linear stream (`220` fused calls/step):** Per-shape ANE sums give `129.20 ms/step` (`7.74 steps/s`, `2.20x` vs FP16) at `S = 1` and `235.86 ms/step` (`1.34x`) at `S = 64`, cutting `ANE0 DCS` from `11.77` to `2.98 GiB/step`.
@@ -24,7 +24,11 @@ This study keeps exact mathematical certificates separate from live hardware mea
 - **Part E (Exact Bounds and References):** Exact `Fraction` binary16 `||w_i||_1` and `Q15.16` bounds (`154` rows, `data/nanbeige43_3b_q15_16_22l_inventory.csv`) on `Nanbeige/Nanbeige4.3-3B` (`1839e48bbb22...`), real BF16 activations (`PPL = 138.7447`, RTX `136.8426` to `139.3646`), `Q15.16` emulation, and FP64 `ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4` (`2.539 GiB`).
 - **Part I (Live 16-Core ANE Runs):** Native CoreML iOS 18 `MLProgram` runs on Apple M1 Max (`MacBookPro18,2`, macOS `27.2.1`, `64 GiB`, `coremltools 9.0`, `torch 2.16.0`), verified via `MLComputePlan` (`cpu_ops == 0`), output finiteness scanning (`0` non-finite), `IOReport` `ANE0 DCS` and fabric counters, and `Tick-2+` `AppleSMC` (`PSTR`, `PSVR`, `PHPC`, `PMVR`).
 
-CoreML on M1 Max ANE H13 rejects input-axis blockwise 4-bit LUTs back to CPU. Every production ANE arm therefore uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) shifted by `2^-5` with per-row scales in `mb.mul`, executing with `cpu_ops == 0`.
+Every production ANE arm uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) shifted by `2^-5` with per-row scales in `mb.mul`, executing with `cpu_ops == 0`. No arm tests an input-axis LUT on a Nanbeige shape.
+
+The choice rests on an earlier placement probe of a synthetic `12288x3072` layer with random LUT values, copied unchanged from open PR #220 into `data/hw_caps_lut_topologies.json`. CoreML planned the input-grouped `lut4_g64_in` convolution (LUT shape `(1, 48, 1, 1, 16, 1)`) on CPU (`0/1` ANE/CPU ops, `3,599.9 us`) and the output-grouped `lut4_g64_out` on ANE (`1/0`, `861.1 us`).
+
+Open PR #221 records the same CPU fallback on small `64x128` tiles with LUT shapes `(64, 2, 1, 1, 16, 1)` and `(1, 2, 1, 1, 16, 1)`. Both are different layers from the ones measured here, so read the fallback as an expectation for Nanbeige shapes, not a result.
 
 ## Part E: Exact 22-Layer Dual-Loop Q15.16 Inventory (`154` Matrices)
 
@@ -110,7 +114,18 @@ Table 3 sums per-shape ANE latencies and `ANE0 DCS` reads across all `220` fused
 
 ## Part I: Fail-Closed Tick-2+ Energy on Real `L21.down_proj`
 
-All `30` accepted randomized bursts (`3` rounds per arm at `S = 1` and `S = 64` in `data/nanbeige43_3b_ane_down_proj_energy_bursts.csv` and `data/nanbeige43_3b_ane_down_proj_energy.csv`) cleared the runner acceptance filters (`<= 48` retries/burst, rejections not logged): `0` CPU ops, `0` non-finite outputs, `0` rejected SMC reads, and `0.0 < gpu_avg_watts < 1.5 W`.
+All `30` accepted randomized bursts (`3` rounds per arm at `S = 1` and `S = 64` in `data/nanbeige43_3b_ane_down_proj_energy_bursts.csv` and `data/nanbeige43_3b_ane_down_proj_energy.csv`) ran with `0` CPU ops and `0` non-finite outputs.
+
+Each burst was retried up to `48` times until it passed every acceptance filter:
+
+- valid SMC telemetry with at least `2` samples, at least `2` ticks and `0` rejected reads
+- `0 < GPU < 1.5 W`, `0 < PSVR < 17 W` and `PSTR > PSVR`
+- `p50 < 2,200 us` at `S = 1` or `p50 < 2,800 us` at `S = 64`
+- `p95 < 5,000 us`
+
+The latency and `PSVR` filters act on quantities this section reports, so slow or high-power bursts were excluded by design and the medians below could be low. Accepted bursts peak at `p50 = 1,820 us` (`S = 1`), `p50 = 1,897 us` (`S = 64`), `p95 = 2,767 us` and `PSVR = 16.58 W`.
+
+Rejected attempts were printed but not saved, so neither their number nor their reasons are known for these `30` bursts. The runner now saves each one with the filters it failed.
 
 Quiet idle SMC telemetry measured `PSTR = 10.28 W`, `PSVR = 1.68 W`, and `PHPC+PMVR = 6.33 W` across `2` samples (`3` ticks, `0` rejected reads).
 
@@ -193,9 +208,9 @@ On `L21.down_proj`, pure `H_512` lifts Pass 1 from `5.43` (`5.99 dB` Tier-1 held
 
 On zone representatives, `IH-4` leads pure `H_512` by `2.12 dB` on `L10.down_proj` and `3.29 dB` on `L21.o_proj`, where `H_512` beats `H_64` by `+2.68 dB`.
 
-Table 6 reports residual and combined Q15.16 bounds for `2^p` scaling on `L21.down_proj`. On Pass 1 (`Peel4`), combined certification holds at `p = 0` (`22,042.1 < 32,767`, `0` overflows). At `p = 3`, the post-add ANE output reaches `39,168.0` (`0` non-finite, convs peak at `18,834`), while Q15.16 emulation overflows (`2` overflows).
+Table 6 reports residual and combined Q15.16 bounds for `2^p` scaling on `L21.down_proj`. On Pass 1 (`Peel4`), combined certification holds at `p = 0` (`22,042.1 < 32,767`, `0` overflows). At `p = 3`, the final ANE output before unscaling reaches `39,168.0` (`0` non-finite), while Q15.16 emulation overflows (`2` overflows). That maximum is taken after the residual and peel branches are added. Peaks inside each convolution were not recorded.
 
-On Pass 2 (`Peel4`), combined certification holds through `p = 1` on the fixed seed `20261227` (`31,628.9 < 32,767`, `0` overflows). Alternate random diagonal seeds can cross `32,767` at `p = 1`, and the fixed seed crosses at `p = 2` (`63,257.7`).
+On Pass 2 (`Peel4`), combined certification holds through `p = 1` on the fixed seed `20261227` (`31,628.9 < 32,767`, `0` overflows) and fails at `p = 2` (`63,257.7`). This study has no run with another diagonal seed, so whether `p = 1` holds more widely is unknown.
 
 On `small_bulk_0p01` (`0.01x` peeled `L21` Pass-1 activations), `p = 0` to `10` cuts live ANE error vs `W_hat` by `23.7x` (`fp16`), `29.2x` (`unrot`), `12.1x` (`H_64`), and `9.4x` (`H_512`), cutting `99.5%` to `99.9%` of V022 early-zero products.
 
@@ -245,14 +260,34 @@ make SENSE_DIR=/nonexistent selftest
 # Live M1 Max telemetry build and self-test (auto-detects m1max_sense_helper)
 make selftest
 
-# Offline verification: SHA256SUMS + 3-mode Python -I parity + 85-case --fault-test
+# Offline verification: SHA256SUMS + 3-mode Python -I parity + 88-case --fault-test
 ./r4.sh
 ```
+
+`r4.sh` checks checksums, derived columns, ranges, orderings, and this README rebuilt from `data/`. It does not show that the measurements are true: a value changed consistently in the CSV, README and manifest still passes.
+
+Regenerating `data/` needs an M1 Max, Xcode, both pinned model snapshots, and the MIT telemetry helper from the `sense` repository. That helper is not on the `sense` main branch yet, so fetch it by commit. Without it `smc_valid` stays `0` and the energy phase stops with an error.
+
+```sh
+# From this study folder, on macOS
+SENSE="$(mktemp -d)/sense"
+git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"
+git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b
+git -C "$SENSE" checkout FETCH_HEAD
+make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build
+
+python3 -m pip install coremltools==9.0 numpy==2.5.5 torch==2.16.0 safetensors 'tokenizers<1' transformers
+hf download Nanbeige/Nanbeige4.3-3B --revision 1839e48bbb22c1991b1b7ff53122a26d981fc82d
+hf download ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4 --revision 2cbcc0370a14e324f1beb58abc16e58d0d5ba527
+python3 src/run_nanbeige43_3b_ane_study.py
+```
+
+Set `TORCH_PYTHON` if `torch` lives in a different interpreter from `coremltools`. The run rewrites every file in `data/` except the copied placement probe. Then rebuild this README with `src/verify_nanbeige43_3b_ane.py --render-readme` and reseal `SHA256SUMS`.
 
 ## Scope and Limitations
 
 - **Modeled linear sums only:** Table 3 sums measured per-shape ANE latencies across `220` fused W4 calls (`308` logical calls across 2 loops) and excludes attention, KV cache, untied W8 embeddings and `lm_head`, RMSNorm, and SwiGLU. No cross-device ratios are formed against full end-to-end GPU generation.
 - **Single-pass shape sweep and single-seed diagonals:** Tables 2 and 3 measure one pass per configuration in fixed arm order. Rotation arms use one fixed random diagonal seed (`20261227`) for `D_64` and `D_512`. Multi-seed variance is not swept here.
-- **Single-layer power coverage and retries:** Fail-closed `Tick-2+` power measurements (`30` accepted bursts, `2` post-tick-2 frames per burst, up to `48` retries/burst on battery power, rejections not logged) cover `L21.down_proj` and do not extrapolate whole-model joules per token. Table 7 retains the final retry if a burst exceeds its p95 target.
+- **Single-layer power coverage and retries:** Fail-closed `Tick-2+` power measurements (`30` accepted bursts, `2` post-tick-2 frames per burst, up to `48` retries/burst on battery power, filtered on latency and power as listed above) cover `L21.down_proj` and do not extrapolate whole-model joules per token. Table 7 retains the final retry if a burst exceeds its p95 target.
 - **Evaluated dialogue slice:** Activation peaks, non-BOS crossings (`9/154`), and peel channels (`[2493, 4983, 6883]` on `L1.down_proj`, `[2184, 280, 9914, 3422]` on `L21.down_proj`) reflect the pinned `290`-token (`289`-scored-token) Apache-2.0 chat dialogue.
 - **Zero committed weights and license:** All upstream BF16 shards and IH-4 tensors are read from local cache during reproduction and deleted from scratch on exit. Only source code, CSV/JSON summaries, and checksums are tracked (Apache-2.0).

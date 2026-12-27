@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,9 @@ import torch
 UPSTREAM_REPO = "Nanbeige/Nanbeige4.3-3B"
 UPSTREAM_REV = "1839e48bbb22c1991b1b7ff53122a26d981fc82d"
 IH4_REPO = "ahrazzle/Nanbeige4.3-3B-SphereMap-v2-CUDA-Metal-IH4"
+IH4_REV = "2cbcc0370a14e324f1beb58abc16e58d0d5ba527"
+IH4_LOADER_FILE = "nanbeige_spheremap.py"
+IH4_LOADER_SHA256 = "cdc7d28d7f1e53fe07e39989213511f06f8d455ed4cb97c645eeceec47a0e32f"
 IH4_MODEL_SHA256 = "a1dcaa194296acf7e15a30cc1287ba21ede2c13d6ff33fa7eb51ab14f120217f"
 DIALOGUE_IDS_SHA256 = "edff3d2d7f6fa725c0fc93cee905a524480465b203fc5ae4934f1b9aa5be6457"
 SOURCE_SHARD_SHA256 = [
@@ -66,24 +70,27 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def resolve_hf_snapshot(repo_id: str, pinned_rev: str | None = None) -> Path:
+def resolve_hf_snapshot(repo_id: str, pinned_rev: str) -> Path:
+    """Return the cached snapshot for exactly pinned_rev. Never falls back to another revision."""
     hub_env = os.environ.get("HF_HUB_CACHE")
     hub = Path(hub_env) if hub_env else (Path.home() / ".cache" / "huggingface" / "hub")
-    base = hub / ("models--" + repo_id.replace("/", "--"))
-    require(base.is_dir(), f"Missing HF cache dir for {repo_id}")
-    if pinned_rev:
-        cand = base / "snapshots" / pinned_rev
-        if cand.is_dir():
-            return cand
-    ref_p = base / "refs" / "main"
-    if ref_p.is_file():
-        rev = ref_p.read_text(encoding="utf-8").strip()
-        cand = base / "snapshots" / rev
-        if cand.is_dir():
-            return cand
-    snaps = sorted((base / "snapshots").iterdir())
-    require(len(snaps) > 0, f"No snapshot found for {repo_id}")
-    return snaps[-1]
+    snap = hub / ("models--" + repo_id.replace("/", "--")) / "snapshots" / pinned_rev
+    require(snap.is_dir(), f"Missing pinned snapshot {repo_id}@{pinned_rev}; run `hf download {repo_id} --revision {pinned_rev}`")
+    return snap
+
+
+def load_pinned_module(path: Path, expected_sha256: str) -> Any:
+    """Check a downloaded Python file against its pinned SHA-256, then run those same bytes."""
+    raw = path.read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    require(got == expected_sha256, f"{path.name} SHA-256 {got} != pinned {expected_sha256}")
+    spec = importlib.util.spec_from_loader(path.stem, loader=None, origin=str(path))
+    require(spec is not None, f"Cannot build a module spec for {path.name}")
+    mod = importlib.util.module_from_spec(spec)
+    mod.__file__ = str(path)
+    sys.modules[path.stem] = mod
+    exec(compile(raw, str(path), "exec"), mod.__dict__)
+    return mod
 
 
 def exact_f16_row_l1_fraction(row_f16: np.ndarray) -> Fraction:
@@ -105,11 +112,10 @@ def main() -> int:
     scratch.mkdir(parents=True, exist_ok=True)
 
     snap = resolve_hf_snapshot(UPSTREAM_REPO, UPSTREAM_REV)
-    ih4_snap = resolve_hf_snapshot(IH4_REPO)
+    ih4_snap = resolve_hf_snapshot(IH4_REPO, IH4_REV)
 
     sys.dont_write_bytecode = True
-    sys.path.insert(0, str(ih4_snap))
-    import nanbeige_spheremap as nm
+    nm = load_pinned_module(ih4_snap / IH4_LOADER_FILE, IH4_LOADER_SHA256)
 
     # 1. Verify upstream assets, upstream shards, IH-4 manifest, and IH-4 model.safetensors SHA-256
     nm.verify_assets(snap)

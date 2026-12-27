@@ -761,7 +761,7 @@ def run_phase2_down_proj_energy(
     d64: np.ndarray,
     d512: np.ndarray,
     idle_smc: Dict[str, Any],
-) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
     print("[Phase 2] Running fail-closed 3-round randomized Tick-2+ energy on real L21.down_proj (3072x10752, 30 bursts)...", flush=True)
     w21 = reps["w_L21_down"]
     x21 = reps["x_L21_down_p1"]
@@ -772,6 +772,7 @@ def run_phase2_down_proj_energy(
 
     burst_rows: List[Dict[str, Any]] = []
     agg_rows: List[Dict[str, Any]] = []
+    reject_rows: List[Dict[str, Any]] = []
 
     for s_dim in (1, 64):
         xin_p = MODEL_DIR / f"xin_en_s{s_dim}.bin"
@@ -807,19 +808,23 @@ def run_phase2_down_proj_energy(
                     onf = int(cand["output_nonfinite_count"])
                     omx = float(cand["output_max_abs"])
                     require(int(cnts["CPU"]) == 0 and onf == 0 and 0.0 < omx < 65504.0, f"FAIL-CLOSED energy {arm}/S{s_dim}: cnt={cnts} nf={onf} max={omx}")
-                    if (
-                        int(ctel["smc_valid"]) == 1
-                        and int(ctel["smc_valid_samples"]) >= 2
-                        and int(ctel["smc_ticks_seen"]) >= 2
-                        and int(ctel["smc_rejected_reads"]) == 0
-                        and 0.0 < float(ctel["gpu_avg_watts"]) < 1.5
-                        and 0.0 < float(ctel["smc_psvr_w"]) < 17.0
-                        and float(ctel["smc_pstr_w"]) > float(ctel["smc_psvr_w"])
-                        and float(clat["p50_us"]) < (2200.0 if s_dim == 1 else 2800.0)
-                        and float(clat["p95_us"]) < 5000.0
-                    ):
+                    p50_cap = 2200.0 if s_dim == 1 else 2800.0
+                    gates = {
+                        "smc_valid": int(ctel["smc_valid"]) == 1,
+                        "smc_valid_samples>=2": int(ctel["smc_valid_samples"]) >= 2,
+                        "smc_ticks_seen>=2": int(ctel["smc_ticks_seen"]) >= 2,
+                        "smc_rejected_reads==0": int(ctel["smc_rejected_reads"]) == 0,
+                        "0<gpu_avg_watts<1.5": 0.0 < float(ctel["gpu_avg_watts"]) < 1.5,
+                        "0<smc_psvr_w<17": 0.0 < float(ctel["smc_psvr_w"]) < 17.0,
+                        "smc_pstr_w>smc_psvr_w": float(ctel["smc_pstr_w"]) > float(ctel["smc_psvr_w"]),
+                        f"p50_us<{p50_cap:.0f}": float(clat["p50_us"]) < p50_cap,
+                        "p95_us<5000": float(clat["p95_us"]) < 5000.0,
+                    }
+                    failed = [name for name, ok in gates.items() if not ok]
+                    if not failed:
                         accepted = cand
                         break
+                    reject_rows.append({"seq_len": s_dim, "arm": arm, "round": rnd, "attempt": attempt + 1, "failed_filters": failed})
                     print(
                         f"  [REJECT r{rnd} try{attempt + 1}] S={s_dim} {arm}: valid={ctel['smc_valid']}/{ctel['smc_valid_samples']} "
                         f"rej={ctel['smc_rejected_reads']} gpu={ctel['gpu_avg_watts']:.2f}W psvr={ctel['smc_psvr_w']:.2f}W pstr={ctel['smc_pstr_w']:.2f}W",
@@ -924,7 +929,7 @@ def run_phase2_down_proj_energy(
             shutil.rmtree(mlc)
         xin_p.unlink()
 
-    return burst_rows, agg_rows
+    return burst_rows, agg_rows, reject_rows
 
 
 def run_phase3_accuracy_and_2p(
@@ -1386,7 +1391,7 @@ def main() -> int:
             f"PSTR={idle_smc['smc_pstr_w']:.2f}W PSVR={idle_smc['smc_psvr_w']:.2f}W PHPC+PMVR={idle_smc['smc_rail_sum_phpc_pmvr_w']:.2f}W",
             flush=True,
         )
-        burst_rows, agg_rows = run_phase2_down_proj_energy(reps, d64, d512, idle_smc)
+        burst_rows, agg_rows, reject_rows = run_phase2_down_proj_energy(reps, d64, d512, idle_smc)
 
         # Compact Part E Q15.16 summary by projection type (all 7 W4 projections)
         q15_by_proj: Dict[str, Any] = {}
@@ -1456,6 +1461,7 @@ def main() -> int:
             "dual_loop_outlier_analysis": dl_analysis,
             "l21_ingraph_peel_timing": peel_timing,
             "ane_44l_modeled_projection_stream": proj_44l,
+            "energy_burst_rejections": reject_rows,
         }
 
         (DATA_DIR / "nanbeige43_3b_ane_summary.json").write_text(

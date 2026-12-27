@@ -550,6 +550,13 @@
    "title": "Unpacking a lattice index without division",
    "summary": "A tree layout for the E8 index, with a C11 decoder that uses no divide instructions."
   },
+  "m1max-nanbeige43-3b-ane-dual-loop": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Nanbeige layers on the Apple Neural Engine",
+   "summary": "Fixed-point bounds for 154 matrices, 9 of which can overflow on a real dialogue, plus speed and error for single layers on an M1 Max. No full model ran on the Neural Engine."
+  },
   "expedition-siliquant-bridges-audit103r2": {
    "date": "2026-11-23",
    "topic": "kernels",
