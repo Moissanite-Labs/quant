@@ -993,6 +993,12 @@
       "writeup": "S72B_TWO_LEVEL_SADDLE_POINT_REPORT.md"
     },
     {
+      "name": "m1max-nanbeige43-3b-metal-ih4-lut4",
+      "title": "Nanbeige4.3-3B on Apple M1 Max Metal: Dual-Loop IH-4 vs Rotated LUT4 (H64, H512, and Peel2)",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/studies/m1max-nanbeige43-3b-metal-ih4-lut4",
+      "writeup": "README.md"
+    },
+    {
       "date": "2026-12-15",
       "name": "moe-router-flip-asymmetry",
       "outcome": "proof",
