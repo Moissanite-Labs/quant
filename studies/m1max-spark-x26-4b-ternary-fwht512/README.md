@@ -4,16 +4,20 @@ This study tests 5-trits/byte ternary weight packing (`1.7875` to `1.7891 bits/w
 
 It measures 180-matrix kurtosis flattening, widened log-scale ternary accuracy on isolated `L35.mlp.down_proj` across 7 random diagonals, full 36-layer zero-shot PTQ limits, FP32 binary16 versus FP32 gain LUT drift, and modeled projection-stream Metal speed and energy for Moissanite-Labs/kernels#52.
 
+`r4.sh` checks that the committed receipts agree with each other, with hand-set bounds and with this page. It does not run the Metal engine or the evaluator, so it cannot confirm the measurements.
+
 ## Summary of Measured Findings
 
 All 31 live Metal benchmark rows (`7` modeled 36-layer projection-stream arms plus `24` per-shape rows) ran in `P6` (`1295.1–1296.0 MHz`, active duty `>= 99.4%`) using `IOReport` GPU energy and `DCS RD` memory counters plus Tick-2 `AppleSMC` telemetry (`0` fallbacks, `0` rejected).
 
 - **180-matrix kurtosis collapse:** Raw `L35.mlp.down_proj` exhibits excess kurtosis `13.77`, max row kurtosis `1009.13`, and `max|w|/rms = 54.63`. `FWHT-512 + D_512` reduces those to `0.28`, `4.18`, and `5.25` (vs `0.44` for `H_64 + D_64`), pulling mean row kurtosis to `2.996–3.105` across all 180 matrices.
 - **Widened scale search reverses `H_64` vs `FWHT-512` on `L35.down_proj`:** With widened `[-24..+96]` log-scale search (`10` edge hits across 180 matrices) and FP32 accumulation, `H_64 + D_64` beats `FWHT-512 + D_512` on all 7 random diagonals (`14.25–14.52` vs `13.51–13.82 dB`, max error `7.86` vs `42.79`). Adding `30 KiB` `Peel2` lifts `FWHT-512` to `14.50–14.65 dB` across all 7 seeds.
-- **BOS outlier concentration and non-BOS gain:** Four BOS positions `[0, 73, 129, 196]` carry `84.93%` of L35 output energy (channel `4943` peaks at `165.95` on BOS vs `0.39` outside BOS, while all-channel non-BOS peak is `6.75`). On non-BOS tokens, `H_64` and `FWHT-512` lift SQNR from `9.90` to `11.89` and `11.57 dB` and halve KL (`0.0864` -> `0.0405`).
-- **Full 36-layer zero-shot PTQ limit:** Even with widened scale search, zero-shot `1.7875 bpw` ternary across all 180 matrices collapses 244-token quality in every arm (single diagonal seed). `FWHT-512 + Peel2` cuts PPL `2.02x` (`74,793.3 -> 36,980.6`) and KL `8.14 -> 7.30`, yet every arm stays at `<= 6/244` Top-1. Full-model ternary requires QAT or Hessian recovery.
+- **BOS outlier concentration and non-BOS gain:** Four BOS positions `[0, 73, 129, 196]` carry `84.93%` of L35 output energy (channel `4943` peaks at `165.95` on BOS vs `0.39` outside BOS, while all-channel non-BOS peak is `6.75`). On non-BOS tokens, `H_64` and `FWHT-512` lift SQNR from `9.90` to `11.89` and `11.57 dB` (seed 0).
+- **KL over all 244 scored positions, BOS included:** `FWHT-512` roughly halves KL on seed 0 (`0.0864` -> `0.0405`) and gives `0.0380–0.0505` across 7 seeds. The study has no KL for non-BOS positions alone.
+- **Full 36-layer zero-shot PTQ limit:** Even with widened scale search, zero-shot `1.7875 bpw` ternary across all 180 matrices collapses 244-token quality in every arm (single diagonal seed). `FWHT-512 + Peel2` cuts PPL `2.02x` (`74,793.3 -> 36,980.6`) and KL `8.14 -> 7.30`, yet every arm stays at `<= 6/244` Top-1. Zero-shot PTQ is not enough here. We tried no QAT, Hessian-based or calibration-based method, so those are the next thing to test.
 - **True FP32 binary16 vs FP32 gain LUT drift:** In FP32 accumulation (matching Metal kernels), replacing binary16 `635/1024..379/256` with FP32 `0.62..1.48` causes `0.000710` logit RMSE (`244/244` Top-1 match) on isolated L35 and `0.010191` (`243/244` match) across 36 layers. BF16 weight re-rounding on the same LUT alone adds `0.00201`.
-- **Modeled 36-layer projection-stream Metal speed:** On synthetic rotating buffers (180 W4 + 36 `g_proj` + W8 LM-head, excluding attention, KV cache, RMSNorm, GeGLU), BF16 runs `24.56 ms/step` (`40.72 steps/s`, `334.9 GB/s`). Checked `5t + radix-8 FWHT-512` runs `10.35 ms/step` (`96.58 steps/s`, `2.37x`, beating zero-TGEM register FWHT's `10.48 ms`) and cuts `DCS RD` `6.66x`.
+- **Modeled 36-layer projection-stream Metal speed:** On synthetic rotating buffers (180 W4 + 36 `g_proj` + W8 LM-head, excluding attention, KV cache, RMSNorm, GeGLU), BF16 runs `24.56 ms/step` (`40.72 steps/s`, `334.9 GB/s`). Checked `5t + radix-8 FWHT-512` runs `10.35 ms/step` (`96.58 steps/s`, `2.37x`) and cuts `DCS RD` `6.66x`.
+- **Radix-8 and register `FWHT-512` tie:** Radix-8 runs `10.35 ms/step` (min to p95 `9.76–10.83`) and the register version `10.48` (`9.95–11.05`). Each arm is one burst in a fixed order, so small gaps between arms are not resolved.
 - **Poison checks, FWHT cost, and 2-bit ceiling:** Unchecked `5t` hits `9.27 ms/step` (`107.93 steps/s`, `2.65x`, `1.64x` lower GPU energy). All 180 radix-8 `FWHT-512` dispatches add `0.56 ms/step`. Unpacked `2b` hits `7.49 ms/step` (`133.44 steps/s`, `3.28x`, `2.05x` lower GPU energy). Poison checks explain `38.1%` of the checked `5t`-vs-`2b` gap.
 - **Live real-weight Metal parity (`18/18`):** Across all 7 compiled GEMV kernel modes (`5t` checked r8/reg, `5t` unchecked, `5t` f32lut, `5t` peel2, `2b`, and `bf16_dense`) on real Spark weights (`L0 q_k_v`, `L35 out/gate/down`), Metal matches PyTorch FP32 reference with `max_abs` up to `2.861e-06` and `rel_rmse` up to `5.100e-07` (`0` NaN, `0` poison).
 
@@ -49,7 +53,7 @@ Full 180-row dataset: `data/spark_180_kurtosis_sqnr.csv`. Log-scale tables use `
 
 ## Experiment 2: Isolated `L35.mlp.down_proj` Real-Activation Evaluation
 
-Full 6-row seed-0 dataset: `data/spark_l35_down_real_act_eval.csv`. Preceding layers and other L35 projections remain in BF16 with FP32 accumulation matching Metal. Running BF16 matmul under PyTorch `2.8.0` shifts reference PPL by `+0.08` from `40.27`.
+Full 6-row seed-0 dataset: `data/spark_l35_down_real_act_eval.csv`. Preceding layers and other L35 projections remain in BF16 with FP32 accumulation matching Metal. Reference PPL is `40.27`. KL, PPL and Top-1 cover all 244 scored positions, BOS included. Only the SQNR columns have a non-BOS version.
 
 Four BOS positions `[0, 73, 129, 196]` carry `84.93%` of output energy. Channel `4943` peaks at `165.95` on BOS versus `0.39` non-BOS, while the all-channel non-BOS peak is `6.75`.
 
@@ -65,6 +69,8 @@ Four BOS positions `[0, 73, 129, 196]` carry `84.93%` of output energy. Channel 
 ### Multi-Diagonal Stability (`7` Seeds on Isolated `L35.mlp.down_proj`)
 
 Full 21-row dataset: `data/spark_l35_down_7seed.csv`. Across all 7 seeds, `H_64 + D_64` beats `FWHT-512 + D_512` on every seed in SQNR and max error, while `FWHT-512 + Peel2` beats `H_64` on every seed in all-248 SQNR. PPL overlaps across seeds (`41.98–44.66` vs `41.91–44.47` vs `41.97–44.30`), so single-seed PPL differences under 2 points are seed noise.
+
+The PPL gain from rotation depends on the seed. `H_64` spans `+4.2%` to `+10.9%` over BF16, and `1/7` seeds is worse than the unrotated arm (`44.66` vs `44.58`). The KL gain holds on every seed of every rotated arm (worst `0.0585` vs `0.0864`).
 
 | Arm (7 Seeds) | All-248 SQNR (dB) | Non-BOS SQNR (dB) | Max Abs Err | 244-Tok PPL Range | KL vs BF16 Range |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -87,9 +93,9 @@ Full 6-row dataset: `data/spark_36l_ternary_244tok.csv` (single diagonal seed pe
 
 ## Experiment 4: Modeled 36-Layer Projection-Stream Metal Benchmark
 
-Full 7-row dataset: `data/spark_ternary_metal_36l_decode.csv` (CSV column names `*_per_tok`/`tok_per_s` denote modeled projection-stream steps). Each command buffer runs constant-filled synthetic weight buffers with a fixed activation vector across 180 W4 projections, 36 BF16 `g_proj` layers, and the 131,072-vocab W8 LM-head, excluding attention, KV cache, RMSNorm, and GeGLU.
+Full 7-row dataset: `data/spark_ternary_metal_36l_stream.csv` (columns are per modeled projection-stream step, not per token). Each command buffer runs constant-filled synthetic weight buffers with a fixed activation vector across 180 W4 projections, 36 BF16 `g_proj` layers, and the 131,072-vocab W8 LM-head, excluding attention, KV cache, RMSNorm, and GeGLU.
 
-Ternary arms allocate 36 unique layers (`1.11–1.29 GiB`, `> 23x` M1 Max's 48 MiB SLC). BF16 rotates 6 layers plus LM-head (`1,840 MiB = 1.80 GiB`). `GPU J/step` uses `IOReport` GPU energy, and `PSTR J/step` uses Tick-2 `AppleSMC` system power.
+Ternary arms allocate 36 unique layers (`1.11–1.29 GiB`, `> 23x` M1 Max's 48 MiB SLC). BF16 rotates 6 layers plus LM-head (`1,840 MiB = 1.80 GiB`). `GPU J/step` uses `IOReport` GPU energy, and `PSTR J/step` uses Tick-2 `AppleSMC` system power from only `2` samples per arm, so read that column as rough.
 
 | Arm | Stream (GiB) | Median (ms/step) | Steps/s | Speedup | Eff BW (GB/s) | DCS RD GiB/step (Cut) | GPU Avg (W) | GPU (J/step) | PSTR (J/step) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -142,12 +148,36 @@ Full 18-row dataset: `data/spark_ternary_real_weight_parity.csv`. Every compiled
 Compiled binaries and mode stamps live outside this directory in `../bin/`. Switching between telemetry mode (`HAVE_M1MAX_SENSE=1`) and standalone Metal mode (`SENSE_DIR=/nonexistent`, `HAVE_M1MAX_SENSE=0`) triggers an automatic rebuild without `make clean`.
 
 ```bash
-# 1. Offline verification (pure Python 3 stdlib, SHA256SUMS, 3-mode -I parity, 68-probe --fault-test)
+# 1. Offline verification (pure Python 3 stdlib, SHA256SUMS, 3-mode -I parity, 70-probe --fault-test)
 ./r4.sh
 
 # 2. Build and run standalone Metal selftest (requires macOS Apple Silicon)
 make SENSE_DIR=/nonexistent selftest
+```
 
-# 3. Build and run Metal selftest with auto-detected telemetry helper
-make selftest
+The energy, DCS RD, P6 and SMC columns need the MIT telemetry helper from the `sense` repository. It is not in this repository and not on the `sense` main branch yet, so fetch it by commit. Without it `bench_36l` and `bench_shapes` stop with an error.
+
+```bash
+# 3. Build with the telemetry helper and run the Metal selftest
+SENSE="$(mktemp -d)/sense"
+git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"
+git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b
+git -C "$SENSE" checkout FETCH_HEAD
+make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" selftest
+
+# 4. Benchmarks, one CSV each (idle GPU, AC power)
+mkdir -p ../bin/replay
+../bin/spark_ternary_fwht512_metal bench_36l ../bin/replay/spark_ternary_metal_36l_stream.csv
+../bin/spark_ternary_fwht512_metal bench_shapes ../bin/replay/spark_ternary_metal_shapes.csv
+
+# 5. Pinned models and Python packages for the evaluator
+python3 -m pip install torch==2.8.0 numpy safetensors tokenizers
+hf download XHToken/Spark-X2.6-4B --revision 12ccdad6047e5a42fc84915b73ec854b50b6cba5
+hf download ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4 --revision 1df7822565707ead570aa3baae7352e5581b071d
+
+# 6. spark_ternary_real_weight_parity.csv only (live Metal, 18 rows)
+python3 src/run_spark_ternary_fwht512_eval.py --data-dir ../bin/replay --metal-bin ../bin/spark_ternary_fwht512_metal --scratch-dir ../bin/replay_tmp --parity-only
+
+# 7. The other four CSVs and spark_ternary_cert.json (CPU accuracy run)
+python3 src/run_spark_ternary_fwht512_eval.py --data-dir ../bin/replay --metal-bin ../bin/spark_ternary_fwht512_metal --scratch-dir ../bin/replay_tmp
 ```

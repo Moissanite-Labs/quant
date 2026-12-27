@@ -3,6 +3,9 @@
 Offline pure-stdlib verifier for Spark-X2.6-4B (Apache-2.0) Ternary 5-Trits/Byte + FWHT-512 Metal Study.
 Zero bare asserts, zero external dependencies, 3-mode Python -I parity safe.
 
+This is a consistency check of committed receipts against each other and against hand-set bounds. It never
+runs the Metal engine, the evaluator or the weights, so it cannot confirm that a measurement is true.
+
 Performs:
   1. Independent pure-Python exact mathematical proofs:
        - Exhaustive 256-byte base-3 5-trits/byte codec bijection (0..242 legal, 243..255 illegal).
@@ -21,7 +24,7 @@ Performs:
          Peel2 > H64 SQNR separation.
        - spark_36l_ternary_244tok.csv (6 rows): cross-file recomputed W4/down/L35/min SQNR from 180-row CSV,
          exact exp(NLL/244) PPL, realistic upper bounds, and zero-shot rate-distortion collapse invariants.
-       - spark_ternary_metal_36l_decode.csv (7 rows): P6 lock [1285, 1350] MHz, duty >= 0.99, physical
+       - spark_ternary_metal_36l_stream.csv (7 rows): P6 lock [1285, 1350] MHz, duty >= 0.99, physical
          GPU & SMC power bounds, cold-DRAM DCS RD, Tick-2 SMC rej==0/fb==0, and arm ordering invariants.
        - spark_ternary_metal_shapes.csv (24 rows): exact BPW/ring/BW/DCS/IOR/SMC checks + out_proj < gate_up.
        - spark_ternary_real_weight_parity.csv (18 rows): exact ref_rms & rel_rmse == rmse/ref_rms consistency,
@@ -29,7 +32,7 @@ Performs:
   4. Full byte-exact canonical README.md reconstruction from verified artifacts (zero hardcoded data
      metrics, explicit projection-only per-step labeling with zero synthetic tok/s or ms/tok).
   5. Exact 14-file SHA256SUMS manifest pin, zero unmanifested files/__pycache__/binaries/Fat64/weights/
-     CRLF/host paths/bare asserts/non-Apache refs, and 68-probe --fault-test.
+     CRLF/host paths/bare asserts/non-Apache refs, and 70-probe --fault-test.
 """
 import ast
 import csv
@@ -133,7 +136,7 @@ EXPECTED_MANIFEST_FILES = {
     "data/spark_l35_down_7seed.csv",
     "data/spark_l35_down_real_act_eval.csv",
     "data/spark_ternary_cert.json",
-    "data/spark_ternary_metal_36l_decode.csv",
+    "data/spark_ternary_metal_36l_stream.csv",
     "data/spark_ternary_metal_shapes.csv",
     "data/spark_ternary_real_weight_parity.csv",
     "r4.sh",
@@ -266,6 +269,9 @@ def fwht_int(vec: list) -> list:
     return a
 
 
+CHECKED_5T_ARMS = ("ternary_5t_checked_reg", "ternary_5t_checked_r8", "ternary_5t_checked_peel2_r8")
+
+
 def render_canonical_readme(
     cert: dict,
     k180_map: dict,
@@ -303,6 +309,10 @@ def render_canonical_readme(
     s7_p2_sq = [float(s7_map[(i, "ternary_h512_d512_peel2_f16lut")]["act_out_sqnr_db"]) for i in range(7)]
     s7_h64_ppl = [float(s7_map[(i, "ternary_h64_d64_f16lut")]["ppl"]) for i in range(7)]
     s7_512_ppl = [float(s7_map[(i, "ternary_h512_d512_f16lut")]["ppl"]) for i in range(7)]
+    s7_512_kl = [float(s7_map[(i, "ternary_h512_d512_f16lut")]["kl_vs_bf16"]) for i in range(7)]
+    s7_all_kl = [float(r["kl_vs_bf16"]) for r in s7_map.values()]
+    un_ppl, bf_ppl = float(l35_map["ternary_unrot_f16lut"]["ppl"]), float(cert["bf16_ref_ppl"])
+    h64_worse = sum(1 for i in range(7) if float(s7_map[(i, "ternary_h64_d64_f16lut")]["ppl"]) > un_ppl)
     s7_p2_ppl = [float(s7_map[(i, "ternary_h512_d512_peel2_f16lut")]["ppl"]) for i in range(7)]
 
     e36_un = e36_map["ternary_unrot_f16lut"]
@@ -317,12 +327,12 @@ def render_canonical_readme(
     d_nr = d36_map["ternary_5t_unchecked_norot"]
     d_2b = d36_map["ternary_2b_r8"]
 
-    fwht_180_ms = float(d_un["med_ms_per_tok"]) - float(d_nr["med_ms_per_tok"])
-    poison_share = 100.0 * (float(d_r8["med_ms_per_tok"]) - float(d_un["med_ms_per_tok"])) / (
-        float(d_r8["med_ms_per_tok"]) - float(d_2b["med_ms_per_tok"])
+    fwht_180_ms = float(d_un["med_ms_per_step"]) - float(d_nr["med_ms_per_step"])
+    poison_share = 100.0 * (float(d_r8["med_ms_per_step"]) - float(d_un["med_ms_per_step"])) / (
+        float(d_r8["med_ms_per_step"]) - float(d_2b["med_ms_per_step"])
     )
-    gpu_j_cut_5t = float(d_bf["gpu_j_per_tok"]) / float(d_un["gpu_j_per_tok"])
-    gpu_j_cut_2b = float(d_bf["gpu_j_per_tok"]) / float(d_2b["gpu_j_per_tok"])
+    gpu_j_cut_5t = float(d_bf["gpu_j_per_step"]) / float(d_un["gpu_j_per_step"])
+    gpu_j_cut_2b = float(d_bf["gpu_j_per_step"]) / float(d_2b["gpu_j_per_step"])
 
     all_mhz = [float(r["ior_gpuph_mhz"]) for r in d36_map.values()] + [
         float(r["ior_gpuph_mhz"]) for r in sh_map.values()
@@ -422,10 +432,10 @@ def render_canonical_readme(
     for arm in DECODE_36L_ARMS:
         r = d36_map[arm]
         t_d36_rows.append(
-            f"| `{arm}` | {float(r['total_logical_gib']):.4f} | {float(r['med_ms_per_tok']):.2f} "
-            f"| {float(r['tok_per_s']):.2f} | {float(r['speedup_vs_bf16']):.2f}x "
-            f"| {float(r['eff_gb_s']):.1f} | {float(r['dcs_rd_gib_per_tok']):.3f} ({float(r['dcs_ratio_vs_bf16']):.2f}x) "
-            f"| {float(r['ior_gpu_avg_w']):.2f} | {float(r['gpu_j_per_tok']):.3f} | {float(r['smc_pstr_j_per_tok']):.3f} |"
+            f"| `{arm}` | {float(r['total_logical_gib']):.4f} | {float(r['med_ms_per_step']):.2f} "
+            f"| {float(r['steps_per_s']):.2f} | {float(r['speedup_vs_bf16']):.2f}x "
+            f"| {float(r['eff_gb_s']):.1f} | {float(r['dcs_rd_gib_per_step']):.3f} ({float(r['dcs_ratio_vs_bf16']):.2f}x) "
+            f"| {float(r['ior_gpu_avg_w']):.2f} | {float(r['gpu_j_per_step']):.3f} | {float(r['smc_pstr_j_per_step']):.3f} |"
         )
 
     # Table 6: Per-shape Metal summary
@@ -472,6 +482,11 @@ def render_canonical_readme(
             "versus FP32 gain LUT drift, and modeled projection-stream Metal speed and energy for Moissanite-Labs/kernels#52."
         ),
         "",
+        (
+            "`r4.sh` checks that the committed receipts agree with each other, with hand-set bounds and with this page. It does "
+            "not run the Metal engine or the evaluator, so it cannot confirm the measurements."
+        ),
+        "",
         "## Summary of Measured Findings",
         "",
         (
@@ -501,14 +516,20 @@ def render_canonical_readme(
             f"`{cert['l35_down_ch4943_nobos_peak_activation']:.2f}` outside BOS, while all-channel non-BOS peak is "
             f"`{cert['l35_down_nobos_all_channels_peak_activation']:.2f}`). On non-BOS tokens, `H_64` and `FWHT-512` "
             f"lift SQNR from `{float(l35_un['nobos_out_sqnr_db']):.2f}` to `{float(l35_64['nobos_out_sqnr_db']):.2f}` and "
-            f"`{float(l35_512['nobos_out_sqnr_db']):.2f} dB` and halve KL (`{float(l35_un['kl_vs_bf16']):.4f}` -> `{float(l35_512['kl_vs_bf16']):.4f}`)."
+            f"`{float(l35_512['nobos_out_sqnr_db']):.2f} dB` (seed 0)."
+        ),
+        (
+            f"- **KL over all 244 scored positions, BOS included:** `FWHT-512` roughly halves KL on seed 0 "
+            f"(`{float(l35_un['kl_vs_bf16']):.4f}` -> `{float(l35_512['kl_vs_bf16']):.4f}`) and gives "
+            f"`{min(s7_512_kl):.4f}–{max(s7_512_kl):.4f}` across 7 seeds. The study has no KL for non-BOS positions alone."
         ),
         (
             f"- **Full 36-layer zero-shot PTQ limit:** Even with widened scale search, zero-shot `1.7875 bpw` ternary "
             f"across all 180 matrices collapses 244-token quality in every arm (single diagonal seed). `FWHT-512 + Peel2` "
             f"cuts PPL `{ppl_cut_36l:.2f}x` (`{float(e36_un['ppl']):,.1f} -> {float(e36_p2['ppl']):,.1f}`) and KL "
             f"`{float(e36_un['kl_vs_bf16']):.2f} -> {float(e36_p2['kl_vs_bf16']):.2f}`, yet every arm stays at "
-            f"`<= {max_36l_t1}/244` Top-1. Full-model ternary requires QAT or Hessian recovery."
+            f"`<= {max_36l_t1}/244` Top-1. Zero-shot PTQ is not enough here. We tried no QAT, "
+            f"Hessian-based or calibration-based method, so those are the next thing to test."
         ),
         (
             f"- **True FP32 binary16 vs FP32 gain LUT drift:** In FP32 accumulation (matching Metal kernels), replacing "
@@ -519,17 +540,22 @@ def render_canonical_readme(
         ),
         (
             f"- **Modeled 36-layer projection-stream Metal speed:** On synthetic rotating buffers (180 W4 + 36 `g_proj` "
-            f"+ W8 LM-head, excluding attention, KV cache, RMSNorm, GeGLU), BF16 runs `{float(d_bf['med_ms_per_tok']):.2f} ms/step` "
-            f"(`{float(d_bf['tok_per_s']):.2f} steps/s`, `{float(d_bf['eff_gb_s']):.1f} GB/s`). Checked `5t + radix-8 FWHT-512` "
-            f"runs `{float(d_r8['med_ms_per_tok']):.2f} ms/step` (`{float(d_r8['tok_per_s']):.2f} steps/s`, "
-            f"`{float(d_r8['speedup_vs_bf16']):.2f}x`, beating zero-TGEM register FWHT's `{float(d_reg['med_ms_per_tok']):.2f} ms`) "
-            f"and cuts `DCS RD` `{float(d_r8['dcs_ratio_vs_bf16']):.2f}x`."
+            f"+ W8 LM-head, excluding attention, KV cache, RMSNorm, GeGLU), BF16 runs `{float(d_bf['med_ms_per_step']):.2f} ms/step` "
+            f"(`{float(d_bf['steps_per_s']):.2f} steps/s`, `{float(d_bf['eff_gb_s']):.1f} GB/s`). Checked `5t + radix-8 FWHT-512` "
+            f"runs `{float(d_r8['med_ms_per_step']):.2f} ms/step` (`{float(d_r8['steps_per_s']):.2f} steps/s`, "
+            f"`{float(d_r8['speedup_vs_bf16']):.2f}x`) and cuts `DCS RD` `{float(d_r8['dcs_ratio_vs_bf16']):.2f}x`."
         ),
         (
-            f"- **Poison checks, FWHT cost, and 2-bit ceiling:** Unchecked `5t` hits `{float(d_un['med_ms_per_tok']):.2f} ms/step` "
-            f"(`{float(d_un['tok_per_s']):.2f} steps/s`, `{float(d_un['speedup_vs_bf16']):.2f}x`, `{gpu_j_cut_5t:.2f}x` lower GPU energy). "
+            f"- **Radix-8 and register `FWHT-512` tie:** Radix-8 runs `{float(d_r8['med_ms_per_step']):.2f} ms/step` "
+            f"(min to p95 `{float(d_r8['min_ms_per_step']):.2f}–{float(d_r8['p95_ms_per_step']):.2f}`) and the register version "
+            f"`{float(d_reg['med_ms_per_step']):.2f}` (`{float(d_reg['min_ms_per_step']):.2f}–{float(d_reg['p95_ms_per_step']):.2f}`). "
+            f"Each arm is one burst in a fixed order, so small gaps between arms are not resolved."
+        ),
+        (
+            f"- **Poison checks, FWHT cost, and 2-bit ceiling:** Unchecked `5t` hits `{float(d_un['med_ms_per_step']):.2f} ms/step` "
+            f"(`{float(d_un['steps_per_s']):.2f} steps/s`, `{float(d_un['speedup_vs_bf16']):.2f}x`, `{gpu_j_cut_5t:.2f}x` lower GPU energy). "
             f"All 180 radix-8 `FWHT-512` dispatches add `{fwht_180_ms:.2f} ms/step`. Unpacked `2b` hits "
-            f"`{float(d_2b['med_ms_per_tok']):.2f} ms/step` (`{float(d_2b['tok_per_s']):.2f} steps/s`, `{float(d_2b['speedup_vs_bf16']):.2f}x`, "
+            f"`{float(d_2b['med_ms_per_step']):.2f} ms/step` (`{float(d_2b['steps_per_s']):.2f} steps/s`, `{float(d_2b['speedup_vs_bf16']):.2f}x`, "
             f"`{gpu_j_cut_2b:.2f}x` lower GPU energy). Poison checks explain `{poison_share:.1f}%` of the checked `5t`-vs-`2b` gap."
         ),
         (
@@ -592,8 +618,8 @@ def render_canonical_readme(
         "",
         (
             f"Full 6-row seed-0 dataset: `data/spark_l35_down_real_act_eval.csv`. Preceding layers and other L35 "
-            f"projections remain in BF16 with FP32 accumulation matching Metal. Running BF16 matmul under PyTorch "
-            f"`{env_d['torch_version']}` shifts reference PPL by `+0.08` from `{cert['bf16_ref_ppl']:.2f}`."
+            f"projections remain in BF16 with FP32 accumulation matching Metal. Reference PPL is `{cert['bf16_ref_ppl']:.2f}`. "
+            f"KL, PPL and Top-1 cover all 244 scored positions, BOS included. Only the SQNR columns have a non-BOS version."
         ),
         "",
         (
@@ -616,6 +642,13 @@ def render_canonical_readme(
             f"`{min(s7_512_ppl):.2f}–{max(s7_512_ppl):.2f}` vs `{min(s7_p2_ppl):.2f}–{max(s7_p2_ppl):.2f}`), so single-seed PPL differences under 2 points are seed noise."
         ),
         "",
+        (
+            f"The PPL gain from rotation depends on the seed. `H_64` spans `{100.0 * (min(s7_h64_ppl) / bf_ppl - 1.0):+.1f}%` to "
+            f"`{100.0 * (max(s7_h64_ppl) / bf_ppl - 1.0):+.1f}%` over BF16, and `{h64_worse}/7` seeds is worse than the unrotated arm "
+            f"(`{max(s7_h64_ppl):.2f}` vs `{un_ppl:.2f}`). The KL gain holds on every seed of every rotated arm (worst "
+            f"`{max(s7_all_kl):.4f}` vs `{float(l35_un['kl_vs_bf16']):.4f}`)."
+        ),
+        "",
         "| Arm (7 Seeds) | All-248 SQNR (dB) | Non-BOS SQNR (dB) | Max Abs Err | 244-Tok PPL Range | KL vs BF16 Range |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
         *t_s7_rows,
@@ -635,8 +668,8 @@ def render_canonical_readme(
         "## Experiment 4: Modeled 36-Layer Projection-Stream Metal Benchmark",
         "",
         (
-            f"Full 7-row dataset: `data/spark_ternary_metal_36l_decode.csv` (CSV column names `*_per_tok`/`tok_per_s` "
-            f"denote modeled projection-stream steps). Each command buffer runs constant-filled synthetic weight buffers "
+            f"Full 7-row dataset: `data/spark_ternary_metal_36l_stream.csv` (columns are per modeled "
+            f"projection-stream step, not per token). Each command buffer runs constant-filled synthetic weight buffers "
             f"with a fixed activation vector across 180 W4 projections, 36 BF16 `g_proj` layers, and the 131,072-vocab W8 "
             f"LM-head, excluding attention, KV cache, RMSNorm, and GeGLU."
         ),
@@ -644,7 +677,7 @@ def render_canonical_readme(
         (
             f"Ternary arms allocate 36 unique layers (`1.11–1.29 GiB`, `> 23x` M1 Max's 48 MiB SLC). BF16 rotates 6 layers "
             f"plus LM-head (`1,840 MiB = {bf16_ring_gib:.2f} GiB`). `GPU J/step` uses `IOReport` GPU energy, and `PSTR J/step` "
-            f"uses Tick-2 `AppleSMC` system power."
+            f"uses Tick-2 `AppleSMC` system power from only `2` samples per arm, so read that column as rough."
         ),
         "",
         "| Arm | Stream (GiB) | Median (ms/step) | Steps/s | Speedup | Eff BW (GB/s) | DCS RD GiB/step (Cut) | GPU Avg (W) | GPU (J/step) | PSTR (J/step) |",
@@ -684,14 +717,42 @@ def render_canonical_readme(
         ),
         "",
         "```bash",
-        "# 1. Offline verification (pure Python 3 stdlib, SHA256SUMS, 3-mode -I parity, 68-probe --fault-test)",
+        "# 1. Offline verification (pure Python 3 stdlib, SHA256SUMS, 3-mode -I parity, 70-probe --fault-test)",
         "./r4.sh",
         "",
         "# 2. Build and run standalone Metal selftest (requires macOS Apple Silicon)",
         "make SENSE_DIR=/nonexistent selftest",
+        "```",
         "",
-        "# 3. Build and run Metal selftest with auto-detected telemetry helper",
-        "make selftest",
+        (
+            "The energy, DCS RD, P6 and SMC columns need the MIT telemetry helper from the `sense` repository. It is not in this "
+            "repository and not on the `sense` main branch yet, so fetch it by commit. Without it `bench_36l` and `bench_shapes` "
+            "stop with an error."
+        ),
+        "",
+        "```bash",
+        "# 3. Build with the telemetry helper and run the Metal selftest",
+        'SENSE="$(mktemp -d)/sense"',
+        'git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"',
+        'git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b',
+        'git -C "$SENSE" checkout FETCH_HEAD',
+        'make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" selftest',
+        "",
+        "# 4. Benchmarks, one CSV each (idle GPU, AC power)",
+        "mkdir -p ../bin/replay",
+        "../bin/spark_ternary_fwht512_metal bench_36l ../bin/replay/spark_ternary_metal_36l_stream.csv",
+        "../bin/spark_ternary_fwht512_metal bench_shapes ../bin/replay/spark_ternary_metal_shapes.csv",
+        "",
+        "# 5. Pinned models and Python packages for the evaluator",
+        f"python3 -m pip install torch=={env_d['torch_version']} numpy safetensors tokenizers",
+        "hf download XHToken/Spark-X2.6-4B --revision 12ccdad6047e5a42fc84915b73ec854b50b6cba5",
+        "hf download ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4 --revision 1df7822565707ead570aa3baae7352e5581b071d",
+        "",
+        "# 6. spark_ternary_real_weight_parity.csv only (live Metal, 18 rows)",
+        "python3 src/run_spark_ternary_fwht512_eval.py --data-dir ../bin/replay --metal-bin ../bin/spark_ternary_fwht512_metal --scratch-dir ../bin/replay_tmp --parity-only",
+        "",
+        "# 7. The other four CSVs and spark_ternary_cert.json (CPU accuracy run)",
+        "python3 src/run_spark_ternary_fwht512_eval.py --data-dir ../bin/replay --metal-bin ../bin/spark_ternary_fwht512_metal --scratch-dir ../bin/replay_tmp",
         "```",
         "",
     ]
@@ -1248,18 +1309,18 @@ def verify_dir(root: Path, write_readme: bool = False) -> dict:
     )
 
     # ------------------------------------------------------------------
-    # 7. Verify spark_ternary_metal_36l_decode.csv (7 rows)
+    # 7. Verify spark_ternary_metal_36l_stream.csv (7 rows)
     # ------------------------------------------------------------------
     d36_hdr = [
-        "arm", "w4_gib", "total_logical_gib", "med_ms_per_tok", "min_ms_per_tok", "p95_ms_per_tok",
-        "tok_per_s", "eff_gb_s", "speedup_vs_bf16", "dcs_rd_gib_per_tok", "dcs_ratio_vs_bf16",
-        "ior_window_ms", "ior_gpu_avg_w", "gpu_j_per_tok", "ior_gpuph_mhz", "ior_gpuph_duty",
+        "arm", "w4_gib", "total_logical_gib", "med_ms_per_step", "min_ms_per_step", "p95_ms_per_step",
+        "steps_per_s", "eff_gb_s", "speedup_vs_bf16", "dcs_rd_gib_per_step", "dcs_ratio_vs_bf16",
+        "ior_window_ms", "ior_gpu_avg_w", "gpu_j_per_step", "ior_gpuph_mhz", "ior_gpuph_duty",
         "ior_gpuph_p6_locked", "smc_phpc_w", "smc_pmvr_w", "smc_rail_sum_w", "smc_psvr_w", "smc_pstr_w",
-        "smc_rail_sum_j_per_tok", "smc_psvr_j_per_tok", "smc_pstr_j_per_tok",
+        "smc_rail_sum_j_per_step", "smc_psvr_j_per_step", "smc_pstr_j_per_step",
         "smc_valid_samples", "smc_rejected_samples", "smc_fallback",
     ]
-    d36_rows = read_csv_strict(data / "spark_ternary_metal_36l_decode.csv", d36_hdr, "spark_ternary_metal_36l_decode.csv")
-    check(len(d36_rows) == 7, f"Expected 7 rows in spark_ternary_metal_36l_decode.csv, got {len(d36_rows)}")
+    d36_rows = read_csv_strict(data / "spark_ternary_metal_36l_stream.csv", d36_hdr, "spark_ternary_metal_36l_stream.csv")
+    check(len(d36_rows) == 7, f"Expected 7 rows in spark_ternary_metal_36l_stream.csv, got {len(d36_rows)}")
     exp_d36_bytes = {
         "bf16_dense": (exp_w4_bf_b, exp_tot_bf_stream_b),
         "ternary_5t_checked_reg": (exp_w4_5t_b, exp_tot_5t_b),
@@ -1278,21 +1339,21 @@ def verify_dir(root: Path, write_readme: bool = False) -> dict:
         totg = finite_num(r["total_logical_gib"], f"d36 {arm} tot_gib")
         check(abs(w4g - ew4 / (1024.0 ** 3)) <= 1e-4, f"d36 w4_gib mismatch on {arm}")
         check(abs(totg - etot / (1024.0 ** 3)) <= 1e-4, f"d36 total_logical_gib mismatch on {arm}")
-        med = finite_num(r["med_ms_per_tok"], f"d36 {arm} med")
-        mn = finite_num(r["min_ms_per_tok"], f"d36 {arm} min")
-        p95 = finite_num(r["p95_ms_per_tok"], f"d36 {arm} p95")
+        med = finite_num(r["med_ms_per_step"], f"d36 {arm} med")
+        mn = finite_num(r["min_ms_per_step"], f"d36 {arm} min")
+        p95 = finite_num(r["p95_ms_per_step"], f"d36 {arm} p95")
         check(mn <= med <= p95, f"d36 latency quantiles invalid on {arm}")
-        tps = finite_num(r["tok_per_s"], f"d36 {arm} tps")
+        tps = finite_num(r["steps_per_s"], f"d36 {arm} tps")
         gbps = finite_num(r["eff_gb_s"], f"d36 {arm} gbps")
-        check(abs(tps - 1000.0 / med) <= 0.02, f"d36 tok_per_s mismatch on {arm}")
+        check(abs(tps - 1000.0 / med) <= 0.02, f"d36 steps_per_s mismatch on {arm}")
         exp_gbps = (etot / (med * 1e-3)) / 1e9
         check(abs(gbps - exp_gbps) <= max(0.05, 0.002 * exp_gbps), f"d36 eff_gb_s mismatch on {arm}")
-        dcs = finite_num(r["dcs_rd_gib_per_tok"], f"d36 {arm} dcs")
+        dcs = finite_num(r["dcs_rd_gib_per_step"], f"d36 {arm} dcs")
         check(totg * 0.98 <= dcs <= totg * 1.15, f"d36 cold-DRAM DCS ratio out of bounds on {arm}: {dcs}/{totg}")
         win = finite_num(r["ior_window_ms"], f"d36 {arm} win")
         check(win >= 2000.0, f"d36 IOR window < 2000 ms on {arm}: {win}")
         gw = finite_num(r["ior_gpu_avg_w"], f"d36 {arm} gpu_w")
-        gj = finite_num(r["gpu_j_per_tok"], f"d36 {arm} gpu_j")
+        gj = finite_num(r["gpu_j_per_step"], f"d36 {arm} gpu_j")
         check(8.0 <= gw <= 65.0, f"d36 unphysical GPU watts on {arm}: {gw}")
         j_rat = gj / (gw * med * 1e-3)
         check(0.95 <= j_rat <= 1.25, f"d36 GPU J/step vs W*ms inconsistent on {arm}: {j_rat}")
@@ -1313,37 +1374,42 @@ def verify_dir(root: Path, write_readme: bool = False) -> dict:
         check(20.0 <= psvr <= pstr and phpc <= pstr * 1.15, f"d36 SMC rail hierarchy invalid on {arm}")
         check(gw <= phpc, f"d36 IOR GPU watts ({gw}) > SMC PHPC ({phpc}) on {arm}")
         check(abs((phpc + pmvr) - rsum) <= 0.01, f"d36 SMC PHPC+PMVR mismatch on {arm}")
-        check(abs(rsum * med * 1e-3 - finite_num(r["smc_rail_sum_j_per_tok"], f"d36 {arm} rj")) <= 0.002, f"d36 rail J mismatch on {arm}")
-        check(abs(psvr * med * 1e-3 - finite_num(r["smc_psvr_j_per_tok"], f"d36 {arm} sj")) <= 0.002, f"d36 psvr J mismatch on {arm}")
-        check(abs(pstr * med * 1e-3 - finite_num(r["smc_pstr_j_per_tok"], f"d36 {arm} pj")) <= 0.002, f"d36 pstr J mismatch on {arm}")
+        check(abs(rsum * med * 1e-3 - finite_num(r["smc_rail_sum_j_per_step"], f"d36 {arm} rj")) <= 0.002, f"d36 rail J mismatch on {arm}")
+        check(abs(psvr * med * 1e-3 - finite_num(r["smc_psvr_j_per_step"], f"d36 {arm} sj")) <= 0.002, f"d36 psvr J mismatch on {arm}")
+        check(abs(pstr * med * 1e-3 - finite_num(r["smc_pstr_j_per_step"], f"d36 {arm} pj")) <= 0.002, f"d36 pstr J mismatch on {arm}")
         sv = strict_int(r["smc_valid_samples"], f"d36 {arm} sv")
         sr = strict_int(r["smc_rejected_samples"], f"d36 {arm} sr")
         sf = strict_int(r["smc_fallback"], f"d36 {arm} sf")
         check(2 <= sv <= 4 and sr == 0 and sf == 0, f"d36 SMC sample integrity failed on {arm}")
         d36_map[arm] = r
 
-    bf_ms = float(d36_map["bf16_dense"]["med_ms_per_tok"])
-    bf_dcs = float(d36_map["bf16_dense"]["dcs_rd_gib_per_tok"])
+    bf_ms = float(d36_map["bf16_dense"]["med_ms_per_step"])
+    bf_dcs = float(d36_map["bf16_dense"]["dcs_rd_gib_per_step"])
     for arm in DECODE_36L_ARMS:
         r = d36_map[arm]
-        check(abs(float(r["speedup_vs_bf16"]) - bf_ms / float(r["med_ms_per_tok"])) <= 2e-3, f"d36 speedup mismatch on {arm}")
-        check(abs(float(r["dcs_ratio_vs_bf16"]) - bf_dcs / float(r["dcs_rd_gib_per_tok"])) <= 2e-3, f"d36 dcs ratio mismatch on {arm}")
+        check(abs(float(r["speedup_vs_bf16"]) - bf_ms / float(r["med_ms_per_step"])) <= 2e-3, f"d36 speedup mismatch on {arm}")
+        check(abs(float(r["dcs_ratio_vs_bf16"]) - bf_dcs / float(r["dcs_rd_gib_per_step"])) <= 2e-3, f"d36 dcs ratio mismatch on {arm}")
     check(float(d36_map["bf16_dense"]["eff_gb_s"]) >= 300.0, "BF16 baseline must saturate >= 300 GB/s DRAM")
     check(
-        float(d36_map["ternary_2b_r8"]["med_ms_per_tok"])
-        < float(d36_map["ternary_5t_unchecked_norot"]["med_ms_per_tok"])
-        < float(d36_map["ternary_5t_unchecked_r8"]["med_ms_per_tok"])
-        < float(d36_map["ternary_5t_checked_r8"]["med_ms_per_tok"])
-        < float(d36_map["ternary_5t_checked_reg"]["med_ms_per_tok"])
-        < float(d36_map["ternary_5t_checked_peel2_r8"]["med_ms_per_tok"])
-        < bf_ms,
+        float(d36_map["ternary_2b_r8"]["med_ms_per_step"])
+        < float(d36_map["ternary_5t_unchecked_norot"]["med_ms_per_step"])
+        < float(d36_map["ternary_5t_unchecked_r8"]["med_ms_per_step"])
+        < min(float(d36_map[a]["med_ms_per_step"]) for a in CHECKED_5T_ARMS)
+        and max(float(d36_map[a]["med_ms_per_step"]) for a in CHECKED_5T_ARMS) < bf_ms,
         "36L Metal latency ordering invariant failed",
     )
+    # One burst per arm: the README calls the two FWHT variants a tie, so their min-p95 ranges must overlap.
+    t_reg, t_r8 = d36_map["ternary_5t_checked_reg"], d36_map["ternary_5t_checked_r8"]
     check(
-        float(d36_map["ternary_2b_r8"]["gpu_j_per_tok"])
-        < float(d36_map["ternary_5t_unchecked_r8"]["gpu_j_per_tok"])
-        < float(d36_map["ternary_5t_checked_r8"]["gpu_j_per_tok"])
-        < float(d36_map["bf16_dense"]["gpu_j_per_tok"]),
+        max(float(t_reg["min_ms_per_step"]), float(t_r8["min_ms_per_step"]))
+        < min(float(t_reg["p95_ms_per_step"]), float(t_r8["p95_ms_per_step"])),
+        "36L register and radix-8 FWHT ranges no longer overlap",
+    )
+    check(
+        float(d36_map["ternary_2b_r8"]["gpu_j_per_step"])
+        < float(d36_map["ternary_5t_unchecked_r8"]["gpu_j_per_step"])
+        < float(d36_map["ternary_5t_checked_r8"]["gpu_j_per_step"])
+        < float(d36_map["bf16_dense"]["gpu_j_per_step"]),
         "36L Metal GPU energy ordering invariant failed",
     )
     for arm in ("ternary_5t_checked_reg", "ternary_5t_checked_r8", "ternary_5t_checked_peel2_r8", "ternary_5t_unchecked_r8", "ternary_5t_unchecked_norot"):
@@ -1676,16 +1742,16 @@ def run_fault_test() -> int:
         ("30_e36_absurd_ppl_1e30", lambda d: (mut_csv(d / "data/spark_36l_ternary_244tok.csv", 1, "nll_sum", "15000.0"), mut_csv(d / "data/spark_36l_ternary_244tok.csv", 1, "ppl", "114200738981568428366295712.0"), regen_readme(d), reseal(d)), "collapse/ceiling invariant"),
         ("31_e36_absurd_logit_rmse_1e9", lambda d: (mut_csv(d / "data/spark_36l_ternary_244tok.csv", 3, "logit_rmse_vs_bf16", "1000000000.0"), regen_readme(d), reseal(d)), "KL/logit RMSE out of physical band"),
         ("32_e36_nonfinite_logit", lambda d: (mut_csv(d / "data/spark_36l_ternary_244tok.csv", 3, "nonfinite_logits", "1"), reseal(d)), "Non-finite logits"),
-        ("33_d36_p6_unlocked", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "ior_gpuph_p6_locked", "0"), reseal(d)), "d36 P6/freq/duty invalid"),
-        ("34_d36_duty_0955", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "ior_gpuph_duty", "0.9550"), regen_readme(d), reseal(d)), "d36 P6/freq/duty invalid"),
-        ("35_d36_freq_drop", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "ior_gpuph_mhz", "1100.0"), reseal(d)), "d36 P6/freq/duty invalid"),
-        ("36_d36_pstr_500w", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_pstr_w", "500.000"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_pstr_j_per_tok", "5.1770"), regen_readme(d), reseal(d)), "d36 unphysical SMC watts"),
-        ("37_d36_gpu_w_gt_phpc", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "ior_gpu_avg_w", "55.000"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "gpu_j_per_tok", "0.6000"), reseal(d)), "IOR GPU watts"),
-        ("38_d36_slc_cached_dcs", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "dcs_rd_gib_per_tok", "0.5000"), reseal(d)), "cold-DRAM DCS ratio"),
-        ("39_d36_smc_fallback", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_fallback", "1"), reseal(d)), "SMC sample integrity"),
-        ("40_d36_smc_rejected", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_rejected_samples", "1"), reseal(d)), "SMC sample integrity"),
-        ("41_d36_reverse_r8_vs_reg", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "med_ms_per_tok", "10.550"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "tok_per_s", "94.79"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "eff_gb_s", "113.03"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "speedup_vs_bf16", "2.328"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_rail_sum_j_per_tok", "0.6894"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_psvr_j_per_tok", "0.3991"), mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 2, "smc_pstr_j_per_tok", "0.6331"), regen_readme(d), reseal(d)), "36L Metal latency ordering"),
-        ("42_d36_nan_field", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_decode.csv", 0, "med_ms_per_tok", "nan"), reseal(d)), "Non-finite field"),
+        ("33_d36_p6_unlocked", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "ior_gpuph_p6_locked", "0"), reseal(d)), "d36 P6/freq/duty invalid"),
+        ("34_d36_duty_0955", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "ior_gpuph_duty", "0.9550"), regen_readme(d), reseal(d)), "d36 P6/freq/duty invalid"),
+        ("35_d36_freq_drop", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "ior_gpuph_mhz", "1100.0"), reseal(d)), "d36 P6/freq/duty invalid"),
+        ("36_d36_pstr_500w", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_pstr_w", "500.000"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_pstr_j_per_step", "5.1770"), regen_readme(d), reseal(d)), "d36 unphysical SMC watts"),
+        ("37_d36_gpu_w_gt_phpc", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "ior_gpu_avg_w", "55.000"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "gpu_j_per_step", "0.6000"), reseal(d)), "IOR GPU watts"),
+        ("38_d36_slc_cached_dcs", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "dcs_rd_gib_per_step", "0.5000"), reseal(d)), "cold-DRAM DCS ratio"),
+        ("39_d36_smc_fallback", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_fallback", "1"), reseal(d)), "SMC sample integrity"),
+        ("40_d36_smc_rejected", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_rejected_samples", "1"), reseal(d)), "SMC sample integrity"),
+        ("41_d36_checked_faster_than_unchecked", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "med_ms_per_step", "9.200"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "min_ms_per_step", "9.000"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "steps_per_s", "108.70"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "eff_gb_s", "129.63"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "speedup_vs_bf16", "2.669"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "gpu_j_per_step", "0.3500"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_rail_sum_j_per_step", "0.6012"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_psvr_j_per_step", "0.3480"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "smc_pstr_j_per_step", "0.5520"), regen_readme(d), reseal(d)), "36L Metal latency ordering"),
+        ("42_d36_nan_field", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 0, "med_ms_per_step", "nan"), reseal(d)), "Non-finite field"),
         ("43_shapes_small_ring", lambda d: (mut_csv(d / "data/spark_ternary_metal_shapes.csv", 1, "ring_total_mib", "32.00"), reseal(d)), "Shape cold ring invalid"),
         ("44_shapes_bpw_mismatch", lambda d: (mut_csv(d / "data/spark_ternary_metal_shapes.csv", 7, "bpw", "1.78750"), reseal(d)), "Shape bpw mismatch"),
         ("45_shapes_ior_mj_mismatch", lambda d: (mut_csv(d / "data/spark_ternary_metal_shapes.csv", 2, "ior_gpu_mj_per_call", "2.50000"), reseal(d)), "Shape IOR GPU mJ mismatch"),
@@ -1712,6 +1778,8 @@ def run_fault_test() -> int:
         ("66_s7_seed0_kl_030", lambda d: (mut_csv(d / "data/spark_l35_down_7seed.csv", 1, "kl_vs_bf16", "0.300000"), regen_readme(d), reseal(d)), "s7 seed 0 disagrees"),
         ("67_l35_f32lut_ppl_55_top1_160", lambda d: (mut_csv(d / "data/spark_l35_down_real_act_eval.csv", 4, "ppl", "55.0000"), mut_csv(d / "data/spark_l35_down_real_act_eval.csv", 4, "ppl_delta_pct", "36.57"), mut_csv(d / "data/spark_l35_down_real_act_eval.csv", 4, "top1_matches", "160"), mut_csv(d / "data/spark_l35_down_real_act_eval.csv", 4, "top1_pct", "65.57"), regen_readme(d), reseal(d)), "L35 f32lut vs f16lut PPL/KL"),
         ("68_e36_f32lut_ppl_5e6_top1_0", lambda d: (mut_csv(d / "data/spark_36l_ternary_244tok.csv", 4, "nll_sum", "3763.69"), mut_csv(d / "data/spark_36l_ternary_244tok.csv", 4, "ppl", "5000000.0"), mut_csv(d / "data/spark_36l_ternary_244tok.csv", 4, "top1_matches", "0"), mut_csv(d / "data/spark_36l_ternary_244tok.csv", 4, "top1_pct", "0.0"), regen_readme(d), reseal(d)), "36L f32lut vs f16lut PPL/KL"),
+        ("69_d36_fwht_ranges_disjoint", lambda d: (mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 1, "min_ms_per_step", "10.450"), mut_csv(d / "data/spark_ternary_metal_36l_stream.csv", 2, "p95_ms_per_step", "10.400"), regen_readme(d), reseal(d)), "ranges no longer overlap"),
+        ("70_d36_token_header", lambda d: ((d / "data/spark_ternary_metal_36l_stream.csv").write_text((d / "data/spark_ternary_metal_36l_stream.csv").read_text(encoding="utf-8").replace("steps_per_s", "tok" + "_per_s", 1), encoding="utf-8"), reseal(d)), "spark_ternary_metal_36l_stream.csv"),
     ]
 
     for name, mut_fn, exp_substr in cases:

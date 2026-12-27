@@ -1534,7 +1534,7 @@ int main(int argc, char **argv) {
         {
             FILE *fp = fopen(out_csv.c_str(), "w");
             if (!fp) return 1;
-            fprintf(fp, "arm,w4_gib,total_logical_gib,med_ms_per_tok,min_ms_per_tok,p95_ms_per_tok,tok_per_s,eff_gb_s,speedup_vs_bf16,dcs_rd_gib_per_tok,dcs_ratio_vs_bf16,ior_window_ms,ior_gpu_avg_w,gpu_j_per_tok,ior_gpuph_mhz,ior_gpuph_duty,ior_gpuph_p6_locked,smc_phpc_w,smc_pmvr_w,smc_rail_sum_w,smc_psvr_w,smc_pstr_w,smc_rail_sum_j_per_tok,smc_psvr_j_per_tok,smc_pstr_j_per_tok,smc_valid_samples,smc_rejected_samples,smc_fallback\n");
+            fprintf(fp, "arm,w4_gib,total_logical_gib,med_ms_per_step,min_ms_per_step,p95_ms_per_step,steps_per_s,eff_gb_s,speedup_vs_bf16,dcs_rd_gib_per_step,dcs_ratio_vs_bf16,ior_window_ms,ior_gpu_avg_w,gpu_j_per_step,ior_gpuph_mhz,ior_gpuph_duty,ior_gpuph_p6_locked,smc_phpc_w,smc_pmvr_w,smc_rail_sum_w,smc_psvr_w,smc_pstr_w,smc_rail_sum_j_per_step,smc_psvr_j_per_step,smc_pstr_j_per_step,smc_valid_samples,smc_rejected_samples,smc_fallback\n");
 
             struct PSpec { uint32_t M, K; bool is_down; };
             std::vector<PSpec> projs = {
@@ -1645,7 +1645,7 @@ int main(int argc, char **argv) {
                         br.dlt.gpuph_weighted_mhz, br.dlt.gpuph_active_duty, br.dlt.gpuph_p6_locked,
                         br.smc.phpc_w, br.smc.pmvr_w, br.smc.rail_sum_w, br.smc.psvr_w, br.smc.pstr_w,
                         rail_j, psvr_j, pstr_j, br.smc.valid_samples, br.smc.rejected_samples, br.smc.fallback);
-                printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f tok/s, 1.00x) | %5.1f GB/s | DCS=%.3f GiB | GPU=%.3f J/tok\n",
+                printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f steps/s, 1.00x) | %5.1f GB/s | DCS=%.3f GiB | GPU=%.3f J/step\n",
                        "bf16_dense", tot_gib, med_ms, tok_s, gbps, dcs_gib, gpu_j);
             }
 
@@ -1757,7 +1757,7 @@ int main(int argc, char **argv) {
                             br.dlt.gpuph_weighted_mhz, br.dlt.gpuph_active_duty, br.dlt.gpuph_p6_locked,
                             br.smc.phpc_w, br.smc.pmvr_w, br.smc.rail_sum_w, br.smc.psvr_w, br.smc.pstr_w,
                             rail_j, psvr_j, pstr_j, br.smc.valid_samples, br.smc.rejected_samples, br.smc.fallback);
-                    printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f tok/s, %.2fx) | %5.1f GB/s | DCS=%.3f GiB (%.2fx) | GPU=%.3f J/tok\n",
+                    printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f steps/s, %.2fx) | %5.1f GB/s | DCS=%.3f GiB (%.2fx) | GPU=%.3f J/step\n",
                            ta.name, tot_gib, med_ms, tok_s, bf_ms / med_ms, gbps, dcs_gib, bf_dcs_gib / dcs_gib, gpu_j);
                 }
             }
@@ -1830,7 +1830,7 @@ int main(int argc, char **argv) {
                         br.dlt.gpuph_weighted_mhz, br.dlt.gpuph_active_duty, br.dlt.gpuph_p6_locked,
                         br.smc.phpc_w, br.smc.pmvr_w, br.smc.rail_sum_w, br.smc.psvr_w, br.smc.pstr_w,
                         rail_j, psvr_j, pstr_j, br.smc.valid_samples, br.smc.rejected_samples, br.smc.fallback);
-                printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f tok/s, %.2fx) | %5.1f GB/s | DCS=%.3f GiB (%.2fx) | GPU=%.3f J/tok\n",
+                printf("  %-28s (%.4f GiB): %6.2f ms (%6.2f steps/s, %.2fx) | %5.1f GB/s | DCS=%.3f GiB (%.2fx) | GPU=%.3f J/step\n",
                        "ternary_2b_r8", tot_gib, med_ms, tok_s, bf_ms / med_ms, gbps, dcs_gib, bf_dcs_gib / dcs_gib, gpu_j);
             }
             fclose(fp);

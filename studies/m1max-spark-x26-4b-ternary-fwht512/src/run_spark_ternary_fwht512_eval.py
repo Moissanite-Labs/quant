@@ -3,9 +3,10 @@
 
 Streams one layer at a time from standard Hugging Face cache (~/.cache/huggingface/hub)
 with zero model weights stored in this study directory. Uses FP32 matmul accumulation
-(matching Apple7 Metal kernels with zero BF16 weight re-rounding) and globally exact
-uncapped log-scale search ([-24..+96] around median Lloyd-Max scale, 484 candidates per
-128-weight group, verified zero edge clipping). Evaluates:
+(matching Apple7 Metal kernels with zero BF16 weight re-rounding) and a log-scale search
+windowed to [-24..+96] around the median Lloyd-Max scale (484 candidates per 128-weight
+group). The search is exhaustive inside that window only: spark_ternary_cert.json records
+10 edge hits across the 180 matrices. Evaluates:
   1. Exact kurtosis & crest-factor audit across all 180/180 W4 matrices (raw vs H_64+D_64 vs FWHT-512+D_512).
   2. Exact 143/80 (1.7875 bpw on K=2560/10240) and tail-exact 229/128 (1.7891 bpw on K=4096)
      joint-MMSE ternary quantization with log-scale S(s)=2^((s-192)/16) and 2-bit gain LUT.
@@ -97,16 +98,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def find_hf_snapshot(repo_slug: str, rev: str | None = None) -> Path:
+def find_hf_snapshot(repo_slug: str, rev: str) -> Path:
+    """Return the cached snapshot for exactly rev. Never falls back to another revision."""
     base = Path.home() / ".cache" / "huggingface" / "hub" / ("models--" + repo_slug.replace("/", "--")) / "snapshots"
-    if not base.exists():
-        raise FileNotFoundError(f"HF cache missing {repo_slug}")
-    if rev is not None and (base / rev).exists():
-        return base / rev
-    snaps = sorted([p for p in base.iterdir() if p.is_dir()])
-    if not snaps:
-        raise FileNotFoundError(f"No snapshot found for {repo_slug}")
-    return snaps[-1]
+    snap = base / rev
+    if not snap.is_dir():
+        raise FileNotFoundError(f"Missing pinned snapshot; run `hf download {repo_slug} --revision {rev}`")
+    return snap
 
 
 def fwht_last(x: torch.Tensor, blk: int) -> torch.Tensor:
@@ -162,10 +160,10 @@ def quantize_ternary_143_80(
     w_f32: torch.Tensor,
     return_packed: bool = False,
 ) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, object]]:
-    """Globally exact joint-MMSE quantizer via sorted-subblock searchsorted over [-24..+96] x 4 gains.
+    """Joint-MMSE quantizer, exhaustive over the [-24..+96] x 4 gains window (sorted-subblock searchsorted).
 
     Evaluates 121 log-scale offsets x 4 binary16 gains = 484 scale-gain pairs per 128-weight group
-    with zero window clipping (returns edge_hits count in artifacts).
+    A best scale on the window edge may be clipped, so edge_hits is counted in artifacts.
     """
     R, K = w_f32.shape
     n_g = K // 128
@@ -445,7 +443,7 @@ def main() -> int:
     t0 = time.time()
     torch.set_num_threads(8)
     base_dir = find_hf_snapshot("XHToken/Spark-X2.6-4B", "12ccdad6047e5a42fc84915b73ec854b50b6cba5")
-    ih4_dir = find_hf_snapshot("ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4")
+    ih4_dir = find_hf_snapshot("ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4", "1df7822565707ead570aa3baae7352e5581b071d")
 
     # 1. Verify upstream BF16 shards & pinned 244-token corpus
     base_shards = sorted(base_dir.glob("model-*.safetensors"))

@@ -60,6 +60,9 @@ $(BIN_DIR):
 .force_mode_rebuild: ;
 
 build: $(TARGET)
+ifeq ($(HAVE_SENSE),0)
+	@echo "WARNING: built without m1max_sense_helper; bench_36l and bench_shapes will refuse to run. Pass SENSE_DIR=." >&2
+endif
 
 $(TARGET): src/spark_ternary_fwht512_metal.mm $(SENSE_DEPS) $(MODE_FORCE) | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) -o $@ src/spark_ternary_fwht512_metal.mm $(SENSE_SRCS) $(LDFLAGS)
