@@ -522,6 +522,13 @@
    "title": "Packing 16-bit weights with no loss",
    "summary": "Two codecs, 0 bit mismatches on 530 tensors. The one built for fast decoding ran slower than plain 16-bit on an RTX 3080, and the record says why."
   },
+  "m1max-spark-x26-4b-metal-ih4-lut4": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Rotated lookup tables or trellis codes for Spark on M1 Max",
+   "summary": "Rotated 4-bit lookup-table weights ran a synthetic layer stream 1.53 times faster than the trellis format on an M1 Max GPU. The trellis format kept lower output error on a 244-token test."
+  },
   "s74-siliquant-hf-v1-publisher": {
    "date": "2026-11-26",
    "topic": "kernels",

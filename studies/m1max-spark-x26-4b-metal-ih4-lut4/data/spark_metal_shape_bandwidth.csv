@@ -1,4 +1,4 @@
-shape,R,K,arm,logical_bytes,med_gpu_us,min_gpu_us,p95_gpu_us,eff_gb_s,speedup_vs_bf16,dcs_rd_mb,dcs_wr_mb,group13_slc_hit_rate,gpu_mj,smc_phpc_w,smc_pmvr_w,smc_soc_w,smc_psvr_w,smc_pstr_w,smc_soc_mj,smc_psvr_mj,smc_pstr_mj,gpuph_weighted_mhz,gpuph_p6_locked,smc_fallback,smc_valid_samples,smc_rejected_samples
+shape,R,K,arm,logical_bytes,med_gpu_us,min_gpu_us,p95_gpu_us,eff_gb_s,speedup_vs_bf16,dcs_rd_mib,dcs_wr_mib,group13_slc_hit_rate,gpu_mj,smc_phpc_w,smc_pmvr_w,smc_soc_w,smc_psvr_w,smc_pstr_w,smc_soc_mj,smc_psvr_mj,smc_pstr_mj,gpuph_weighted_mhz,gpuph_p6_locked,smc_fallback,smc_valid_samples,smc_rejected_samples
 q_k_v_proj,6144,2560,bf16_dense,31457280,95.76,90.78,99.20,328.50,1.000,30.526,0.283,0.0032,2.3979,53.51,28.78,82.28,36.10,57.65,7.8797,3.4574,5.5211,1295.8,1,0,2,0
 q_k_v_proj,6144,2560,ih4_fused,8355840,70.27,68.21,71.41,118.90,1.363,8.293,0.179,0.0139,3.2845,62.38,21.19,83.57,51.12,70.19,5.8727,3.5921,4.9324,1295.2,1,0,2,0
 q_k_v_proj,6144,2560,ih4_unpacked_bf16,8355840,367.50,352.13,373.37,22.74,0.261,17.871,11.636,0.5541,12.1373,47.51,16.86,64.37,41.84,65.42,23.6558,15.3772,24.0433,1295.7,1,0,3,0

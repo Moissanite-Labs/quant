@@ -89,18 +89,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def find_hf_snapshot(repo_slug: str, rev: str | None = None) -> Path:
+def find_hf_snapshot(repo_slug: str, rev: str) -> Path:
+    """Return the cached snapshot for exactly rev. Never falls back to another revision."""
     base = Path.home() / ".cache" / "huggingface" / "hub" / ("models--" + repo_slug.replace("/", "--")) / "snapshots"
-    if not base.exists():
-        raise FileNotFoundError(f"HF cache missing {repo_slug} under {base}")
-    if rev is not None:
-        p = base / rev
-        if p.exists():
-            return p
-    snaps = sorted([p for p in base.iterdir() if p.is_dir()])
-    if not snaps:
-        raise FileNotFoundError(f"No snapshot found for {repo_slug}")
-    return snaps[-1]
+    snap = base / rev
+    if not snap.is_dir():
+        raise FileNotFoundError(f"Missing pinned snapshot; run `hf download {repo_slug} --revision {rev}`")
+    return snap
 
 
 def fwht_last(x: torch.Tensor, blk: int) -> torch.Tensor:
@@ -405,7 +400,7 @@ def main() -> int:
     torch.set_num_threads(8)
 
     base_dir = args.base_dir or find_hf_snapshot("XHToken/Spark-X2.6-4B", "12ccdad6047e5a42fc84915b73ec854b50b6cba5")
-    ih4_dir = args.ih4_dir or find_hf_snapshot("ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4")
+    ih4_dir = args.ih4_dir or find_hf_snapshot("ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4", "1df7822565707ead570aa3baae7352e5581b071d")
 
     # 1. Verify upstream BF16 shards & published IH-4 artifact hashes
     base_shards = sorted(base_dir.glob("model-*.safetensors"))
@@ -423,7 +418,9 @@ def main() -> int:
     req(len(layer_types) == 36, "expected 36 layer_types")
 
     # 2. Exact 244-token 4-passage tokenization + SHA-256 lock
-    tok = Tokenizer.from_file(str(ih4_dir / "tokenizer.json")).compile()
+    tok = Tokenizer.from_file(str(ih4_dir / "tokenizer.json"))
+    if hasattr(tok, "compile"):  # tokenizers >= 1.0
+        tok = tok.compile()
     passages: List[str] = ev_receipt["protocol"]["passages"]
     token_seqs: List[List[int]] = []
     for p in passages:
@@ -537,7 +534,7 @@ def main() -> int:
                 ))
 
         with (args.data_dir / "spark_real_weight_metal_parity.csv").open("w", encoding="utf-8", newline="") as f:
-            flds = ["tensor", "mode", "R", "K", "max_abs_err", "rmse", "rel_rmse"]
+            flds = ["tensor", "mode", "R", "K", "max_abs_err", "rmse", "ref_rms", "rel_rmse"]
             w = csv.DictWriter(f, fieldnames=flds, lineterminator="\n")
             w.writeheader()
             for pr in parity_rows_only:
@@ -837,7 +834,7 @@ def main() -> int:
         w.writerows(layer_sqnr_rows)
 
     with (args.data_dir / "spark_real_weight_metal_parity.csv").open("w", encoding="utf-8", newline="") as f:
-        flds = ["tensor", "mode", "R", "K", "max_abs_err", "rmse", "rel_rmse"]
+        flds = ["tensor", "mode", "R", "K", "max_abs_err", "rmse", "ref_rms", "rel_rmse"]
         w = csv.DictWriter(f, fieldnames=flds, lineterminator="\n")
         w.writeheader()
         for pr in parity_rows:

@@ -2,8 +2,11 @@
 """Pure-stdlib offline exact-math, hardware-data, canonical-README, and hygiene verifier
 for spark_x26_4b_metal_ih4_lut4 (XHToken/Spark-X2.6-4B Apache-2.0 live Apple M1 Max Metal study).
 
+This is a consistency check of committed receipts. It never runs the Metal engine, the PyTorch
+runner or the weights, so it cannot tell whether a consistently edited measurement is true.
+
 Runs identically across -I -B, -I -O -B, and -I -B -W error with zero external packages.
-Supports --fault-test to prove 48/48 semantic and manifest corruptions are caught.
+Supports --fault-test to prove 51/51 semantic and manifest corruptions are caught.
 """
 
 from __future__ import annotations
@@ -32,11 +35,13 @@ EXPECTED_STUDY_FILES = frozenset({
     "verify_spark_metal_ih4_lut4.py",
     "src/spark_metal_ih4_lut4.mm",
     "src/run_spark_x26_4b_ablation.py",
+    "src/count_down_proj_row_outliers.py",
     "data/spark_artifact_cert.json",
     "data/spark_36l_ablation_244tok.csv",
     "data/spark_180_layer_sqnr.csv",
+    "data/spark_l35_down_proj_row_outliers.csv",
     "data/spark_real_weight_metal_parity.csv",
-    "data/spark_metal_36l_decode.csv",
+    "data/spark_metal_36l_stream.csv",
     "data/spark_metal_shape_bandwidth.csv",
 })
 EXPECTED_MANIFEST_FILES = EXPECTED_STUDY_FILES - frozenset({"SHA256SUMS"})
@@ -115,6 +120,7 @@ EXPECTED_PARITY_KEYS = [
 ]
 
 EXPECTED_CSV_HEADERS: Dict[str, List[str]] = {
+    "spark_l35_down_proj_row_outliers.csv": ["weights_over_5x_row_rms", "rows"],
     "spark_180_layer_sqnr.csv": [
         "layer", "proj", "R", "K", "absmax", "max_over_row_rms", "pct_gt_5x_rms", "pct_gt_10x_rms",
         "ih4_published_db", "lut4_unrot_down_rms_db", "lut4_unrot_down_peel2_rms_db",
@@ -128,19 +134,19 @@ EXPECTED_CSV_HEADERS: Dict[str, List[str]] = {
         "nonfinite_logits",
     ],
     "spark_real_weight_metal_parity.csv": [
-        "tensor", "mode", "R", "K", "max_abs_err", "rmse", "rel_rmse",
+        "tensor", "mode", "R", "K", "max_abs_err", "rmse", "ref_rms", "rel_rmse",
     ],
-    "spark_metal_36l_decode.csv": [
-        "arm", "logical_gib", "med_ms_per_tok", "min_ms_per_tok", "p95_ms_per_tok", "tok_per_s",
-        "eff_gb_s", "speedup_vs_bf16", "dcs_rd_gib_per_tok", "dcs_wr_gib_per_tok",
-        "group13_slc_hit_rate", "gpu_j_per_tok", "smc_phpc_w", "smc_pmvr_w", "smc_soc_w",
-        "smc_psvr_w", "smc_pstr_w", "smc_soc_j_per_tok", "smc_psvr_j_per_tok",
-        "smc_pstr_j_per_tok", "gpuph_weighted_mhz", "gpuph_p6_locked", "smc_fallback",
+    "spark_metal_36l_stream.csv": [
+        "arm", "logical_gib", "med_ms_per_step", "min_ms_per_step", "p95_ms_per_step", "steps_per_s",
+        "eff_gb_s", "speedup_vs_bf16", "dcs_rd_gib_per_step", "dcs_wr_gib_per_step",
+        "group13_slc_hit_rate", "gpu_j_per_step", "smc_phpc_w", "smc_pmvr_w", "smc_soc_w",
+        "smc_psvr_w", "smc_pstr_w", "smc_soc_j_per_step", "smc_psvr_j_per_step",
+        "smc_pstr_j_per_step", "gpuph_weighted_mhz", "gpuph_p6_locked", "smc_fallback",
         "smc_valid_samples", "smc_rejected_samples",
     ],
     "spark_metal_shape_bandwidth.csv": [
         "shape", "R", "K", "arm", "logical_bytes", "med_gpu_us", "min_gpu_us", "p95_gpu_us",
-        "eff_gb_s", "speedup_vs_bf16", "dcs_rd_mb", "dcs_wr_mb", "group13_slc_hit_rate",
+        "eff_gb_s", "speedup_vs_bf16", "dcs_rd_mib", "dcs_wr_mib", "group13_slc_hit_rate",
         "gpu_mj", "smc_phpc_w", "smc_pmvr_w", "smc_soc_w", "smc_psvr_w", "smc_pstr_w",
         "smc_soc_mj", "smc_psvr_mj", "smc_pstr_mj", "gpuph_weighted_mhz", "gpuph_p6_locked",
         "smc_fallback", "smc_valid_samples", "smc_rejected_samples",
@@ -244,6 +250,7 @@ def render_canonical_readme(
     par_rows: List[Dict[str, str]],
     d36_rows: List[Dict[str, str]],
     sh_rows: List[Dict[str, str]],
+    out_rows: List[Dict[str, str]],
 ) -> str:
     """Render the complete byte-exact canonical README.md directly from data/ (zero hardcoded metrics)."""
     ab = {r["arm"]: r for r in ab_rows}
@@ -274,16 +281,16 @@ def render_canonical_readme(
     fused_slcs = [float(r["group13_slc_hit_rate"]) * 100.0 for r in d36_rows if r["arm"] != "ih4_unpacked_bf16"]
     min_slc, max_slc = min(fused_slcs), max(fused_slcs)
 
-    ih4_vs_unp_sp = float(unp_36["med_ms_per_tok"]) / float(ih4_36["med_ms_per_tok"])
-    ih4_vs_unp_dcs = float(unp_36["dcs_rd_gib_per_tok"]) / float(ih4_36["dcs_rd_gib_per_tok"])
-    ih4_vs_unp_gpu = float(unp_36["gpu_j_per_tok"]) / float(ih4_36["gpu_j_per_tok"])
-    bf_vs_ih4_dcs = float(bf_36["dcs_rd_gib_per_tok"]) / float(ih4_36["dcs_rd_gib_per_tok"])
-    ih4_gpu_vs_bf = float(ih4_36["gpu_j_per_tok"]) / float(bf_36["gpu_j_per_tok"])
-    l64_vs_ih4_sp = float(ih4_36["med_ms_per_tok"]) / float(l64_36["med_ms_per_tok"])
-    l64_vs_ih4_gpu = float(ih4_36["gpu_j_per_tok"]) / float(l64_36["gpu_j_per_tok"])
-    l64_vs_bf_gpu = float(bf_36["gpu_j_per_tok"]) / float(l64_36["gpu_j_per_tok"])
-    l512_vs_ih4_sp = float(ih4_36["med_ms_per_tok"]) / float(l512_36["med_ms_per_tok"])
-    peel_36l_ms = float(l512p_36["med_ms_per_tok"]) - float(l512_36["med_ms_per_tok"])
+    ih4_vs_unp_sp = float(unp_36["med_ms_per_step"]) / float(ih4_36["med_ms_per_step"])
+    ih4_vs_unp_dcs = float(unp_36["dcs_rd_gib_per_step"]) / float(ih4_36["dcs_rd_gib_per_step"])
+    ih4_vs_unp_gpu = float(unp_36["gpu_j_per_step"]) / float(ih4_36["gpu_j_per_step"])
+    bf_vs_ih4_dcs = float(bf_36["dcs_rd_gib_per_step"]) / float(ih4_36["dcs_rd_gib_per_step"])
+    ih4_gpu_vs_bf = float(ih4_36["gpu_j_per_step"]) / float(bf_36["gpu_j_per_step"])
+    l64_vs_ih4_sp = float(ih4_36["med_ms_per_step"]) / float(l64_36["med_ms_per_step"])
+    l64_vs_ih4_gpu = float(ih4_36["gpu_j_per_step"]) / float(l64_36["gpu_j_per_step"])
+    l64_vs_bf_gpu = float(bf_36["gpu_j_per_step"]) / float(l64_36["gpu_j_per_step"])
+    l512_vs_ih4_sp = float(ih4_36["med_ms_per_step"]) / float(l512_36["med_ms_per_step"])
+    peel_36l_ms = float(l512p_36["med_ms_per_step"]) - float(l512_36["med_ms_per_step"])
 
     by_sa = {(r["shape"], r["arm"]): float(r["med_gpu_us"]) for r in sh_rows}
     peel_shape_all180_ms = 36.0 * (
@@ -319,6 +326,17 @@ def render_canonical_readme(
     h64_rms_drop = rm_unrot / rm_h64_rms
     h64_ls3_drop = rm_unrot / rm_h64_ls3
     closed_h64_pct = 100.0 * (rm_unrot - rm_h64_ls3) / (rm_unrot - rm_ih4)
+    rm_unrot_kl, rm_ih4_kl = float(ab_unrot["kl_vs_bf16"]), float(ab_ih4["kl_vs_bf16"])
+
+    def kl_closed(row: Dict[str, str]) -> float:
+        return 100.0 * (rm_unrot_kl - float(row["kl_vs_bf16"])) / (rm_unrot_kl - rm_ih4_kl)
+
+    kl_h64, kl_h512, kl_h512p = kl_closed(ab_h64_ls3), kl_closed(ab_h512_ls3), kl_closed(ab_h512_peel)
+    closed_h512p_pct = 100.0 * (rm_unrot - rm_h512_peel) / (rm_unrot - rm_ih4)
+    hist = [(int(r["weights_over_5x_row_rms"]), int(r["rows"])) for r in out_rows]
+    out_total = sum(k * n for k, n in hist)
+    out_rows_gt2 = sum(n for k, n in hist if k > 2)
+    out_beyond2 = sum((k - 2) * n for k, n in hist if k > 2)
     closed_h512_pct = 100.0 * (rm_unrot - rm_h512_ls3) / (rm_unrot - rm_ih4)
     sqnr_gap = float(ab_ih4["w4_mean_sqnr_db"]) - float(ab_h64_ls3["w4_mean_sqnr_db"])
 
@@ -348,9 +366,10 @@ def render_canonical_readme(
     )
     lines.append("")
     lines.append(
-        "It answers two concrete questions. First, what caused Tier 1 `LUT4` to suffer a "
-        f"`{gap_ratio:.1f}x` higher logit RMSE than Tier 2 `IH-4` (`{rm_unrot:.2f}` vs `{rm_ih4:.3f}`), and do "
-        "`Peel2`, `H_64`, or `H_512 + D_512` close that gap on real weights? Second, how fast do fused Apple7 "
+        "It answers two concrete questions. First, our Tier 1-style `LUT4` arm (1-shot RMS scales, `down_proj` not "
+        f"rotated) has a `{gap_ratio:.1f}x` higher logit RMSE than published `IH-4` (`{rm_unrot:.2f}` vs `{rm_ih4:.3f}`). Do "
+        "`Peel2`, `H_64`, or `H_512 + D_512` close that gap on real weights? No published Tier 1 result is committed "
+        "here, so the gap is between arms of this study only. Second, how fast do fused Apple7 "
         "Metal `IH-4` and rotated `LUT4` kernels stream Spark's 36 layers from cold LPDDR5 DRAM?"
     )
     lines.append("")
@@ -370,11 +389,11 @@ def render_canonical_readme(
     )
     lines.append("")
     lines.append(
-        "On M1 Max, leaving `down_proj` unrotated under 1-shot RMS scaling explains almost all of Tier 1 `LUT4`'s "
-        f"accuracy collapse. Rotating all 180 matrices with `H_64 + D_64 + LS3` closes `{closed_h64_pct:.1f}%` "
-        f"of the logit-RMSE gap and runs `{l64_vs_ih4_sp:.2f}x` faster per modeled projection-stream step than "
-        f"fused Metal `IH-4` (`{l64_vs_ih4_gpu:.2f}x` lower GPU energy), while `H_512 + D_512 + LS3` closes "
-        f"`{closed_h512_pct:.1f}%` and runs `{l512_vs_ih4_sp:.2f}x` faster."
+        "On M1 Max, rotating all 180 matrices recovers most of the accuracy our Tier 1-style `LUT4` arm loses. "
+        f"`H_64 + D_64 + LS3` closes `{closed_h64_pct:.1f}%` of the logit-RMSE gap to `IH-4` but only `{kl_h64:.1f}%` "
+        f"of the KL gap, and runs `{l64_vs_ih4_sp:.2f}x` faster per modeled projection-stream step than "
+        f"fused Metal `IH-4` (`{l64_vs_ih4_gpu:.2f}x` lower GPU energy). `H_512 + D_512 + LS3` closes "
+        f"`{closed_h512_pct:.1f}%` of the RMSE gap and `{kl_h512:.1f}%` of the KL gap, and runs `{l512_vs_ih4_sp:.2f}x` faster."
     )
     lines.append("")
     lines.append(
@@ -384,11 +403,17 @@ def render_canonical_readme(
         "rather than a strict accuracy win."
     )
     lines.append("")
-    lines.append("## Part E: Exact Codec, Artifact, and Kernel Soundness")
+    lines.append("## Part E: Exact Codec Math, Artifact Digests, and Kernel Checks")
     lines.append("")
     lines.append(
-        "The pure-stdlib verifier (`verify_spark_metal_ih4_lut4.py`) and dual-mode Metal engine "
-        "(`src/spark_metal_ih4_lut4.mm`) check exact algebraic and byte-level properties before touching timings:"
+        "The pure-stdlib verifier (`verify_spark_metal_ih4_lut4.py`) proves the exact codec math and checks that the "
+        "committed receipts agree with each other and with this page. It never runs the Metal engine or the PyTorch "
+        "runner. It is not a check of the kernels, and a timing or KL value changed consistently everywhere still passes."
+    )
+    lines.append("")
+    lines.append(
+        "The digests below were checked by `src/run_spark_x26_4b_ablation.py`, and the last two bullets report live runs of "
+        "`src/spark_metal_ih4_lut4.mm` on the M1 Max:"
     )
     lines.append("")
     lines.append(
@@ -418,10 +443,11 @@ def render_canonical_readme(
         f"- **Live real-weight Metal parity (`data/spark_real_weight_metal_parity.csv`):** Across `{len(par_rows)}/{len(par_rows)}` "
         f"live dispatches on four real Spark-X2.6-4B matrices (`ih4`, `lut4_h64`, `lut4_h512`, and `lut4_h512_peel2`), "
         f"fused Metal kernels match CPU FP32 references to `{par_min_abs:.2e}..{par_max_abs:.2e}` max abs error "
-        f"(`rel_rmse <= {par_max_rel:.2e}`)."
+        f"(`rel_rmse <= {par_max_rel:.2e}`). The `ref_rms` column was added later by rebuilding the same CPU references, "
+        "and `rmse / ref_rms` gives back every committed `rel_rmse`."
     )
     lines.append("")
-    lines.append(f"## Part I.1: Closing the {gap_ratio:.1f}x LUT4-vs-IH4 Logit-RMSE Gap (`244` Tokens, Real 36L Weights)")
+    lines.append(f"## Part I.1: Closing the {gap_ratio:.1f}x Gap Between Our Unrotated LUT4 Arm and IH-4 (`244` Tokens, Real 36L Weights)")
     lines.append("")
     lines.append(
         f"All `{len(ab_rows)}` arms ran through all `36` real layers on M1 Max CPU in PyTorch (`Python "
@@ -457,7 +483,7 @@ def render_canonical_readme(
     lines.append("Key mechanistic findings across all `180` matrices (`data/spark_180_layer_sqnr.csv`):")
     lines.append("")
     lines.append(
-        f"- **Exact Tier 1 failure reproduced:** Leaving `down_proj` unrotated with 1-shot RMS scaling "
+        f"- **Our Tier 1-style arm fails at `down_proj`:** Leaving `down_proj` unrotated with 1-shot RMS scaling "
         f"(`lut4_unrot_down_rms`) drops Layer 35 `down_proj` to `{float(l35_down_row['lut4_unrot_down_rms_db']):.2f} dB` "
         f"(`max |w| / row_rms = {float(l35_down_row['max_over_row_rms']):.2f}x`, `absmax = "
         f"{float(l35_down_row['absmax']):.4f}`), driving PPL to `{float(ab_unrot['ppl']):.2f}` "
@@ -465,21 +491,29 @@ def render_canonical_readme(
     )
     lines.append(
         f"- **Why `Peel2` alone stalls on unrotated `down_proj`:** Peeling 2 channels per row cuts unrotated "
-        f"RMS logit RMSE only to `{rm_peel_rms:.4f}` (`L35 down_proj` `{float(ab_peel_rms['l35_down_proj_sqnr_db']):.2f} dB`), "
-        f"because Spark's GeGLU `down_proj` spreads outliers across more than two channels (`{float(l35_down_row['pct_gt_5x_rms']):.4f}%` "
-        f"above `5x` row RMS). Adding 3-step Lloyd-Max scaling (`LS3`, zero extra bytes) helps more than `Peel2` "
-        f"alone (`{float(ab_ls3['logit_rmse_vs_bf16']):.4f}`), and `Peel2 + LS3` still stalls at `{rm_peel_ls3:.4f}`."
+        f"RMS logit RMSE only to `{rm_peel_rms:.4f}` (`L35 down_proj` `{float(ab_peel_rms['l35_down_proj_sqnr_db']):.2f} dB`). "
+        f"Outliers in this matrix cluster in a few rows. Only `{out_rows_gt2}` of `2,560` rows hold more than two weights above "
+        f"`5x` row RMS, but `{out_beyond2:,}` of the `{out_total:,}` such weights (`{100.0 * out_beyond2 / out_total:.1f}%`) lie beyond "
+        f"the two slots `Peel2` has per row (`data/spark_l35_down_proj_row_outliers.csv`). That fits the stall but does not prove "
+        f"the cause."
     )
     lines.append(
-        f"- **Rotating `down_proj` closes `{closed_h512_pct:.1f}%..{closed_h64_pct:.1f}%` of the gap:** Applying "
+        f"- **`LS3` helps more than `Peel2`:** Adding 3-step Lloyd-Max scaling (`LS3`, zero extra bytes) helps more than `Peel2` "
+        f"alone (`{float(ab_ls3['logit_rmse_vs_bf16']):.4f}`), and `Peel2 + LS3` still stops at `{rm_peel_ls3:.4f}`. On KL that last arm "
+        f"(`{float(ab_peel_ls3['kl_vs_bf16']):.4f}`) is already close to rotated `H_64 + D_64 + LS3` (`{float(ab_h64_ls3['kl_vs_bf16']):.4f}`)."
+    )
+    lines.append(
+        f"- **How much of the gap rotation closes depends on the metric:** `H_64 + D_64 + LS3` closes `{closed_h64_pct:.1f}%` on "
+        f"logit RMSE and `{kl_h64:.1f}%` on KL. `H_512 + D_512 + LS3` closes `{closed_h512_pct:.1f}%` and `{kl_h512:.1f}%`, and `+Peel2` "
+        f"closes `{closed_h512p_pct:.1f}%` and `{kl_h512p:.1f}%`. Applying "
         f"`H_64` to all `180` matrices under RMS scaling drops logit RMSE `{h64_rms_drop:.2f}x` (`{rm_unrot:.4f}` to "
         f"`{rm_h64_rms:.4f}`). Adding Rademacher diagonals and `LS3` drops it `{h64_ls3_drop:.2f}x` to "
         f"`{rm_h64_ls3:.4f}` (`H_64 + D_64`), `{rm_h512_ls3:.4f}` (`H_512 + D_512`), and `{rm_h512_peel:.4f}` (`+Peel2`)."
     )
     lines.append(
-        f"- **Single-seed variation among rotated arms:** The small spread among the three rotated `LS3` arms "
+        f"- **One diagonal seed per rotated arm:** The small spread among the three rotated `LS3` arms "
         f"(`{rot_rm_lo:.4f}..{rot_rm_hi:.4f}` RMSE, `{rot_t1_lo}..{rot_t1_hi}/244` Top-1, "
-        f"`{rot_ppl_lo:.2f}..{rot_ppl_hi:.2f}` PPL) is single-seed 244-token noise and can reorder across diagonal seeds."
+        f"`{rot_ppl_lo:.2f}..{rot_ppl_hi:.2f}` PPL) comes from one diagonal seed and `244` tokens. We did not measure how it changes with the seed, so we do not rank these arms."
     )
     lines.append(
         f"- **Speed-versus-quality trade-off under matched rotation:** At `{float(ab_ih4['payload_gib']):.4f} GiB`, "
@@ -495,7 +529,7 @@ def render_canonical_readme(
     lines.append(
         f"All `{total_timed}/{total_timed}` timed rows (`{len(d36_rows)}` full-36L rows + `{len(sh_rows)}` "
         "per-shape rows) ran on Apple M1 Max (`MacBookPro18,2`, 32-core Apple7 GPU, 48 MB SLC, 64 GiB LPDDR5, "
-        f"AC power) under an atomic `.bench_lock` with fail-closed `GPUPH P6 = 1` (`{min_mhz:.1f}..{max_mhz:.1f} MHz`), "
+        f"AC power) one job at a time under a local benchmark lock, with fail-closed `GPUPH P6 = 1` (`{min_mhz:.1f}..{max_mhz:.1f} MHz`), "
         "`smc_fallback = 0`, and `0` rejected SMC reads."
     )
     lines.append("")
@@ -507,7 +541,7 @@ def render_canonical_readme(
         f"`{rail_gt_pstr_sh}/{len(sh_rows)}` shape rows)."
     )
     lines.append("")
-    lines.append("### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_decode.csv`)")
+    lines.append("### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_stream.csv`)")
     lines.append("")
     lines.append(
         f"Each modeled projection-stream step in `run_bench_36l` dispatches all `180` W4 projections, `36` BF16 "
@@ -536,42 +570,46 @@ def render_canonical_readme(
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for r in d36_rows:
         lines.append(
-            f"| `{r['arm']}` | `{float(r['logical_gib']):.4f}` | `{float(r['med_ms_per_tok']):.2f}` | "
-            f"`{float(r['tok_per_s']):.2f}` | `{float(r['speedup_vs_bf16']):.2f}x` | "
-            f"`{float(r['eff_gb_s']):.1f}` | `{float(r['dcs_rd_gib_per_tok']):.3f}` / "
+            f"| `{r['arm']}` | `{float(r['logical_gib']):.4f}` | `{float(r['med_ms_per_step']):.2f}` | "
+            f"`{float(r['steps_per_s']):.2f}` | `{float(r['speedup_vs_bf16']):.2f}x` | "
+            f"`{float(r['eff_gb_s']):.1f}` | `{float(r['dcs_rd_gib_per_step']):.3f}` / "
             f"`{float(r['group13_slc_hit_rate']) * 100.0:.2f}%` | "
-            f"`{float(r['gpu_j_per_tok']):.3f}` / `{float(r['smc_pstr_j_per_tok']):.3f}` / "
-            f"`{float(r['smc_soc_j_per_tok']):.3f}` |"
+            f"`{float(r['gpu_j_per_step']):.3f}` / `{float(r['smc_pstr_j_per_step']):.3f}` / "
+            f"`{float(r['smc_soc_j_per_step']):.3f}` |"
         )
     lines.append("")
     lines.append(
         f"- **Fusing `IH-4` eliminates materialization overhead:** Stateless 4-step `uint` register decoding plus "
         f"online `H_64` (`ih4_fused`) runs `{ih4_vs_unp_sp:.2f}x` faster than unfused `ih4_unpacked_bf16` "
-        f"(`{float(ih4_36['med_ms_per_tok']):.2f}` vs `{float(unp_36['med_ms_per_tok']):.2f} ms/step`, "
-        f"`{float(ih4_36['tok_per_s']):.2f}` vs `{float(unp_36['tok_per_s']):.2f} steps/s`), cuts DRAM reads "
+        f"(`{float(ih4_36['med_ms_per_step']):.2f}` vs `{float(unp_36['med_ms_per_step']):.2f} ms/step`, "
+        f"`{float(ih4_36['steps_per_s']):.2f}` vs `{float(unp_36['steps_per_s']):.2f} steps/s`), cuts DRAM reads "
         f"`{ih4_vs_unp_dcs:.2f}x`, and cuts `IOReport` GPU energy `{ih4_vs_unp_gpu:.2f}x`."
     )
     lines.append(
         f"- **Per-block decode overhead limits `IH-4` on Apple7:** Although `ih4_fused` cuts DRAM reads "
         f"`{bf_vs_ih4_dcs:.2f}x` below BF16, its overall per-block decode, bit-unpack, and ALU overhead caps "
         f"effective bandwidth at `{float(ih4_36['eff_gb_s']):.1f} GB/s` and raises `IOReport` GPU energy "
-        f"`{ih4_gpu_vs_bf:.2f}x` above BF16 (`{float(ih4_36['gpu_j_per_tok']):.3f}` vs "
-        f"`{float(bf_36['gpu_j_per_tok']):.3f} GPU J/step`)."
+        f"`{ih4_gpu_vs_bf:.2f}x` above BF16 (`{float(ih4_36['gpu_j_per_step']):.3f}` vs "
+        f"`{float(bf_36['gpu_j_per_step']):.3f} GPU J/step`)."
     )
     lines.append(
-        f"- **Rotated `LUT4` wins on matched-harness speed and GPU energy:** `lut4_h64_fused` runs in "
-        f"`{float(l64_36['med_ms_per_tok']):.2f}` vs `{float(ih4_36['med_ms_per_tok']):.2f} ms/step` "
-        f"(`{float(l64_36['tok_per_s']):.2f} steps/s`, `{float(l64_36['speedup_vs_bf16']):.2f}x` BF16, "
+        f"- **Rotated `LUT4` kernels are faster and use less GPU energy in this harness:** `lut4_h64_fused` runs in "
+        f"`{float(l64_36['med_ms_per_step']):.2f}` vs `{float(ih4_36['med_ms_per_step']):.2f} ms/step` "
+        f"(`{float(l64_36['steps_per_s']):.2f} steps/s`, `{float(l64_36['speedup_vs_bf16']):.2f}x` BF16, "
         f"`{l64_vs_ih4_sp:.2f}x` faster than `ih4_fused`) at `{float(l64_36['eff_gb_s']):.1f} GB/s`, with "
-        f"`{l64_vs_ih4_gpu:.2f}x` lower GPU energy than `IH-4` (`{float(l64_36['gpu_j_per_tok']):.3f}` vs "
-        f"`{float(ih4_36['gpu_j_per_tok']):.3f} GPU J/step`) and `{l64_vs_bf_gpu:.2f}x` lower than BF16."
+        f"`{l64_vs_ih4_gpu:.2f}x` lower GPU energy than `IH-4` (`{float(l64_36['gpu_j_per_step']):.3f}` vs "
+        f"`{float(ih4_36['gpu_j_per_step']):.3f} GPU J/step`) and `{l64_vs_bf_gpu:.2f}x` lower than BF16."
+    )
+    lines.append(
+        f"- **What the `{l64_vs_ih4_sp:.2f}x` compares:** It is codec plus dispatch shape, not codec alone. `LUT4` kernels handle 2 rows per "
+        "SIMDgroup and `ih4_fused` handles 1. We did not run a 1-row `LUT4` kernel, so the two effects are not separated."
     )
     lines.append(
         f"- **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches "
-        f"`{float(l512_36['tok_per_s']):.2f} steps/s` (`{l512_vs_ih4_sp:.2f}x` `IH-4`). Adding `Peel2` across all "
+        f"`{float(l512_36['steps_per_s']):.2f} steps/s` (`{l512_vs_ih4_sp:.2f}x` `IH-4`). Adding `Peel2` across all "
         f"`180` projections implies `+{peel_shape_all180_ms:.3f} ms/step` from per-shape medians "
         f"(`+{peel_shape_down_ms:.3f} ms/step` for `down_proj`-only). The `+{peel_36l_ms:.3f} ms/step` single-run "
-        f"36L stream delta lies within timing noise (`{float(l512p_36['tok_per_s']):.2f} steps/s`)."
+        f"36L stream delta lies within timing noise (`{float(l512p_36['steps_per_s']):.2f} steps/s`)."
     )
     lines.append("")
     lines.append("### 2. Per-Shape Cold-DRAM Kernel Bandwidth (`data/spark_metal_shape_bandwidth.csv`)")
@@ -593,7 +631,7 @@ def render_canonical_readme(
         lines.append(
             f"| `{r['shape']}` (`{int(r['R'])}x{int(r['K'])}`) | `{r['arm']}` | `{float(r['med_gpu_us']):.2f}` | "
             f"`{float(r['eff_gb_s']):.1f}` | `{float(r['speedup_vs_bf16']):.2f}x` | "
-            f"`{float(r['dcs_rd_mb']):.2f}` / `{float(r['group13_slc_hit_rate']) * 100.0:.2f}%` | "
+            f"`{float(r['dcs_rd_mib']):.2f}` / `{float(r['group13_slc_hit_rate']) * 100.0:.2f}%` | "
             f"`{float(r['gpu_mj']):.3f}` / `{float(r['smc_pstr_mj']):.3f}` |"
         )
     lines.append("")
@@ -615,19 +653,42 @@ def render_canonical_readme(
     lines.append("## Reproducing and Verifying")
     lines.append("")
     lines.append("```bash")
-    lines.append("# 1. Offline verification (12-file SHA-256 manifest + 3-mode -I parity + 48/48 fault-test)")
+    lines.append("# 1. Offline verification (14-file SHA-256 manifest + 3-mode -I parity + 51/51 fault-test)")
     lines.append("./r4.sh")
     lines.append("")
     lines.append("# 2. Portable build + live 9/9 Metal selftest without m1max_sense_helper (-DHAVE_M1MAX_SENSE=0)")
     lines.append("make SENSE_DIR=/nonexistent build")
     lines.append("../bin/spark_metal_ih4_lut4 selftest")
+    lines.append("```")
     lines.append("")
+    lines.append(
+        "The benchmarks need the MIT telemetry helper from the `sense` repository. It is not on the `sense` main branch yet, "
+        "so fetch it by commit. Without it `make build` prints a warning and `bench_36l` stops with an error."
+    )
+    lines.append("")
+    lines.append("```bash")
     lines.append("# 3. Full build + live 9/9 Metal selftest with IOReport/AppleSMC telemetry (-DHAVE_M1MAX_SENSE=1)")
-    lines.append("make build")
+    lines.append('SENSE="$(mktemp -d)/sense"')
+    lines.append('git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"')
+    lines.append('git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b')
+    lines.append('git -C "$SENSE" checkout FETCH_HEAD')
+    lines.append('make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build')
     lines.append("../bin/spark_metal_ih4_lut4 selftest")
     lines.append("")
-    lines.append("# 4. Replay 36L cold-DRAM projection stream into a scratch file (requires idle GPU)")
+    lines.append("# 4. Replay the 36L projection stream and the per-shape sweep into scratch files (requires idle GPU)")
     lines.append("../bin/spark_metal_ih4_lut4 bench_36l ../bin/replay_36l.csv")
+    lines.append("../bin/spark_metal_ih4_lut4 bench_shapes ../bin/replay_shapes.csv")
+    lines.append("")
+    lines.append("# 5. Rerun the 244-token CPU accuracy arms and the live Metal parity rows into a scratch folder")
+    lines.append(f"python3 -m pip install torch=={renv['torch_version']} numpy safetensors tokenizers")
+    lines.append("hf download XHToken/Spark-X2.6-4B --revision 12ccdad6047e5a42fc84915b73ec854b50b6cba5")
+    lines.append("hf download ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4 --revision 1df7822565707ead570aa3baae7352e5581b071d")
+    lines.append("mkdir -p ../bin/replay")
+    lines.append(
+        "python3 src/run_spark_x26_4b_ablation.py --data-dir ../bin/replay "
+        "--metal-bin ../bin/spark_metal_ih4_lut4 --scratch-dir ../bin/replay_tmp"
+    )
+    lines.append("python3 src/count_down_proj_row_outliers.py ../bin/replay/spark_l35_down_proj_row_outliers.csv")
     lines.append("```")
     lines.append("")
     lines.append("Compiled binaries live in `../bin/` so zero binaries or weight files reside inside this study directory.")
@@ -773,6 +834,10 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
             check(list(rdr.fieldnames or []) == EXPECTED_CSV_HEADERS[fn],
                   f"{fn} header mismatch: got {rdr.fieldnames}")
             rows = list(rdr)
+            want = EXPECTED_CSV_HEADERS[fn]
+            if list(rdr.fieldnames or []) != want and len(rdr.fieldnames or []) == len(want):
+                # Already reported above. Read by position so the remaining checks still run.
+                rows = [dict(zip(want, r.values())) for r in rows]
         for ri, row in enumerate(rows, 1):
             check(None not in row, f"{fn} row {ri} has extra trailing columns")
             check(all(v is not None for v in row.values()), f"{fn} row {ri} has missing columns")
@@ -903,6 +968,15 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
         check(kl_ih4_v < r_kl, f"{rot_arm} KL {r_kl} not > IH-4 KL {kl_ih4_v}")
         check(sq_ih4_v > r_sq + 1.0, f"{rot_arm} SQNR {r_sq} violates IH-4 > +1 dB edge")
 
+    # 2b. L35 down_proj per-row outlier histogram: must rebuild pct_gt_5x_rms of the 180-row table
+    out_rows = load_csv("spark_l35_down_proj_row_outliers.csv")
+    hist = [(int(r["weights_over_5x_row_rms"]), int(r["rows"])) for r in out_rows]
+    check([k for k, _ in hist] == sorted({k for k, _ in hist}) and all(k >= 0 and n > 0 for k, n in hist), "outlier histogram order")
+    check(sum(n for _, n in hist) == 2560, "outlier histogram must cover 2,560 rows")
+    l35_pct = [float(r["pct_gt_5x_rms"]) for r in s180_rows if int(r["layer"]) == 35 and r["proj"] == "mlp.down_proj"]
+    check(len(l35_pct) == 1 and abs(100.0 * sum(k * n for k, n in hist) / (2560 * 10240) - l35_pct[0]) <= 5.1e-6,
+          "outlier histogram total does not match pct_gt_5x_rms")
+
     # 3. spark_real_weight_metal_parity.csv (13 rows incl. 4 lut4_h64 rows)
     par_rows = load_csv("spark_real_weight_metal_parity.csv")
     check(
@@ -916,12 +990,15 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
         check(math.isfinite(ma) and math.isfinite(rm) and math.isfinite(rr), f"parity row {idx} non-finite")
         check(1e-7 <= ma < 1e-4 and 1e-8 <= rm <= ma and 1e-8 <= rr < 1e-5,
               f"parity row {idx} error out of realistic FP32 range ({ma}/{rm}/{rr})")
+        rf = float(r["ref_rms"])
+        check(math.isfinite(rf) and rf > 0.0 and abs(rm / rf / rr - 1.0) <= 1e-5,
+              f"parity row {idx} rel_rmse {rr} != rmse/ref_rms")
 
-    # 4. spark_metal_36l_decode.csv (7 rows)
-    d36_rows = load_csv("spark_metal_36l_decode.csv")
-    check([r["arm"] for r in d36_rows] == EXPECTED_METAL_ARMS, "36L decode arm order/set mismatch")
+    # 4. spark_metal_36l_stream.csv (7 rows)
+    d36_rows = load_csv("spark_metal_36l_stream.csv")
+    check([r["arm"] for r in d36_rows] == EXPECTED_METAL_ARMS, "36L stream arm order/set mismatch")
     d36_by_arm: Dict[str, Dict[str, str]] = {r["arm"]: r for r in d36_rows}
-    bf_36_ms = float(d36_rows[0]["med_ms_per_tok"])
+    bf_36_ms = float(d36_rows[0]["med_ms_per_step"])
 
     # Exact 36-layer projection + LM-head logical byte sizes (excluding 373,760 B RMSNorm vectors)
     layer_bf16_b = (6144 * 2560 + 2560 * 4096 + 2 * 10240 * 2560 + 2560 * 10240 + 16 * 2560) * 2
@@ -956,9 +1033,9 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
               f"36L {arm} bad SMC flags (valid={smc_v})")
         check(abs(float(r["logical_gib"]) - exp_36l_gib[arm]) <= 1e-4,
               f"36L {arm} logical_gib={r['logical_gib']} != {exp_36l_gib[arm]:.4f}")
-        mn, md, p95 = float(r["min_ms_per_tok"]), float(r["med_ms_per_tok"]), float(r["p95_ms_per_tok"])
+        mn, md, p95 = float(r["min_ms_per_step"]), float(r["med_ms_per_step"]), float(r["p95_ms_per_step"])
         check(0.0 < mn <= md <= p95, f"36L {arm} timing order bad")
-        check(abs(1000.0 / md - float(r["tok_per_s"])) <= 0.05, f"36L {arm} tok_per_s mismatch")
+        check(abs(1000.0 / md - float(r["steps_per_s"])) <= 0.05, f"36L {arm} steps_per_s mismatch")
         check(abs(bf_36_ms / md - float(r["speedup_vs_bf16"])) <= 0.005, f"36L {arm} speedup mismatch")
         log_b = float(r["logical_gib"]) * (1024.0 ** 3)
         check(abs((log_b / (md * 1e-3)) / 1e9 - float(r["eff_gb_s"])) <= 0.2, f"36L {arm} eff_gb_s mismatch")
@@ -966,34 +1043,34 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
         check(0.0 <= slc <= 1.0, f"36L {arm} slc out of range")
         if arm != "ih4_unpacked_bf16":
             check(slc < 0.05, f"36L {arm} cold-DRAM SLC too high: {slc}")
-            dcs_ratio = float(r["dcs_rd_gib_per_tok"]) / float(r["logical_gib"])
+            dcs_ratio = float(r["dcs_rd_gib_per_step"]) / float(r["logical_gib"])
             check(0.95 <= dcs_ratio <= 1.10, f"36L {arm} dcs_rd/logical={dcs_ratio:.3f} out of [0.95, 1.10]")
         phpc, pmvr, soc_w = float(r["smc_phpc_w"]), float(r["smc_pmvr_w"]), float(r["smc_soc_w"])
         psvr_w, pstr_w = float(r["smc_psvr_w"]), float(r["smc_pstr_w"])
         check(phpc > 0 and pmvr > 0 and psvr_w > 0 and pstr_w > 0, f"36L {arm} non-positive power")
         check(abs((phpc + pmvr) - soc_w) <= 0.05, f"36L {arm} phpc+pmvr != soc_w")
-        check(abs(soc_w * md * 1e-3 - float(r["smc_soc_j_per_tok"])) <= 0.005, f"36L {arm} soc_j mismatch")
-        check(abs(psvr_w * md * 1e-3 - float(r["smc_psvr_j_per_tok"])) <= 0.005, f"36L {arm} psvr_j mismatch")
-        check(abs(pstr_w * md * 1e-3 - float(r["smc_pstr_j_per_tok"])) <= 0.005, f"36L {arm} pstr_j mismatch")
-        gpu_j = float(r["gpu_j_per_tok"])
+        check(abs(soc_w * md * 1e-3 - float(r["smc_soc_j_per_step"])) <= 0.005, f"36L {arm} soc_j mismatch")
+        check(abs(psvr_w * md * 1e-3 - float(r["smc_psvr_j_per_step"])) <= 0.005, f"36L {arm} psvr_j mismatch")
+        check(abs(pstr_w * md * 1e-3 - float(r["smc_pstr_j_per_step"])) <= 0.005, f"36L {arm} pstr_j mismatch")
+        gpu_j = float(r["gpu_j_per_step"])
         gpu_avg_w = gpu_j / (md * 1e-3)
-        check(15.0 <= gpu_avg_w <= 65.0 and gpu_avg_w <= phpc and gpu_j <= float(r["smc_soc_j_per_tok"]),
+        check(15.0 <= gpu_avg_w <= 65.0 and gpu_avg_w <= phpc and gpu_j <= float(r["smc_soc_j_per_step"]),
               f"36L {arm} unphysical gpu_avg_w={gpu_avg_w:.2f} W (gpu_j={gpu_j}, phpc={phpc})")
 
     # Fixed-prose directional invariants for 36L decode speed, DRAM, and GPU energy claims
-    ih4_36_ms = float(d36_by_arm["ih4_fused"]["med_ms_per_tok"])
-    unp_36_ms = float(d36_by_arm["ih4_unpacked_bf16"]["med_ms_per_tok"])
-    l0_36_ms = float(d36_by_arm["lut4_fused"]["med_ms_per_tok"])
-    l64_36_ms = float(d36_by_arm["lut4_h64_fused"]["med_ms_per_tok"])
-    l512_36_ms = float(d36_by_arm["lut4_h512_fused"]["med_ms_per_tok"])
-    l512p_36_ms = float(d36_by_arm["lut4_h512_peel2_fused"]["med_ms_per_tok"])
-    bf_36_gj = float(d36_by_arm["bf16_dense"]["gpu_j_per_tok"])
-    ih4_36_gj = float(d36_by_arm["ih4_fused"]["gpu_j_per_tok"])
-    unp_36_gj = float(d36_by_arm["ih4_unpacked_bf16"]["gpu_j_per_tok"])
-    l0_36_gj = float(d36_by_arm["lut4_fused"]["gpu_j_per_tok"])
-    l64_36_gj = float(d36_by_arm["lut4_h64_fused"]["gpu_j_per_tok"])
-    l512_36_gj = float(d36_by_arm["lut4_h512_fused"]["gpu_j_per_tok"])
-    l512p_36_gj = float(d36_by_arm["lut4_h512_peel2_fused"]["gpu_j_per_tok"])
+    ih4_36_ms = float(d36_by_arm["ih4_fused"]["med_ms_per_step"])
+    unp_36_ms = float(d36_by_arm["ih4_unpacked_bf16"]["med_ms_per_step"])
+    l0_36_ms = float(d36_by_arm["lut4_fused"]["med_ms_per_step"])
+    l64_36_ms = float(d36_by_arm["lut4_h64_fused"]["med_ms_per_step"])
+    l512_36_ms = float(d36_by_arm["lut4_h512_fused"]["med_ms_per_step"])
+    l512p_36_ms = float(d36_by_arm["lut4_h512_peel2_fused"]["med_ms_per_step"])
+    bf_36_gj = float(d36_by_arm["bf16_dense"]["gpu_j_per_step"])
+    ih4_36_gj = float(d36_by_arm["ih4_fused"]["gpu_j_per_step"])
+    unp_36_gj = float(d36_by_arm["ih4_unpacked_bf16"]["gpu_j_per_step"])
+    l0_36_gj = float(d36_by_arm["lut4_fused"]["gpu_j_per_step"])
+    l64_36_gj = float(d36_by_arm["lut4_h64_fused"]["gpu_j_per_step"])
+    l512_36_gj = float(d36_by_arm["lut4_h512_fused"]["gpu_j_per_step"])
+    l512p_36_gj = float(d36_by_arm["lut4_h512_peel2_fused"]["gpu_j_per_step"])
 
     check(l0_36_ms < l64_36_ms < ih4_36_ms * 0.90 and l512_36_ms < ih4_36_ms * 0.90 and ih4_36_ms < bf_36_ms < unp_36_ms,
           "36L speed ordering violated (expected lut4 < lut4_h64/h512 < ih4_fused < bf16 < unpacked)")
@@ -1002,9 +1079,9 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
           "36L GPU energy ordering violated (expected all LUT4 arms < BF16 & IH-4)")
     check(ih4_36_gj > bf_36_gj and ih4_36_gj * 2.0 < unp_36_gj,
           "36L IH-4 GPU energy claim violated (expected BF16 < ih4_fused < 0.5 * unpacked)")
-    check(float(d36_by_arm["ih4_unpacked_bf16"]["dcs_rd_gib_per_tok"]) > 2.0 * float(d36_by_arm["ih4_fused"]["dcs_rd_gib_per_tok"]),
+    check(float(d36_by_arm["ih4_unpacked_bf16"]["dcs_rd_gib_per_step"]) > 2.0 * float(d36_by_arm["ih4_fused"]["dcs_rd_gib_per_step"]),
           "36L fusing DRAM-read reduction vs unpacked violated")
-    check(float(d36_by_arm["bf16_dense"]["dcs_rd_gib_per_tok"]) > 2.5 * float(d36_by_arm["ih4_fused"]["dcs_rd_gib_per_tok"]),
+    check(float(d36_by_arm["bf16_dense"]["dcs_rd_gib_per_step"]) > 2.5 * float(d36_by_arm["ih4_fused"]["dcs_rd_gib_per_step"]),
           "36L IH-4 DRAM-read reduction vs BF16 violated")
 
     # 5. spark_metal_shape_bandwidth.csv (28 rows)
@@ -1041,7 +1118,7 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
         check(abs((float(lb) / (md * 1e-6)) / 1e9 - float(r["eff_gb_s"])) <= 0.2, f"shape {sh_n}/{arm} eff_gb_s mismatch")
         slc = float(r["group13_slc_hit_rate"])
         check(0.0 <= slc <= 1.0, f"shape {sh_n}/{arm} slc out of range")
-        dcs_mib = float(r["dcs_rd_mb"])
+        dcs_mib = float(r["dcs_rd_mib"])
         log_mib = float(lb) / (1024.0 * 1024.0)
         if arm != "ih4_unpacked_bf16":
             check(slc < 0.08, f"shape {sh_n}/{arm} cold-DRAM SLC too high: {slc}")
@@ -1088,7 +1165,7 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
     check(readme_path.exists(), "missing README.md")
     actual_readme = readme_path.read_text(encoding="utf-8")
     if not errors:
-        expected_readme = render_canonical_readme(cert, ab_rows, s180_rows, par_rows, d36_rows, sh_rows)
+        expected_readme = render_canonical_readme(cert, ab_rows, s180_rows, par_rows, d36_rows, sh_rows, out_rows)
         if actual_readme != expected_readme:
             a_lines = actual_readme.splitlines()
             e_lines = expected_readme.splitlines()
@@ -1165,8 +1242,9 @@ def run_verification(root_dir: Path) -> Tuple[int, Dict[str, object]]:
         "spark_artifact_cert.json",
         "spark_36l_ablation_244tok.csv",
         "spark_180_layer_sqnr.csv",
+        "spark_l35_down_proj_row_outliers.csv",
         "spark_real_weight_metal_parity.csv",
-        "spark_metal_36l_decode.csv",
+        "spark_metal_36l_stream.csv",
         "spark_metal_shape_bandwidth.csv",
     ):
         data_sha256[fn] = hashlib.sha256((data_dir / fn).read_bytes()).hexdigest()
@@ -1239,14 +1317,15 @@ def regen_readme_in_dir(dst: Path) -> None:
         rd("spark_36l_ablation_244tok.csv"),
         rd("spark_180_layer_sqnr.csv"),
         rd("spark_real_weight_metal_parity.csv"),
-        rd("spark_metal_36l_decode.csv"),
+        rd("spark_metal_36l_stream.csv"),
         rd("spark_metal_shape_bandwidth.csv"),
+        rd("spark_l35_down_proj_row_outliers.csv"),
     )
     (dst / "README.md").write_text(txt, encoding="utf-8")
 
 
 def run_fault_tests() -> int:
-    """Verify baseline passes, then mutate temporary copies across 48 failure classes; require 48/48 caught."""
+    """Verify baseline passes, then mutate temporary copies across 51 failure classes; require 51/51 caught."""
     base_rc, base_rep = run_verification(ROOT)
     if base_rc != 0:
         print(f"FAULT_TEST_BASELINE_FAILED: {base_rep['errors']}", file=sys.stderr)
@@ -1268,7 +1347,7 @@ def run_fault_tests() -> int:
         p.write_text("\n".join(lns) + "\n", encoding="utf-8")
 
     def m_csv_extra_col(d: Path) -> None:
-        p = d / "data/spark_metal_36l_decode.csv"
+        p = d / "data/spark_metal_36l_stream.csv"
         lns = p.read_text(encoding="utf-8").splitlines()
         out = [lns[0] + ",bogus_col"] + [ln + ",0" for ln in lns[1:]]
         p.write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -1345,61 +1424,61 @@ def run_fault_tests() -> int:
         mutate_csv(d / "data/spark_real_weight_metal_parity.csv", 0, "rel_rmse", "1.0e-12")
 
     def m_36l_p6(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 0, "gpuph_p6_locked", "0")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 0, "gpuph_p6_locked", "0")
 
     def m_36l_400mhz(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 1, "gpuph_weighted_mhz", "400.0")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 1, "gpuph_weighted_mhz", "400.0")
 
     def m_36l_slc(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 0, "group13_slc_hit_rate", "0.5000")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 0, "group13_slc_hit_rate", "0.5000")
 
     def m_36l_pstr(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 3, "smc_pstr_j_per_tok", "0.1000")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 3, "smc_pstr_j_per_step", "0.1000")
 
     def m_36l_smc_rej(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 2, "smc_rejected_samples", "1")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 2, "smc_rejected_samples", "1")
 
     def m_36l_smc_9_ticks(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 1, "smc_valid_samples", "9")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 1, "smc_valid_samples", "9")
 
     def m_36l_gpu_tiny(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 1, "gpu_j_per_tok", "0.0001")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 1, "gpu_j_per_step", "0.0001")
 
     def m_36l_ih4_gpu_reversed(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 1, "gpu_j_per_tok", "0.3000")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 1, "gpu_j_per_step", "0.3000")
 
     def m_36l_h64_slowed(d: Path) -> None:
-        p = d / "data/spark_metal_36l_decode.csv"
-        mutate_csv(p, 4, "med_ms_per_tok", "30.000")
-        mutate_csv(p, 4, "p95_ms_per_tok", "31.000")
-        mutate_csv(p, 4, "tok_per_s", "33.33")
+        p = d / "data/spark_metal_36l_stream.csv"
+        mutate_csv(p, 4, "med_ms_per_step", "30.000")
+        mutate_csv(p, 4, "p95_ms_per_step", "31.000")
+        mutate_csv(p, 4, "steps_per_s", "33.33")
         mutate_csv(p, 4, "eff_gb_s", "78.48")
         mutate_csv(p, 4, "speedup_vs_bf16", "0.860")
-        mutate_csv(p, 4, "smc_soc_j_per_tok", "3.4206")
-        mutate_csv(p, 4, "smc_psvr_j_per_tok", "2.0454")
-        mutate_csv(p, 4, "smc_pstr_j_per_tok", "3.0021")
-        mutate_csv(p, 4, "gpu_j_per_tok", "0.9000")
+        mutate_csv(p, 4, "smc_soc_j_per_step", "3.4206")
+        mutate_csv(p, 4, "smc_psvr_j_per_step", "2.0454")
+        mutate_csv(p, 4, "smc_pstr_j_per_step", "3.0021")
+        mutate_csv(p, 4, "gpu_j_per_step", "0.9000")
 
     def m_36l_peel2_slowed(d: Path) -> None:
-        p = d / "data/spark_metal_36l_decode.csv"
-        mutate_csv(p, 6, "med_ms_per_tok", "20.000")
-        mutate_csv(p, 6, "p95_ms_per_tok", "21.000")
-        mutate_csv(p, 6, "tok_per_s", "50.00")
+        p = d / "data/spark_metal_36l_stream.csv"
+        mutate_csv(p, 6, "med_ms_per_step", "20.000")
+        mutate_csv(p, 6, "p95_ms_per_step", "21.000")
+        mutate_csv(p, 6, "steps_per_s", "50.00")
         mutate_csv(p, 6, "eff_gb_s", "118.41")
         mutate_csv(p, 6, "speedup_vs_bf16", "1.291")
-        mutate_csv(p, 6, "smc_soc_j_per_tok", "2.1100")
-        mutate_csv(p, 6, "smc_psvr_j_per_tok", "1.3388")
-        mutate_csv(p, 6, "smc_pstr_j_per_tok", "1.9514")
-        mutate_csv(p, 6, "gpu_j_per_tok", "0.7000")
+        mutate_csv(p, 6, "smc_soc_j_per_step", "2.1100")
+        mutate_csv(p, 6, "smc_psvr_j_per_step", "1.3388")
+        mutate_csv(p, 6, "smc_pstr_j_per_step", "1.9514")
+        mutate_csv(p, 6, "gpu_j_per_step", "0.7000")
 
     def m_36l_unpacked_dcs_tiny(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_36l_decode.csv", 2, "dcs_rd_gib_per_tok", "0.1000")
+        mutate_csv(d / "data/spark_metal_36l_stream.csv", 2, "dcs_rd_gib_per_step", "0.1000")
 
     def m_36l_logical_gib_tamper(d: Path) -> None:
-        p = d / "data/spark_metal_36l_decode.csv"
+        p = d / "data/spark_metal_36l_stream.csv"
         mutate_csv(p, 1, "logical_gib", "1.0000")
         mutate_csv(p, 1, "eff_gb_s", "59.62")
-        mutate_csv(p, 1, "dcs_rd_gib_per_tok", "1.0200")
+        mutate_csv(p, 1, "dcs_rd_gib_per_step", "1.0200")
 
     def m_sh_speedup(d: Path) -> None:
         mutate_csv(d / "data/spark_metal_shape_bandwidth.csv", 3, "speedup_vs_bf16", "9.999")
@@ -1414,10 +1493,10 @@ def run_fault_tests() -> int:
         p = d / "data/spark_metal_shape_bandwidth.csv"
         mutate_csv(p, 0, "logical_bytes", "1000000")
         mutate_csv(p, 0, "eff_gb_s", "10.44")
-        mutate_csv(p, 0, "dcs_rd_mb", "0.960")
+        mutate_csv(p, 0, "dcs_rd_mib", "0.960")
 
     def m_sh_dcs_tiny(d: Path) -> None:
-        mutate_csv(d / "data/spark_metal_shape_bandwidth.csv", 0, "dcs_rd_mb", "0.010")
+        mutate_csv(d / "data/spark_metal_shape_bandwidth.csv", 0, "dcs_rd_mib", "0.010")
 
     def m_cert_m1max_rtx_diverge(d: Path) -> None:
         new_ppl = 55.0000
@@ -1490,6 +1569,16 @@ def run_fault_tests() -> int:
         p = d / "src/run_spark_x26_4b_ablation.py"
         p.write_text(p.read_text(encoding="utf-8") + "\nassert True\n", encoding="utf-8")
 
+    def m_outlier_hist(d: Path) -> None:
+        mutate_csv(d / "data/spark_l35_down_proj_row_outliers.csv", 0, "rows", "1600")
+
+    def m_stream_token_header(d: Path) -> None:
+        p = d / "data/spark_metal_36l_stream.csv"
+        p.write_text(p.read_text(encoding="utf-8").replace("steps_per_s", "tok" + "_per_s", 1), encoding="utf-8")
+
+    def m_par_ref_rms(d: Path) -> None:
+        mutate_csv(d / "data/spark_real_weight_metal_parity.csv", 0, "ref_rms", "1.900000e+00")
+
     # (name, mutator, regen_readme, reseal_manifest)
     tests = [
         ("sha256sums_dropped_mm", m_sha256_drop_mm, False, False),
@@ -1512,18 +1601,18 @@ def run_fault_tests() -> int:
         ("parity_max_abs_err_high", m_par_err, False, True),
         ("parity_rmse_nan", m_par_nan, False, True),
         ("parity_rel_rmse_tiny", m_par_rel_tiny, True, True),
-        ("decode36_p6_unlock", m_36l_p6, False, True),
-        ("decode36_p6_400mhz", m_36l_400mhz, False, True),
-        ("decode36_slc_tamper", m_36l_slc, False, True),
-        ("decode36_pstr_j_mismatch", m_36l_pstr, False, True),
-        ("decode36_smc_rejected", m_36l_smc_rej, False, True),
-        ("decode36_smc_9_ticks", m_36l_smc_9_ticks, True, True),
-        ("decode36_gpu_energy_tiny", m_36l_gpu_tiny, True, True),
-        ("decode36_ih4_gpu_reversed", m_36l_ih4_gpu_reversed, True, True),
-        ("decode36_h64_slowed", m_36l_h64_slowed, True, True),
-        ("decode36_peel2_slowed", m_36l_peel2_slowed, True, True),
-        ("decode36_unpacked_dcs_tiny", m_36l_unpacked_dcs_tiny, True, True),
-        ("decode36_logical_gib_tamper", m_36l_logical_gib_tamper, True, True),
+        ("stream36_p6_unlock", m_36l_p6, False, True),
+        ("stream36_p6_400mhz", m_36l_400mhz, False, True),
+        ("stream36_slc_tamper", m_36l_slc, False, True),
+        ("stream36_pstr_j_mismatch", m_36l_pstr, False, True),
+        ("stream36_smc_rejected", m_36l_smc_rej, False, True),
+        ("stream36_smc_9_ticks", m_36l_smc_9_ticks, True, True),
+        ("stream36_gpu_energy_tiny", m_36l_gpu_tiny, True, True),
+        ("stream36_ih4_gpu_reversed", m_36l_ih4_gpu_reversed, True, True),
+        ("stream36_h64_slowed", m_36l_h64_slowed, True, True),
+        ("stream36_peel2_slowed", m_36l_peel2_slowed, True, True),
+        ("stream36_unpacked_dcs_tiny", m_36l_unpacked_dcs_tiny, True, True),
+        ("stream36_logical_gib_tamper", m_36l_logical_gib_tamper, True, True),
         ("shape_speedup_mismatch", m_sh_speedup, False, True),
         ("shape_eff_gbs_mismatch", m_sh_eff_gbs, False, True),
         ("shape_gpu_energy_tiny", m_sh_gpu_tiny, True, True),
@@ -1540,6 +1629,9 @@ def run_fault_tests() -> int:
         ("home_leak_no_trailing_slash", m_home_leak_noslash, False, True),
         ("forbidden_safetensors_weight", m_weight_file, False, True),
         ("bare_assert_in_py", m_bare_assert, False, True),
+        ("outlier_histogram_tamper", m_outlier_hist, True, True),
+        ("stream_header_back_to_tokens", m_stream_token_header, False, True),
+        ("parity_ref_rms_tamper", m_par_ref_rms, True, True),
     ]
 
     caught = 0
@@ -1575,8 +1667,9 @@ def main() -> int:
             rd("spark_36l_ablation_244tok.csv"),
             rd("spark_180_layer_sqnr.csv"),
             rd("spark_real_weight_metal_parity.csv"),
-            rd("spark_metal_36l_decode.csv"),
+            rd("spark_metal_36l_stream.csv"),
             rd("spark_metal_shape_bandwidth.csv"),
+            rd("spark_l35_down_proj_row_outliers.csv"),
         )
         (ROOT / "README.md").write_text(txt, encoding="utf-8")
         print(f"Wrote canonical README.md ({len(txt)} bytes)")

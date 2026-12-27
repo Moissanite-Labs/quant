@@ -1121,9 +1121,10 @@ static int run_verify_real_tensor(MetalEngine &eng, const std::string &mode,
         return 1;
     }
     double rmse = std::sqrt(sum_sq / (double)R);
-    double rel_rmse = rmse / std::max(std::sqrt(ref_sq / (double)R), 1e-12);
-    std::printf("{\"mode\":\"%s\",\"R\":%u,\"K\":%u,\"max_abs_err\":%.6e,\"rmse\":%.6e,\"rel_rmse\":%.6e}\n",
-                mode.c_str(), R, K, max_err, rmse, rel_rmse);
+    double ref_rms = std::sqrt(ref_sq / (double)R);
+    double rel_rmse = rmse / std::max(ref_rms, 1e-12);
+    std::printf("{\"mode\":\"%s\",\"R\":%u,\"K\":%u,\"max_abs_err\":%.6e,\"rmse\":%.6e,\"ref_rms\":%.6e,\"rel_rmse\":%.6e}\n",
+                mode.c_str(), R, K, max_err, rmse, ref_rms, rel_rmse);
     if (!(std::isfinite(max_err) && std::isfinite(rel_rmse) && max_err < 1e-4 && rel_rmse < 1e-5)) {
         std::fprintf(stderr, "ERROR: verify_real parity failed (max_abs_err=%.6e rel_rmse=%.6e)\n", max_err, rel_rmse);
         return 1;
@@ -1140,8 +1141,8 @@ struct BurstTelemetry {
     double min_us = 0.0;
     double p95_us = 0.0;
     double eff_gb_s = 0.0;
-    double dcs_rd_mb = 0.0;
-    double dcs_wr_mb = 0.0;
+    double dcs_rd_mib = 0.0;
+    double dcs_wr_mib = 0.0;
     double slc_hit_rate = 0.0;
     double gpu_mj = 0.0;
     double smc_phpc_w = 0.0;
@@ -1215,8 +1216,8 @@ static BurstTelemetry measure_burst(m1max_sense_ctx_t *sense,
         out.min_us = per_call_us.front();
         out.p95_us = per_call_us[(size_t)std::min<double>(n - 1, std::floor(0.95 * (double)(n - 1)))];
         out.eff_gb_s = (logical_bytes_per_call / (out.med_us * 1e-6)) / 1e9;
-        out.dcs_rd_mb = ((double)d.gfx_dcs_rd_bytes / (double)total_calls) / (1024.0 * 1024.0);
-        out.dcs_wr_mb = ((double)d.gfx_dcs_wr_bytes / (double)total_calls) / (1024.0 * 1024.0);
+        out.dcs_rd_mib = ((double)d.gfx_dcs_rd_bytes / (double)total_calls) / (1024.0 * 1024.0);
+        out.dcs_wr_mib = ((double)d.gfx_dcs_wr_bytes / (double)total_calls) / (1024.0 * 1024.0);
         out.slc_hit_rate = std::isfinite(d.group13_slc_hit_rate) ? d.group13_slc_hit_rate : 0.0;
         out.gpu_mj = std::isfinite(d.gpu_mj_per_decode) ? d.gpu_mj_per_decode : 0.0;
         out.gpuph_mhz = std::isfinite(d.gpuph_weighted_mhz) ? d.gpuph_weighted_mhz : 0.0;
@@ -1262,7 +1263,7 @@ static int run_bench_shapes(MetalEngine &eng, const std::string &out_csv, int sh
     std::ofstream ofs(out_csv, append ? (std::ios::out | std::ios::app) : std::ios::out);
     if (!append) {
         ofs << "shape,R,K,arm,logical_bytes,med_gpu_us,min_gpu_us,p95_gpu_us,eff_gb_s,speedup_vs_bf16,"
-            << "dcs_rd_mb,dcs_wr_mb,group13_slc_hit_rate,gpu_mj,smc_phpc_w,smc_pmvr_w,smc_soc_w,smc_psvr_w,smc_pstr_w,"
+            << "dcs_rd_mib,dcs_wr_mib,group13_slc_hit_rate,gpu_mj,smc_phpc_w,smc_pmvr_w,smc_soc_w,smc_psvr_w,smc_pstr_w,"
             << "smc_soc_mj,smc_psvr_mj,smc_pstr_mj,gpuph_weighted_mhz,gpuph_p6_locked,smc_fallback,smc_valid_samples,smc_rejected_samples\n";
     }
 
@@ -1470,7 +1471,7 @@ static int run_bench_shapes(MetalEngine &eng, const std::string &out_csv, int sh
             ofs << shapes[si].name << "," << R << "," << K << "," << arm << "," << logical_b << ","
                 << std::fixed << std::setprecision(2) << bt.med_us << "," << bt.min_us << "," << bt.p95_us << ","
                 << std::setprecision(2) << bt.eff_gb_s << "," << std::setprecision(3) << sp << ","
-                << std::setprecision(3) << bt.dcs_rd_mb << "," << bt.dcs_wr_mb << ","
+                << std::setprecision(3) << bt.dcs_rd_mib << "," << bt.dcs_wr_mib << ","
                 << std::setprecision(4) << bt.slc_hit_rate << ","
                 << std::setprecision(4) << bt.gpu_mj << ","
                 << std::setprecision(2) << bt.smc_phpc_w << "," << bt.smc_pmvr_w << ","
@@ -1480,7 +1481,7 @@ static int run_bench_shapes(MetalEngine &eng, const std::string &out_csv, int sh
                 << bt.smc_fallback << "," << bt.smc_valid << "," << bt.smc_rejected << "\n";
             std::printf("[SHAPE %s %ux%u %s] %.2f us | %.1f GB/s (%.2fx) | DCS=%.2f MiB (SLC=%.1f%%) | P6=%d (%.1f MHz) | SMC_fb=%d\n",
                         shapes[si].name, R, K, arm.c_str(), bt.med_us, bt.eff_gb_s, sp,
-                        bt.dcs_rd_mb, bt.slc_hit_rate * 100.0, bt.p6_locked, bt.gpuph_mhz, bt.smc_fallback);
+                        bt.dcs_rd_mib, bt.slc_hit_rate * 100.0, bt.p6_locked, bt.gpuph_mhz, bt.smc_fallback);
             if (bt.p6_locked != 1 || bt.smc_fallback != 0 || bt.gpu_mj <= 0.0) {
                 std::fprintf(stderr, "FAIL-CLOSED: P6=%d smc_fallback=%d gpu_mj=%.4f on %s/%s\n",
                              bt.p6_locked, bt.smc_fallback, bt.gpu_mj, shapes[si].name, arm.c_str());
@@ -1517,9 +1518,9 @@ static int run_bench_36l(MetalEngine &eng, const std::string &out_csv) {
     };
 
     std::ofstream ofs(out_csv);
-    ofs << "arm,logical_gib,med_ms_per_tok,min_ms_per_tok,p95_ms_per_tok,tok_per_s,eff_gb_s,speedup_vs_bf16,"
-        << "dcs_rd_gib_per_tok,dcs_wr_gib_per_tok,group13_slc_hit_rate,gpu_j_per_tok,smc_phpc_w,smc_pmvr_w,"
-        << "smc_soc_w,smc_psvr_w,smc_pstr_w,smc_soc_j_per_tok,smc_psvr_j_per_tok,smc_pstr_j_per_tok,gpuph_weighted_mhz,gpuph_p6_locked,"
+    ofs << "arm,logical_gib,med_ms_per_step,min_ms_per_step,p95_ms_per_step,steps_per_s,eff_gb_s,speedup_vs_bf16,"
+        << "dcs_rd_gib_per_step,dcs_wr_gib_per_step,group13_slc_hit_rate,gpu_j_per_step,smc_phpc_w,smc_pmvr_w,"
+        << "smc_soc_w,smc_psvr_w,smc_pstr_w,smc_soc_j_per_step,smc_psvr_j_per_step,smc_pstr_j_per_step,gpuph_weighted_mhz,gpuph_p6_locked,"
         << "smc_fallback,smc_valid_samples,smc_rejected_samples\n";
 
     uint32_t rng = 0x364B0001u;
@@ -1767,11 +1768,11 @@ static int run_bench_36l(MetalEngine &eng, const std::string &out_csv) {
         double med_ms = bt.med_us * 1e-3;
         double min_ms = bt.min_us * 1e-3;
         double p95_ms = bt.p95_us * 1e-3;
-        double tok_s  = 1000.0 / med_ms;
+        double steps_s = 1000.0 / med_ms;
         double sp     = bf16_med_ms / med_ms;
         double log_gib = (double)logical_bytes / (1024.0 * 1024.0 * 1024.0);
-        double dcs_rd_gib = bt.dcs_rd_mb / 1024.0;
-        double dcs_wr_gib = bt.dcs_wr_mb / 1024.0;
+        double dcs_rd_gib = bt.dcs_rd_mib / 1024.0;
+        double dcs_wr_gib = bt.dcs_wr_mib / 1024.0;
         double gpu_j  = bt.gpu_mj * 1e-3;
         double soc_j  = bt.smc_soc_mj * 1e-3;
         double psvr_j = bt.smc_psvr_mj * 1e-3;
@@ -1779,7 +1780,7 @@ static int run_bench_36l(MetalEngine &eng, const std::string &out_csv) {
 
         ofs << arm << "," << std::fixed << std::setprecision(4) << log_gib << ","
             << std::setprecision(3) << med_ms << "," << min_ms << "," << p95_ms << ","
-            << std::setprecision(2) << tok_s << "," << bt.eff_gb_s << ","
+            << std::setprecision(2) << steps_s << "," << bt.eff_gb_s << ","
             << std::setprecision(3) << sp << ","
             << std::setprecision(4) << dcs_rd_gib << "," << dcs_wr_gib << ","
             << std::setprecision(4) << bt.slc_hit_rate << ","
@@ -1789,8 +1790,8 @@ static int run_bench_36l(MetalEngine &eng, const std::string &out_csv) {
             << std::setprecision(4) << soc_j << "," << psvr_j << "," << pstr_j << ","
             << std::setprecision(1) << bt.gpuph_mhz << "," << bt.p6_locked << ","
             << bt.smc_fallback << "," << bt.smc_valid << "," << bt.smc_rejected << "\n";
-        std::printf("[36L %s] %.2f ms/tok (%.2f tok/s, %.2fx BF16) | %.1f GB/s | DCS=%.3f GiB (SLC=%.1f%%) | GPU=%.3f PSTR=%.3f Rail=%.3f J/tok | P6=%d (%.1f MHz) SMC_fb=%d\n",
-                    arm.c_str(), med_ms, tok_s, sp, bt.eff_gb_s, dcs_rd_gib,
+        std::printf("[36L %s] %.2f ms/step (%.2f steps/s, %.2fx BF16) | %.1f GB/s | DCS=%.3f GiB (SLC=%.1f%%) | GPU=%.3f PSTR=%.3f Rail=%.3f J/step | P6=%d (%.1f MHz) SMC_fb=%d\n",
+                    arm.c_str(), med_ms, steps_s, sp, bt.eff_gb_s, dcs_rd_gib,
                     bt.slc_hit_rate * 100.0, gpu_j, pstr_j, soc_j, bt.p6_locked, bt.gpuph_mhz, bt.smc_fallback);
         if (bt.p6_locked != 1 || bt.smc_fallback != 0 || bt.gpu_mj <= 0.0) {
             std::fprintf(stderr, "FAIL-CLOSED: P6=%d smc_fallback=%d gpu_mj=%.4f on 36L %s\n",

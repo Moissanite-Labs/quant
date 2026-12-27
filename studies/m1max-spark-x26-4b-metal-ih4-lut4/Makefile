@@ -58,6 +58,9 @@ $(TARGET): $(MODE_BIN) _sync_target
 	@if ! cmp -s '$(MODE_BIN)' '$@' 2>/dev/null; then cp -f '$(MODE_BIN)' '$@'; fi
 
 build: $(TARGET)
+ifeq ($(SENSE_TAG),sense0)
+	@echo "WARNING: built without m1max_sense_helper; bench_36l and bench_shapes will refuse to run. Pass SENSE_DIR=." >&2
+endif
 
 selftest: build
 	$(TARGET) selftest

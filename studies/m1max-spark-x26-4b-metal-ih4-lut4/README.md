@@ -2,7 +2,7 @@
 
 This study measures `IH-4` and `LUT4` 4-bit weights for the Apache-2.0 `XHToken/Spark-X2.6-4B` model (revision `12ccdad6047e5a42fc84915b73ec854b50b6cba5`) and the Apache-2.0 `ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4` checkpoint on Apple M1 Max Metal, answering Target C in Moissanite-Labs/kernels#52.
 
-It answers two concrete questions. First, what caused Tier 1 `LUT4` to suffer a `13.3x` higher logit RMSE than Tier 2 `IH-4` (`6.85` vs `0.515`), and do `Peel2`, `H_64`, or `H_512 + D_512` close that gap on real weights? Second, how fast do fused Apple7 Metal `IH-4` and rotated `LUT4` kernels stream Spark's 36 layers from cold LPDDR5 DRAM?
+It answers two concrete questions. First, our Tier 1-style `LUT4` arm (1-shot RMS scales, `down_proj` not rotated) has a `13.3x` higher logit RMSE than published `IH-4` (`6.85` vs `0.515`). Do `Peel2`, `H_64`, or `H_512 + D_512` close that gap on real weights? No published Tier 1 result is committed here, so the gap is between arms of this study only. Second, how fast do fused Apple7 Metal `IH-4` and rotated `LUT4` kernels stream Spark's 36 layers from cold LPDDR5 DRAM?
 
 Zero model weights are stored in this study directory. All real-weight evaluations stream one layer at a time from the standard Hugging Face cache, holding about `1.8 GiB` of layer variants in memory at once instead of the full `7.66 GiB` BF16 checkpoint.
 
@@ -10,21 +10,23 @@ Zero model weights are stored in this study directory. All real-weight evaluatio
 
 Spark-X2.6-4B is a 4.11-billion-parameter language model with 36 layers, head-gated grouped-query attention, and GeGLU feed-forward blocks. All 180 of its 4-bit weight matrices have input widths divisible by both `64` and `512` (`2560`, `4096`, and `10240`), so both 64-point and 512-point Walsh-Hadamard rotations fit cleanly without padding.
 
-On M1 Max, leaving `down_proj` unrotated under 1-shot RMS scaling explains almost all of Tier 1 `LUT4`'s accuracy collapse. Rotating all 180 matrices with `H_64 + D_64 + LS3` closes `98.4%` of the logit-RMSE gap and runs `1.53x` faster per modeled projection-stream step than fused Metal `IH-4` (`1.53x` lower GPU energy), while `H_512 + D_512 + LS3` closes `97.9%` and runs `1.35x` faster.
+On M1 Max, rotating all 180 matrices recovers most of the accuracy our Tier 1-style `LUT4` arm loses. `H_64 + D_64 + LS3` closes `98.4%` of the logit-RMSE gap to `IH-4` but only `88.3%` of the KL gap, and runs `1.53x` faster per modeled projection-stream step than fused Metal `IH-4` (`1.53x` lower GPU energy). `H_512 + D_512 + LS3` closes `97.9%` of the RMSE gap and `92.0%` of the KL gap, and runs `1.35x` faster.
 
 On the `244`-token CPU eval, `IH-4` keeps lower KL (`0.0713` vs `0.1106`) and higher Top-1 (`203` vs `193/244`), so rotated `LUT4` vs `IH-4` is a speed-versus-quality trade-off rather than a strict accuracy win.
 
-## Part E: Exact Codec, Artifact, and Kernel Soundness
+## Part E: Exact Codec Math, Artifact Digests, and Kernel Checks
 
-The pure-stdlib verifier (`verify_spark_metal_ih4_lut4.py`) and dual-mode Metal engine (`src/spark_metal_ih4_lut4.mm`) check exact algebraic and byte-level properties before touching timings:
+The pure-stdlib verifier (`verify_spark_metal_ih4_lut4.py`) proves the exact codec math and checks that the committed receipts agree with each other and with this page. It never runs the Metal engine or the PyTorch runner. It is not a check of the kernels, and a timing or KL value changed consistently everywhere still passes.
+
+The digests below were checked by `src/run_spark_x26_4b_ablation.py`, and the last two bullets report live runs of `src/spark_metal_ih4_lut4.mm` on the M1 Max:
 
 - **Exact upstream and published artifacts (`data/spark_artifact_cert.json`):** All `5/5` BF16 shards of `XHToken/Spark-X2.6-4B` (`4,112,079,360` parameters) and `model.safetensors` of `ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4` (`2,354,754,560 B` = `2.1930 GiB` tensor payload inside the `2,354,830,888 B` file, SHA-256 `c4f277d3...`) match pinned digests.
 - **Exact `244`-token evaluation lock:** Tokenizing the four receipt passages with BOS `0` yields lengths `[73, 56, 67, 52]` (`244` scored tokens) and exact digest `a23fbe31d0084082ee58b1a737977956056e84318f9822fe655c550d7673d8e1`.
 - **Exact Sylvester `H_64`, `FWHT-512`, `S63`, and `IH-4` integer math:** `verify_spark_metal_ih4_lut4.py` verifies `H_64^T = H_64` and `H_64^2 = I` over all `4,096` rational entries, integer `FWHT-512` orthogonality (`H_512^T H_512 = 512 I`), exact `S63` binary16 anti-symmetry, and deterministic `IH-4` integer recurrence decoding (`SEED = 0x9E375A5A & 0x3FFFF`, `0` mismatches).
 - **Live `9/9` Metal `selftest`:** Both `-DHAVE_M1MAX_SENSE=0` and `=1` builds pass all `9/9` NaN-hardened live Metal self-tests (`ih4_ref`, `ih4_gemv`, `ih4_unpack`, `lut4_gemv`, `lut4_h64` with `use_diag=1` and `scale=1/8`, `fwht512_reg`, `lut4_h512`, `bf16_gemv`, `w8_peel2`).
-- **Live real-weight Metal parity (`data/spark_real_weight_metal_parity.csv`):** Across `13/13` live dispatches on four real Spark-X2.6-4B matrices (`ih4`, `lut4_h64`, `lut4_h512`, and `lut4_h512_peel2`), fused Metal kernels match CPU FP32 references to `1.01e-06..3.70e-06` max abs error (`rel_rmse <= 5.09e-07`).
+- **Live real-weight Metal parity (`data/spark_real_weight_metal_parity.csv`):** Across `13/13` live dispatches on four real Spark-X2.6-4B matrices (`ih4`, `lut4_h64`, `lut4_h512`, and `lut4_h512_peel2`), fused Metal kernels match CPU FP32 references to `1.01e-06..3.70e-06` max abs error (`rel_rmse <= 5.09e-07`). The `ref_rms` column was added later by rebuilding the same CPU references, and `rmse / ref_rms` gives back every committed `rel_rmse`.
 
-## Part I.1: Closing the 13.3x LUT4-vs-IH4 Logit-RMSE Gap (`244` Tokens, Real 36L Weights)
+## Part I.1: Closing the 13.3x Gap Between Our Unrotated LUT4 Arm and IH-4 (`244` Tokens, Real 36L Weights)
 
 All `10` arms ran through all `36` real layers on M1 Max CPU in PyTorch (`Python 3.12.15`, `PyTorch 2.16.0`, BF16 linear projections and FP32 residual stream verbatim from `modeling_spark.py`). All nine quantized arms share the exact same tied `W8` embedding (`44.3083 dB` after BF16 cast vs `44.6351 dB` pre-BF16 in `quant_manifest.json`), isolating the `180` W4 matrices.
 
@@ -45,19 +47,20 @@ Our streaming M1 Max CPU forward pass reproduces the RTX 3080 Laptop receipt clo
 
 Key mechanistic findings across all `180` matrices (`data/spark_180_layer_sqnr.csv`):
 
-- **Exact Tier 1 failure reproduced:** Leaving `down_proj` unrotated with 1-shot RMS scaling (`lut4_unrot_down_rms`) drops Layer 35 `down_proj` to `17.97 dB` (`max |w| / row_rms = 54.63x`, `absmax = 2.6094`), driving PPL to `65.31` (`+62.19%`) and logit RMSE to `6.8483`.
-- **Why `Peel2` alone stalls on unrotated `down_proj`:** Peeling 2 channels per row cuts unrotated RMS logit RMSE only to `3.5044` (`L35 down_proj` `18.71 dB`), because Spark's GeGLU `down_proj` spreads outliers across more than two channels (`0.0129%` above `5x` row RMS). Adding 3-step Lloyd-Max scaling (`LS3`, zero extra bytes) helps more than `Peel2` alone (`2.3548`), and `Peel2 + LS3` still stalls at `1.4923`.
-- **Rotating `down_proj` closes `97.9%..98.4%` of the gap:** Applying `H_64` to all `180` matrices under RMS scaling drops logit RMSE `9.55x` (`6.8483` to `0.7172`). Adding Rademacher diagonals and `LS3` drops it `11.10x` to `0.6172` (`H_64 + D_64`), `0.6452` (`H_512 + D_512`), and `0.6520` (`+Peel2`).
-- **Single-seed variation among rotated arms:** The small spread among the three rotated `LS3` arms (`0.6172..0.6520` RMSE, `193..205/244` Top-1, `40.33..42.36` PPL) is single-seed 244-token noise and can reorder across diagonal seeds.
+- **Our Tier 1-style arm fails at `down_proj`:** Leaving `down_proj` unrotated with 1-shot RMS scaling (`lut4_unrot_down_rms`) drops Layer 35 `down_proj` to `17.97 dB` (`max |w| / row_rms = 54.63x`, `absmax = 2.6094`), driving PPL to `65.31` (`+62.19%`) and logit RMSE to `6.8483`.
+- **Why `Peel2` alone stalls on unrotated `down_proj`:** Peeling 2 channels per row cuts unrotated RMS logit RMSE only to `3.5044` (`L35 down_proj` `18.71 dB`). Outliers in this matrix cluster in a few rows. Only `209` of `2,560` rows hold more than two weights above `5x` row RMS, but `2,160` of the `3,393` such weights (`63.7%`) lie beyond the two slots `Peel2` has per row (`data/spark_l35_down_proj_row_outliers.csv`). That fits the stall but does not prove the cause.
+- **`LS3` helps more than `Peel2`:** Adding 3-step Lloyd-Max scaling (`LS3`, zero extra bytes) helps more than `Peel2` alone (`2.3548`), and `Peel2 + LS3` still stops at `1.4923`. On KL that last arm (`0.1124`) is already close to rotated `H_64 + D_64 + LS3` (`0.1106`).
+- **How much of the gap rotation closes depends on the metric:** `H_64 + D_64 + LS3` closes `98.4%` on logit RMSE and `88.3%` on KL. `H_512 + D_512 + LS3` closes `97.9%` and `92.0%`, and `+Peel2` closes `97.8%` and `91.9%`. Applying `H_64` to all `180` matrices under RMS scaling drops logit RMSE `9.55x` (`6.8483` to `0.7172`). Adding Rademacher diagonals and `LS3` drops it `11.10x` to `0.6172` (`H_64 + D_64`), `0.6452` (`H_512 + D_512`), and `0.6520` (`+Peel2`).
+- **One diagonal seed per rotated arm:** The small spread among the three rotated `LS3` arms (`0.6172..0.6520` RMSE, `193..205/244` Top-1, `40.33..42.36` PPL) comes from one diagonal seed and `244` tokens. We did not measure how it changes with the seed, so we do not rank these arms.
 - **Speed-versus-quality trade-off under matched rotation:** At `2.1930 GiB`, `IH-4` keeps a real `+1.44 dB` W4 SQNR edge (`22.35` vs `20.91 dB`), lower KL (`0.0713` vs `0.0979..0.1106`), higher Top-1 than `H_64 + D_64 + LS3` (`203` vs `193/244`), and lower logit RMSE (`0.5153` vs `0.6172..0.6520`, PPL `42.27`).
 
 ## Part I.2: Live M1 Max Metal Bandwidth, Modeled 36L Projection Stream, and Energy
 
-All `35/35` timed rows (`7` full-36L rows + `28` per-shape rows) ran on Apple M1 Max (`MacBookPro18,2`, 32-core Apple7 GPU, 48 MB SLC, 64 GiB LPDDR5, AC power) under an atomic `.bench_lock` with fail-closed `GPUPH P6 = 1` (`1294.2..1296.0 MHz`), `smc_fallback = 0`, and `0` rejected SMC reads.
+All `35/35` timed rows (`7` full-36L rows + `28` per-shape rows) ran on Apple M1 Max (`MacBookPro18,2`, 32-core Apple7 GPU, 48 MB SLC, 64 GiB LPDDR5, AC power) one job at a time under a local benchmark lock, with fail-closed `GPUPH P6 = 1` (`1294.2..1296.0 MHz`), `smc_fallback = 0`, and `0` rejected SMC reads.
 
 Headline energy comparisons use the repeatable `120 Hz` `IOReport` GPU energy counter. Because each burst captures only `2` to `3` `1 Hz` `AppleSMC` ticks, board-level `PSTR` and `PHPC + PMVR` rail sums have high run-to-run variance and are logged as secondary telemetry (`PHPC + PMVR` exceeds `PSTR` on `34/35` rows: `7/7` 36L and `27/28` shape rows).
 
-### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_decode.csv`)
+### 1. Full 36-Layer Cold-DRAM Modeled Projection + LM-Head Stream (`data/spark_metal_36l_stream.csv`)
 
 Each modeled projection-stream step in `run_bench_36l` dispatches all `180` W4 projections, `36` BF16 `g_proj` gates, and the tied `W8` `(131072, 2560)` LM-head on constant rotating buffers with a fixed input vector (`2.1927 GiB/step` logical traffic vs `7.6590 GiB/step` BF16, excluding the `373,760 B` RMSNorm vectors, KV attention, RMSNorm, and GeGLU ops).
 
@@ -77,7 +80,8 @@ Cold-SLC rotating rings (`968 MiB` for 4-bit, `1.21 GiB` for BF16, `>12x` M1 Max
 
 - **Fusing `IH-4` eliminates materialization overhead:** Stateless 4-step `uint` register decoding plus online `H_64` (`ih4_fused`) runs `5.50x` faster than unfused `ih4_unpacked_bf16` (`18.01` vs `99.02 ms/step`, `55.52` vs `10.10 steps/s`), cuts DRAM reads `3.26x`, and cuts `IOReport` GPU energy `3.64x`.
 - **Per-block decode overhead limits `IH-4` on Apple7:** Although `ih4_fused` cuts DRAM reads `3.40x` below BF16, its overall per-block decode, bit-unpack, and ALU overhead caps effective bandwidth at `130.7 GB/s` and raises `IOReport` GPU energy `1.33x` above BF16 (`0.865` vs `0.652 GPU J/step`).
-- **Rotated `LUT4` wins on matched-harness speed and GPU energy:** `lut4_h64_fused` runs in `11.80` vs `18.01 ms/step` (`84.76 steps/s`, `2.19x` BF16, `1.53x` faster than `ih4_fused`) at `199.6 GB/s`, with `1.53x` lower GPU energy than `IH-4` (`0.564` vs `0.865 GPU J/step`) and `1.16x` lower than BF16.
+- **Rotated `LUT4` kernels are faster and use less GPU energy in this harness:** `lut4_h64_fused` runs in `11.80` vs `18.01 ms/step` (`84.76 steps/s`, `2.19x` BF16, `1.53x` faster than `ih4_fused`) at `199.6 GB/s`, with `1.53x` lower GPU energy than `IH-4` (`0.564` vs `0.865 GPU J/step`) and `1.16x` lower than BF16.
+- **What the `1.53x` compares:** It is codec plus dispatch shape, not codec alone. `LUT4` kernels handle 2 rows per SIMDgroup and `ih4_fused` handles 1. We did not run a 1-row `LUT4` kernel, so the two effects are not separated.
 - **`FWHT-512` and `Peel2` overhead:** Zero-TGEM `lut4_h512_fused` reaches `75.20 steps/s` (`1.35x` `IH-4`). Adding `Peel2` across all `180` projections implies `+0.165 ms/step` from per-shape medians (`+0.013 ms/step` for `down_proj`-only). The `+0.013 ms/step` single-run 36L stream delta lies within timing noise (`75.12 steps/s`).
 
 ### 2. Per-Shape Cold-DRAM Kernel Bandwidth (`data/spark_metal_shape_bandwidth.csv`)
@@ -138,19 +142,36 @@ Each row runs the live Metal kernel directly on packed weights from `XHToken/Spa
 ## Reproducing and Verifying
 
 ```bash
-# 1. Offline verification (12-file SHA-256 manifest + 3-mode -I parity + 48/48 fault-test)
+# 1. Offline verification (14-file SHA-256 manifest + 3-mode -I parity + 51/51 fault-test)
 ./r4.sh
 
 # 2. Portable build + live 9/9 Metal selftest without m1max_sense_helper (-DHAVE_M1MAX_SENSE=0)
 make SENSE_DIR=/nonexistent build
 ../bin/spark_metal_ih4_lut4 selftest
+```
 
+The benchmarks need the MIT telemetry helper from the `sense` repository. It is not on the `sense` main branch yet, so fetch it by commit. Without it `make build` prints a warning and `bench_36l` stops with an error.
+
+```bash
 # 3. Full build + live 9/9 Metal selftest with IOReport/AppleSMC telemetry (-DHAVE_M1MAX_SENSE=1)
-make build
+SENSE="$(mktemp -d)/sense"
+git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"
+git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b
+git -C "$SENSE" checkout FETCH_HEAD
+make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build
 ../bin/spark_metal_ih4_lut4 selftest
 
-# 4. Replay 36L cold-DRAM projection stream into a scratch file (requires idle GPU)
+# 4. Replay the 36L projection stream and the per-shape sweep into scratch files (requires idle GPU)
 ../bin/spark_metal_ih4_lut4 bench_36l ../bin/replay_36l.csv
+../bin/spark_metal_ih4_lut4 bench_shapes ../bin/replay_shapes.csv
+
+# 5. Rerun the 244-token CPU accuracy arms and the live Metal parity rows into a scratch folder
+python3 -m pip install torch==2.16.0 numpy safetensors tokenizers
+hf download XHToken/Spark-X2.6-4B --revision 12ccdad6047e5a42fc84915b73ec854b50b6cba5
+hf download ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4 --revision 1df7822565707ead570aa3baae7352e5581b071d
+mkdir -p ../bin/replay
+python3 src/run_spark_x26_4b_ablation.py --data-dir ../bin/replay --metal-bin ../bin/spark_metal_ih4_lut4 --scratch-dir ../bin/replay_tmp
+python3 src/count_down_proj_row_outliers.py ../bin/replay/spark_l35_down_proj_row_outliers.csv
 ```
 
 Compiled binaries live in `../bin/` so zero binaries or weight files reside inside this study directory.
