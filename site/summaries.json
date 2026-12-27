@@ -515,6 +515,13 @@
    "title": "Reading A16 from memory as it is stored",
    "summary": "Kernels for three packed layouts, each checked for parity errors while decoding."
   },
+  "m1max-dory-23layer-ane-peel": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Can Dory's 23 large layers overflow on the Neural Engine?",
+   "summary": "Every one of the 23 layers overflows if all inputs reach 160, and none does with two spikes and a small bulk. Four-bit weights ran 2.3 times faster than FP16 on four layers of an M1 Max Neural Engine."
+  },
   "bf16-tbe-bf16x-codec-study": {
    "date": "2026-11-30",
    "topic": "kernels",
