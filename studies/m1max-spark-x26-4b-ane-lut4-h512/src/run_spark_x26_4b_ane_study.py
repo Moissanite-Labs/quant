@@ -644,7 +644,7 @@ def run_phase2_down_proj_energy(
     d64: np.ndarray,
     d512: np.ndarray,
     idle_smc: Dict[str, Any],
-) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
     print("[Phase 2] Running fail-closed 3-round randomized Tick-2+ energy on real L35.down_proj (30 bursts)...", flush=True)
     w35 = reps["w_L35_down"]
     x35 = reps["x_L35_down"]
@@ -655,6 +655,7 @@ def run_phase2_down_proj_energy(
 
     burst_rows: List[Dict[str, Any]] = []
     agg_rows: List[Dict[str, Any]] = []
+    reject_rows: List[Dict[str, Any]] = []
 
     for s_dim in (1, 64):
         xin_p = MODEL_DIR / f"xin_en_s{s_dim}.bin"
@@ -690,18 +691,21 @@ def run_phase2_down_proj_energy(
                     onf = int(cand["output_nonfinite_count"])
                     omx = float(cand["output_max_abs"])
                     require(int(cnts["CPU"]) == 0 and onf == 0 and 0.0 < omx < 5000.0, f"FAIL-CLOSED energy {arm}/S{s_dim}: cnt={cnts} nf={onf} max={omx}")
-                    if (
-                        int(ctel["smc_valid"]) == 1
-                        and int(ctel["smc_valid_samples"]) >= 2
-                        and int(ctel["smc_ticks_seen"]) >= 2
-                        and int(ctel["smc_rejected_reads"]) == 0
-                        and 0.0 < float(ctel["gpu_avg_watts"]) < 1.5
-                        and 0.0 < float(ctel["smc_psvr_w"]) < 15.0
-                        and float(ctel["smc_pstr_w"]) > float(ctel["smc_psvr_w"])
-                        and float(clat["p95_us"]) < 10000.0
-                    ):
+                    gates = {
+                        "smc_valid": int(ctel["smc_valid"]) == 1,
+                        "smc_valid_samples>=2": int(ctel["smc_valid_samples"]) >= 2,
+                        "smc_ticks_seen>=2": int(ctel["smc_ticks_seen"]) >= 2,
+                        "smc_rejected_reads==0": int(ctel["smc_rejected_reads"]) == 0,
+                        "0<gpu_avg_watts<1.5": 0.0 < float(ctel["gpu_avg_watts"]) < 1.5,
+                        "0<smc_psvr_w<15": 0.0 < float(ctel["smc_psvr_w"]) < 15.0,
+                        "smc_pstr_w>smc_psvr_w": float(ctel["smc_pstr_w"]) > float(ctel["smc_psvr_w"]),
+                        "p95_us<10000": float(clat["p95_us"]) < 10000.0,
+                    }
+                    failed = [name for name, ok in gates.items() if not ok]
+                    if not failed:
                         accepted = cand
                         break
+                    reject_rows.append({"seq_len": s_dim, "arm": arm, "round": rnd, "attempt": attempt + 1, "failed_filters": failed})
                     print(
                         f"  [REJECT r{rnd} try{attempt + 1}] S={s_dim} {arm}: valid={ctel['smc_valid']}/{ctel['smc_valid_samples']} "
                         f"rej={ctel['smc_rejected_reads']} gpu={ctel['gpu_avg_watts']:.2f}W psvr={ctel['smc_psvr_w']:.2f}W pstr={ctel['smc_pstr_w']:.2f}W",
@@ -804,7 +808,7 @@ def run_phase2_down_proj_energy(
             shutil.rmtree(mlc)
         xin_p.unlink()
 
-    return burst_rows, agg_rows
+    return burst_rows, agg_rows, reject_rows
 
 
 def run_phase3_accuracy_and_2p(
@@ -1184,6 +1188,7 @@ def main() -> int:
             kron_check = prev_sum["kronecker_h8_x_h64_live_ane_check"]
             proj_36l = prev_sum["ane_36l_projected_decode_prefill"]
             idle_smc = prev_sum["idle_smc_baseline"]
+            reject_rows = prev_sum.get("energy_burst_rejections")
             bw_rows = None
             burst_rows = None
             agg_rows = None
@@ -1196,6 +1201,7 @@ def main() -> int:
             )
             bw_rows, proj_36l = run_phase1_shape_bandwidth(reps, d64, d512)
             idle_smc = None
+            reject_rows = None
             burst_rows = None
             agg_rows = None
 
@@ -1209,7 +1215,7 @@ def main() -> int:
                 f"PSTR={idle_smc['smc_pstr_w']:.2f}W PSVR={idle_smc['smc_psvr_w']:.2f}W PHPC+PMVR={idle_smc['smc_rail_sum_phpc_pmvr_w']:.2f}W",
                 flush=True,
             )
-            burst_rows, agg_rows = run_phase2_down_proj_energy(reps, d64, d512, idle_smc)
+            burst_rows, agg_rows, reject_rows = run_phase2_down_proj_energy(reps, d64, d512, idle_smc)
 
         # Build compact Part E Q15.16 summary by projection type
         q15_by_proj: Dict[str, Any] = {}
@@ -1266,6 +1272,9 @@ def main() -> int:
             "l35_ingraph_peel2_timing": peel2_timing,
             "ane_36l_projected_decode_prefill": proj_36l,
         }
+
+        if reject_rows is not None:
+            summary["energy_burst_rejections"] = reject_rows
 
         (DATA_DIR / "spark_x26_4b_ane_summary.json").write_text(
             json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"

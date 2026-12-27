@@ -5,7 +5,7 @@ Pure Python 3 stdlib (zero external packages; runs offline on Linux or macOS).
 Zero bare assert statements, zero host-path leaks (dynamic prefix construction),
 LF-only hygiene (rejects CRLF and bare CR), strict binary/Mach-O/ELF/NUL rejection
 (even inside SHA256SUMS), strict forbidden weight/model-file, audit-tag, and
-license-boundary rejection, strict 14-file manifest completeness, duplicate JSON key
+license-boundary rejection, strict 15-file manifest completeness, duplicate JSON key
 rejection (object_pairs_hook), recursive JSON finite check, strict CSV header AND
 per-row column count validation on all 5 CSVs, exact pinning of upstream_revision,
 ih4_model_sha256, ih4_payload_bytes, corpus_token_ids_sha256, and RTX 3080 reference
@@ -16,8 +16,11 @@ columns of the 10 energy summary rows, all 50 live ANE accuracy rescue (all-248 
 no-BOS, in-graph Peel2, equal-footing IH-4+Peel2, residual and combined Q15.16 bounds,
 RMSE*10^(SQNR/20) signal-RMS consistency), 5-round interleaved in-graph Peel2 timing,
 BOS concentration analysis, full fixed-prose directional claim invariants, full
-byte-exact canonical README.md reconstruction from data/, and a 63-case --fault-test
+byte-exact canonical README.md reconstruction from data/, and a 66-case --fault-test
 negative self-test.
+
+This is a consistency check of committed numbers. It never runs the ANE, the model or
+the weights, so it cannot tell whether a consistently edited measurement is true.
 
 Byte-identical JSON output across:
   - python3 -I -B
@@ -123,6 +126,7 @@ FORBIDDEN_DIR_PARTS = {"__pycache__", ".mlmodelc", ".mlpackage"}
 EXPECTED_MANIFEST_FILES = {
     "Makefile",
     "README.md",
+    "data/hw_caps_lut_topologies.json",
     "data/spark_x26_4b_ane_accuracy_and_2p.csv",
     "data/spark_x26_4b_ane_down_proj_energy.csv",
     "data/spark_x26_4b_ane_down_proj_energy_bursts.csv",
@@ -371,6 +375,51 @@ def _expected_weight_bytes(arm: str, m: int, k: int, peel_k: int = 0) -> int:
     raise ValueError(f"unknown arm: {arm}")
 
 
+PROBE_KEYS = {"variant", "counts", "p50_us", "ane0_rd_mib", "ane0_dcs_rd_mib", "ane0_wr_mib", "cpu_dcs_rd_mib"}
+PROBE_PLACEMENT = {
+    # variant: (ANE convolution and helper ops, CPU ops) planned for the synthetic 12288x3072 layer
+    "lut4_g64_out": (1, 0),
+    "lut4_g64_in": (0, 1),
+    "lut4_per_out_ch": (1, 0),
+    "lut4_per_tensor_spheremap_h64": (10, 0),
+    "lut3_g64_out": (1, 0),
+    "lut2_g64_out": (1, 0),
+    "lut8_vec4_in": (0, 1),
+    "int4_blk64_control": (0, 1),
+}
+
+
+def load_lut_probe(root: Path) -> dict[str, dict[str, Any]]:
+    """Read the synthetic-layer placement probe. Raises on duplicate keys or variants."""
+    rows = _loads_json_no_dupes((root / "data" / "hw_caps_lut_topologies.json").read_text(encoding="utf-8"))
+    out = {r["variant"]: r for r in rows}
+    if len(out) != len(rows):
+        raise ValueError("duplicate probe variant")
+    return out
+
+
+def verify_lut_probe(root: Path, checks: list[dict[str, Any]]) -> None:
+    bad: list[str] = []
+    try:
+        probe = load_lut_probe(root)
+        if set(probe) != set(PROBE_PLACEMENT):
+            bad.append("variants")
+        for name, (ane, cpu) in PROBE_PLACEMENT.items():
+            r = probe[name]
+            c = r["counts"]
+            if set(r) != PROBE_KEYS or set(c) != {"ANE", "CPU", "GPU", "other"}:
+                bad.append(f"keys:{name}")
+            if (_exact_int(c["ANE"]), _exact_int(c["CPU"]), _exact_int(c["GPU"])) != (ane, cpu, 0):
+                bad.append(f"placement:{name}")
+            # A layer planned on CPU must read its weights through the CPU, not the ANE.
+            ane_rd, cpu_rd = _finite_float(r["ane0_dcs_rd_mib"]), _finite_float(r["cpu_dcs_rd_mib"])
+            if _finite_float(r["p50_us"]) <= 0.0 or (ane_rd > cpu_rd) != (cpu == 0):
+                bad.append(f"dram:{name}")
+    except Exception as exc:
+        bad.append(f"exc:{exc}")
+    _add(checks, "lut_axis_placement_probe_8rows", len(bad) == 0, f"variants={len(PROBE_PLACEMENT)}, bad={bad[:5]}")
+
+
 def render_canonical_readme(
     summary: dict[str, Any],
     inv_rows: list[dict[str, str]],
@@ -379,6 +428,7 @@ def render_canonical_readme(
     ag_map: dict[tuple[int, str], dict[str, str]],
     acc_map: dict[tuple[str, str, str, int], dict[str, str]],
     rail_sum_gt_pstr: tuple[int, int],
+    probe: dict[str, dict[str, Any]],
 ) -> str:
     """Reconstruct the complete canonical README.md verbatim from data/."""
     env = summary["runtime_env"]
@@ -459,6 +509,15 @@ def render_canonical_readme(
     d512_tile_kib = 10240 * 2 / 1024.0
     bos_pos_str = ", ".join(str(x) for x in bos["bos_positions"])
     macos_ver = str(env["platform"]).split("-")[1]
+    b1_fp = bw_map[("down_proj", 1, "fp16")]
+    b1_ps = bw_map[("down_proj", 1, "lut4_g64_out_ps")]
+    b1_h512 = bw_map[("down_proj", 1, "h512_d512_lut4_g64_out_ps")]
+    pr_in, pr_out = probe["lut4_g64_in"], probe["lut4_g64_out"]
+    rejects = summary.get("energy_burst_rejections")
+    if rejects is None:
+        reject_note = "Rejected attempts were printed but not saved, so the number of rejections behind these `30` bursts is not known. The runner now saves each one with the filters it failed."
+    else:
+        reject_note = f"The run rejected `{len(rejects)}` attempts, listed with the filters they failed in `data/spark_x26_4b_ane_summary.json`."
 
     # Table 1: Part E 36-Layer Q15.16 Inventory Summary
     t1 = [
@@ -618,17 +677,17 @@ def render_canonical_readme(
         "",
         f"This study measures native 4-bit lookup-table (`constexpr_lut_to_dense`) and Kronecker Hadamard (`H_512 = H_8 x H_64`) inference for `{summary['upstream_repo']}` (`{int(summary['total_params']):,}` parameters, Apache-2.0) on an Apple M1 Max 16-core Neural Engine (ANE H13).",
         "",
-        f"It pairs on the exact same pinned model (`{summary['upstream_revision'][:12]}...`), published IH-4 checkpoint (`{summary['ih4_model_sha256'][:12]}...`), and `244`-scored-token corpus (`{summary['corpus_token_ids_sha256'][:12]}...`) with the M1 Max Metal IH-4 study.",
+        f"It pairs on the exact same pinned model (`{summary['upstream_revision'][:12]}...`), published IH-4 checkpoint (`{summary['ih4_model_sha256'][:12]}...`), and `244`-scored-token corpus (`{summary['corpus_token_ids_sha256'][:12]}...`) with the M1 Max Metal IH-4 study in open PR #223.",
         "",
-        "Kernel engineers and hardware researchers can use these live measurements and the offline verifier to check 36-layer fixed-point bounds, ANE lookup-table bandwidth cliffs, Kronecker rotation cost, and BOS-token outlier rescue.",
+        "Kernel engineers and hardware researchers can use these live measurements to study 36-layer fixed-point bounds, ANE lookup-table bandwidth cliffs, Kronecker rotation cost, and BOS-token outlier rescue. The offline verifier checks that the committed numbers agree with each other. It does not rerun the hardware or the model.",
         "",
         "## Plain-Language Summary of Key Findings",
         "",
         f"- **Exact 36-layer Q15.16 inventory (`216` matrices):** Across `180` W4 matrices and `36` `g_proj` matrices, `{tot_cross_a24}/216` cross `32,767` at `A = 24`, `{tot_cross_a160}/216` cross at `A = 160` (`{int(qproj['down_proj']['crosses_a160'])}/36` `down_proj`, `{int(qproj['out_proj']['crosses_a160'])}/36` `out_proj`), and `{tot_cross_real}/216` cross on all `248` tokens (`{', '.join(real_cross_layers)}`).",
         f"- **BOS-token concentration (`0/216` non-BOS crossings):** Both real crossings occur only on the `{int(bos['bos_token_count'])}` identical BOS tokens opening the four passages (`positions {bos_pos_str}`), which carry `{float(bos['l35_bos_output_energy_share_pct']):.2f}%` of `L35` output energy. Excluding them drops `L35` peak to `{float(bos['l35_no_bos_act_max']):.2f}` (bound `{float(bos['l35_no_bos_q15_bound']):,.0f}`), `L22` peak to `{float(bos['l22_no_bos_act_max']):.2f}` (bound `{float(bos['l22_no_bos_q15_bound']):,.0f}`), and crossings to `{int(bos['no_bos_q15_crossings_total'])}/216`.",
         f"- **Co-located BOS outlier on `L35.down_proj`:** Channel `{ch_top1}` of `10,240` hits `{float(out35['top_act_max']):.1f}` on the 4 BOS tokens (`{float(out35['act_top1_to_top2_ratio']):.2f}x` above channel `{ch_top2}` at `{float(out35['second_act_max']):.4f}`) and is also the largest weight column (`{float(out35['top_weight_max']):.4f}`), collapsing unrotated 4-bit ANE to `{float(l35_un['out_sqnr_db']):.2f} dB`.",
-        f"- **ANE per-row LUT4 cliff vs factored `lut4_g64_out_ps`:** Naive per-row LUTs run slower than FP16 (`{float(e1_pr['p50_us_median']):.1f}` vs `{float(e1_fp['p50_us_median']):.1f} us` on `L35.down_proj`, `S = 1`). Moving scales to post-conv `mb.mul` with 64-row S63 LUTs (`2/0` ops) runs `{float(e1_fp['p50_us_median']) / float(e1_ps['p50_us_median']):.2f}x` faster than FP16 (`{float(e1_ps['p50_us_median']):.1f} us`), cutting `ANE0 DCS` `{float(e1_fp['ane0_dcs_rd_mib_median']) / float(e1_ps['ane0_dcs_rd_mib_median']):.2f}x` and `PSTR` `{float(e1_fp['pstr_mj_per_call_median']) / float(e1_ps['pstr_mj_per_call_median']):.2f}x`.",
-        f"- **Kronecker `H_512 = H_8 x H_64 + D_512` on ANE (`12/0` ops):** Factoring `H_512` uses `{kron_w_kib:.3f} KiB` of Hadamard weights plus a `{d512_tile_kib:.1f} KiB` `D_512` tile for `K = 10,240`, matching FP64 within `max_err = {float(kron['max_abs_err_vs_fp64_h512']):.6f}` (`{int(kron['ane_ops'])}/{int(kron['cpu_ops'])}` ops standalone). On `L35.down_proj` at `S = 1`, it beats FP16 by `{float(e1_fp['p50_us_median']) / float(e1_h512['p50_us_median']):.2f}x` on speed (`{float(e1_h512['p50_us_median']):.1f} us`), `{float(e1_fp['pstr_mj_per_call_median']) / float(e1_h512['pstr_mj_per_call_median']):.2f}x` on `PSTR` (`{s1_h512_pstrs[0]:.2f}` to `{s1_h512_pstrs[-1]:.2f} mJ`), and `{float(e1_fp['psvr_mj_per_call_median']) / float(e1_h512['psvr_mj_per_call_median']):.2f}x` on `PSVR`.",
+        f"- **ANE per-row LUT4 cliff vs factored `lut4_g64_out_ps`:** Naive per-row LUTs run slower than FP16 (`{float(e1_pr['p50_us_median']):.1f}` vs `{float(e1_fp['p50_us_median']):.1f} us` on `L35.down_proj`, `S = 1`). Moving scales to post-conv `mb.mul` with 64-row S63 LUTs (`2/0` ops) runs `{float(b1_fp['p50_us']) / float(b1_ps['p50_us']):.2f}x` to `{float(e1_fp['p50_us_median']) / float(e1_ps['p50_us_median']):.2f}x` faster than FP16. The high end is the 3-burst energy median (`{float(e1_ps['p50_us_median']):.1f} us`), the low end is the single-pass shape sweep (`{float(b1_ps['p50_us']):.1f}` vs `{float(b1_fp['p50_us']):.1f} us`). In the energy bursts it cuts `ANE0 DCS` `{float(e1_fp['ane0_dcs_rd_mib_median']) / float(e1_ps['ane0_dcs_rd_mib_median']):.2f}x` and `PSTR` energy `{float(e1_fp['pstr_mj_per_call_median']) / float(e1_ps['pstr_mj_per_call_median']):.2f}x`.",
+        f"- **Kronecker `H_512 = H_8 x H_64 + D_512` on ANE (`12/0` ops):** Factoring `H_512` uses `{kron_w_kib:.3f} KiB` of Hadamard weights plus a `{d512_tile_kib:.1f} KiB` `D_512` tile for `K = 10,240`, matching FP64 within `max_err = {float(kron['max_abs_err_vs_fp64_h512']):.6f}` (`{int(kron['ane_ops'])}/{int(kron['cpu_ops'])}` ops standalone). In the `L35.down_proj` energy bursts at `S = 1`, it beats FP16 by `{float(e1_fp['p50_us_median']) / float(e1_h512['p50_us_median']):.2f}x` on speed (`{float(e1_h512['p50_us_median']):.1f} us`, against `{float(b1_fp['p50_us']) / float(b1_h512['p50_us']):.2f}x` in the shape sweep), `{float(e1_fp['pstr_mj_per_call_median']) / float(e1_h512['pstr_mj_per_call_median']):.2f}x` on `PSTR` (`{s1_h512_pstrs[0]:.2f}` to `{s1_h512_pstrs[-1]:.2f} mJ`), and `{float(e1_fp['psvr_mj_per_call_median']) / float(e1_h512['psvr_mj_per_call_median']):.2f}x` on `PSVR`.",
         f"- **Pure 4-bit scalar vs trellis `IH-4`:** Without peeling, live ANE `H_512 + D_512` lifts `L35.down_proj` from `{float(l35_un['out_sqnr_db']):.2f} dB` (unrotated) and `{float(l35_h64['out_sqnr_db']):.2f} dB` (`H_64`) to `{float(l35_h512['out_sqnr_db']):.2f} dB` (all-248) and `{float(nb_h512['out_sqnr_db']):.2f} dB` (no-BOS), trailing GPU trellis `IH-4` by `{min(pure_gaps):.2f}` to `{max(pure_gaps):.2f} dB` across `L35`, `L12`, and `L19`.",
         f"- **In-graph ANE `Peel2` vs equal-footing `IH-4 + Peel2`:** Running `Peel2` (`[{ch_top1}, {ch_top2}]`, `10 KiB` FP16) inside the ANE graph (`17/0` ops, `+{float(pt['S1']['peel2_overhead_us']):.1f} us` at `S = 1`) reaches `{float(l35_h512p['out_sqnr_db']):.2f} dB` (all-248, combined Q15.16 `{float(l35_h512p['q15_bound_combined_2p']):.1f}`, `{32767.0 / float(l35_h512p['q15_bound_combined_2p']):.1f}x` headroom). On equal footing, `IH-4 + Peel2` reaches `{float(l35_ih4p['out_sqnr_db']):.2f} dB` (`+{float(l35_ih4p['out_sqnr_db']) - float(l35_h512p['out_sqnr_db']):.2f} dB`), and without BOS `Peel2` adds `{float(nb_h512p['out_sqnr_db']) - float(nb_h512['out_sqnr_db']):.2f} dB` while unpeeled `IH-4` leads at `{float(nb_ih4['out_sqnr_db']):.2f} dB`.",
         f"- **Projected 180-matrix ANE sums (linear layers only):** Summing per-shape ANE latencies across all `180` W4 matrices gives `{float(p36['S1']['h512_d512_lut4_g64_out_ps']['total_180w4_ms']):.2f} ms` (`{float(p36['S1']['h512_d512_lut4_g64_out_ps']['projected_tok_per_s']):.2f} tok/s`, `{float(p36['S1']['h512_d512_lut4_g64_out_ps']['speedup_vs_fp16']):.2f}x` vs FP16) at `S = 1` and `{float(p36['S64']['h512_d512_lut4_g64_out_ps']['total_180w4_ms']):.2f} ms` (`{float(p36['S64']['h512_d512_lut4_g64_out_ps']['projected_tok_per_s']):.2f} tok/s`, `{float(p36['S64']['h512_d512_lut4_g64_out_ps']['speedup_vs_fp16']):.2f}x` vs FP16) at `S = 64`, cutting `ANE0 DCS` from `{float(p36['S1']['fp16']['total_180w4_dcs_gib']):.2f}` to `{float(p36['S1']['h512_d512_lut4_g64_out_ps']['total_180w4_dcs_gib']):.2f} GiB`.",
@@ -640,7 +699,11 @@ def render_canonical_readme(
         f"- **Part E (Exact Bounds and References):** Exact `Fraction` binary16 `||w_i||_1` and `Q15.16` bounds (`216` rows, `data/spark_x26_4b_q15_16_36l_inventory.csv`) on `{summary['upstream_repo']}` (`{summary['upstream_revision'][:12]}...`), real BF16 activations (`PPL = {float(summary['bf16_corpus_ppl']):.4f}` vs receipt `{float(summary['rtx3080_ref_bf16_ppl']):.4f}`), signed `Q15.16` emulation, and FP64 `{summary['ih4_repo']}` (`{float(summary['ih4_payload_gib']):.3f} GiB` payload).",
         f"- **Part I (Live 16-Core ANE Runs):** Native CoreML iOS 18 `MLProgram` runs on Apple M1 Max (`MacBookPro18,2`, macOS `{macos_ver}`, `64 GiB` unified memory, `coremltools {env['coremltools_version']}`, `torch {env['torch_version']}`), verified by `MLComputePlan` (`cpu_ops == 0`), output finiteness scanning (`0` non-finite), `IOReport` `ANE0 DCS` counters, and `Tick-2+` `AppleSMC` power rails (`PSTR`, `PSVR`, `PHPC`, `PMVR`).",
         "",
-        "CoreML on M1 Max ANE H13 rejects input-axis blockwise 4-bit LUTs (`(M, K//64, 1, 1, 16, 1)`) back to CPU (`0/1` ANE). Every live ANE arm in this study therefore uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) with `cpu_ops == 0`.",
+        "Every live ANE arm in this study uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) with `cpu_ops == 0`. No arm tests an input-axis LUT on a Spark shape.",
+        "",
+        f"The choice rests on an earlier placement probe of a synthetic `12288x3072` layer with random LUT values, copied unchanged from open PR #220 into `data/hw_caps_lut_topologies.json`. CoreML planned the input-grouped `lut4_g64_in` convolution (LUT shape `(1, 48, 1, 1, 16, 1)`) on CPU (`{int(pr_in['counts']['ANE'])}/{int(pr_in['counts']['CPU'])}` ANE/CPU ops, `{float(pr_in['p50_us']):,.1f} us`) and the output-grouped `lut4_g64_out` on ANE (`{int(pr_out['counts']['ANE'])}/{int(pr_out['counts']['CPU'])}`, `{float(pr_out['p50_us']):,.1f} us`).",
+        "",
+        "Open PR #221 records the same CPU fallback on small `64x128` tiles with LUT shapes `(64, 2, 1, 1, 16, 1)` and `(1, 2, 1, 1, 16, 1)`. Both are different layers from the ones measured here, so read the fallback as an expectation for Spark shapes, not a result.",
         "",
         "## Part E: Exact 36-Layer Q15.16 Inventory (`216` Matrices)",
         "",
@@ -662,7 +725,15 @@ def render_canonical_readme(
         "",
         "## Part I: Fail-Closed Tick-2+ Energy on Real `L35.down_proj`",
         "",
-        f"All `30` randomized bursts (`3` rounds per arm at `S = 1` and `S = 64` in `data/spark_x26_4b_ane_down_proj_energy_bursts.csv` and `data/spark_x26_4b_ane_down_proj_energy.csv`) passed with `0` CPU ops, `0` non-finite outputs, `0` rejected SMC reads, and `0.0 < gpu_avg_watts < 1.5 W`.",
+        f"All `30` accepted bursts (`3` randomized rounds per arm at `S = 1` and `S = 64` in `data/spark_x26_4b_ane_down_proj_energy_bursts.csv` and `data/spark_x26_4b_ane_down_proj_energy.csv`) ran with `0` CPU ops and `0` non-finite outputs.",
+        "",
+        "Each burst was retried up to `48` times until it passed every acceptance filter:",
+        "",
+        "- valid SMC telemetry with at least `2` samples, at least `2` ticks and `0` rejected reads",
+        "- `0 < GPU < 1.5 W`, `0 < PSVR < 15 W` and `PSTR > PSVR`",
+        "- `p95 < 10,000 us`",
+        "",
+        f"The `PSVR` and `p95` filters act on quantities this section reports. Accepted bursts peak at `PSVR = {max(float(b['smc_psvr_w']) for b in bu_rows):.2f} W` and `p95 = {max(float(b['p95_us']) for b in bu_rows):,.0f} us`. {reject_note}",
         "",
         f"Quiet idle SMC telemetry measured `PSTR = {float(idle['smc_pstr_w']):.2f} W`, `PSVR = {float(idle['smc_psvr_w']):.2f} W`, and `PHPC+PMVR = {float(idle['smc_rail_sum_phpc_pmvr_w']):.2f} W` across `{int(idle['smc_valid_samples'])}` samples (`{int(idle['smc_ticks_seen'])}` ticks, `{int(idle['smc_rejected_reads'])}` rejected reads).",
         "",
@@ -690,7 +761,7 @@ def render_canonical_readme(
         "",
         f"Table 6 reports both residual-graph and combined Q15.16 L1 certificates for Astra `2^p` scaling on `L35.down_proj`. Including the peeled columns raises the `p = 0` bound from `{float(l35_h512p['q15_bound_res_2p']):.1f}` (residual) to `{float(l35_h512p['q15_bound_combined_2p']):.1f}` (`{32767.0 / float(l35_h512p['q15_bound_combined_2p']):.1f}x` combined headroom).",
         "",
-        f"Combined L1 certification holds through `p = 5` (`{float(l35_h512p5['q15_bound_combined_2p']):,.1f} < 32,767`, `0` overflows). At `p = 6`, the combined bound reaches `{float(l35_h512p6['q15_bound_combined_2p']):,.1f} > 32,767` (residual-only certified at `{float(l35_h512p6['q15_bound_res_2p']):,.1f}` if peel is added after unscaling; empirical corpus peak `{float(l35_h512p6['max_ane_pre_unscale']):,.1f}`, `0` overflows).",
+        f"Combined L1 certification holds through `p = 5` (`{float(l35_h512p5['q15_bound_combined_2p']):,.1f} < 32,767`, `0` overflows). At `p = 6`, the combined bound reaches `{float(l35_h512p6['q15_bound_combined_2p']):,.1f} > 32,767` (residual-only certified at `{float(l35_h512p6['q15_bound_res_2p']):,.1f}` if peel is added after unscaling, empirical corpus peak `{float(l35_h512p6['max_ane_pre_unscale']):,.1f}`, `0` overflows).",
         "",
         f"On `small_bulk_0p01` (`0.01x` peeled activations), `p = 0` to `10` cuts live ANE error vs `W_hat` by `{float(sb_fp0['rmse_vs_w_hat']) / float(sb_fp10['rmse_vs_w_hat']):.1f}x` (`fp16`), `{float(sb_un0['rmse_vs_w_hat']) / float(sb_un10['rmse_vs_w_hat']):.2f}x` (`unrot`), `{float(sb_h640['rmse_vs_w_hat']) / float(sb_h6410['rmse_vs_w_hat']):.2f}x` (`H_64`), and `{float(sb_h5120['rmse_vs_w_hat']) / float(sb_h51210['rmse_vs_w_hat']):.2f}x` (`H_512`), eliminating `{min(sb_ez_cuts):.1f}%` to `{max(sb_ez_cuts):.1f}%` of V022 early-zero products.",
         "",
@@ -704,7 +775,9 @@ def render_canonical_readme(
         "",
         "## Build, Reproduce, and Offline Verification",
         "",
-        "The native Objective-C++ runner compiles into `../bin/spark_x26_4b_ane_runner` so zero binaries sit inside this study folder. Passing `SENSE_DIR=/nonexistent` builds standalone without live telemetry. `make selftest` runs a NaN-hardened CPU-only arithmetic selftest (Kronecker `H_8 x H_64 == H_512`, S63 binary16 anti-symmetry, and RNA drift; no CoreML model loaded).",
+        "The native Objective-C++ runner compiles into `../bin/spark_x26_4b_ane_runner` so zero binaries sit inside this study folder. Passing `SENSE_DIR=/nonexistent` builds standalone without live telemetry. `make selftest` runs a NaN-hardened CPU-only arithmetic selftest (Kronecker `H_8 x H_64 == H_512`, S63 binary16 anti-symmetry, and RNA drift, with no CoreML model loaded).",
+        "",
+        "`r4.sh` checks checksums, derived columns, ranges, orderings, and this README rebuilt from `data/`. It does not show that the measurements are true: a value changed consistently in the CSV, README and manifest still passes.",
         "",
         "```sh",
         "# Offline verification (pure Python 3 stdlib, Linux or macOS)",
@@ -718,9 +791,28 @@ def render_canonical_readme(
         "make SENSE_DIR=/nonexistent build",
         "```",
         "",
+        "Regenerating `data/` needs an M1 Max, Xcode, both pinned model snapshots, and the MIT telemetry helper from the `sense` repository. That helper is not on the `sense` main branch yet, so fetch it by commit. Without it `smc_valid` stays `0` and the energy phase stops with an error.",
+        "",
+        "```sh",
+        "# From this study folder, on macOS",
+        'SENSE="$(mktemp -d)/sense"',
+        'git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"',
+        'git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b',
+        'git -C "$SENSE" checkout FETCH_HEAD',
+        'make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build',
+        "",
+        f"python3 -m pip install coremltools=={env['coremltools_version']} numpy=={env['numpy_version']} torch=={env['torch_version']} safetensors 'tokenizers<1' transformers",
+        f"hf download {summary['upstream_repo']} --revision {summary['upstream_revision']}",
+        f"hf download {summary['ih4_repo']} --revision 1df7822565707ead570aa3baae7352e5581b071d",
+        "python3 src/run_spark_x26_4b_ane_study.py",
+        "```",
+        "",
+        "Set `TORCH_PYTHON` if `torch` lives in a different interpreter from `coremltools`. The run rewrites every file in `data/` except the copied placement probe. Then rebuild this README with `src/verify_spark_x26_4b_ane.py --render-readme` and reseal `SHA256SUMS`.",
+        "",
         "## Scope Limitations and Falsification Boundaries",
         "",
         "- **Per-projection accuracy vs end-to-end perplexity:** Live ANE accuracy is measured per projection (`L35.down_proj`, `L12.down_proj`, `L19.out_proj`) on real BF16 activations rather than chaining all 36 quantized layers end-to-end on ANE. Full-model ANE perplexity is not measured here.",
+        f"- **In-sample `Peel2` channels:** Channels `{ch_top1}` and `{ch_top2}` are the top two by peak activation on the same `248` tokens the `_peel2` rows are scored on. The `{float(l35_h512p['out_sqnr_db']):.2f} dB` figure is therefore an in-sample choice. `IH-4 + Peel2` gets the same choice, but unpeeled `IH-4` does not.",
         "- **Isolated W4 timing scope:** Table 3 sums single-pass fixed-order ANE latencies across the `180` W4 linear matrices only and omits attention, KV cache, `g_proj`, embeddings, `lm_head`, RMSNorm, and GeGLU.",
         f"- **Bit-budget footing and single diagonal seed:** Pure 4-bit scalar `H_512` trails vector trellis `IH-4` by `{min(pure_gaps):.2f}` to `{max(pure_gaps):.2f} dB` across the three tested layers, and `IH-4 + Peel2` leads in-graph `H_512 + Peel2` by `{float(l35_ih4p['out_sqnr_db']) - float(l35_h512p['out_sqnr_db']):.2f} dB` on equal footing. Random sign vectors `D_64` and `D_512` use one fixed seed (`20261227`), so narrow gaps (including `L19.out_proj`) reflect a single-seed draw.",
         f"- **Host platform and license boundary:** All live ANE timings, `IOReport` counters, and `AppleSMC` readings come from one M1 Max host (`MacBookPro18,2`, macOS `{macos_ver}`). All artifacts derive strictly from Apache-2.0 `Spark-X2.6-4B` checkpoints with zero committed model weights.",
@@ -1195,7 +1287,7 @@ def verify_datasets_and_readme(root: Path, checks: list[dict[str, Any]]) -> None
             "l35_channel_4943_double_outlier", "l35_ingraph_peel2_timing",
             "ane_36l_projected_decode_prefill",
         }
-        if set(summary.keys()) != expected_top_keys:
+        if set(summary.keys()) - {"energy_burst_rejections"} != expected_top_keys:
             sum_bad.append("unexpected_top_keys")
         if nonfin_json:
             sum_bad.append(f"nonfin:{nonfin_json[:3]}")
@@ -1559,7 +1651,7 @@ def verify_datasets_and_readme(root: Path, checks: list[dict[str, Any]]) -> None
     try:
         rs_gt_pstr = sum(1 for r in bu_rows if _finite_float(r["smc_rail_sum_phpc_pmvr_w"]) > _finite_float(r["smc_pstr_w"]))
         md_text = rd_p.read_text(encoding="utf-8")
-        exp_text = render_canonical_readme(summary, inv_rows, bw_map, bu_rows, ag_map, acc_map, (rs_gt_pstr, len(bu_rows)))
+        exp_text = render_canonical_readme(summary, inv_rows, bw_map, bu_rows, ag_map, acc_map, (rs_gt_pstr, len(bu_rows)), load_lut_probe(root))
         if md_text != exp_text:
             got_ls = md_text.splitlines()
             exp_ls = exp_text.splitlines()
@@ -1583,6 +1675,7 @@ def verify_datasets_and_readme(root: Path, checks: list[dict[str, Any]]) -> None
 def run_all_checks(root: Path) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
     verify_hygiene_and_manifest(root, checks)
+    verify_lut_probe(root, checks)
     verify_datasets_and_readme(root, checks)
     all_ok = all(c["ok"] for c in checks)
     return {
@@ -1992,6 +2085,19 @@ def run_fault_tests(root: Path) -> dict[str, Any]:
         _rehash_manifest(p)
     run_case("f63_peel2_p0_peak_breaks_2p_scaling", {"part_i_e_accuracy_and_2p_50rows"}, m63)
 
+    # 64-66: placement probe behind the output-grouped LUT choice
+    def edit_probe(p: Path, variant: str, fn: Any) -> None:
+        f = p / "data" / "hw_caps_lut_topologies.json"
+        rows = json.loads(f.read_text(encoding="utf-8"))
+        for r in rows:
+            if r["variant"] == variant:
+                fn(r)
+        f.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        _rehash_manifest(p)
+    run_case("f64_probe_input_axis_claims_ane", {"lut_axis_placement_probe_8rows"}, lambda p: edit_probe(p, "lut4_g64_in", lambda r: r["counts"].update(ANE=1, CPU=0)))
+    run_case("f65_probe_dram_disagrees_with_placement", {"lut_axis_placement_probe_8rows"}, lambda p: edit_probe(p, "lut4_g64_in", lambda r: r.update(ane0_dcs_rd_mib=78.0, cpu_dcs_rd_mib=0.1)))
+    run_case("f66_probe_latency_not_in_readme", {"readme_full_canonical_parity"}, lambda p: edit_probe(p, "lut4_g64_in", lambda r: r.update(p50_us=1200.0)))
+
     all_caught = all(r["caught"] for r in results)
     return {
         "fault_test_all_caught": all_caught,
@@ -2022,7 +2128,7 @@ def main() -> int:
         ag_map = {(int(r["seq_len"]), r["arm"]): r for r in ag_rows}
         acc_map = {(r["layer"], r["regime"], r["arm"], int(r["p_gain"])): r for r in acc_rows}
         rs_gt_pstr = sum(1 for r in bu_rows if _finite_float(r["smc_rail_sum_phpc_pmvr_w"]) > _finite_float(r["smc_pstr_w"]))
-        sys.stdout.write(render_canonical_readme(summary, inv_rows, bw_map, bu_rows, ag_map, acc_map, (rs_gt_pstr, len(bu_rows))))
+        sys.stdout.write(render_canonical_readme(summary, inv_rows, bw_map, bu_rows, ag_map, acc_map, (rs_gt_pstr, len(bu_rows)), load_lut_probe(root)))
         return 0
 
     if args.fault_test:

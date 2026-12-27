@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -32,6 +33,9 @@ import torch
 UPSTREAM_REPO = "XHToken/Spark-X2.6-4B"
 UPSTREAM_REV = "12ccdad6047e5a42fc84915b73ec854b50b6cba5"
 IH4_REPO = "ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4"
+IH4_REV = "1df7822565707ead570aa3baae7352e5581b071d"
+IH4_LOADER_FILE = "spark_spheremap.py"
+IH4_LOADER_SHA256 = "d2320e282c03f30c3a0b79e1dcfc5d3629bee32ba96411eb8d5eb228a7e43b05"
 IH4_MODEL_SHA256 = "c4f277d3641f18db399a2f04814163026f6a0563661842ac4941a91b010eb9c9"
 CORPUS_TOKEN_SHA256 = "a23fbe31d0084082ee58b1a737977956056e84318f9822fe655c550d7673d8e1"
 
@@ -50,24 +54,27 @@ def require(cond: bool, msg: str) -> None:
         raise RuntimeError(msg)
 
 
-def resolve_hf_snapshot(repo_id: str, pinned_rev: str | None = None) -> Path:
+def resolve_hf_snapshot(repo_id: str, pinned_rev: str) -> Path:
+    """Return the cached snapshot for exactly pinned_rev. Never falls back to another revision."""
     hub_env = os.environ.get("HF_HUB_CACHE")
     hub = Path(hub_env) if hub_env else (Path.home() / ".cache" / "huggingface" / "hub")
-    base = hub / ("models--" + repo_id.replace("/", "--"))
-    require(base.is_dir(), f"Missing HF cache dir for {repo_id}")
-    if pinned_rev:
-        cand = base / "snapshots" / pinned_rev
-        if cand.is_dir():
-            return cand
-    ref_p = base / "refs" / "main"
-    if ref_p.is_file():
-        rev = ref_p.read_text(encoding="utf-8").strip()
-        cand = base / "snapshots" / rev
-        if cand.is_dir():
-            return cand
-    snaps = sorted((base / "snapshots").iterdir())
-    require(len(snaps) > 0, f"No snapshot found for {repo_id}")
-    return snaps[-1]
+    snap = hub / ("models--" + repo_id.replace("/", "--")) / "snapshots" / pinned_rev
+    require(snap.is_dir(), f"Missing pinned snapshot {repo_id}@{pinned_rev}; run `hf download {repo_id} --revision {pinned_rev}`")
+    return snap
+
+
+def load_pinned_module(path: Path, expected_sha256: str) -> Any:
+    """Check a downloaded Python file against its pinned SHA-256, then run those same bytes."""
+    raw = path.read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    require(got == expected_sha256, f"{path.name} SHA-256 {got} != pinned {expected_sha256}")
+    spec = importlib.util.spec_from_loader(path.stem, loader=None, origin=str(path))
+    require(spec is not None, f"Cannot build a module spec for {path.name}")
+    mod = importlib.util.module_from_spec(spec)
+    mod.__file__ = str(path)
+    sys.modules[path.stem] = mod
+    exec(compile(raw, str(path), "exec"), mod.__dict__)
+    return mod
 
 
 def f16_bits_to_fraction(u16: int) -> Fraction:
@@ -102,10 +109,8 @@ def main() -> int:
     scratch.mkdir(parents=True, exist_ok=True)
 
     snap = resolve_hf_snapshot(UPSTREAM_REPO, UPSTREAM_REV)
-    ih4_snap = resolve_hf_snapshot(IH4_REPO)
-
-    sys.path.insert(0, str(ih4_snap))
-    import spark_spheremap as sm
+    ih4_snap = resolve_hf_snapshot(IH4_REPO, IH4_REV)
+    sm = load_pinned_module(ih4_snap / IH4_LOADER_FILE, IH4_LOADER_SHA256)
 
     # 1. Verify published IH-4 manifest & eval receipt
     ih4_manifest = json.loads((ih4_snap / "quant_manifest.json").read_text(encoding="utf-8"))

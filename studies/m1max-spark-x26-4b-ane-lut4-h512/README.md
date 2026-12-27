@@ -2,17 +2,17 @@
 
 This study measures native 4-bit lookup-table (`constexpr_lut_to_dense`) and Kronecker Hadamard (`H_512 = H_8 x H_64`) inference for `XHToken/Spark-X2.6-4B` (`4,112,079,360` parameters, Apache-2.0) on an Apple M1 Max 16-core Neural Engine (ANE H13).
 
-It pairs on the exact same pinned model (`12ccdad6047e...`), published IH-4 checkpoint (`c4f277d3641f...`), and `244`-scored-token corpus (`a23fbe31d008...`) with the M1 Max Metal IH-4 study.
+It pairs on the exact same pinned model (`12ccdad6047e...`), published IH-4 checkpoint (`c4f277d3641f...`), and `244`-scored-token corpus (`a23fbe31d008...`) with the M1 Max Metal IH-4 study in open PR #223.
 
-Kernel engineers and hardware researchers can use these live measurements and the offline verifier to check 36-layer fixed-point bounds, ANE lookup-table bandwidth cliffs, Kronecker rotation cost, and BOS-token outlier rescue.
+Kernel engineers and hardware researchers can use these live measurements to study 36-layer fixed-point bounds, ANE lookup-table bandwidth cliffs, Kronecker rotation cost, and BOS-token outlier rescue. The offline verifier checks that the committed numbers agree with each other. It does not rerun the hardware or the model.
 
 ## Plain-Language Summary of Key Findings
 
 - **Exact 36-layer Q15.16 inventory (`216` matrices):** Across `180` W4 matrices and `36` `g_proj` matrices, `0/216` cross `32,767` at `A = 24`, `62/216` cross at `A = 160` (`36/36` `down_proj`, `26/36` `out_proj`), and `2/216` cross on all `248` tokens (`L22.down_proj (38,975.53), L35.down_proj (74,511.95)`).
 - **BOS-token concentration (`0/216` non-BOS crossings):** Both real crossings occur only on the `4` identical BOS tokens opening the four passages (`positions 0, 73, 129, 196`), which carry `84.95%` of `L35` output energy. Excluding them drops `L35` peak to `6.78` (bound `3,044`), `L22` peak to `3.44` (bound `1,654`), and crossings to `0/216`.
 - **Co-located BOS outlier on `L35.down_proj`:** Channel `4943` of `10,240` hits `166.0` on the 4 BOS tokens (`20.27x` above channel `5849` at `8.1875`) and is also the largest weight column (`2.6094`), collapsing unrotated 4-bit ANE to `2.30 dB`.
-- **ANE per-row LUT4 cliff vs factored `lut4_g64_out_ps`:** Naive per-row LUTs run slower than FP16 (`1536.7` vs `1350.8 us` on `L35.down_proj`, `S = 1`). Moving scales to post-conv `mb.mul` with 64-row S63 LUTs (`2/0` ops) runs `2.35x` faster than FP16 (`575.1 us`), cutting `ANE0 DCS` `3.91x` and `PSTR` `2.50x`.
-- **Kronecker `H_512 = H_8 x H_64 + D_512` on ANE (`12/0` ops):** Factoring `H_512` uses `8.125 KiB` of Hadamard weights plus a `20.0 KiB` `D_512` tile for `K = 10,240`, matching FP64 within `max_err = 0.007402` (`11/0` ops standalone). On `L35.down_proj` at `S = 1`, it beats FP16 by `2.19x` on speed (`616.5 us`), `2.19x` on `PSTR` (`13.75` to `20.05 mJ`), and `1.75x` on `PSVR`.
+- **ANE per-row LUT4 cliff vs factored `lut4_g64_out_ps`:** Naive per-row LUTs run slower than FP16 (`1536.7` vs `1350.8 us` on `L35.down_proj`, `S = 1`). Moving scales to post-conv `mb.mul` with 64-row S63 LUTs (`2/0` ops) runs `1.92x` to `2.35x` faster than FP16. The high end is the 3-burst energy median (`575.1 us`), the low end is the single-pass shape sweep (`650.3` vs `1248.3 us`). In the energy bursts it cuts `ANE0 DCS` `3.91x` and `PSTR` energy `2.50x`.
+- **Kronecker `H_512 = H_8 x H_64 + D_512` on ANE (`12/0` ops):** Factoring `H_512` uses `8.125 KiB` of Hadamard weights plus a `20.0 KiB` `D_512` tile for `K = 10,240`, matching FP64 within `max_err = 0.007402` (`11/0` ops standalone). In the `L35.down_proj` energy bursts at `S = 1`, it beats FP16 by `2.19x` on speed (`616.5 us`, against `2.13x` in the shape sweep), `2.19x` on `PSTR` (`13.75` to `20.05 mJ`), and `1.75x` on `PSVR`.
 - **Pure 4-bit scalar vs trellis `IH-4`:** Without peeling, live ANE `H_512 + D_512` lifts `L35.down_proj` from `2.30 dB` (unrotated) and `13.71 dB` (`H_64`) to `26.28 dB` (all-248) and `24.92 dB` (no-BOS), trailing GPU trellis `IH-4` by `2.17` to `2.98 dB` across `L35`, `L12`, and `L19`.
 - **In-graph ANE `Peel2` vs equal-footing `IH-4 + Peel2`:** Running `Peel2` (`[4943, 5849]`, `10 KiB` FP16) inside the ANE graph (`17/0` ops, `+7.4 us` at `S = 1`) reaches `33.14 dB` (all-248, combined Q15.16 `932.5`, `35.1x` headroom). On equal footing, `IH-4 + Peel2` reaches `35.34 dB` (`+2.20 dB`), and without BOS `Peel2` adds `0.06 dB` while unpeeled `IH-4` leads at `27.18 dB`.
 - **Projected 180-matrix ANE sums (linear layers only):** Summing per-shape ANE latencies across all `180` W4 matrices gives `93.41 ms` (`10.71 tok/s`, `1.97x` vs FP16) at `S = 1` and `144.50 ms` (`442.90 tok/s`, `1.37x` vs FP16) at `S = 64`, cutting `ANE0 DCS` from `7.06` to `1.80 GiB`.
@@ -24,7 +24,11 @@ This study keeps exact mathematical certificates separate from live hardware mea
 - **Part E (Exact Bounds and References):** Exact `Fraction` binary16 `||w_i||_1` and `Q15.16` bounds (`216` rows, `data/spark_x26_4b_q15_16_36l_inventory.csv`) on `XHToken/Spark-X2.6-4B` (`12ccdad6047e...`), real BF16 activations (`PPL = 40.2696` vs receipt `40.2555`), signed `Q15.16` emulation, and FP64 `ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4` (`2.193 GiB` payload).
 - **Part I (Live 16-Core ANE Runs):** Native CoreML iOS 18 `MLProgram` runs on Apple M1 Max (`MacBookPro18,2`, macOS `27.2.1`, `64 GiB` unified memory, `coremltools 9.0`, `torch 2.16.0`), verified by `MLComputePlan` (`cpu_ops == 0`), output finiteness scanning (`0` non-finite), `IOReport` `ANE0 DCS` counters, and `Tick-2+` `AppleSMC` power rails (`PSTR`, `PSVR`, `PHPC`, `PMVR`).
 
-CoreML on M1 Max ANE H13 rejects input-axis blockwise 4-bit LUTs (`(M, K//64, 1, 1, 16, 1)`) back to CPU (`0/1` ANE). Every live ANE arm in this study therefore uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) with `cpu_ops == 0`.
+Every live ANE arm in this study uses output-grouped LUTs (`(M//64, 1, 1, 1, 16, 1)`) with `cpu_ops == 0`. No arm tests an input-axis LUT on a Spark shape.
+
+The choice rests on an earlier placement probe of a synthetic `12288x3072` layer with random LUT values, copied unchanged from open PR #220 into `data/hw_caps_lut_topologies.json`. CoreML planned the input-grouped `lut4_g64_in` convolution (LUT shape `(1, 48, 1, 1, 16, 1)`) on CPU (`0/1` ANE/CPU ops, `3,599.9 us`) and the output-grouped `lut4_g64_out` on ANE (`1/0`, `861.1 us`).
+
+Open PR #221 records the same CPU fallback on small `64x128` tiles with LUT shapes `(64, 2, 1, 1, 16, 1)` and `(1, 2, 1, 1, 16, 1)`. Both are different layers from the ones measured here, so read the fallback as an expectation for Spark shapes, not a result.
 
 ## Part E: Exact 36-Layer Q15.16 Inventory (`216` Matrices)
 
@@ -105,7 +109,15 @@ Table 3 sums the measured per-shape ANE latencies and `ANE0 DCS` reads across al
 
 ## Part I: Fail-Closed Tick-2+ Energy on Real `L35.down_proj`
 
-All `30` randomized bursts (`3` rounds per arm at `S = 1` and `S = 64` in `data/spark_x26_4b_ane_down_proj_energy_bursts.csv` and `data/spark_x26_4b_ane_down_proj_energy.csv`) passed with `0` CPU ops, `0` non-finite outputs, `0` rejected SMC reads, and `0.0 < gpu_avg_watts < 1.5 W`.
+All `30` accepted bursts (`3` randomized rounds per arm at `S = 1` and `S = 64` in `data/spark_x26_4b_ane_down_proj_energy_bursts.csv` and `data/spark_x26_4b_ane_down_proj_energy.csv`) ran with `0` CPU ops and `0` non-finite outputs.
+
+Each burst was retried up to `48` times until it passed every acceptance filter:
+
+- valid SMC telemetry with at least `2` samples, at least `2` ticks and `0` rejected reads
+- `0 < GPU < 1.5 W`, `0 < PSVR < 15 W` and `PSTR > PSVR`
+- `p95 < 10,000 us`
+
+The `PSVR` and `p95` filters act on quantities this section reports. Accepted bursts peak at `PSVR = 14.23 W` and `p95 = 3,127 us`. Rejected attempts were printed but not saved, so the number of rejections behind these `30` bursts is not known. The runner now saves each one with the filters it failed.
 
 Quiet idle SMC telemetry measured `PSTR = 15.08 W`, `PSVR = 5.25 W`, and `PHPC+PMVR = 13.72 W` across `2` samples (`3` ticks, `0` rejected reads).
 
@@ -173,7 +185,7 @@ Excluding the `4` opening BOS tokens (`no_bos_244tok`) removes the `166.0` chann
 
 Table 6 reports both residual-graph and combined Q15.16 L1 certificates for Astra `2^p` scaling on `L35.down_proj`. Including the peeled columns raises the `p = 0` bound from `494.9` (residual) to `932.5` (`35.1x` combined headroom).
 
-Combined L1 certification holds through `p = 5` (`29,836.1 < 32,767`, `0` overflows). At `p = 6`, the combined bound reaches `59,672.1 > 32,767` (residual-only certified at `31,667.7` if peel is added after unscaling; empirical corpus peak `29,168.0`, `0` overflows).
+Combined L1 certification holds through `p = 5` (`29,836.1 < 32,767`, `0` overflows). At `p = 6`, the combined bound reaches `59,672.1 > 32,767` (residual-only certified at `31,667.7` if peel is added after unscaling, empirical corpus peak `29,168.0`, `0` overflows).
 
 On `small_bulk_0p01` (`0.01x` peeled activations), `p = 0` to `10` cuts live ANE error vs `W_hat` by `444.0x` (`fp16`), `11.38x` (`unrot`), `65.59x` (`H_64`), and `61.37x` (`H_512`), eliminating `97.5%` to `99.8%` of V022 early-zero products.
 
@@ -206,7 +218,9 @@ Table 7 times `h512_no_peel` (`12/0` ops) against in-graph `h512_ingraph_peel2` 
 
 ## Build, Reproduce, and Offline Verification
 
-The native Objective-C++ runner compiles into `../bin/spark_x26_4b_ane_runner` so zero binaries sit inside this study folder. Passing `SENSE_DIR=/nonexistent` builds standalone without live telemetry. `make selftest` runs a NaN-hardened CPU-only arithmetic selftest (Kronecker `H_8 x H_64 == H_512`, S63 binary16 anti-symmetry, and RNA drift; no CoreML model loaded).
+The native Objective-C++ runner compiles into `../bin/spark_x26_4b_ane_runner` so zero binaries sit inside this study folder. Passing `SENSE_DIR=/nonexistent` builds standalone without live telemetry. `make selftest` runs a NaN-hardened CPU-only arithmetic selftest (Kronecker `H_8 x H_64 == H_512`, S63 binary16 anti-symmetry, and RNA drift, with no CoreML model loaded).
+
+`r4.sh` checks checksums, derived columns, ranges, orderings, and this README rebuilt from `data/`. It does not show that the measurements are true: a value changed consistently in the CSV, README and manifest still passes.
 
 ```sh
 # Offline verification (pure Python 3 stdlib, Linux or macOS)
@@ -220,9 +234,28 @@ make selftest
 make SENSE_DIR=/nonexistent build
 ```
 
+Regenerating `data/` needs an M1 Max, Xcode, both pinned model snapshots, and the MIT telemetry helper from the `sense` repository. That helper is not on the `sense` main branch yet, so fetch it by commit. Without it `smc_valid` stays `0` and the energy phase stops with an error.
+
+```sh
+# From this study folder, on macOS
+SENSE="$(mktemp -d)/sense"
+git clone https://github.com/Moissanite-Labs/sense.git "$SENSE"
+git -C "$SENSE" fetch origin c5c3c4639d6ea28b461fd3307322a4520a70c84b
+git -C "$SENSE" checkout FETCH_HEAD
+make SENSE_DIR="$SENSE/tests/m1max_portals/m1max_sense_helper" build
+
+python3 -m pip install coremltools==9.0 numpy==2.5.5 torch==2.16.0 safetensors 'tokenizers<1' transformers
+hf download XHToken/Spark-X2.6-4B --revision 12ccdad6047e5a42fc84915b73ec854b50b6cba5
+hf download ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4 --revision 1df7822565707ead570aa3baae7352e5581b071d
+python3 src/run_spark_x26_4b_ane_study.py
+```
+
+Set `TORCH_PYTHON` if `torch` lives in a different interpreter from `coremltools`. The run rewrites every file in `data/` except the copied placement probe. Then rebuild this README with `src/verify_spark_x26_4b_ane.py --render-readme` and reseal `SHA256SUMS`.
+
 ## Scope Limitations and Falsification Boundaries
 
 - **Per-projection accuracy vs end-to-end perplexity:** Live ANE accuracy is measured per projection (`L35.down_proj`, `L12.down_proj`, `L19.out_proj`) on real BF16 activations rather than chaining all 36 quantized layers end-to-end on ANE. Full-model ANE perplexity is not measured here.
+- **In-sample `Peel2` channels:** Channels `4943` and `5849` are the top two by peak activation on the same `248` tokens the `_peel2` rows are scored on. The `33.14 dB` figure is therefore an in-sample choice. `IH-4 + Peel2` gets the same choice, but unpeeled `IH-4` does not.
 - **Isolated W4 timing scope:** Table 3 sums single-pass fixed-order ANE latencies across the `180` W4 linear matrices only and omits attention, KV cache, `g_proj`, embeddings, `lm_head`, RMSNorm, and GeGLU.
 - **Bit-budget footing and single diagonal seed:** Pure 4-bit scalar `H_512` trails vector trellis `IH-4` by `2.17` to `2.98 dB` across the three tested layers, and `IH-4 + Peel2` leads in-graph `H_512 + Peel2` by `2.20 dB` on equal footing. Random sign vectors `D_64` and `D_512` use one fixed seed (`20261227`), so narrow gaps (including `L19.out_proj`) reflect a single-seed draw.
 - **Host platform and license boundary:** All live ANE timings, `IOReport` counters, and `AppleSMC` readings come from one M1 Max host (`MacBookPro18,2`, macOS `27.2.1`). All artifacts derive strictly from Apache-2.0 `Spark-X2.6-4B` checkpoints with zero committed model weights.
