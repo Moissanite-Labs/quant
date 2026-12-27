@@ -508,6 +508,13 @@
    "title": "GPU and CPU kernels for A16",
    "summary": "15 GPU kernels that never spill to memory, and AVX-512 decoders for the same format."
   },
+  "m1max-quant219-live-ane-bridge": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Overflow and lookup-table tests on a real Neural Engine",
+   "summary": "An M1 Max matched the lab's fixed-point model bit for bit, including where sums overflow. Handling two large inputs separately gave no accuracy gain once every step stayed in 16-bit floats."
+  },
   "rtx3080-siliquant-a16": {
    "date": "2026-11-26",
    "topic": "kernels",

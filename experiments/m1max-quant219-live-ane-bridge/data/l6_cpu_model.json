@@ -1,0 +1,192 @@
+{
+ "arms": [
+  {
+   "arm": "uncured",
+   "linf_vs_fp64": 0.015444,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.002462,
+   "row1276_val": 33.3125,
+   "tag": "l6_fp16_r1_uncured",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "alpha folded into weights",
+   "linf_vs_fp64": 0.019946,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.003519,
+   "row1276_val": 33.302,
+   "tag": "l6_fp16_r1_alpha0x3ad1",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "peel, spikes added in host FP64",
+   "linf_vs_fp64": 0.012238,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.002231,
+   "row1276_val": 33.2988,
+   "tag": "l6_fp16_r1_2ch_peel",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "peel, spikes added in FP16",
+   "linf_vs_fp64": 0.022077,
+   "live_output_bit_exact": null,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.003575,
+   "row1276_val": 33.3125,
+   "tag": "l6_fp16_r1_2ch_peel_fp16_add",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "uncured",
+   "linf_vs_fp64": 0.0148,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.002476,
+   "row1276_val": 15.9297,
+   "tag": "l6_lut4_r1_uncured",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "alpha folded into weights",
+   "linf_vs_fp64": 0.01653,
+   "live_output_bit_exact": null,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.003719,
+   "row1276_val": 15.9266,
+   "tag": "l6_lut4_r1_alpha_folded",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "alpha by two runtime muls",
+   "linf_vs_fp64": 0.027432,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.005467,
+   "row1276_val": 15.9531,
+   "tag": "l6_lut4_r1_alpha0x3ad1",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "peel, spikes added in host FP64",
+   "linf_vs_fp64": 0.015368,
+   "live_output_bit_exact": true,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.002238,
+   "row1276_val": 15.9296,
+   "tag": "l6_lut4_r1_2ch_peel",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "peel, spikes added in FP16",
+   "linf_vs_fp64": 0.022583,
+   "live_output_bit_exact": null,
+   "regime": "r1",
+   "rmse_vs_fp64": 0.003612,
+   "row1276_val": 15.9297,
+   "tag": "l6_lut4_r1_2ch_peel_fp16_add",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "uncured",
+   "linf_vs_fp64": 0.007279,
+   "live_output_bit_exact": null,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.00133,
+   "row1276_val": 21.6719,
+   "tag": "l6_fp16_r2_uncured",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "alpha folded into weights",
+   "linf_vs_fp64": 0.01189,
+   "live_output_bit_exact": true,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.001771,
+   "row1276_val": 21.6756,
+   "tag": "l6_fp16_r2_alpha0x3ad1",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "peel, spikes added in host FP64",
+   "linf_vs_fp64": 0.00331,
+   "live_output_bit_exact": true,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.000716,
+   "row1276_val": 21.6656,
+   "tag": "l6_fp16_r2_2ch_peel",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "peel, spikes added in FP16",
+   "linf_vs_fp64": 0.010444,
+   "live_output_bit_exact": null,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.001688,
+   "row1276_val": 21.6719,
+   "tag": "l6_fp16_r2_2ch_peel_fp16_add",
+   "weight_fmt": "fp16"
+  },
+  {
+   "arm": "uncured",
+   "linf_vs_fp64": 0.00791,
+   "live_output_bit_exact": null,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.001326,
+   "row1276_val": 15.3984,
+   "tag": "l6_lut4_r2_uncured",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "alpha folded into weights",
+   "linf_vs_fp64": 0.008269,
+   "live_output_bit_exact": null,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.001822,
+   "row1276_val": 15.3948,
+   "tag": "l6_lut4_r2_alpha_folded",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "alpha by two runtime muls",
+   "linf_vs_fp64": 0.01584,
+   "live_output_bit_exact": true,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.003531,
+   "row1276_val": 15.4062,
+   "tag": "l6_lut4_r2_alpha0x3ad1",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "peel, spikes added in host FP64",
+   "linf_vs_fp64": 0.003002,
+   "live_output_bit_exact": true,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.00076,
+   "row1276_val": 15.3946,
+   "tag": "l6_lut4_r2_2ch_peel",
+   "weight_fmt": "lut4"
+  },
+  {
+   "arm": "peel, spikes added in FP16",
+   "linf_vs_fp64": 0.010023,
+   "live_output_bit_exact": null,
+   "regime": "r2",
+   "rmse_vs_fp64": 0.001757,
+   "row1276_val": 15.3984,
+   "tag": "l6_lut4_r2_2ch_peel_fp16_add",
+   "weight_fmt": "lut4"
+  }
+ ],
+ "median_row_l1": 225.152422,
+ "model": "Q15.16 products half away from zero, exponent sum below -16 dropped, binary16 output half away from zero",
+ "row1276_aligned_bulk24_two_channels_at_160": 10485.4044,
+ "row1276_aligned_bulk24_two_channels_zero": 10463.1388,
+ "smallbulk_max_abs_x": 0.043518,
+ "tensor": "model.layers.6.mixer.down_proj.weight",
+ "worst_row": 1276,
+ "worst_row_l1": 436.103276
+}

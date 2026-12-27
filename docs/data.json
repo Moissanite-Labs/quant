@@ -186,6 +186,21 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/loud-columns-2026-11-18"
     },
     {
+      "date": "2026-12-27",
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": false,
+      "has_results_jsonl": false,
+      "has_results_out": false,
+      "name": "m1max-quant219-live-ane-bridge",
+      "outcome": "measured",
+      "prereg_files": [],
+      "summary": "An M1 Max matched the lab's fixed-point model bit for bit, including where sums overflow. Handling two large inputs separately gave no accuracy gain once every step stayed in 16-bit floats.",
+      "title": "Overflow and lookup-table tests on a real Neural Engine",
+      "topic": "kernels",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/m1max-quant219-live-ane-bridge"
+    },
+    {
       "has_prereg": true,
       "has_readme": true,
       "has_results": true,
