@@ -536,6 +536,13 @@
    "title": "Decoding turned E8 on a CPU",
    "summary": "The rotation can be skipped, but unpacking the lattice index still takes 68 to 75% of the time. No CPU advantage over Q4_K_M is claimed."
   },
+  "m1max-spark-x26-4b-ternary-fwht512": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Ternary weights for Spark at under 1.8 bits",
+   "summary": "Packed ternary weights ran a synthetic layer stream 2.37 times faster than BF16 on an M1 Max GPU. Used on all 180 matrices without retraining, they broke the model: at most 6 of 244 top tokens matched."
+  },
   "audit116r-e8-leaf-stage1-attack": {
    "date": "2026-11-26",
    "topic": "kernels",

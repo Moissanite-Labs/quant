@@ -1,0 +1,79 @@
+{
+  "schema": "spark_x26_4b_ternary_fwht512_cert_v2",
+  "upstream_repo": "XHToken/Spark-X2.6-4B",
+  "upstream_revision": "12ccdad6047e5a42fc84915b73ec854b50b6cba5",
+  "upstream_license": "Apache-2.0",
+  "upstream_shard_sha256": [
+    "9ba8a59a47ce4197d5c749c76c04272e0b4b880747b31b9167a82d8757e90665",
+    "f0cad973670dda858a177d62a1845f9ec3c3e2a7a1cdbd34f98ab6789fbd452d",
+    "479c8aecd24d1d4c6c2243541b36acc6a84df4c0706a7ccaacda748eac46b8e8",
+    "766cd843c58676b0be533b465368a76f574f36bea074f4d16f7e37d910423d08",
+    "e2cb22cc6aa1dccdc30042170841058a1a8cffb7e9eb57356c86ae14fc4ca0e3"
+  ],
+  "ih4_companion_repo": "ahrazzle/Spark-X2.6-4B-SphereMap-v2-CUDA-Metal-IH4",
+  "ih4_companion_license": "Apache-2.0",
+  "ih4_model_safetensors_sha256": "c4f277d3641f18db399a2f04814163026f6a0563661842ac4941a91b010eb9c9",
+  "logical_params": 4112079360,
+  "w4_matrices": 180,
+  "w4_k_divisible_by_512": 180,
+  "w4_k_divisible_by_640": 144,
+  "w4_out_proj_k4096_tail_exact": 36,
+  "ternary_5t_w4_bytes": 843522048,
+  "ternary_5t_total_stream_bytes": 1192501248,
+  "ternary_5t_peel2_extra_bytes": 1105920,
+  "ternary_2b_w4_bytes": 1032192000,
+  "log_scale_bias": 192,
+  "scale_search_window": [
+    -24,
+    96
+  ],
+  "total_scale_window_edge_hits": 10,
+  "eval_matmul_precision": "fp32_accum_matching_metal",
+  "tied_w8_sqnr_db": 44.6351,
+  "token_ids_sha256": "a23fbe31d0084082ee58b1a737977956056e84318f9822fe655c550d7673d8e1",
+  "scored_tokens": 244,
+  "passage_lengths": [
+    73,
+    56,
+    67,
+    52
+  ],
+  "bf16_ref_ppl": 40.2734,
+  "l35_down_peak_channel": 4943,
+  "l35_down_peak_activation": 165.9492,
+  "l35_down_nobos_all_channels_peak_activation": 6.7542,
+  "l35_down_ch4943_nobos_peak_activation": 0.3907,
+  "l35_down_bos_positions": [
+    0,
+    73,
+    129,
+    196
+  ],
+  "l35_down_bos_output_energy_pct": 84.93,
+  "l35_down_all248_signal_rms": 1.568541,
+  "l35_down_nobos_signal_rms": 0.613815,
+  "l35_down_kurtosis": {
+    "raw_excess_kurt": 13.7679,
+    "raw_row_kurt_max": 1009.13,
+    "raw_max_over_rms": 54.63,
+    "h64_excess_kurt": 0.4368,
+    "h64_max_over_rms": 8.136,
+    "h512_excess_kurt": 0.2762,
+    "h512_row_kurt_max": 4.18,
+    "h512_max_over_rms": 5.246
+  },
+  "lut_f16_vs_f32_real_model_drift": {
+    "l35_iso_fp32_logit_rmse": 0.00071,
+    "l35_iso_fp32_logit_max_abs": 0.00216,
+    "l35_iso_fp32_top1_agree": 244,
+    "l35_iso_bf16_reround_same_lut_rmse": 0.00201,
+    "l35_iso_bf16_reround_f16_vs_f32_rmse": 0.001926,
+    "full_36l_fp32_logit_rmse": 0.010191,
+    "full_36l_fp32_logit_max_abs": 0.06143,
+    "full_36l_fp32_top1_agree": 243
+  },
+  "runtime_env": {
+    "python_version": "3.9.6",
+    "torch_version": "2.8.0"
+  }
+}
