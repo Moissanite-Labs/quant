@@ -1,8 +1,8 @@
-"""Verify ANE-native W8 rescue (int8_per_ch / lut8_g64_out) on Dory-2.0-4B L10.down_proj outlier.
+"""INT8 per-output-channel storage for Dory-2.0-4B L10.down_proj under an injected spike.
 
-Proves that pinning ONLY L10.down_proj (w_max = 1.7344, quant#213 2,838.7x column spike)
-to ANE-native W8 eliminates the 4-bit clipping cliff completely while keeping 100% ANE
-dispatch (0 CPU fallbacks) and 2.00x DRAM reduction over FP16.
+The spike is synthetic: input column 3072 is overwritten with 2838.7x the median column RMS,
+as in exp_a_dory_quant_eval.py. It was not observed in Dory activations. The script also
+checks that the INT8 matrix runs on the ANE and how much DRAM it reads.
 """
 
 from __future__ import annotations
@@ -23,21 +23,20 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WAVE5_ROOT = HERE.parent
-ANE_ROOT = WAVE5_ROOT.parent
 DATA_DIR = WAVE5_ROOT / "data"
 MODEL_DIR = WAVE5_ROOT / "models" / "dory_real"
-ANE_RUNNER = ANE_ROOT / "bin" / "ane_runner"
-RUN_LOCKED = ANE_ROOT / "run_locked.sh"
+ANE_RUNNER = WAVE5_ROOT / "bin" / "ane_runner"
+RUN_LOCKED = HERE / "run_locked.sh"
 
 sys.path.insert(0, str(HERE))
 from exp_a_dory_quant_eval import (
     SAMPLE_TEXT,
     encode_tokens_from_tokenizer_json,
-    find_dory_snapshot,
     logit_kl_and_ppl,
     relu2_mlp_forward,
     rms_norm_bf16,
 )
+from dory_snapshot import find_dory_snapshot
 from safetensors_reader import ShardedSafeTensors
 
 
@@ -73,7 +72,7 @@ def main() -> int:
         w_mse = float(np.mean(diff_w * diff_w))
         w_snr = float(10.0 * math.log10(float(np.mean(wd10.astype(np.float64) ** 2)) / max(w_mse, 1e-30)))
 
-        # Replicate exact 2,838.7x outlier column spike from Stage A1
+        # Same injected spike as Stage A1
         spike_col = int(np.argmax(np.max(np.abs(wd10), axis=0)))
         h_spike = h_ref.copy()
         col_med_rms = float(np.median(np.sqrt(np.mean(h_ref * h_ref, axis=0) + 1e-12)))

@@ -1032,7 +1032,7 @@ int main(int argc, const char *argv[]) {
         }
 
         // ====================================================================
-        // True 1:1 Work-Matched Causal 3-Engine Pipeline (N = 64 layers)
+        // Prepared-input overlap: 64 repeated calls per engine, no data passed between engines
         // Compares strictly sequential (AMX screen -> Metal gather -> ANE FFN)
         // vs lock-stepped 3-stage pipeline (AMX[L] || Metal[L-1] || ANE[L-2]).
         // Every engine executes the exact same 64 layers (zero work-count confound!).
@@ -1093,7 +1093,29 @@ int main(int argc, const char *argv[]) {
 
         usleep(100000);
 
-        // Causal 1:1 3-Engine Braided Pipeline (AMX[step] || Metal[step-1] || ANE[step-2])
+        // Warm serial baseline: 64 calls per stage, each stage as one back-to-back batch. In the
+        // serial loop above every engine idles between its calls, which makes the calls slower.
+        double warm_ms[3] = {0.0, 0.0, 0.0};
+        for (int stage = 0; stage < 3; ++stage) {
+            uint64_t w0 = 0;
+            for (int l = -4; l < N_PIPE; ++l) {
+                if (l == 0) w0 = m1max_read_cntvct();
+                @autoreleasepool {
+                    if (stage == 0) {
+                        run_amx_1layer();
+                    } else if (stage == 1) {
+                        [launch_metal_1layer() waitUntilCompleted];
+                    } else {
+                        NSError *e = nil;
+                        [aneDec.model predictionFromFeatures:aneDec.prov error:&e];
+                    }
+                }
+            }
+            warm_ms[stage] = (double)(m1max_read_cntvct() - w0) * 1e3 / freq_hz;
+        }
+        usleep(100000);
+
+        // Overlapped arm (AMX[step] || Metal[step-1] || ANE[step-2])
         m1max_ior_snapshot_t pb0 = {}, pb1 = {};
         m1max_ior_snapshot(sense, &pb0);
         uint64_t tb0 = m1max_read_cntvct();
@@ -1145,6 +1167,10 @@ int main(int argc, const char *argv[]) {
             @"serial_amx_ms": @(ser_amx_s * 1e3),
             @"serial_gpu_ms": @(ser_gpu_s * 1e3),
             @"serial_ane_ms": @(ser_ane_s * 1e3),
+            @"warm_batch_amx_ms": @(warm_ms[0]),
+            @"warm_batch_gpu_ms": @(warm_ms[1]),
+            @"warm_batch_ane_ms": @(warm_ms[2]),
+            @"speedup_vs_warm_batches": @((warm_ms[0] + warm_ms[1] + warm_ms[2]) / std::max(braided_1to1_ms, 1e-6)),
             @"braided_total_ms": @(braided_1to1_ms),
             @"speedup_vs_serial": @(serial_1to1_ms / std::max(braided_1to1_ms, 1e-6)),
             @"non_bottleneck_hidden_pct": @(hidden_pct),

@@ -1,9 +1,9 @@
-"""Wave-5 Priority 2 Parts 2 & 3 Runner:
-  - Part 2 (Exp B): Dory-2.0-4B 3-Zone Looped-4x Placement Split (Metal/SLC vs ANE)
-  - Part 3 (Exp C): True 3-Engine Braided Transformer Layer (16c ANE + 2P-AMX + 32c Metal)
+"""Runs experiments B and C and writes their CSV and JSON files into data/.
 
-Runs both compiled ObjC++ harnesses strictly inside /Users-free relative .bench_lock
-wrappers and exports structured CSV + JSON receipts into wave5_palettization/data/.
+  B: Dory-2.0-4B looped MLP layers on Metal and on the ANE, plus the 52-layer projection.
+  C: ANE, AMX and Metal at once on prepared inputs. No data passes between the engines.
+
+Needs `make` and the compiled models that exp_a_dory_quant_eval.py leaves in models/.
 """
 
 from __future__ import annotations
@@ -17,11 +17,10 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 WAVE5_ROOT = HERE.parent
-ANE_ROOT = WAVE5_ROOT.parent
 DATA_DIR = WAVE5_ROOT / "data"
 MODEL_DIR = WAVE5_ROOT / "models" / "dory_real"
 BIN_DIR = WAVE5_ROOT / "bin"
-RUN_LOCKED = ANE_ROOT / "run_locked.sh"
+RUN_LOCKED = HERE / "run_locked.sh"
 
 
 def run_exp_b() -> dict[str, Any]:
@@ -113,14 +112,19 @@ def run_exp_b() -> dict[str, Any]:
 
 def _build_52l_projection(by_arm: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """Compute exact 52-layer Dory-2.0-4B (13 non-looped + 10x4 looped = 53 MLP passes/tok) totals."""
+    # The 10 looped MLPs run as one recurrent block (360 MiB at lut4, against 48 MiB of SLC), so
+    # weights are evicted between loops. The spill rows apply. The hypothetical_slc rows assume
+    # that one or two layers repeat four times back to back, which the model does not do.
     strategies = [
-        ("1_all_metal_fp16",              "metal_fp16_1L_r1_cold",       "metal_fp16_1L_r4_loop"),
-        ("2_all_metal_lut4_g64_cold_core","metal_lut4_g64_1L_r1_cold",   "metal_lut4_g64_2L_r4_loop_spill"),
-        ("3_all_metal_lut4_g64_slc_core", "metal_lut4_g64_1L_r1_cold",   "metal_lut4_g64_1L_r4_loop_slc"),
-        ("4_all_ane_lut4_g64",            "ane_lut4_g64_1L_r1",          "ane_lut4_g64_1L_r4_loop"),
-        ("5_hybrid_ane_nonloop_metal_slc_lut4", "ane_lut4_g64_1L_r1",    "metal_lut4_g64_1L_r4_loop_slc"),
-        ("6_all_ane_lut2_g64",            "ane_lut2_g64_1L_r1",          "ane_lut2_g64_1L_r4_loop"),
-        ("7_hybrid_ane_nonloop_metal_slc_lut2", "ane_lut2_g64_1L_r1",    "metal_lut2_g64_2L_r4_loop_slc"),
+        ("1_all_metal_fp16", "metal_fp16_1L_r1_cold", "metal_fp16_1L_r4_loop"),
+        ("2_all_metal_lut4_spill", "metal_lut4_g64_1L_r1_cold", "metal_lut4_g64_2L_r4_loop_spill"),
+        ("3_all_metal_lut4_hypothetical_slc", "metal_lut4_g64_1L_r1_cold", "metal_lut4_g64_1L_r4_loop_slc"),
+        ("4_all_ane_lut4", "ane_lut4_g64_1L_r1", "ane_lut4_g64_1L_r4_loop"),
+        ("5_hybrid_lut4_spill", "ane_lut4_g64_1L_r1", "metal_lut4_g64_2L_r4_loop_spill"),
+        ("6_hybrid_lut4_hypothetical_slc", "ane_lut4_g64_1L_r1", "metal_lut4_g64_1L_r4_loop_slc"),
+        ("7_all_ane_lut2", "ane_lut2_g64_1L_r1", "ane_lut2_g64_1L_r4_loop"),
+        ("8_hybrid_lut2_spill", "ane_lut2_g64_1L_r1", "metal_lut2_g64_4L_r4_loop_spill"),
+        ("9_hybrid_lut2_hypothetical_slc", "ane_lut2_g64_1L_r1", "metal_lut2_g64_2L_r4_loop_slc"),
     ]
     out: list[dict[str, Any]] = []
     for name, nonloop_key, loop_key in strategies:
@@ -134,8 +138,6 @@ def _build_52l_projection(by_arm: dict[str, dict[str, Any]]) -> list[dict[str, A
         lp_dcs = float(lp["ane0_dcs_rd_mib_per_pass" if lp_is_ane else "gfx_dcs_rd_mib_per_pass"])
         nl_us = float(nl["us_per_layer_pass"])
         lp_us = float(lp["us_per_layer_pass"])
-        # Note: in Dory-2.0-4B, the 10 looped MLPs run sequentially in one 24-layer recurrent block (360 MiB lut4 > 48 MiB SLC)
-        # unless loop-unrolled per layer or block-cached; we model BOTH the true 10-layer-stack spill AND 1L/2L SLC-resident schedule!
         total_ms = (13.0 * nl_us + 40.0 * lp_us) / 1000.0
         total_dcs_mib = 13.0 * nl_dcs + 40.0 * lp_dcs
         # Energy estimate: Metal uses V020 GPU Energy + baseline; ANE uses SMC PSVR delta
@@ -158,7 +160,7 @@ def _build_52l_projection(by_arm: dict[str, dict[str, Any]]) -> list[dict[str, A
 
 
 def run_exp_c() -> dict[str, Any]:
-    """Run Part 3: True 3-Engine Braided Transformer Layer (ANE + 2P-AMX + Metal)."""
+    """Run experiment C: ANE, AMX and Metal at once on prepared inputs."""
     exe = BIN_DIR / "wave5_braided_layer"
     # Choose the fastest prefill S (check S=128 vs S=256 from Stage A2 CSV!)
     s_best = 128
@@ -207,7 +209,7 @@ def run_exp_c() -> dict[str, Any]:
     if "pipeline_1to1" in data:
         p1 = data["pipeline_1to1"]
         print(
-            f"  [1:1 CAUSAL PIPELINE ({p1['n_layers_matched']}L matched)] "
+            f"  [PREPARED-INPUT OVERLAP ({p1['n_layers_matched']}calls per engine)] "
             f"serial={p1['serial_total_ms']:.2f} ms (AMX={p1['serial_amx_ms']:.1f} + "
             f"GPU={p1['serial_gpu_ms']:.1f} + ANE={p1['serial_ane_ms']:.1f}) -> "
             f"braided={p1['braided_total_ms']:.2f} ms ({p1['speedup_vs_serial']:.2f}x, "

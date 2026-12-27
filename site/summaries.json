@@ -501,6 +501,13 @@
    "title": "A whole model on lattice weights",
    "summary": "Qwen2.5-0.5B running end to end from the A16 format on a laptop RTX 3080, with a parity check that found 0 errors. The engine report has the speeds."
   },
+  "m1max-ane-spheremap-braid": {
+   "date": "2026-12-27",
+   "topic": "kernels",
+   "outcome": "measured",
+   "title": "Codebook weights on the Apple Neural Engine",
+   "summary": "Four-bit lookup tables run on an M1 Max Neural Engine only with output-side groups. A Hadamard mix cut error most, and SphereMap scaling added a little. An early 2.36 times overlap speedup did not hold up."
+  },
   "aletheion-sm86-ptx-avx512-foundry": {
    "date": "2026-11-24",
    "topic": "kernels",

@@ -1,7 +1,7 @@
 """Probe M1 Max ANE hardware capabilities for custom constexpr_lut_to_dense topologies & H_64.
 
 Compiles compact Dory-geometry MLP test layers across LUT axes/bitwidths/vector dims
-and checks MLComputePlan per-op placement + live V020 ANE0 DCS RD bytes via m1max_sense.py.
+and checks MLComputePlan per-op placement + live V020 ANE0 DCS RD bytes.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
+from typing import Any
 
 import coremltools as ct
 from coremltools.converters.mil import Builder as mb
@@ -22,10 +22,9 @@ from spheremap_quant import sylvester_hadamard
 
 HERE = Path(__file__).resolve().parent
 WAVE5_ROOT = HERE.parent
-ANE_ROOT = WAVE5_ROOT.parent
 MODEL_DIR = WAVE5_ROOT / "models" / "hw_caps"
-ANE_RUNNER = ANE_ROOT / "bin" / "ane_runner"
-RUN_LOCKED = ANE_ROOT / "run_locked.sh"
+ANE_RUNNER = WAVE5_ROOT / "bin" / "ane_runner"
+RUN_LOCKED = HERE / "run_locked.sh"
 
 
 def _idx_dtype(nbits: int) -> Any:
@@ -211,19 +210,23 @@ def main() -> int:
             continue
         rec = json.loads(proc.stdout)
         plan = rec.get("compute_plan", {})
-        counts = plan.get("preferred_counts", {})
-        ior = rec.get("telemetry", {}).get("ioreport", {})
-        amc = ior.get("AMC Stats/Perf Counters", {})
-        ane_rd = amc.get("ANE0 RD", 0) / 25.0 / 1048576.0
-        ane_dcs = amc.get("ANE0 DCS RD", 0) / 25.0 / 1048576.0
-        p50_us = rec.get("latency_us", {}).get("p50", -1.0)
+        counts = plan.get("counts", {})
+        amc = rec.get("ioreport", {}).get("amc", {})
+        n_it = max(int(rec.get("completed_iters", 25)), 1)
+
+        def mib(*keys: str) -> float:
+            return round(sum(float(amc.get(k, 0)) for k in keys) / n_it / 1048576.0, 3)
+
+        p50_us = float(rec.get("latency", {}).get("p50_us", -1.0))
+        ane_dcs = mib("ANE0 DCS RD")
         row = {
             "variant": v,
-            "wbin_mib": round(wbin / 1048576.0, 3),
-            "preferred_counts": counts,
+            "counts": counts,
             "p50_us": round(p50_us, 1),
-            "ane0_rd_mib_per_iter": round(ane_rd, 3),
-            "ane0_dcs_rd_mib_per_iter": round(ane_dcs, 3),
+            "ane0_rd_mib": mib("ANE0 RD"),
+            "ane0_dcs_rd_mib": ane_dcs,
+            "ane0_wr_mib": mib("ANE0 WR"),
+            "cpu_dcs_rd_mib": mib("PCPU0 DCS RD", "PCPU1 DCS RD"),
         }
         results.append(row)
         print(

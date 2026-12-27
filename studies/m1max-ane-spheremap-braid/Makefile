@@ -26,7 +26,12 @@ FRAMEWORKS := -framework Foundation -framework CoreML -framework Metal -framewor
 
 .PHONY: all clean
 
-all: bin/dory_loop_and_gpu_bench bin/wave5_braided_layer
+all: bin/ane_runner bin/dory_loop_and_gpu_bench bin/wave5_braided_layer
+
+# Core ML runner used by the Python scripts. It carries its own telemetry code.
+bin/ane_runner: src/ane_runner.mm
+	@mkdir -p bin
+	$(CXX) -std=c++17 -O3 -fobjc-arc $< -framework Foundation -framework CoreML -framework CoreVideo -framework IOSurface -framework Metal -framework IOKit -o $@
 
 bin/dory_loop_and_gpu_bench: src/dory_loop_and_gpu_bench.mm src/sense_compat.h $(SENSE_DEPS)
 	@mkdir -p bin
@@ -37,4 +42,4 @@ bin/wave5_braided_layer: src/wave5_braided_layer.mm src/sense_compat.h $(SENSE_D
 	$(CXX) $(CXXFLAGS) src/wave5_braided_layer.mm $(SENSE_SRCS) $(FRAMEWORKS) -o $@
 
 clean:
-	rm -f bin/dory_loop_and_gpu_bench bin/wave5_braided_layer
+	rm -rf bin models

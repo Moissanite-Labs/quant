@@ -38,15 +38,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WAVE5_ROOT = HERE.parent
-ANE_ROOT = WAVE5_ROOT.parent
-REPO_ROOT = ANE_ROOT.parent
 DATA_DIR = WAVE5_ROOT / "data"
 MODEL_DIR = WAVE5_ROOT / "models" / "dory_real"
-SENSE_DIR = REPO_ROOT / "04_sensors_physical_world" / "m1max_sense_helper"
-ANE_RUNNER = ANE_ROOT / "bin" / "ane_runner"
-RUN_LOCKED = ANE_ROOT / "run_locked.sh"
+ANE_RUNNER = WAVE5_ROOT / "bin" / "ane_runner"
+RUN_LOCKED = HERE / "run_locked.sh"
 
 sys.path.insert(0, str(HERE))
+from dory_snapshot import find_dory_snapshot
 from safetensors_reader import ShardedSafeTensors, fp32_round_bf16
 from spheremap_quant import (
     QuantizedMatrix,
@@ -71,21 +69,6 @@ SAMPLE_TEXT = (
     "recurrent looped layers execute four passes per token and benefit when compressed weights "
     "fit cleanly inside the system level cache."
 )
-
-
-def find_dory_snapshot() -> Path:
-    """Resolve local HF cache snapshot for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16."""
-    hf_home = os.environ.get("HF_HOME")
-    hub_dir = (Path(hf_home) / "hub") if hf_home else (Path.home() / ".cache" / "huggingface" / "hub")
-    model_dir = hub_dir / "models--nvidia--NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16" / "snapshots"
-    if not model_dir.is_dir():
-        raise FileNotFoundError(
-            "Dory-2.0-4B-BF16 snapshot not found in HF hub cache; download nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 first."
-        )
-    snaps = sorted([p for p in model_dir.iterdir() if p.is_dir()])
-    if not snaps:
-        raise FileNotFoundError(f"No snapshot subdirectories under {model_dir.name}")
-    return snaps[-1]
 
 
 def zone_of_layer(layer_idx: int) -> str:
@@ -374,14 +357,15 @@ def run_stage_a1(snap: Path) -> dict[str, Any]:
                     "ppl_ratio": round(kl_m["ppl_ratio"], 6),
                 })
 
-                # Explicit L10.down_proj 2,838.7x outlier activation stress test (quant#213)!
+                # Synthetic L10.down_proj stress test: this spike is injected, not observed in Dory.
                 if l == 10:
                     # Identify the exact column holding L10.down_proj's max weight (1.7344)
-                    # AND inject a 2,838.7x activation spike onto that column to replicate quant#213!
+                    # and overwrite that input column with one constant for every token.
                     spike_col = int(np.argmax(np.max(np.abs(w_dn), axis=0)))
                     h_spike = h_ref.copy()
                     col_med_rms = float(np.median(np.sqrt(np.mean(h_ref * h_ref, axis=0) + 1e-12)))
-                    # Scale spike_col so its weighted score is 2,838.7x the second largest
+                    # The constant is 2838.7x the median column RMS. quant#213 uses 2838.7 for a
+                    # different statistic (largest over second-largest weighted column score).
                     h_spike[:, spike_col] = np.float32(col_med_rms * 2838.7)
                     y_sp_ref = h_spike.astype(np.float32) @ w_dn.astype(np.float32).T
                     y_sp_q = h_spike.astype(np.float32) @ q_dn.w_dequant.astype(np.float32).T
@@ -696,7 +680,10 @@ def build_dory_ane_mlp(
 
 def run_stage_a2(saved_for_ane: dict[str, dict[str, QuantizedMatrix]], saved_bf16_ref: dict[int, dict[str, np.ndarray]]) -> None:
     """Compile real Dory-2.0-4B quantized MLPs and verify live ANE hardware execution & V022 numerics."""
-    sys.path.insert(0, str(SENSE_DIR))
+    sense_dir = os.environ.get("SENSE_DIR")
+    if not sense_dir:
+        raise SystemExit("set SENSE_DIR to the built m1max_sense_helper folder, or pass --skip-a2")
+    sys.path.insert(0, sense_dir)
     from m1max_sense import M1MaxSense
 
     print("[Stage A2] Compiling real Dory-2.0-4B quantized MLPs (L1, L10 outlier, L15 looped)...", flush=True)
