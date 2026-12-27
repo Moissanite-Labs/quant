@@ -9,8 +9,8 @@ weight coordinate cross-hash, safe-spike counts, live ANE outputs vs FP64 refere
 adaptive 2^p certificates, FP16/LUT4 accuracy regime bounds, all 24 energy aggregate
 columns, strict positive GPU quiet gate (0 < gpu_avg_watts < 1.5), all summary JSON
 non_down_proj_bounds / idle_smc / CPU-overhead fields, exact tile ane_ops (4/11/9) &
-DRAM range, whole-line structural README.md parity across all 23 table rows and 17
-numerical result lines, and a 25-case negative fault-injection self-test (--fault-test).
+DRAM range, whole-line structural README.md parity across all 23 table rows and 20
+numerical result lines, and a 27-case negative fault-injection self-test (--fault-test).
 
 Byte-identical JSON output across:
   - python3 -I -B
@@ -970,7 +970,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                     and dcs_lo <= dcs <= dcs_hi
                     and 0.0 < r_or <= l_or + 1e-8
                     and 0.0 < r_wh <= l_wh + 1e-8
-                    and 0.9 <= c_or <= 1.000001
+                    and 0.9 <= c_or <= 1.0
                 ):
                     schema_ok = False
                     bad_acc.append(f"row:{key}")
@@ -1249,7 +1249,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                     ac = _finite_float(r["ane_vs_cpu_max_err"])
                     if not (
                         r["probe_conv_dev"] == "ANE" and t_ane_ops == exp_ane and t_cpu_ops == 0
-                        and 0.0 <= rm <= me < 0.002 and co >= 0.9999 and 0.005 < ro < 0.05 and 0.0 <= ac < 0.01
+                        and 0.0 <= rm <= me < 0.002 and 0.9999 <= co <= 1.0 and 0.005 < ro < 0.05 and 0.0 <= ac < 0.01
                     ):
                         ok = False
                 else:
@@ -1267,7 +1267,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
     else:
         _add(checks, "data_packed_lut4_lowering_bc_dory", False, "missing packed_lut4_lowering_bc_dory_live_ane.csv")
 
-    # 6. Whole-line structural README.md parity (rebuilds all 23 table rows + 17 result lines verbatim!)
+    # 6. Whole-line structural README.md parity (rebuilds all 23 table rows + 20 result lines verbatim!)
     readme_p = root / "README.md"
     if (
         readme_p.is_file()
@@ -1392,7 +1392,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                 f"(including `3/32` RNA drift) comes from tightening the bulk envelope from `160` to `24`. Peeling two channels from a uniform `+-160` vector "
                 f"still leaves `{dp['fp16_uniform_a160_best2_peel_overflow_count']} / 23` layers overflowing (`>= {_finite_float(dp['fp16_uniform_a160_best2_peel_min']):,.2f}`). "
                 f"Under a 2-spike (`<=160`) plus bounded bulk (`<=24`) envelope, all `23 / 23` layers stay safe with zero peeling "
-                f"(`max <= {u2_f_max:,.2f}` FP16, certifying up to `{dp['fp16_min_safe_160_spikes_unpeeled']}` arbitrary `160`-spikes; "
+                f"(`max <= {u2_f_max:,.2f}` FP16, certifying up to `{dp['fp16_min_safe_160_spikes_unpeeled']}` arbitrary `160`-spikes, and "
                 f"`max <= {u2_l_max:,.2f}` LUT4, certifying up to `{dp['lut4_min_safe_160_spikes_unpeeled']:,}` arbitrary `160`-spikes).",
             )
             expect_line(
@@ -1427,7 +1427,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                     f"`{_eb(l_idx,'fp16','signed_2spike_smallbulk','arm3a_2ch_peel_mag_what_p0','rmse_vs_orig_w_fp64'):.6f}` | "
                     f"`{_eb(l_idx,'fp16','signed_2spike_smallbulk','arm3b_2ch_peel_mag_origw_p0','rmse_vs_orig_w_fp64'):.6f}` | "
                     f"**`{_eb(l_idx,'fp16','signed_2spike_smallbulk','arm5a_adaptive_2p_plus_2ch_mag_origw','rmse_vs_orig_w_fp64'):.2e}`** (`p={_ebp(l_idx,'fp16','signed_2spike_smallbulk','arm5a_adaptive_2p_plus_2ch_mag_origw')}`) | "
-                    f"`{_eb(l_idx,'fp16','signed_2spike_smallbulk','arm5b_adaptive_2p_plus_2ch_err_origw','rmse_vs_orig_w_fp64'):.6f}` (`p={_ebp(l_idx,'fp16','signed_2spike_smallbulk','arm5b_adaptive_2p_plus_2ch_err_origw')}`) |",
+                    f"n/a: selector has no signal on `FP16` (raw `{_eb(l_idx,'fp16','signed_2spike_smallbulk','arm5b_adaptive_2p_plus_2ch_err_origw','rmse_vs_orig_w_fp64'):.6f}`) |",
                 )
             expect_line(
                 "t3_L3_lut4_orig",
@@ -1477,6 +1477,9 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
             f_a4_5a = [_eb(l, "fp16", "signed_2spike_smallbulk", "arm4_adaptive_2p_only_k0", "rmse_vs_orig_w_fp64") / _eb(l, "fp16", "signed_2spike_smallbulk", "arm5a_adaptive_2p_plus_2ch_mag_origw", "rmse_vs_orig_w_fp64") for l in REP_LAYERS]
             f_a3b_5a = [_eb(l, "fp16", "signed_2spike_smallbulk", "arm3b_2ch_peel_mag_origw_p0", "rmse_vs_orig_w_fp64") / _eb(l, "fp16", "signed_2spike_smallbulk", "arm5a_adaptive_2p_plus_2ch_mag_origw", "rmse_vs_orig_w_fp64") for l in REP_LAYERS]
             l_a2_5a = [_eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm2_unpeeled_unscaled_p0", "rmse_vs_orig_w_fp64") / _eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm5a_adaptive_2p_plus_2ch_mag_origw", "rmse_vs_orig_w_fp64") for l in REP_LAYERS]
+            l_a2_3b = [_eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm2_unpeeled_unscaled_p0", "rmse_vs_orig_w_fp64") / _eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm3b_2ch_peel_mag_origw_p0", "rmse_vs_orig_w_fp64") for l in REP_LAYERS]
+            l_a3b_5a = [_eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm3b_2ch_peel_mag_origw_p0", "rmse_vs_orig_w_fp64") / _eb(l, "lut4_g64_out", "signed_2spike_smallbulk", "arm5a_adaptive_2p_plus_2ch_mag_origw", "rmse_vs_orig_w_fp64") for l in REP_LAYERS]
+            l3_cols = {a: exp_b_by_key[(3, "fp16", "signed_2spike_smallbulk", a)]["peel_cols"] for a in ("arm5a_adaptive_2p_plus_2ch_mag_origw", "arm5b_adaptive_2p_plus_2ch_err_origw")}
             l27_cut = (1.0 - _eb(27, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5b_adaptive_2p_plus_2ch_err_origw", "linf_vs_orig_w_fp64") / _eb(27, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5a_adaptive_2p_plus_2ch_mag_origw", "linf_vs_orig_w_fp64")) * 100.0
             l38_cut = (1.0 - _eb(38, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5b_adaptive_2p_plus_2ch_err_origw", "linf_vs_orig_w_fp64") / _eb(38, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5a_adaptive_2p_plus_2ch_mag_origw", "linf_vs_orig_w_fp64")) * 100.0
             l2_diffs = [(1.0 - _eb(l, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5a_adaptive_2p_plus_2ch_mag_origw", "rmse_vs_orig_w_fp64") / _eb(l, "lut4_g64_out", "nonneg_relu2_2spike_bulk24", "arm5b_adaptive_2p_plus_2ch_err_origw", "rmse_vs_orig_w_fp64")) * 100.0 for l in (27, 38)]
@@ -1499,18 +1502,29 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                 f"3. **Combined `2^p` and 2-channel original-`W` correction (`arm5a`):** Peeling the two spikes removes their output-mantissa masking, unlocks `p = 10` "
                 f"(`1,024x` gain), and removes their LUT4 weight error. On `FP16` `smallbulk`, live ANE RMSE drops to **`{min(f5a_v):.2e}–{max(f5a_v):.2e}`** "
                 f"(`Linf = {min(f5a_l):.2e}–{max(f5a_l):.2e}`, `{min(f_a4_5a):.0f}x–{max(f_a4_5a):.0f}x` lower than `2^p` alone and `{min(f_a3b_5a):.0f}x–{max(f_a3b_5a):.0f}x` "
-                f"lower than `p = 0` peeling across all four layers). On `LUT4` `smallbulk`, end-to-end RMSE against original `W` drops "
-                f"**`{min(l_a2_5a):.1f}x–{max(l_a2_5a):.1f}x`** (`{min(l_sb_a2):.3f}–{max(l_sb_a2):.3f} -> {min(l_sb_a5a):.5f}–{max(l_sb_a5a):.5f}`, `cos = 1.000000`).",
+                f"lower than `p = 0` peeling across all four layers), so on `FP16` the gain does the work.",
+            )
+            expect_line(
+                "sec2_b3_lut4",
+                f"4. **On `LUT4` the CPU correction does almost all the work, not `2^p`:** The same original-`W` correction at `p = 0` (`arm3b`) already cuts `smallbulk` RMSE "
+                f"`{min(l_a2_3b):.1f}x–{max(l_a2_3b):.1f}x` against `arm2`. Adding `2^p` (`arm5a`) lowers it by only another `{(min(l_a3b_5a)-1)*100:.1f}%–{(max(l_a3b_5a)-1)*100:.1f}%`. "
+                f"Together they give `{min(l_a2_5a):.1f}x–{max(l_a2_5a):.1f}x` (`{min(l_sb_a2):.3f}–{max(l_sb_a2):.3f} -> {min(l_sb_a5a):.5f}–{max(l_sb_a5a):.5f}`).",
             )
             expect_line(
                 "sec2_b4",
-                f"4. **Error-weighted `d_j * |x_j|` (`arm5b`) vs magnitude `|x_j|` (`arm5a`):** On `smallbulk`, both select the two spikes identically on `4 / 4` LUT4 layers. "
+                f"5. **Error-weighted `d_j * |x_j|` (`arm5b`) vs magnitude `|x_j|` (`arm5a`):** On `smallbulk`, both select the two spikes identically on `4 / 4` LUT4 layers. "
                 f"On `nonneg_relu2_2spike_bulk24`, `d_j = ||W_{{:j}} - W_hat_{{:j}}||_inf` selects different bulk columns on `L27` and `L38`, cutting end-to-end `Linf` by "
                 f"**`{l27_cut:.1f}%`** (`{_eb(27,'lut4_g64_out','nonneg_relu2_2spike_bulk24','arm5a_adaptive_2p_plus_2ch_mag_origw','linf_vs_orig_w_fp64'):.2f} -> "
                 f"{_eb(27,'lut4_g64_out','nonneg_relu2_2spike_bulk24','arm5b_adaptive_2p_plus_2ch_err_origw','linf_vs_orig_w_fp64'):.2f}`) and **`{l38_cut:.1f}%`** "
                 f"(`{_eb(38,'lut4_g64_out','nonneg_relu2_2spike_bulk24','arm5a_adaptive_2p_plus_2ch_mag_origw','linf_vs_orig_w_fp64'):.2f} -> "
                 f"{_eb(38,'lut4_g64_out','nonneg_relu2_2spike_bulk24','arm5b_adaptive_2p_plus_2ch_err_origw','linf_vs_orig_w_fp64'):.2f}`) while magnitude selection keeps "
                 f"`{min(l2_diffs):.1f}%–{max(l2_diffs):.1f}%` lower L2 RMSE because `Linf` column scores optimize worst-row error rather than L2 norm.",
+            )
+            expect_line(
+                "sec2_b5",
+                f"6. **`arm5b` means nothing on `FP16`:** There `d_j` is only the binary16 rounding error of BF16 weights, which is almost always zero. "
+                f"The selector then picks unrelated columns (`{l3_cols['arm5b_adaptive_2p_plus_2ch_err_origw']}` on `L3` instead of the spikes `{l3_cols['arm5a_adaptive_2p_plus_2ch_mag_origw']}`). "
+                f"The CSV keeps those rows, but they are not evidence about the method.",
             )
 
             # Section 3 intro + Table 4 (8 energy rows) + summary paragraph
@@ -1584,26 +1598,30 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
             expect_line(
                 "sec3_cpu_scan",
                 f"- **Dynamic top-2 scan + `2^p` certification:** `{ssca:.2f} us` naive scalar `[3072, 192]`, `{samx:.2f} us` AMX `cblas_sgemv` "
-                f"(`{serr:.2f} us` error-weighted; full `[3072, 192]` FP16 table = `1.125 MiB/layer` / `{_finite_float(wm['exp_b_full_group_table_23layers_mib']):.3f} MiB` "
+                f"(`{serr:.2f} us` error-weighted, where the full `[3072, 192]` FP16 table takes `1.125 MiB/layer` / `{_finite_float(wm['exp_b_full_group_table_23layers_mib']):.3f} MiB` "
                 f"for 23 layers), or `{sfast:.2f} us` using the compact `L_max_g[192]` upper bound (`384 B/layer`).",
             )
             expect_line(
                 "sec3_cpu_packed",
                 f"- **Packed `18 MiB` strided nibble unpack (`0 B` extra weights, restores `W_hat` only):** `{pk50:.2f} us` p50 (`{pk95:.2f} us` p95), "
-                f"or `{comb_pk:.2f} us` combined with `L_max_g` scan (`{comb_pk/ane_ref*100:.1f}%` of `690 us` ANE). Because this path restores `W_hat` rather than original `W`, "
+                f"or `{comb_pk:.2f} us` when the separately measured `L_max_g` scan median is added (`{comb_pk/ane_ref*100:.1f}%` of `690 us` ANE, not a measured combined path). Because this path restores `W_hat` rather than original `W`, "
                 f"live LUT4 `smallbulk` RMSE against original `W` stays at `{min(l_sb_a2):.3f}–{max(l_sb_a2):.3f}` (matching `arm3a`), "
                 f"not `arm5a`'s `{min(l_sb_a5a):.5f}–{max(l_sb_a5a):.5f}`.",
             )
             expect_line(
                 "sec3_cpu_sidecar",
                 f"- **True `__fp16` (`1.5 MiB/layer`, `{cpu_ov['sidecar_256col_fp16_bytes']:,} B`) 256-column original-`W` sidecar "
-                f"(`{_finite_float(wm['exp_b_budgeted_256col_sidecar_23layers_mib']):.2f} MiB` across 23 layers; "
-                f"`128`-col = `{_finite_float(wm['exp_b_budgeted_128col_sidecar_23layers_mib']):.2f} MiB`):** delivers `arm5a`'s "
-                f"`{min(l_sb_a5a):.5f}–{max(l_sb_a5a):.5f}` original-`W` accuracy on hits. At `100%` hit rate "
+                f"(`{_finite_float(wm['exp_b_budgeted_256col_sidecar_23layers_mib']):.2f} MiB` across 23 layers, or "
+                f"`{_finite_float(wm['exp_b_budgeted_128col_sidecar_23layers_mib']):.2f} MiB` with `128` columns):** This benchmark times synthetic buffers only. "
+                f"On hits its accuracy is expected to match `arm5a` (`{min(l_sb_a5a):.5f}–{max(l_sb_a5a):.5f}`), but that was not measured, because `arm5a` adds the two columns in host FP64. At `100%` hit rate "
                 f"(`{cpu_ov['sidecar_hit_only_both_present']} / 200` both-present), restoration takes `{sh50:.2f} us` p50 (`{sh95:.2f} us` p95), "
-                f"or `{comb_sh:.2f} us` combined with `L_max_g` scan (`{comb_sh/ane_ref*100:.1f}%` of `690 us` ANE). Under a mixed hit/miss workload "
+                f"or `{comb_sh:.2f} us` when the separate `L_max_g` scan median is added (`{comb_sh/ane_ref*100:.1f}%` of `690 us` ANE).",
+            )
+            expect_line(
+                "sec3_cpu_sidecar_mixed",
+                f"- **Sidecar with misses:** Under a mixed hit/miss workload "
                 f"(`{cpu_ov['sidecar_mixed_both_present']}` both-present, `{cpu_ov['sidecar_mixed_one_present']}` one-present, "
-                f"`{cpu_ov['sidecar_mixed_both_missing']}` both-missing; `{_finite_float(cpu_ov['sidecar_mixed_col_hit_rate'])*100:.1f}%` column hit rate) "
+                f"`{cpu_ov['sidecar_mixed_both_missing']}` both-missing, `{_finite_float(cpu_ov['sidecar_mixed_col_hit_rate'])*100:.1f}%` column hit rate) "
                 f"where misses fall back to strided nibble unpack from the `18 MiB` packed `W_hat` buffer, restoration takes "
                 f"`{sm50:.2f} us` p50 (`{smmu:.2f} us` mean, `{sm95:.2f} us` p95).",
             )
@@ -1631,7 +1649,7 @@ def verify_live_datasets(root: Path, checks: list[dict[str, Any]]) -> None:
                 f"The `{min(t_dcs_vals):.2f}–{max(t_dcs_vals):.2f} MiB` `ane0_dcs_rd_mib_incl_anchor` read per iteration is dominated by the four `1024 x 1024` FP16 ANE anchor convs.",
             )
 
-            _add(checks, "data_readme_parity", len(missing_lines) == 0, f"checked_lines=40, missing={missing_lines[:6]}")
+            _add(checks, "data_readme_parity", len(missing_lines) == 0, f"checked_lines=43, missing={missing_lines[:6]}")
         except Exception as exc:
             _add(checks, "data_readme_parity", False, f"error: {exc}")
     else:
@@ -1675,7 +1693,7 @@ def _write_csv(path: Path, rows: list[dict[str, str]]) -> None:
 
 
 def run_fault_tests(root: Path) -> int:
-    """25-case negative fault-injection self-test on isolated temp copies (covering all R2 & R3 Opus 5.6 probes)."""
+    """27-case negative fault-injection self-test on isolated temp copies (covering all R2 & R3 Opus 5.6 probes)."""
     faults = [
         "nan_bound_in_23layer_csv",
         "lut4_e1_bounds_set_to_1_0",
@@ -1702,6 +1720,8 @@ def run_fault_tests(root: Path) -> int:
         "top2_cols_corrupted_to_0_1",
         "readme_l3_arm5a_cell_corrupted",
         "readme_hit_count_200_to_20",
+        "cosine_above_one",
+        "arm3b_rmse_raised_to_look_like_gain_effect",
     ]
     caught = 0
     for fault in faults:
@@ -1862,6 +1882,17 @@ def run_fault_tests(root: Path) -> int:
                 p = troot / "README.md"
                 txt = p.read_text(encoding="utf-8").replace("`200 / 200`", "`20 / 200`", 1)
                 p.write_text(txt, encoding="utf-8")
+                _refresh_temp_manifest(troot)
+            elif fault in ("cosine_above_one", "arm3b_rmse_raised_to_look_like_gain_effect"):
+                p = troot / "data" / "full_matrix_exp_b_accuracy_live_ane.csv"
+                rows = _read_csv(p)
+                for row in rows:
+                    if row["arm"] == "arm3b_2ch_peel_mag_origw_p0" and row["weight_fmt"] == "lut4_g64_out" and row["regime"] == "signed_2spike_smallbulk":
+                        if fault == "cosine_above_one":
+                            row["cos_vs_orig_w_fp64"] = "1.0000005"
+                        else:
+                            row["rmse_vs_orig_w_fp64"] = "0.0045"
+                _write_csv(p, rows)
                 _refresh_temp_manifest(troot)
             rep = run_verify(troot)
             if rep["failed_count"] > 0:

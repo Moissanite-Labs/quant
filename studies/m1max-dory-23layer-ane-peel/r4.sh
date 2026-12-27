@@ -1,5 +1,5 @@
 #!/bin/sh
-# r4.sh - 3-mode isolated Python determinism, 25-case negative fault-injection, & SHA256SUMS verifier.
+# r4.sh - 3-mode isolated Python determinism, 27-case negative fault-injection, & SHA256SUMS verifier.
 set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -34,4 +34,4 @@ else
     sha256sum -c SHA256SUMS
 fi
 
-echo "r4.sh: 3-mode -I byte-identical parity + 25/25 fault-injection + SHA256SUMS PASS"
+echo "r4.sh: 3-mode -I byte-identical parity + 27/27 fault-injection + SHA256SUMS PASS"

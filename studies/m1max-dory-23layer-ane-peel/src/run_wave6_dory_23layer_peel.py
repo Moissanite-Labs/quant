@@ -96,24 +96,18 @@ def zone_for_layer(layer_idx: int) -> str:
     return "output_nonloop"
 
 
+DORY_REPO = "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+DORY_REV = "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be"
+
+
 def find_dory_snapshot() -> tuple[Path, str]:
-    """Resolve local Dory-2.0-4B-BF16 HF cache snapshot via refs/main first."""
+    """Return the cached snapshot for exactly DORY_REV. Never falls back to another revision."""
     hf_home = os.environ.get("HF_HOME")
     hub_dir = (Path(hf_home) / "hub") if hf_home else (Path.home() / ".cache" / "huggingface" / "hub")
-    repo_dir = hub_dir / "models--nvidia--NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
-    snaps_dir = repo_dir / "snapshots"
-    if not snaps_dir.is_dir():
-        raise FileNotFoundError("Dory-2.0-4B-BF16 snapshots directory missing in HF cache")
-    ref_main = repo_dir / "refs" / "main"
-    if ref_main.is_file():
-        rev = ref_main.read_text(encoding="utf-8").strip()
-        cand = snaps_dir / rev
-        if cand.is_dir():
-            return cand, rev
-    snaps = sorted([p for p in snaps_dir.iterdir() if p.is_dir()], key=lambda p: p.stat().st_mtime)
-    if not snaps:
-        raise FileNotFoundError("No snapshot directory found under Dory-2.0-4B-BF16")
-    return snaps[-1], snaps[-1].name
+    snap = hub_dir / ("models--" + DORY_REPO.replace("/", "--")) / "snapshots" / DORY_REV
+    if not snap.is_dir():
+        raise FileNotFoundError(f"Missing pinned snapshot; run `hf download {DORY_REPO} --revision {DORY_REV}`")
+    return snap, DORY_REV
 
 
 @contextmanager
@@ -1051,6 +1045,8 @@ def run_phase2_exp_b_and_energy(
         _, lmax_lut4 = compute_group_l1_tables(w_lut4_f16)
         # Per-column weight quantization error d_j = ||W_{:,j} - W_hat_{:,j}||_inf
         dj_lut4 = np.max(np.abs(w_orig64 - w_lut4_f16.astype(np.float64)), axis=0)
+        # For FP16 this is only the binary16 rounding error of BF16 weights, almost always 0,
+        # so the arm5b selector carries no signal there. Read arm5b on LUT4 only.
         dj_fp16 = np.max(np.abs(w_orig64 - w16.astype(np.float64)), axis=0)
 
         w4_fp16 = w16.reshape(3072, 12288, 1, 1)
