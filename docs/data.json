@@ -349,6 +349,17 @@
       "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/shape-formula-held-out-2026-11-17"
     },
     {
+      "has_prereg": false,
+      "has_readme": true,
+      "has_results": false,
+      "has_results_jsonl": false,
+      "has_results_out": false,
+      "name": "spheremap-v4",
+      "prereg_files": [],
+      "title": "SphereMap v4",
+      "url": "https://github.com/Moissanite-Labs/quant/tree/main/experiments/spheremap-v4"
+    },
+    {
       "date": "2026-12-20",
       "has_prereg": false,
       "has_readme": true,
