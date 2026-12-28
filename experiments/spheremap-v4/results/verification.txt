@@ -1,0 +1,22 @@
+test_all_bit_offsets (__main__.Contract.test_all_bit_offsets) ... ok
+test_bad_data (__main__.Contract.test_bad_data) ... ok
+test_chain_schur_and_minimax (__main__.Contract.test_chain_schur_and_minimax) ... ok
+test_cpp_and_device_body (__main__.Contract.test_cpp_and_device_body) ... ok
+test_diffusion_and_residual (__main__.Contract.test_diffusion_and_residual) ... ok
+test_gain (__main__.Contract.test_gain) ... ok
+test_polar_nearest_and_bound (__main__.Contract.test_polar_nearest_and_bound) ... ok
+test_seam_fraction (__main__.Contract.test_seam_fraction) ... ok
+test_slice_and_guard (__main__.Contract.test_slice_and_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.476s
+
+OK
+Cross-language weights 307200, max absolute error 3.979e-13, largest CPU lane relative L2 4.04e-07
+LUT 2 sectors [ 6 10] max radius rounding 2.3105879431994936e-09
+LUT 3 sectors [ 4 10 15 18 17] max radius rounding 4.46469305970254e-09
+LUT 4 sectors [ 6 13 19 25 30 33 35 36 33 26] max radius rounding 4.595703373411197e-09
+Verified 9,600 rows, 480 paired cases, 12 nonlinear runs and all paired summaries.
+✔ [3/5] Built SphereMap (798ms)
+Build completed successfully (5 jobs).
+replaying SphereMap with --fresh

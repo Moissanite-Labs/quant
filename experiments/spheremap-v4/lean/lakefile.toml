@@ -1,0 +1,5 @@
+name = "sphere"
+version = "1.0.0"
+defaultTargets = ["SphereMap"]
+[[lean_lib]]
+name = "SphereMap"
